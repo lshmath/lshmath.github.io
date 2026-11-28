@@ -4941,9 +4941,24 @@
           return out;
         }
 
+        // 단원명 앞 번호(01, 02, … 10) 기준 오름차순 정렬용 비교 함수
+        function parseUnitNumber(name) {
+          var m = String(name || "").match(/\d+/);
+          return m ? parseInt(m[0], 10) : Number.MAX_SAFE_INTEGER;
+        }
+
+        function compareUnitName(a, b) {
+          var na = parseUnitNumber(a);
+          var nb = parseUnitNumber(b);
+          if (na !== nb) return na - nb;
+          return String(a || "").localeCompare(String(b || ""), "ko", { numeric: true });
+        }
+
         function getUnitsForBook(bookName) {
           var targetKey = normalizeBookKey(bookName);
-          return wnBooks.filter(function (item) { return normalizeBookKey(item.book) === targetKey; });
+          return wnBooks
+            .filter(function (item) { return normalizeBookKey(item.book) === targetKey; })
+            .sort(function (a, b) { return compareUnitName(a.unit, b.unit); });
         }
 
         function populateBookUnitSelects(bookSelId, unitSelId, onUnitChange) {
@@ -5962,7 +5977,9 @@
 
           function fillPvUnits() {
             var curBook = bookSel.value;
-            var units = combined.filter(function (item) { return item.book === curBook; });
+            var units = combined
+              .filter(function (item) { return item.book === curBook; })
+              .sort(function (a, b) { return compareUnitName(a.unit, b.unit); });
             unitSel.innerHTML = "";
             if (units.length === 0) {
               var uEmpty = document.createElement("option");
