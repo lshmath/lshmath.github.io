@@ -655,7 +655,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.2.5</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.2.6</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -4924,18 +4924,26 @@
           }
         }
 
+        function normalizeBookKey(str) {
+          var s = String(str || "");
+          if (s.normalize) s = s.normalize("NFC");
+          return s.replace(/\s+/g, "").toLowerCase();
+        }
+
         function getUniqueBookNames() {
           var seen = {};
           var out = [];
           for (var i = 0; i < wnBooks.length; i++) {
-            var b = wnBooks[i].book;
-            if (b && !seen[b]) { seen[b] = true; out.push(b); }
+            var b = String(wnBooks[i].book || "").trim();
+            var k = normalizeBookKey(b);
+            if (k && !seen[k]) { seen[k] = true; out.push(b); }
           }
           return out;
         }
 
         function getUnitsForBook(bookName) {
-          return wnBooks.filter(function (item) { return item.book === bookName; });
+          var targetKey = normalizeBookKey(bookName);
+          return wnBooks.filter(function (item) { return normalizeBookKey(item.book) === targetKey; });
         }
 
         function populateBookUnitSelects(bookSelId, unitSelId, onUnitChange) {
@@ -5065,25 +5073,39 @@
         function renderWnBookManagerList() {
           var box = document.getElementById("wnBookListContainer");
           var dl = document.getElementById("wnExistingBooksList");
+          var names = getUniqueBookNames();
           if (dl) {
-            var names = getUniqueBookNames();
             dl.innerHTML = names.map(function (n) { return '<option value="' + escapeHtml(n) + '">'; }).join("");
           }
           if (!box) return;
-          if (wnBooks.length === 0) {
+          if (names.length === 0) {
             box.innerHTML = '<div class="rounded-2xl p-4 bg-slate-50 text-center text-xs text-slate-400 font-bold">등록된 교재/단원이 없습니다.</div>';
             return;
           }
           var html = "";
-          for (var i = 0; i < wnBooks.length; i++) {
-            var item = wnBooks[i];
-            html += '<div class="rounded-2xl px-3 py-2.5 bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">' +
-              '<div class="min-w-0 flex-1">' +
-                '<p class="text-xs font-black text-slate-900 truncate">' + escapeHtml(item.book) + ' · ' + escapeHtml(item.unit) + '</p>' +
-                '<p class="text-[10px] font-bold text-purple-700">' + item.start + '번 ~ ' + item.end + '번</p>' +
+          for (var i = 0; i < names.length; i++) {
+            var bookTitle = names[i];
+            var units = getUnitsForBook(bookTitle);
+            html += '<div class="rounded-2xl p-3 bg-slate-50 border border-slate-200 space-y-2">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<div class="min-w-0 flex items-center gap-1.5">' +
+                  '<span class="text-xs font-black text-slate-900 truncate">📘 ' + escapeHtml(bookTitle) + '</span>' +
+                  '<span class="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0">' + units.length + '개 단원</span>' +
+                '</div>' +
+                '<button type="button" data-wn-pick-book="' + escapeHtml(bookTitle) + '" class="px-2 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0 transition">+ 단원 추가</button>' +
               '</div>' +
-              '<button type="button" data-wn-del-book="' + escapeHtml(item.id) + '" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold flex-shrink-0">삭제</button>' +
-            '</div>';
+              '<div class="space-y-1.5 pl-2 border-l-2 border-purple-200">';
+            for (var j = 0; j < units.length; j++) {
+              var u = units[j];
+              html += '<div class="rounded-xl px-2.5 py-1.5 bg-white border border-slate-200 flex items-center justify-between gap-2">' +
+                '<div class="min-w-0 flex-1">' +
+                  '<p class="text-[11px] font-extrabold text-slate-800 truncate">' + escapeHtml(u.unit) + '</p>' +
+                  '<p class="text-[10px] font-bold text-purple-600">' + u.start + '번 ~ ' + u.end + '번</p>' +
+                '</div>' +
+                '<button type="button" data-wn-del-book="' + escapeHtml(u.id) + '" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[10px] font-bold flex-shrink-0">삭제</button>' +
+              '</div>';
+            }
+            html += '</div></div>';
           }
           box.innerHTML = html;
         }
@@ -5101,8 +5123,8 @@
 
           var subs = wnSubmissions.filter(function (s) {
             if (!s || wnDeletedSubIds[s.id]) return false;
-            if (bookName && s.book !== bookName) return false;
-            if (unitName && s.unit !== unitName) return false;
+            if (bookName && normalizeBookKey(s.book) !== normalizeBookKey(bookName)) return false;
+            if (unitName && normalizeBookKey(s.unit) !== normalizeBookKey(unitName)) return false;
             if (classNameFilter && (s.className || "") !== classNameFilter) return false;
             if (dateFilter && getSubDateStr(s) !== dateFilter) return false;
             return true;
@@ -5747,6 +5769,15 @@
           if (!book) { showToast("📚 교재명을 입력해 주세요!"); document.getElementById("wnAddBookInput").focus(); return; }
           if (!unit) { showToast("📖 단원명을 입력해 주세요!"); document.getElementById("wnAddUnitInput").focus(); return; }
           if (end < start) { showToast("끝 번호는 시작 번호보다 크거나 같아야 합니다!"); return; }
+          var existingNames = getUniqueBookNames();
+          var bookKey = normalizeBookKey(book);
+          for (var eb = 0; eb < existingNames.length; eb++) {
+            if (normalizeBookKey(existingNames[eb]) === bookKey) {
+              book = existingNames[eb];
+              document.getElementById("wnAddBookInput").value = book;
+              break;
+            }
+          }
           var newBk = { id: "bk_" + Date.now(), book: book, unit: unit, start: start, end: end };
           wnBooks.unshift(newBk);
           saveStorage("lsh_wn_books_v1", wnBooks);
@@ -5759,6 +5790,16 @@
         });
 
         document.getElementById("wnBookListContainer").addEventListener("click", function (e) {
+          var pickBtn = e.target.closest("[data-wn-pick-book]");
+          if (pickBtn) {
+            var pickedBook = pickBtn.getAttribute("data-wn-pick-book") || "";
+            var bInput = document.getElementById("wnAddBookInput");
+            var uInput = document.getElementById("wnAddUnitInput");
+            if (bInput) bInput.value = pickedBook;
+            if (uInput) uInput.focus();
+            showToast("📘 '" + pickedBook + "' 선택됨! 추가할 단원명을 입력하세요.");
+            return;
+          }
           var btn = e.target.closest("[data-wn-del-book]");
           if (!btn) return;
           var bid = btn.getAttribute("data-wn-del-book");
@@ -5841,13 +5882,20 @@
         function getCombinedPvBooks() {
           var out = [];
           var keyMap = {};
+          var canonicalBookByKey = {};
           for (var i = 0; i < wnBooks.length; i++) {
             var b = wnBooks[i];
-            var k = String(b.book || "").trim() + "||" + String(b.unit || "").trim();
+            var bTitle = String(b.book || "").trim();
+            var uTitle = String(b.unit || "").trim();
+            var bkKey = normalizeBookKey(bTitle);
+            if (!bkKey || !uTitle) continue;
+            if (!canonicalBookByKey[bkKey]) canonicalBookByKey[bkKey] = bTitle;
+            var canonBook = canonicalBookByKey[bkKey];
+            var k = bkKey + "||" + normalizeBookKey(uTitle);
             if (!keyMap[k]) {
               var entry = {
-                book: String(b.book || "").trim(),
-                unit: String(b.unit || "").trim(),
+                book: canonBook,
+                unit: uTitle,
                 start: Number(b.start) || 1,
                 end: Number(b.end) || 100
               };
@@ -5860,10 +5908,14 @@
             var vb = String(v.book || "").trim();
             var vu = String(v.unit || "").trim();
             var vn = Number(v.num) || 0;
-            if (!vb || !vu || vn <= 0) continue;
-            var vk = vb + "||" + vu;
+            var vBkKey = normalizeBookKey(vb);
+            var vUnKey = normalizeBookKey(vu);
+            if (!vBkKey || !vUnKey || vn <= 0) continue;
+            if (!canonicalBookByKey[vBkKey]) canonicalBookByKey[vBkKey] = vb;
+            var canonVBook = canonicalBookByKey[vBkKey];
+            var vk = vBkKey + "||" + vUnKey;
             if (!keyMap[vk]) {
-              var newEntry = { book: vb, unit: vu, start: 1, end: vn };
+              var newEntry = { book: canonVBook, unit: vu, start: 1, end: vn };
               keyMap[vk] = newEntry;
               out.push(newEntry);
             } else {
@@ -5950,13 +6002,13 @@
           var curBook = bookSel.value;
           var curUnit = unitSel.value;
           var combined = getCombinedPvBooks();
-          var unitObj = combined.filter(function (item) { return item.book === curBook && item.unit === curUnit; })[0];
+          var unitObj = combined.filter(function (item) { return normalizeBookKey(item.book) === normalizeBookKey(curBook) && normalizeBookKey(item.unit) === normalizeBookKey(curUnit); })[0];
 
           var videoMap = {};
           var videoCount = 0;
           for (var i = 0; i < pvVideos.length; i++) {
             var v = pvVideos[i];
-            if (String(v.book || "").trim() === curBook && String(v.unit || "").trim() === curUnit) {
+            if (normalizeBookKey(v.book) === normalizeBookKey(curBook) && normalizeBookKey(v.unit) === normalizeBookKey(curUnit)) {
               var num = Number(v.num) || 0;
               if (num > 0 && v.url) {
                 if (!videoMap[num]) videoCount++;
