@@ -500,6 +500,51 @@
           </div>
         </div>
 
+        <!-- CARD 7: MATHOLIC LOGIN GUIDE (PIN-Protected 3300) -->
+        <div id="matholicGuideCard" class="rounded-3xl p-4 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-9 h-9 rounded-xl bg-violet-100 text-violet-700 flex items-center justify-center flex-shrink-0 font-black text-sm" aria-hidden="true">M</span>
+              <div class="min-w-0">
+                <h4 class="text-sm font-black text-slate-900 leading-tight">매쓰홀릭 로그인 안내</h4>
+                <p class="text-[11px] text-slate-500 font-medium leading-tight">선생님이 알려주는 숫자 4자리 입력 시 확인 가능</p>
+              </div>
+            </div>
+            <button id="matholicLockToggleBtn" type="button" class="px-2.5 py-1 rounded-full bg-violet-50 border border-violet-200 text-violet-700 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0">
+              🔒 잠금됨
+            </button>
+          </div>
+
+          <!-- Locked View (Default) -->
+          <div id="matholicLockedBox" class="rounded-2xl p-3 bg-slate-50 border border-dashed border-slate-300 space-y-2">
+            <div class="flex items-center gap-2">
+              <input id="matholicPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="확인 코드 4자리" class="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-black tracking-widest text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+              <button id="matholicUnlockBtn" type="button" class="px-3.5 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-black shadow-sm whitespace-nowrap transition">
+                🔓 확인
+              </button>
+            </div>
+            <p id="matholicPinErrorText" class="hidden text-[11px] font-bold text-rose-600 text-center">확인 코드 4자리가 일치하지 않습니다.</p>
+          </div>
+
+          <!-- Unlocked Matholic Login Info -->
+          <div id="matholicUnlockedBox" class="hidden space-y-2">
+            <div class="rounded-2xl px-3.5 py-2.5 bg-violet-50/70 border border-violet-200 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="px-1.5 py-0.5 rounded-md bg-violet-600 text-white text-[10px] font-black">아이디</span>
+                <p class="text-xs font-black text-slate-900 mt-1">3Ga이름 <span class="text-[10px] font-bold text-slate-500">(예: 3Ga홍길동)</span></p>
+              </div>
+              <button type="button" data-copy-url="3Ga" data-copy-label="매쓰홀릭 아이디 앞부분(3Ga)" class="copy-url-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-violet-50 border border-violet-200 text-violet-700 text-[11px] font-extrabold shadow-sm whitespace-nowrap flex-shrink-0 transition">
+                📋 3Ga 복사
+              </button>
+            </div>
+            <div class="rounded-2xl px-3.5 py-2.5 bg-slate-50 border border-slate-200/80">
+              <span class="px-1.5 py-0.5 rounded-md bg-slate-800 text-white text-[10px] font-black">비밀번호</span>
+              <p class="text-xs font-black text-slate-900 mt-1">부모님 연락처 숫자만 11자리</p>
+              <p class="text-[10px] font-bold text-slate-500 mt-0.5">하이픈(-) 없이 숫자만 입력 (예: 01012345678)</p>
+            </div>
+          </div>
+        </div>
+
       </div>
 
 
@@ -576,7 +621,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.2.2</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.2.3</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -1515,10 +1560,16 @@
             <button id="wnClearPickedBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-extrabold whitespace-nowrap transition">선택 번호 초기화</button>
           </div>
 
-          <!-- Selected Numbers Summary Strip -->
-          <div class="rounded-2xl px-3 py-2 bg-purple-50 border border-purple-200 flex items-center justify-between gap-2">
-            <span id="wnPickedSummaryText" class="text-[11px] font-extrabold text-purple-800 break-words">아래에서 질문할 문항 번호를 클릭해 주세요.</span>
-            <span id="wnPickedCountBadge" class="px-2 py-0.5 rounded-full bg-purple-600 text-white text-[10px] font-black whitespace-nowrap flex-shrink-0">0개</span>
+          <!-- No Question Toggle (Left) + Selected Numbers Summary Strip (Right) -->
+          <div class="flex items-stretch gap-2">
+            <button id="wnNoQuestionBtn" type="button" class="px-3 py-2 rounded-2xl border-2 border-slate-200 bg-white hover:bg-emerald-50 text-slate-700 text-[11px] font-extrabold whitespace-nowrap flex items-center gap-1 flex-shrink-0 transition">
+              <span id="wnNoQuestionIcon">⬜</span>
+              <span>질문 없음</span>
+            </button>
+            <div class="flex-1 min-w-0 rounded-2xl px-3 py-2 bg-purple-50 border border-purple-200 flex items-center justify-between gap-1.5">
+              <span id="wnPickedSummaryText" class="text-[11px] font-extrabold text-purple-800 leading-snug break-words">아래에서 질문 번호 클릭</span>
+              <span id="wnPickedCountBadge" class="px-2 py-0.5 rounded-full bg-purple-600 text-white text-[10px] font-black whitespace-nowrap flex-shrink-0">0개</span>
+            </div>
           </div>
 
           <!-- Tappable Problem Number Grid -->
@@ -4685,6 +4736,7 @@
         var DEFAULT_WN_SHEETS_URL = "https://script.google.com/macros/s/AKfycbxURLbTG7j2ytNWNN_-XJnktsAbtWA5Lw-n0vFmBFvTsTLCV39QLDvNYodwyMuklawI/exec";
         var wnSheetsUrl = loadStorage("lsh_wn_sheets_url_v1", "") || DEFAULT_WN_SHEETS_URL;
         var wnPickedSet = {};
+        var wnNoQuestion = false;
         var wnTeacherUnlocked = false;
         var wnActiveTab = "student";
         var wnTeacherSubTab = "stats";
@@ -4722,7 +4774,8 @@
           "  var makeupSheet = getOrCreateSheet(ss, '보충신청', ['ID','기록날짜','제출시각','제목','내용','확인여부']);",
           "  var dStr = data.date || Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');",
           "  if (data.action === 'addSub') {",
-          "    subSheet.appendRow([data.id, dStr, data.at, data.className||'', data.book, data.unit, data.student, (data.nums||[]).join(',')]);",
+          "    var numStr = (data.nums && data.nums.length > 0) ? data.nums.join(',') : '질문없음';",
+          "    subSheet.appendRow([data.id, dStr, data.at, data.className||'', data.book, data.unit, data.student, numStr]);",
           "  } else if (data.action === 'delSub') { deleteRowById(subSheet, data.id);",
           "  } else if (data.action === 'addBook') { bookSheet.appendRow([data.id, data.book, data.unit, data.start, data.end]);",
           "  } else if (data.action === 'delBook') { deleteRowById(bookSheet, data.id);",
@@ -4825,11 +4878,24 @@
           var nums = Object.keys(wnPickedSet).map(Number).sort(function (a, b) { return a - b; });
           var txt = document.getElementById("wnPickedSummaryText");
           var cnt = document.getElementById("wnPickedCountBadge");
+          var noBtn = document.getElementById("wnNoQuestionBtn");
+          var noIcon = document.getElementById("wnNoQuestionIcon");
+          if (noBtn) {
+            noBtn.className = wnNoQuestion
+              ? "px-3 py-2 rounded-2xl border-2 border-emerald-500 bg-emerald-500 text-white text-[11px] font-black whitespace-nowrap flex items-center gap-1 flex-shrink-0 shadow-sm transition"
+              : "px-3 py-2 rounded-2xl border-2 border-slate-200 bg-white hover:bg-emerald-50 text-slate-700 text-[11px] font-extrabold whitespace-nowrap flex items-center gap-1 flex-shrink-0 transition";
+          }
+          if (noIcon) noIcon.textContent = wnNoQuestion ? "✅" : "⬜";
+          if (wnNoQuestion) {
+            if (cnt) cnt.textContent = "없음";
+            if (txt) txt.textContent = "질문 없음으로 제출됩니다";
+            return;
+          }
           if (cnt) cnt.textContent = nums.length + "개";
           if (txt) {
             txt.textContent = nums.length > 0
-              ? ("선택한 문항: " + nums.join(", ") + "번")
-              : "아래에서 질문할 문항 번호를 클릭해 주세요.";
+              ? ("선택: " + nums.join(", ") + "번")
+              : "아래에서 질문 번호 클릭";
           }
         }
 
@@ -5022,7 +5088,7 @@
                       '<span class="text-xs font-black text-slate-900">' + escapeHtml(sub.student) + '</span>' +
                       '<span class="text-[10px] text-slate-400 font-bold">' + escapeHtml(dStr) + '</span>' +
                     '</div>' +
-                    '<p class="text-[11px] font-bold text-purple-700 break-words mt-0.5">' + (sub.nums || []).join(", ") + '번</p>' +
+                    '<p class="text-[11px] font-bold ' + ((sub.nums && sub.nums.length > 0) ? 'text-purple-700' : 'text-emerald-700') + ' break-words mt-0.5">' + ((sub.nums && sub.nums.length > 0) ? ((sub.nums || []).join(", ") + '번') : '✅ 질문 없음') + '</p>' +
                   '</div>' +
                   '<button type="button" data-wn-del-sub="' + escapeHtml(sub.id) + '" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold flex-shrink-0">삭제</button>' +
                 '</div>';
@@ -5283,7 +5349,7 @@
                   (ms.className ? '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9px] font-black">' + escapeHtml(ms.className) + '</span>' : '') +
                   '<span class="text-[11px] font-black text-slate-900 truncate">' + escapeHtml(ms.book) + ' · ' + escapeHtml(ms.unit) + '</span>' +
                 '</div>' +
-                '<p class="text-[10px] font-bold text-purple-700 break-words mt-0.5">' + escapeHtml(ms.student) + ' · ' + (ms.nums || []).join(", ") + '번 <span class="text-slate-400">(' + escapeHtml(ms.date || "") + ')</span></p>' +
+                '<p class="text-[10px] font-bold text-purple-700 break-words mt-0.5">' + escapeHtml(ms.student) + ' · ' + ((ms.nums && ms.nums.length > 0) ? ((ms.nums || []).join(", ") + '번') : '질문 없음') + ' <span class="text-slate-400">(' + escapeHtml(ms.date || "") + ')</span></p>' +
               '</div>' +
               '<button type="button" data-wn-cancel-my-sub="' + escapeHtml(ms.id) + '" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0 transition">제출 취소</button>' +
             '</div>';
@@ -5326,17 +5392,25 @@
           }
         });
 
+        document.getElementById("wnNoQuestionBtn").addEventListener("click", function () {
+          wnNoQuestion = !wnNoQuestion;
+          if (wnNoQuestion) wnPickedSet = {};
+          renderWnNumberGrid();
+        });
         document.getElementById("wnBookSelect").addEventListener("change", function () {
           wnPickedSet = {};
+          wnNoQuestion = false;
           populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid);
         });
         document.getElementById("wnUnitSelect").addEventListener("change", function () {
           wnPickedSet = {};
+          wnNoQuestion = false;
           renderWnNumberGrid();
         });
         document.getElementById("wnNumberGrid").addEventListener("click", function (e) {
           var btn = e.target.closest("[data-wn-num]");
           if (!btn) return;
+          wnNoQuestion = false;
           var n = Number(btn.getAttribute("data-wn-num"));
           if (wnPickedSet[n]) delete wnPickedSet[n];
           else wnPickedSet[n] = true;
@@ -5344,6 +5418,7 @@
         });
         document.getElementById("wnClearPickedBtn").addEventListener("click", function () {
           wnPickedSet = {};
+          wnNoQuestion = false;
           renderWnNumberGrid();
         });
 
@@ -5378,10 +5453,11 @@
             showToast("📚 교재와 단원을 먼저 선택해 주세요!");
             return;
           }
-          if (nums.length === 0) {
-            showToast("🔢 질문할 문항 번호를 1개 이상 클릭해 주세요!");
+          if (nums.length === 0 && !wnNoQuestion) {
+            showToast("🔢 질문할 문항 번호를 선택하거나 [질문 없음]을 눌러 주세요!");
             return;
           }
+          var isNone = wnNoQuestion && nums.length === 0;
           saveStorage("lsh_wn_student_name", student);
           if (className) saveStorage("lsh_wn_student_class", className);
           var todayDateStr = getKstDateKey();
@@ -5393,7 +5469,8 @@
             book: book,
             unit: unitObj.unit,
             student: student,
-            nums: nums
+            nums: nums,
+            noQuestion: isNone
           };
           wnSubmissions.unshift(sub);
           saveStorage("lsh_wn_subs_v1", wnSubmissions);
@@ -5401,10 +5478,13 @@
           if (wnMySubmissions.length > 20) wnMySubmissions = wnMySubmissions.slice(0, 20);
           saveStorage("lsh_wn_my_subs_v1", wnMySubmissions);
           wnPickedSet = {};
+          wnNoQuestion = false;
           renderWnNumberGrid();
           renderWnMySubmissions();
-          broadcastWnData({ action: "addSub", id: sub.id, date: sub.date, at: sub.at, className: sub.className, book: sub.book, unit: sub.unit, student: sub.student, nums: sub.nums });
-          showToast("✅ [" + (className || "반") + "] " + student + " 학생 질문 문항 " + nums.length + "개가 저장되었습니다!");
+          broadcastWnData({ action: "addSub", id: sub.id, date: sub.date, at: sub.at, className: sub.className, book: sub.book, unit: sub.unit, student: sub.student, nums: sub.nums, noQuestion: isNone });
+          showToast(isNone
+            ? ("✅ [" + (className || "반") + "] " + student + " 학생 [질문 없음]으로 저장되었습니다!")
+            : ("✅ [" + (className || "반") + "] " + student + " 학생 질문 문항 " + nums.length + "개가 저장되었습니다!"));
         });
 
         function tryUnlockWnTeacher() {
@@ -5540,7 +5620,7 @@
             var sb = res.subs[j];
             stuRows += '<tr>' +
               '<td style="padding:6px 8px;border:1px solid #cbd5e1;font-weight:700;">' + escapeHtml((sb.className ? "[" + sb.className + "] " : "") + sb.student) + ' <span style="font-weight:400;color:#64748b;font-size:11px;">(' + escapeHtml(getSubDateStr(sb)) + ')</span></td>' +
-              '<td style="padding:6px 8px;border:1px solid #cbd5e1;">' + (sb.nums || []).join(", ") + '번</td>' +
+              '<td style="padding:6px 8px;border:1px solid #cbd5e1;">' + ((sb.nums && sb.nums.length > 0) ? ((sb.nums || []).join(", ") + '번') : '질문 없음') + '</td>' +
             '</tr>';
           }
           printArea.innerHTML =
@@ -5619,6 +5699,50 @@
 
         updateWnSyncBadges();
         syncWrongNoteAll();
+
+
+        // === MATHOLIC LOGIN PIN PROTECTION (3300) ===
+        var matholicUnlocked = false;
+        function renderMatholicLockState() {
+          var lockedBox = document.getElementById("matholicLockedBox");
+          var unlockedBox = document.getElementById("matholicUnlockedBox");
+          var badgeBtn = document.getElementById("matholicLockToggleBtn");
+          if (lockedBox) lockedBox.classList.toggle("hidden", matholicUnlocked);
+          if (unlockedBox) unlockedBox.classList.toggle("hidden", !matholicUnlocked);
+          if (badgeBtn) {
+            badgeBtn.textContent = matholicUnlocked ? "🔓 숨기기" : "🔒 잠금됨";
+          }
+        }
+        function tryUnlockMatholic() {
+          var pinEl = document.getElementById("matholicPinInput");
+          var errEl = document.getElementById("matholicPinErrorText");
+          var val = (pinEl ? pinEl.value : "").trim();
+          if (val === "3300") {
+            matholicUnlocked = true;
+            if (errEl) errEl.classList.add("hidden");
+            if (pinEl) pinEl.value = "";
+            renderMatholicLockState();
+            showToast("🔐 매쓰홀릭 로그인 안내가 잠금 해제되었습니다!");
+          } else {
+            if (errEl) errEl.classList.remove("hidden");
+            if (pinEl) { pinEl.value = ""; pinEl.focus(); }
+          }
+        }
+        document.getElementById("matholicUnlockBtn").addEventListener("click", tryUnlockMatholic);
+        document.getElementById("matholicPinInput").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") tryUnlockMatholic();
+        });
+        document.getElementById("matholicLockToggleBtn").addEventListener("click", function () {
+          if (matholicUnlocked) {
+            matholicUnlocked = false;
+            renderMatholicLockState();
+            showToast("🔒 매쓰홀릭 로그인 안내를 다시 숨겼습니다.");
+          } else {
+            var pinEl = document.getElementById("matholicPinInput");
+            if (pinEl) pinEl.focus();
+          }
+        });
+        renderMatholicLockState();
 
         renderGameLauncherSummary();
         syncRemoteRankingsFromNtfy();
