@@ -621,7 +621,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.2.3</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.2.4</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -5743,6 +5743,52 @@
           }
         });
         renderMatholicLockState();
+
+
+        // === HORIZONTAL SWIPE NAVIGATION ACROSS 5 TABS ===
+        var TAB_ORDER = ["home", "memo", "counsel", "makeup", "contact"];
+        var swipeStartX = 0;
+        var swipeStartY = 0;
+        var swipeTracking = false;
+        var mainEl = document.querySelector("main");
+
+        function isAnyModalOpen() {
+          var modals = document.querySelectorAll(".fixed.inset-0");
+          for (var i = 0; i < modals.length; i++) {
+            if (!modals[i].classList.contains("hidden")) return true;
+          }
+          return false;
+        }
+
+        if (mainEl) {
+          mainEl.addEventListener("touchstart", function (e) {
+            if (!e.touches || e.touches.length !== 1) return;
+            if (isAnyModalOpen()) return;
+            var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+            if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || tag === "IFRAME") return;
+            swipeStartX = e.touches[0].clientX;
+            swipeStartY = e.touches[0].clientY;
+            swipeTracking = true;
+          }, { passive: true });
+
+          mainEl.addEventListener("touchend", function (e) {
+            if (!swipeTracking || !e.changedTouches || !e.changedTouches[0]) return;
+            swipeTracking = false;
+            if (isAnyModalOpen()) return;
+            var dx = e.changedTouches[0].clientX - swipeStartX;
+            var dy = e.changedTouches[0].clientY - swipeStartY;
+            if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+            var curIdx = TAB_ORDER.indexOf(state.currentTab);
+            if (curIdx === -1) return;
+            if (dx < 0 && curIdx < TAB_ORDER.length - 1) {
+              switchTab(TAB_ORDER[curIdx + 1]);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            } else if (dx > 0 && curIdx > 0) {
+              switchTab(TAB_ORDER[curIdx - 1]);
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+          }, { passive: true });
+        }
 
         renderGameLauncherSummary();
         syncRemoteRankingsFromNtfy();
