@@ -316,7 +316,7 @@
                 <span id="wnSyncModeBadge" class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-bold">LSH 자체 오답체크</span>
               </div>
               <h4 class="text-lg font-black tracking-tight mt-1">오답노트 &amp; 질문 문항 체크</h4>
-              <p class="text-xs text-purple-100 font-medium mt-0.5 leading-snug">교재와 단원을 고르고 질문할 문제 번호를 클릭해 제출하세요!</p>
+              <p class="text-xs text-purple-100 font-medium mt-0.5 leading-snug">과목 → 교재 → 단원을 고르고 질문할 문제 번호를 클릭해 제출하세요!</p>
             </div>
           </div>
 
@@ -353,7 +353,7 @@
                 <span id="pvCardCountBadge" class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-bold">구글 시트 연동</span>
               </div>
               <h4 class="text-lg font-black tracking-tight mt-1">문항별 풀이 영상</h4>
-              <p class="text-xs text-amber-50 font-medium mt-0.5 leading-snug">교재·단원을 고르고 ▶ 표시된 번호를 누르면 해당 풀이 유튜브로 바로 열려요</p>
+              <p class="text-xs text-amber-50 font-medium mt-0.5 leading-snug">과목·교재·단원을 고르고 ▶ 표시된 번호를 누르면 해당 풀이 유튜브로 바로 열려요</p>
             </div>
           </div>
 
@@ -1589,7 +1589,7 @@
           <span class="text-lg">✍️</span>
           <div class="min-w-0">
             <h3 class="text-sm font-black leading-tight truncate">LSH 오답 · 질문 문항 체크</h3>
-            <p id="wnHeaderSubText" class="text-[10px] text-purple-100 font-bold truncate">교재·단원 선택 후 질문 번호를 클릭하세요</p>
+            <p id="wnHeaderSubText" class="text-[10px] text-purple-100 font-bold truncate">과목·교재·단원 선택 후 질문 번호를 클릭하세요</p>
           </div>
         </div>
         <button id="closeWrongNoteModalBtn" type="button" class="w-7 h-7 rounded-full bg-black/20 hover:bg-black/35 text-white font-bold text-xs flex-shrink-0">✕</button>
@@ -1606,24 +1606,30 @@
 
         <!-- VIEW A: STUDENT QUESTION CHECK -->
         <div id="wnStudentView" class="space-y-3">
-          <div class="grid grid-cols-2 gap-2">
-            <div class="min-w-0">
-              <label for="wnBookSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">1. 교재 선택</label>
-              <select id="wnBookSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
+          <div class="space-y-2">
+            <div class="grid grid-cols-2 gap-2">
+              <div class="min-w-0">
+                <label for="wnSubjectSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">1. 과목 선택</label>
+                <select id="wnSubjectSelect" class="w-full rounded-xl border border-purple-300 bg-purple-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
+              </div>
+              <div class="min-w-0">
+                <label for="wnBookSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">2. 교재 선택</label>
+                <select id="wnBookSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
+              </div>
             </div>
             <div class="min-w-0">
-              <label for="wnUnitSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">2. 단원 선택</label>
+              <label for="wnUnitSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">3. 단원 선택</label>
               <select id="wnUnitSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-2">
             <div class="min-w-0">
-              <label for="wnClassSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">3. 반 선택</label>
+              <label for="wnClassSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">4. 반 선택</label>
               <select id="wnClassSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
             </div>
             <div class="min-w-0">
-              <label for="wnStudentNameInput" class="block text-[11px] font-extrabold text-slate-600 mb-1">4. 학생 이름 (예: 이승환)</label>
+              <label for="wnStudentNameInput" class="block text-[11px] font-extrabold text-slate-600 mb-1">5. 학생 이름 (예: 이승환)</label>
               <input id="wnStudentNameInput" type="text" maxlength="20" placeholder="이름 입력 (예: 이승환)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" />
             </div>
           </div>
@@ -1685,9 +1691,10 @@
 
           <!-- SUB-TAB 1: STATS & PRINT -->
           <div id="wnSubStats" class="space-y-3">
-            <div class="grid grid-cols-2 gap-2">
-              <select id="wnStatsBookSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800"></select>
-              <select id="wnStatsUnitSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800"></select>
+            <div class="grid grid-cols-3 gap-1.5">
+              <select id="wnStatsSubjectSelect" class="w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
+              <select id="wnStatsBookSelect" class="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
+              <select id="wnStatsUnitSelect" class="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
             </div>
 
             <div class="grid grid-cols-2 gap-2">
@@ -1739,6 +1746,17 @@
             </div>
             <div class="rounded-2xl p-3 bg-purple-50/70 border border-purple-200 space-y-2">
               <p class="text-xs font-black text-purple-950">➕ 새 교재 / 단원 빠르게 추가</p>
+              <div>
+                <label for="wnAddSubjectSelect" class="block text-[10px] font-extrabold text-slate-600 mb-0.5">과목</label>
+                <select id="wnAddSubjectSelect" class="w-full rounded-xl border border-purple-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800">
+                  <option value="공통수학1">공통수학1</option>
+                  <option value="공통수학2">공통수학2</option>
+                  <option value="대수">대수</option>
+                  <option value="미적분1">미적분1</option>
+                  <option value="확률과 통계">확률과 통계</option>
+                  <option value="고3">고3</option>
+                </select>
+              </div>
               <div class="grid grid-cols-2 gap-2">
                 <div>
                   <label for="wnAddBookInput" class="block text-[10px] font-extrabold text-slate-600 mb-0.5">교재명</label>
@@ -1820,13 +1838,19 @@
 
       <div class="p-4 overflow-y-auto flex-1 space-y-3">
         <!-- Book & Unit Selectors -->
-        <div class="grid grid-cols-2 gap-2">
-          <div class="min-w-0">
-            <label for="pvBookSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">1. 교재 선택</label>
-            <select id="pvBookSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
+        <div class="space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <div class="min-w-0">
+              <label for="pvSubjectSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">1. 과목 선택</label>
+              <select id="pvSubjectSelect" class="w-full rounded-xl border border-orange-300 bg-orange-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
+            </div>
+            <div class="min-w-0">
+              <label for="pvBookSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">2. 교재 선택</label>
+              <select id="pvBookSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
+            </div>
           </div>
           <div class="min-w-0">
-            <label for="pvUnitSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">2. 단원 선택</label>
+            <label for="pvUnitSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">3. 단원 선택</label>
             <select id="pvUnitSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
           </div>
         </div>
@@ -5142,29 +5166,137 @@
             .sort(function (a, b) { return compareUnitName(a.unit, b.unit); });
         }
 
-        function populateBookUnitSelects(bookSelId, unitSelId, onUnitChange) {
+        // === 과목 → 교재 → 단원 3단 선택 ===
+        // 과목 목록과 순서는 고정. 교재·단원 이름은 구글 시트 값 그대로 써서 기존 풀이영상/오답 제출과 호환된다.
+        var SUBJECT_ORDER = ["공통수학1", "공통수학2", "대수", "미적분1", "확률과 통계", "고3"];
+
+        function normalizeSubjectName(raw) {
+          var s = String(raw || "");
+          if (s.normalize) s = s.normalize("NFC");
+          s = s.replace(/[\u2160]/g, "1").replace(/[\u2161]/g, "2").replace(/[\u2162]/g, "3");
+          s = s.replace(/[\s\-_·•–—~]+/g, "").toLowerCase();
+          if (!s) return "";
+          if (s.indexOf("공통수학1") !== -1 || s === "공수1" || s.indexOf("공통수학i") !== -1) return "공통수학1";
+          if (s.indexOf("공통수학2") !== -1 || s === "공수2" || s.indexOf("공통수학ii") !== -1) return "공통수학2";
+          if (s.indexOf("확률과통계") !== -1 || s.indexOf("확률통계") !== -1 || s.indexOf("확통") !== -1) return "확률과 통계";
+          if (s.indexOf("미적분1") !== -1 || s === "미적1" || s.indexOf("미적분i") !== -1) return "미적분1";
+          if (s.indexOf("대수") !== -1) return "대수";
+          if (s.indexOf("고3") !== -1 || s.indexOf("수능") !== -1 || s.indexOf("모의고사") !== -1 || s.indexOf("모평") !== -1 || s.indexOf("수특") !== -1 || s.indexOf("수완") !== -1) return "고3";
+          return "";
+        }
+
+        function inferSubjectFromBook(bookName) {
+          return normalizeSubjectName(bookName) || "";
+        }
+
+        // 시트의 과목 필드(있으면 우선) → 없으면 교재명에서 자동 판별
+        function getBookSubject(item) {
+          if (!item) return "공통수학1";
+          var explicit = normalizeSubjectName(item["과목"] || item.subject || "");
+          if (explicit) return explicit;
+          return inferSubjectFromBook(item.book) || "공통수학1";
+        }
+
+        function getBookSubjectMap() {
+          var map = {};
+          if (!Array.isArray(wnBooks)) return map;
+          for (var i = 0; i < wnBooks.length; i++) {
+            var name = String(wnBooks[i].book || "").trim();
+            var key = normalizeBookKey(name);
+            if (!key || map[key]) continue;
+            map[key] = { book: name, subject: getBookSubject(wnBooks[i]) };
+          }
+          return map;
+        }
+
+        function getSubjectForBookName(bookName, subjectMap) {
+          var key = normalizeBookKey(bookName);
+          var map = subjectMap || getBookSubjectMap();
+          if (map[key]) return map[key].subject;
+          return inferSubjectFromBook(bookName) || "공통수학1";
+        }
+
+        function getBookNamesForSubject(subject) {
+          var map = getBookSubjectMap();
+          var out = [];
+          var seen = {};
+          for (var i = 0; i < wnBooks.length; i++) {
+            var name = String(wnBooks[i].book || "").trim();
+            var key = normalizeBookKey(name);
+            if (!key || seen[key]) continue;
+            seen[key] = true;
+            if (map[key].subject !== subject) continue;
+            out.push(name);
+          }
+          return out;
+        }
+
+        function firstSubjectWithBooks() {
+          for (var i = 0; i < SUBJECT_ORDER.length; i++) {
+            if (getBookNamesForSubject(SUBJECT_ORDER[i]).length > 0) return SUBJECT_ORDER[i];
+          }
+          return SUBJECT_ORDER[0];
+        }
+
+        function setSelectOptions(sel, entries, selectedValue, emptyLabel) {
+          if (!sel) return "";
+          entries = entries || [];
+          if (entries.length === 0) {
+            sel.innerHTML = '<option value="">' + escapeHtml(emptyLabel || "없음") + '</option>';
+            return "";
+          }
+          var html = "";
+          for (var i = 0; i < entries.length; i++) {
+            html += '<option value="' + escapeHtml(entries[i].value) + '">' + escapeHtml(entries[i].label) + '</option>';
+          }
+          sel.innerHTML = html;
+          var want = String(selectedValue || "");
+          for (var j = 0; j < entries.length; j++) {
+            if (String(entries[j].value) === want) { sel.value = want; break; }
+          }
+          return sel.value;
+        }
+
+        function populateSubjectSelect(subjectSelId, preferredSubject) {
+          var sel = document.getElementById(subjectSelId);
+          if (!sel) return "";
+          var entries = SUBJECT_ORDER.map(function (s) { return { value: s, label: s }; });
+          // 이미 고른 과목이 있으면 그대로 둔다 (사용자가 바꾼 과목을 교재 기준으로 되돌리지 않는다)
+          var want = SUBJECT_ORDER.indexOf(sel.value) !== -1 ? sel.value : "";
+          if (!want && SUBJECT_ORDER.indexOf(preferredSubject) !== -1) want = preferredSubject;
+          if (!want) want = firstSubjectWithBooks();
+          return setSelectOptions(sel, entries, want, "");
+        }
+
+        // subjectSelId를 넘기면 과목 → 교재 → 단원, 없으면 기존처럼 교재 → 단원
+        function populateBookUnitSelects(bookSelId, unitSelId, onUnitChange, subjectSelId) {
           var bookSel = document.getElementById(bookSelId);
           var unitSel = document.getElementById(unitSelId);
           if (!bookSel || !unitSel) return;
           var prevBook = bookSel.value;
           var prevUnitId = unitSel.value;
-          var names = getUniqueBookNames();
-          var bHtml = "";
-          for (var i = 0; i < names.length; i++) {
-            bHtml += '<option value="' + escapeHtml(names[i]) + '">' + escapeHtml(names[i]) + '</option>';
-          }
-          bookSel.innerHTML = bHtml;
-          if (prevBook && names.indexOf(prevBook) !== -1) bookSel.value = prevBook;
 
-          var units = getUnitsForBook(bookSel.value);
-          var uHtml = "";
-          for (var j = 0; j < units.length; j++) {
-            uHtml += '<option value="' + escapeHtml(units[j].id) + '">' + escapeHtml(units[j].unit) + ' (' + units[j].start + '~' + units[j].end + '번)</option>';
+          var subject = "";
+          if (subjectSelId) {
+            var preferred = prevBook ? getSubjectForBookName(prevBook) : "";
+            subject = populateSubjectSelect(subjectSelId, preferred);
           }
-          unitSel.innerHTML = uHtml;
-          if (prevUnitId && units.some(function (u) { return u.id === prevUnitId; })) {
-            unitSel.value = prevUnitId;
+
+          var names = subjectSelId ? getBookNamesForSubject(subject) : getUniqueBookNames();
+          var bookEntries = names.map(function (n) { return { value: n, label: n }; });
+          var keepBook = (prevBook && names.indexOf(prevBook) !== -1) ? prevBook : "";
+          setSelectOptions(bookSel, bookEntries, keepBook, "등록된 교재가 없습니다");
+
+          var units = bookSel.value ? getUnitsForBook(bookSel.value) : [];
+          var unitEntries = units.map(function (u) {
+            return { value: u.id, label: u.unit + " (" + u.start + "~" + u.end + "번)" };
+          });
+          var keepUnit = "";
+          for (var i = 0; i < units.length; i++) {
+            if (units[i].id === prevUnitId) { keepUnit = prevUnitId; break; }
           }
+          setSelectOptions(unitSel, unitEntries, keepUnit, "등록된 단원이 없습니다");
+
           if (typeof onUnitChange === "function") onUnitChange();
         }
 
@@ -5279,29 +5411,38 @@
             return;
           }
           var html = "";
-          for (var i = 0; i < names.length; i++) {
-            var bookTitle = names[i];
-            var units = getUnitsForBook(bookTitle);
-            html += '<div class="rounded-2xl p-3 bg-slate-50 border border-slate-200 space-y-2">' +
-              '<div class="flex items-center justify-between gap-2">' +
-                '<div class="min-w-0 flex items-center gap-1.5">' +
-                  '<span class="text-xs font-black text-slate-900 truncate">📘 ' + escapeHtml(bookTitle) + '</span>' +
-                  '<span class="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0">' + units.length + '개 단원</span>' +
+          for (var s = 0; s < SUBJECT_ORDER.length; s++) {
+            var subjectName = SUBJECT_ORDER[s];
+            var subjectBooks = getBookNamesForSubject(subjectName);
+            if (subjectBooks.length === 0) continue;
+            html += '<div class="flex items-center gap-1.5 px-1 pt-1">' +
+              '<span class="px-2 py-0.5 rounded-full bg-purple-600 text-white text-[10px] font-black whitespace-nowrap">' + escapeHtml(subjectName) + '</span>' +
+              '<span class="text-[10px] font-extrabold text-slate-400">교재 ' + subjectBooks.length + '권</span>' +
+            '</div>';
+            for (var i = 0; i < subjectBooks.length; i++) {
+              var bookTitle = subjectBooks[i];
+              var units = getUnitsForBook(bookTitle);
+              html += '<div class="rounded-2xl p-3 bg-slate-50 border border-slate-200 space-y-2">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<div class="min-w-0 flex items-center gap-1.5">' +
+                    '<span class="text-xs font-black text-slate-900 truncate">📘 ' + escapeHtml(bookTitle) + '</span>' +
+                    '<span class="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0">' + units.length + '개 단원</span>' +
+                  '</div>' +
+                  '<button type="button" data-wn-pick-book="' + escapeHtml(bookTitle) + '" class="px-2 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0 transition">+ 단원 추가</button>' +
                 '</div>' +
-                '<button type="button" data-wn-pick-book="' + escapeHtml(bookTitle) + '" class="px-2 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0 transition">+ 단원 추가</button>' +
-              '</div>' +
-              '<div class="space-y-1.5 pl-2 border-l-2 border-purple-200">';
-            for (var j = 0; j < units.length; j++) {
-              var u = units[j];
-              html += '<div class="rounded-xl px-2.5 py-1.5 bg-white border border-slate-200 flex items-center justify-between gap-2">' +
-                '<div class="min-w-0 flex-1">' +
-                  '<p class="text-[11px] font-extrabold text-slate-800 truncate">' + escapeHtml(u.unit) + '</p>' +
-                  '<p class="text-[10px] font-bold text-purple-600">' + u.start + '번 ~ ' + u.end + '번</p>' +
-                '</div>' +
-                '<button type="button" data-wn-del-book="' + escapeHtml(u.id) + '" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[10px] font-bold flex-shrink-0">삭제</button>' +
-              '</div>';
+                '<div class="space-y-1.5 pl-2 border-l-2 border-purple-200">';
+              for (var j = 0; j < units.length; j++) {
+                var u = units[j];
+                html += '<div class="rounded-xl px-2.5 py-1.5 bg-white border border-slate-200 flex items-center justify-between gap-2">' +
+                  '<div class="min-w-0 flex-1">' +
+                    '<p class="text-[11px] font-extrabold text-slate-800 truncate">' + escapeHtml(u.unit) + '</p>' +
+                    '<p class="text-[10px] font-bold text-purple-600">' + u.start + '번 ~ ' + u.end + '번</p>' +
+                  '</div>' +
+                  '<button type="button" data-wn-del-book="' + escapeHtml(u.id) + '" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[10px] font-bold flex-shrink-0">삭제</button>' +
+                '</div>';
+              }
+              html += '</div></div>';
             }
-            html += '</div></div>';
           }
           box.innerHTML = html;
         }
@@ -5486,8 +5627,8 @@
             saveStorage("lsh_wn_classes_v1", wnClasses);
           }
           if (changed) {
-            populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid);
-            populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView);
+            populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
+            populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView, "wnStatsSubjectSelect");
             populateWnClassSelects();
             renderWnBookManagerList();
             renderWnClassManagerList();
@@ -5621,7 +5762,7 @@
           document.getElementById("wnTeacherDashView").classList.toggle("hidden", tab !== "teacher" || !wnTeacherUnlocked);
           if (tab === "teacher" && wnTeacherUnlocked) {
             populateWnClassSelects();
-            populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView);
+            populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView, "wnStatsSubjectSelect");
             renderWnBookManagerList();
             renderWnClassManagerList();
             var urlEl = document.getElementById("wnSheetsUrlInput");
@@ -5675,7 +5816,7 @@
 
         function openWrongNoteModal(startTab) {
           populateWnClassSelects();
-          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid);
+          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
           renderWnMySubmissions();
           var savedStu = loadStorage("lsh_wn_student_name", "");
           var stuEl = document.getElementById("wnStudentNameInput");
@@ -5713,10 +5854,15 @@
           if (wnNoQuestion) wnPickedSet = {};
           renderWnNumberGrid();
         });
+        document.getElementById("wnSubjectSelect").addEventListener("change", function () {
+          wnPickedSet = {};
+          wnNoQuestion = false;
+          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
+        });
         document.getElementById("wnBookSelect").addEventListener("change", function () {
           wnPickedSet = {};
           wnNoQuestion = false;
-          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid);
+          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
         });
         document.getElementById("wnUnitSelect").addEventListener("change", function () {
           wnPickedSet = {};
@@ -5833,8 +5979,11 @@
           });
         }
 
+        document.getElementById("wnStatsSubjectSelect").addEventListener("change", function () {
+          populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView, "wnStatsSubjectSelect");
+        });
         document.getElementById("wnStatsBookSelect").addEventListener("change", function () {
-          populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView);
+          populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView, "wnStatsSubjectSelect");
         });
         document.getElementById("wnStatsUnitSelect").addEventListener("change", renderWnStatsView);
         document.getElementById("wnStatsClassSelect").addEventListener("change", renderWnStatsView);
@@ -5974,16 +6123,31 @@
               break;
             }
           }
-          var newBk = { id: "bk_" + Date.now(), book: book, unit: unit, start: start, end: end };
+          var subjectEl = document.getElementById("wnAddSubjectSelect");
+          var subjectVal = subjectEl ? subjectEl.value : "";
+          if (!subjectVal || SUBJECT_ORDER.indexOf(subjectVal) === -1) {
+            subjectVal = inferSubjectFromBook(book) || "공통수학1";
+          }
+          var newBk = { id: "bk_" + Date.now(), book: book, unit: unit, start: start, end: end, subject: subjectVal };
           wnBooks.unshift(newBk);
           saveStorage("lsh_wn_books_v1", wnBooks);
           document.getElementById("wnAddUnitInput").value = "";
           renderWnBookManagerList();
-          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid);
-          populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView);
-          broadcastWnData({ action: "addBook", id: newBk.id, book: newBk.book, unit: newBk.unit, start: newBk.start, end: newBk.end });
-          showToast("✅ " + book + " · " + unit + " 단원이 추가되었습니다!");
+          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
+          populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView, "wnStatsSubjectSelect");
+          broadcastWnData({ action: "addBook", id: newBk.id, book: newBk.book, unit: newBk.unit, start: newBk.start, end: newBk.end, subject: newBk.subject });
+          showToast("✅ " + book + " · " + unit + " 단원이 추가되었습니다! (과목: " + subjectVal + ")");
         });
+
+        // 교재명을 입력하면 과목을 자동으로 골라 준다 (직접 바꿀 수 있음)
+        var wnAddBookInputEl = document.getElementById("wnAddBookInput");
+        if (wnAddBookInputEl) {
+          wnAddBookInputEl.addEventListener("input", function () {
+            var guessed = inferSubjectFromBook(wnAddBookInputEl.value);
+            var subjEl = document.getElementById("wnAddSubjectSelect");
+            if (guessed && subjEl && subjEl.value !== guessed) subjEl.value = guessed;
+          });
+        }
 
         document.getElementById("wnBookListContainer").addEventListener("click", function (e) {
           var pickBtn = e.target.closest("[data-wn-pick-book]");
@@ -5992,6 +6156,9 @@
             var bInput = document.getElementById("wnAddBookInput");
             var uInput = document.getElementById("wnAddUnitInput");
             if (bInput) bInput.value = pickedBook;
+            var pickSubjEl = document.getElementById("wnAddSubjectSelect");
+            var pickSubj = getSubjectForBookName(pickedBook);
+            if (pickSubjEl && pickSubj && pickSubjEl.value !== pickSubj) pickSubjEl.value = pickSubj;
             if (uInput) uInput.focus();
             showToast("📘 '" + pickedBook + "' 선택됨! 추가할 단원명을 입력하세요.");
             return;
@@ -6005,8 +6172,8 @@
           saveStorage("lsh_wn_books_v1", wnBooks);
           broadcastWnData({ action: "delBook", id: bid });
           renderWnBookManagerList();
-          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid);
-          populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView);
+          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
+          populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView, "wnStatsSubjectSelect");
           showToast("🗑️ 교재/단원을 삭제했습니다.");
         });
 
@@ -6125,59 +6292,61 @@
         function populatePvBookUnitSelects(preserveSelection) {
           var bookSel = document.getElementById("pvBookSelect");
           var unitSel = document.getElementById("pvUnitSelect");
+          var subjectSel = document.getElementById("pvSubjectSelect");
           if (!bookSel || !unitSel) return;
 
           var prevBook = preserveSelection ? bookSel.value : "";
           var prevUnit = preserveSelection ? unitSel.value : "";
           var combined = getCombinedPvBooks();
+          var subjectMap = getBookSubjectMap();
 
-          var books = [];
-          var bSeen = {};
-          for (var i = 0; i < combined.length; i++) {
-            if (!bSeen[combined[i].book]) {
-              bSeen[combined[i].book] = true;
-              books.push(combined[i].book);
-            }
+          function subjectOf(bookName) {
+            return getSubjectForBookName(bookName, subjectMap);
           }
 
-          bookSel.innerHTML = "";
-          if (books.length === 0) {
-            var emptyOpt = document.createElement("option");
-            emptyOpt.value = "";
-            emptyOpt.textContent = "등록된 교재 없음";
-            bookSel.appendChild(emptyOpt);
-          } else {
-            for (var bIdx = 0; bIdx < books.length; bIdx++) {
-              var opt = document.createElement("option");
-              opt.value = books[bIdx];
-              opt.textContent = books[bIdx];
-              bookSel.appendChild(opt);
-            }
-            if (prevBook && bSeen[prevBook]) bookSel.value = prevBook;
+          var subject = "";
+          if (subjectSel) {
+            var entries = SUBJECT_ORDER.map(function (s) { return { value: s, label: s }; });
+            var want = SUBJECT_ORDER.indexOf(subjectSel.value) !== -1 ? subjectSel.value : "";
+            if (!want && prevBook) want = subjectOf(prevBook);
+            if (SUBJECT_ORDER.indexOf(want) === -1) want = SUBJECT_ORDER[0];
+            subject = setSelectOptions(subjectSel, entries, want, "");
           }
+
+          function booksForSubject(subj) {
+            var list = [];
+            var seen = {};
+            for (var i = 0; i < combined.length; i++) {
+              var nm = combined[i].book;
+              if (seen[nm]) continue;
+              seen[nm] = true;
+              if (subjectSel && subjectOf(nm) !== subj) continue;
+              list.push(nm);
+            }
+            return list;
+          }
+
+          function fillPvBooks(desiredBook) {
+            var list = subjectSel ? booksForSubject(subjectSel.value) : booksForSubject(null);
+            var keep = (desiredBook && list.indexOf(desiredBook) !== -1) ? desiredBook : "";
+            setSelectOptions(bookSel, list.map(function (b) { return { value: b, label: b }; }), keep, "등록된 교재가 없습니다");
+          }
+
+          fillPvBooks(prevBook);
 
           function fillPvUnits() {
             var curBook = bookSel.value;
             var units = combined
               .filter(function (item) { return item.book === curBook; })
               .sort(function (a, b) { return compareUnitName(a.unit, b.unit); });
-            unitSel.innerHTML = "";
-            if (units.length === 0) {
-              var uEmpty = document.createElement("option");
-              uEmpty.value = "";
-              uEmpty.textContent = "등록된 단원 없음";
-              unitSel.appendChild(uEmpty);
-            } else {
-              var uSeen = {};
-              for (var uIdx = 0; uIdx < units.length; uIdx++) {
-                var uOpt = document.createElement("option");
-                uOpt.value = units[uIdx].unit;
-                uOpt.textContent = units[uIdx].unit + " (" + units[uIdx].start + "~" + units[uIdx].end + "번)";
-                unitSel.appendChild(uOpt);
-                uSeen[units[uIdx].unit] = true;
-              }
-              if (prevUnit && uSeen[prevUnit]) unitSel.value = prevUnit;
+            var uEntries = units.map(function (u) {
+              return { value: u.unit, label: u.unit + " (" + u.start + "~" + u.end + "번)" };
+            });
+            var keepUnit = "";
+            for (var k = 0; k < units.length; k++) {
+              if (units[k].unit === prevUnit) { keepUnit = prevUnit; break; }
             }
+            setSelectOptions(unitSel, uEntries, keepUnit, "등록된 단원이 없습니다");
             renderPvNumberGrid();
           }
 
@@ -6186,6 +6355,13 @@
             fillPvUnits();
           };
           unitSel.onchange = renderPvNumberGrid;
+          if (subjectSel) {
+            subjectSel.onchange = function () {
+              prevUnit = "";
+              fillPvBooks("");
+              fillPvUnits();
+            };
+          }
           fillPvUnits();
         }
 
