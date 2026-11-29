@@ -5136,12 +5136,14 @@
         }
 
         function getUniqueBookNames() {
+          var map = getBookSubjectMap();
           var seen = {};
           var out = [];
           for (var i = 0; i < wnBooks.length; i++) {
-            var b = String(wnBooks[i].book || "").trim();
-            var k = normalizeBookKey(b);
-            if (k && !seen[k]) { seen[k] = true; out.push(b); }
+            var key = normalizeBookKey(wnBooks[i].book);
+            if (!key || seen[key] || !map[key]) continue;
+            seen[key] = true;
+            out.push(map[key].book);
           }
           return out;
         }
@@ -5200,11 +5202,38 @@
         function getBookSubjectMap() {
           var map = {};
           if (!Array.isArray(wnBooks)) return map;
+          var groups = {};
+          var keyOrder = [];
           for (var i = 0; i < wnBooks.length; i++) {
-            var name = String(wnBooks[i].book || "").trim();
+            var item = wnBooks[i];
+            var name = String(item.book || "").trim();
             var key = normalizeBookKey(name);
-            if (!key || map[key]) continue;
-            map[key] = { book: name, subject: getBookSubject(wnBooks[i]) };
+            if (!key) continue;
+            if (!groups[key]) { groups[key] = { spellings: {}, order: keyOrder.length, explicitSubject: "" }; keyOrder.push(key); }
+            var g = groups[key];
+            if (!g.spellings[name]) g.spellings[name] = 0;
+            g.spellings[name] += 1;
+            if (!g.explicitSubject) {
+              var ex = normalizeSubjectName(item["과목"] || item.subject || "");
+              if (ex) g.explicitSubject = ex;
+            }
+          }
+          for (var k in groups) {
+            var group = groups[k];
+            var bestName = "";
+            var bestCount = -1;
+            for (var nm in group.spellings) {
+              var cnt = group.spellings[nm];
+              if (bestName === "" || cnt > bestCount) { bestName = nm; bestCount = cnt; continue; }
+              if (cnt === bestCount && nm.indexOf(" ") !== -1 && bestName.indexOf(" ") === -1) {
+                bestName = nm;
+              }
+            }
+            map[k] = {
+              book: bestName,
+              subject: group.explicitSubject || inferSubjectFromBook(bestName) || "공통수학1",
+              order: group.order
+            };
           }
           return map;
         }
@@ -5223,10 +5252,10 @@
           for (var i = 0; i < wnBooks.length; i++) {
             var name = String(wnBooks[i].book || "").trim();
             var key = normalizeBookKey(name);
-            if (!key || seen[key]) continue;
+            if (!key || seen[key] || !map[key]) continue;
             seen[key] = true;
             if (map[key].subject !== subject) continue;
-            out.push(name);
+            out.push(map[key].book);
           }
           return out;
         }
@@ -6246,14 +6275,22 @@
           var out = [];
           var keyMap = {};
           var canonicalBookByKey = {};
+          var subjectMap = getBookSubjectMap();
+          function canonicalBookName(rawTitle) {
+            var bkKey = normalizeBookKey(rawTitle);
+            if (!bkKey) return String(rawTitle || "").trim();
+            if (!canonicalBookByKey[bkKey]) {
+              canonicalBookByKey[bkKey] = (subjectMap[bkKey] && subjectMap[bkKey].book) ? subjectMap[bkKey].book : String(rawTitle || "").trim();
+            }
+            return canonicalBookByKey[bkKey];
+          }
           for (var i = 0; i < wnBooks.length; i++) {
             var b = wnBooks[i];
             var bTitle = String(b.book || "").trim();
             var uTitle = String(b.unit || "").trim();
             var bkKey = normalizeBookKey(bTitle);
             if (!bkKey || !uTitle) continue;
-            if (!canonicalBookByKey[bkKey]) canonicalBookByKey[bkKey] = bTitle;
-            var canonBook = canonicalBookByKey[bkKey];
+            var canonBook = canonicalBookName(bTitle);
             var k = bkKey + "||" + normalizeBookKey(uTitle);
             if (!keyMap[k]) {
               var entry = {
@@ -6274,8 +6311,7 @@
             var vBkKey = normalizeBookKey(vb);
             var vUnKey = normalizeBookKey(vu);
             if (!vBkKey || !vUnKey || vn <= 0) continue;
-            if (!canonicalBookByKey[vBkKey]) canonicalBookByKey[vBkKey] = vb;
-            var canonVBook = canonicalBookByKey[vBkKey];
+            var canonVBook = canonicalBookName(vb);
             var vk = vBkKey + "||" + vUnKey;
             if (!keyMap[vk]) {
               var newEntry = { book: canonVBook, unit: vu, start: 1, end: vn };
