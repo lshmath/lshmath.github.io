@@ -693,7 +693,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.2.7</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.2.8</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -5001,6 +5001,8 @@
         var wnTeacherUnlocked = false;
         var wnActiveTab = "student";
         var wnTeacherSubTab = "stats";
+        var wnEditingBookKey = "";
+        var wnEditingUnitId = "";
 
         var APPS_SCRIPT_TEMPLATE = [
           "function doGet(e) {",
@@ -5053,8 +5055,85 @@
           "  } else if (data.action === 'delCounsel') { deleteRowById(counselSheet, data.id);",
           "  } else if (data.action === 'addMakeup') { makeupSheet.appendRow([data.id, dStr, data.time||'', data.title||'보충 신청', data.summary||'', '미확인']);",
           "  } else if (data.action === 'toggleMakeup') { updateDoneById(makeupSheet, data.id, data.done ? '완료' : '미확인');",
-          "  } else if (data.action === 'delMakeup') { deleteRowById(makeupSheet, data.id); }",
+          "  } else if (data.action === 'delMakeup') { deleteRowById(makeupSheet, data.id);",
+          "  } else if (data.action === 'updateBook') { updateBookRow_(ss, bookSheet, data);",
+          "  } else if (data.action === 'renameBook') { renameBookEverywhere_(ss, data); }",
           "  return ContentService.createTextOutput(JSON.stringify({ ok:true })).setMimeType(ContentService.MimeType.JSON);",
+          "}",
+          "// ===== 교재·단원 수정 (교재명 변경 / 단원 정보 변경) =====",
+          "function normBookKey_(v) {",
+          "  var s = String(v == null ? '' : v);",
+          "  try { if (s.normalize) s = s.normalize('NFC'); } catch (err) {}",
+          "  return s.replace(/[\\s_·•–—~-]+/g, '').toLowerCase();",
+          "}",
+          "function columnOf_(sh, headerName) {",
+          "  var last = sh.getLastColumn();",
+          "  if (last < 1) return -1;",
+          "  var headers = sh.getRange(1, 1, 1, last).getValues()[0];",
+          "  for (var i = 0; i < headers.length; i++) {",
+          "    if (String(headers[i]).trim() === headerName) return i;",
+          "  }",
+          "  return -1;",
+          "}",
+          "function updateBookRow_(ss, bookSheet, data) {",
+          "  var rows = readRows(bookSheet);",
+          "  for (var i = 0; i < rows.length; i++) {",
+          "    if (String(rows[i][0]) !== String(data.id)) continue;",
+          "    bookSheet.getRange(i + 2, 2, 1, 4).setValues([[data.book, data.unit, data.start, data.end]]);",
+          "  }",
+          "  if (data.oldUnit && normBookKey_(data.oldUnit) !== normBookKey_(data.unit)) {",
+          "    renameUnitEverywhere_(ss, data.book, data.oldUnit, data.unit);",
+          "  }",
+          "}",
+          "function renameBookEverywhere_(ss, data) {",
+          "  var newName = String(data.newBook || '');",
+          "  if (!newName) return;",
+          "  var oldKeys = [normBookKey_(data.oldBook)];",
+          "  if (data.oldNames && data.oldNames.length) {",
+          "    for (var n = 0; n < data.oldNames.length; n++) oldKeys.push(normBookKey_(data.oldNames[n]));",
+          "  }",
+          "  var names = ['교재목록', '풀이영상', '오답제출', '시험성적'];",
+          "  for (var s = 0; s < names.length; s++) renameBookColumn_(ss, names[s], oldKeys, newName);",
+          "}",
+          "function renameBookColumn_(ss, sheetName, oldKeys, newName) {",
+          "  var sh = ss.getSheetByName(sheetName);",
+          "  if (!sh || sh.getLastRow() < 2) return;",
+          "  var bookCol = columnOf_(sh, '교재');",
+          "  if (bookCol < 0) return;",
+          "  var numRows = sh.getLastRow() - 1;",
+          "  var values = sh.getRange(2, bookCol + 1, numRows, 1).getValues();",
+          "  var touched = false;",
+          "  for (var r = 0; r < values.length; r++) {",
+          "    if (oldKeys.indexOf(normBookKey_(values[r][0])) === -1) continue;",
+          "    values[r][0] = newName;",
+          "    touched = true;",
+          "  }",
+          "  if (touched) sh.getRange(2, bookCol + 1, values.length, 1).setValues(values);",
+          "}",
+          "function renameUnitEverywhere_(ss, bookName, oldUnit, newUnit) {",
+          "  if (!bookName || !oldUnit || !newUnit) return;",
+          "  var bookKey = normBookKey_(bookName);",
+          "  var oldUnitKey = normBookKey_(oldUnit);",
+          "  if (oldUnitKey === normBookKey_(newUnit)) return;",
+          "  var names = ['교재목록', '풀이영상', '오답제출', '시험성적'];",
+          "  for (var n = 0; n < names.length; n++) {",
+          "    var sh = ss.getSheetByName(names[n]);",
+          "    if (!sh || sh.getLastRow() < 2) continue;",
+          "    var bookCol = columnOf_(sh, '교재');",
+          "    var unitCol = columnOf_(sh, '단원');",
+          "    if (bookCol < 0 || unitCol < 0) continue;",
+          "    var numRows = sh.getLastRow() - 1;",
+          "    var bookValues = sh.getRange(2, bookCol + 1, numRows, 1).getValues();",
+          "    var unitValues = sh.getRange(2, unitCol + 1, numRows, 1).getValues();",
+          "    var touched = false;",
+          "    for (var r = 0; r < unitValues.length; r++) {",
+          "      if (normBookKey_(bookValues[r][0]) !== bookKey) continue;",
+          "      if (normBookKey_(unitValues[r][0]) !== oldUnitKey) continue;",
+          "      unitValues[r][0] = newUnit;",
+          "      touched = true;",
+          "    }",
+          "    if (touched) sh.getRange(2, unitCol + 1, unitValues.length, 1).setValues(unitValues);",
+          "  }",
           "}",
           "function formatDateCell(v) {",
           "  if (!v) return '';",
@@ -5190,6 +5269,47 @@
             work = next;
           }
           return cleanBookLabel(work) || cleanBookLabel(original) || original;
+        }
+
+        // 속성값(따옴표 포함)에 넣을 때 쓰는 이스케이프
+        function escapeAttr(str) {
+          return escapeHtml(str).replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+        }
+
+        // 같은 교재로 묶이는 표기들 ("쎈B 공통수학1", "쎈B-공통수학1" …)
+        function bookNameSpellings(bookKey) {
+          var out = [];
+          var seen = {};
+          if (!bookKey) return out;
+          for (var i = 0; i < wnBooks.length; i++) {
+            var nm = String(wnBooks[i].book || "").trim();
+            if (!nm || normalizeBookKey(nm) !== bookKey || seen[nm]) continue;
+            seen[nm] = true;
+            out.push(nm);
+          }
+          return out;
+        }
+
+        // 교재명 끝에 붙은 과목명을 떼어 낸다 ("쎈B 공통수학1" → "쎈B", "쎈B-대수" → "쎈B")
+        function stripTrailingSubjectAny(name) {
+          var out = cleanBookLabel(name);
+          for (var i = 0; i < SUBJECT_ORDER.length; i++) {
+            var reSrc = "(?:[\\s\\-_·•–—~]*)" + subjectAliasRegex(SUBJECT_ORDER[i]).source + "[\\s\\-_·•–—~]*$";
+            var next = cleanBookLabel(out.replace(new RegExp(reSrc, "i"), " "));
+            if (next && normalizeBookKey(next) !== normalizeBookKey(out)) out = next;
+          }
+          return out;
+        }
+
+        // 교재명(과목 포함)을 만든다. 과목을 바꾸면 끝의 과목명도 함께 바뀐다.
+        function composeBookName(rawName, subject) {
+          var typed = cleanBookLabel(rawName);
+          if (!typed) return "";
+          var subj = normalizeSubjectName(subject) || inferSubjectFromBook(typed) || "공통수학1";
+          if (normalizeSubjectName(typed) === subj) return typed;
+          var base = stripTrailingSubjectAny(typed);
+          if (!base || normalizeBookKey(base) === normalizeBookKey(typed)) base = typed;
+          return cleanBookLabel(base + " " + subj);
         }
 
         // 같은 과목 안에서 표시명이 겹치는 교재는 대표 키 하나만 남겨 옵션이 중복되지 않게 한다.
@@ -5510,8 +5630,16 @@
           var box = document.getElementById("wnBookListContainer");
           var dl = document.getElementById("wnExistingBooksList");
           var names = getUniqueBookNames();
+          if (wnEditingBookKey && bookNameSpellings(wnEditingBookKey).length === 0) wnEditingBookKey = "";
+          if (wnEditingUnitId) {
+            var unitStillThere = false;
+            for (var su = 0; su < wnBooks.length; su++) {
+              if (wnBooks[su].id === wnEditingUnitId) { unitStillThere = true; break; }
+            }
+            if (!unitStillThere) wnEditingUnitId = "";
+          }
           if (dl) {
-            dl.innerHTML = names.map(function (n) { return '<option value="' + escapeHtml(n) + '">'; }).join("");
+            dl.innerHTML = names.map(function (n) { return '<option value="' + escapeAttr(n) + '">'; }).join("");
           }
           if (!box) return;
           if (names.length === 0) {
@@ -5529,30 +5657,81 @@
             '</div>';
             for (var i = 0; i < subjectBooks.length; i++) {
               var bookTitle = subjectBooks[i];
+              var bookKey = normalizeBookKey(bookTitle);
               var units = getUnitsForBook(bookTitle);
-              html += '<div class="rounded-2xl p-3 bg-slate-50 border border-slate-200 space-y-2">' +
-                '<div class="flex items-center justify-between gap-2">' +
+              html += '<div class="rounded-2xl p-3 bg-slate-50 border border-slate-200 space-y-2">';
+              if (wnEditingBookKey === bookKey) {
+                html += buildWnBookEditHtml(bookTitle, subjectName, units.length);
+              } else {
+                html += '<div class="flex items-start justify-between gap-1 flex-wrap">' +
                   '<div class="min-w-0 flex items-center gap-1.5">' +
-                    '<span class="text-xs font-black text-slate-900 truncate" title="' + escapeHtml(bookTitle) + '">📘 ' + escapeHtml(formatBookShortName(bookTitle, subjectName)) + '</span>' +
+                    '<span class="text-xs font-black text-slate-900 truncate" title="' + escapeAttr(bookTitle) + '">📘 ' + escapeHtml(formatBookShortName(bookTitle, subjectName)) + '</span>' +
                     '<span class="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0">' + units.length + '개 단원</span>' +
                   '</div>' +
-                  '<button type="button" data-wn-pick-book="' + escapeHtml(bookTitle) + '" class="px-2 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0 transition">+ 단원 추가</button>' +
-                '</div>' +
-                '<div class="space-y-1.5 pl-2 border-l-2 border-purple-200">';
+                  '<div class="flex items-center gap-1 flex-shrink-0">' +
+                    '<button type="button" data-wn-edit-book="' + escapeAttr(bookKey) + '" title="과목·교재명 수정" class="px-2 py-1 rounded-lg bg-white border border-purple-300 hover:bg-purple-50 text-purple-700 text-[10px] font-extrabold whitespace-nowrap transition">✏️ 교재 수정</button>' +
+                    '<button type="button" data-wn-pick-book="' + escapeAttr(bookTitle) + '" class="px-2 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 text-[10px] font-extrabold whitespace-nowrap transition">+ 단원 추가</button>' +
+                  '</div>' +
+                '</div>';
+              }
+              html += '<div class="space-y-1.5 pl-2 border-l-2 border-purple-200">';
               for (var j = 0; j < units.length; j++) {
                 var u = units[j];
+                if (wnEditingUnitId === u.id) {
+                  html += buildWnUnitEditHtml(u);
+                  continue;
+                }
                 html += '<div class="rounded-xl px-2.5 py-1.5 bg-white border border-slate-200 flex items-center justify-between gap-2">' +
                   '<div class="min-w-0 flex-1">' +
                     '<p class="text-[11px] font-extrabold text-slate-800 truncate">' + escapeHtml(u.unit) + '</p>' +
                     '<p class="text-[10px] font-bold text-purple-600">' + u.start + '번 ~ ' + u.end + '번</p>' +
                   '</div>' +
-                  '<button type="button" data-wn-del-book="' + escapeHtml(u.id) + '" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[10px] font-bold flex-shrink-0">삭제</button>' +
+                  '<div class="flex items-center gap-1 flex-shrink-0">' +
+                    '<button type="button" data-wn-edit-unit="' + escapeAttr(u.id) + '" class="px-2 py-1 rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 text-[10px] font-bold">수정</button>' +
+                    '<button type="button" data-wn-del-book="' + escapeAttr(u.id) + '" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[10px] font-bold">삭제</button>' +
+                  '</div>' +
                 '</div>';
               }
               html += '</div></div>';
             }
           }
           box.innerHTML = html;
+        }
+
+        // 교재 카드 안에서 펼쳐지는 교재명·과목 수정 폼
+        function buildWnBookEditHtml(bookTitle, subjectName, unitCount) {
+          var opts = "";
+          for (var i = 0; i < SUBJECT_ORDER.length; i++) {
+            opts += '<option value="' + escapeAttr(SUBJECT_ORDER[i]) + '"' + (SUBJECT_ORDER[i] === subjectName ? " selected" : "") + '>' + escapeHtml(SUBJECT_ORDER[i]) + '</option>';
+          }
+          return '<div class="rounded-xl p-2.5 bg-white border-2 border-purple-300 space-y-1.5">' +
+            '<div class="flex items-center justify-between gap-1">' +
+              '<p class="text-[10px] font-black text-purple-900">✏️ 교재 수정</p>' +
+              '<span class="text-[10px] font-bold text-slate-400">단원 ' + unitCount + '개</span>' +
+            '</div>' +
+            '<select id="wnEditBookSubjectSelect" class="w-full rounded-lg border border-purple-300 bg-purple-50 px-2 py-1.5 text-[11px] font-bold text-slate-800">' + opts + '</select>' +
+            '<input id="wnEditBookNameInput" type="text" value="' + escapeAttr(bookTitle) + '" placeholder="예: 쎈B 공통수학1" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-extrabold text-slate-800" />' +
+            '<p class="text-[9px] font-bold text-slate-400 leading-snug">교재명에는 과목까지 함께 적습니다. 과목을 바꾸면 끝의 과목명도 함께 바뀝니다.</p>' +
+            '<div class="flex items-center gap-1.5">' +
+              '<button type="button" data-wn-cancel-book="1" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold">취소</button>' +
+              '<button type="button" data-wn-save-book="1" class="flex-1 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-[11px] font-black">저장</button>' +
+            '</div>' +
+          '</div>';
+        }
+
+        // 단원 행 안에서 펼쳐지는 단원명·문항 범위 수정 폼
+        function buildWnUnitEditHtml(u) {
+          return '<div class="rounded-xl px-2.5 py-2 bg-white border-2 border-purple-300 space-y-1.5">' +
+            '<input id="wnEditUnitNameInput" type="text" value="' + escapeAttr(u.unit) + '" placeholder="예: 01. 다항식의 연산" class="w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-extrabold text-slate-800" />' +
+            '<div class="flex items-center gap-1">' +
+              '<input id="wnEditUnitStartInput" type="number" min="1" max="3000" value="' + (Number(u.start) || 1) + '" class="w-14 rounded-lg border border-slate-300 bg-white px-1.5 py-1 text-[11px] font-bold text-slate-800 text-center" />' +
+              '<span class="text-[10px] font-black text-slate-400">~</span>' +
+              '<input id="wnEditUnitEndInput" type="number" min="1" max="3000" value="' + (Number(u.end) || 1) + '" class="w-14 rounded-lg border border-slate-300 bg-white px-1.5 py-1 text-[11px] font-bold text-slate-800 text-center" />' +
+              '<span class="text-[10px] font-bold text-slate-400">번</span>' +
+              '<button type="button" data-wn-cancel-unit="1" class="ml-auto px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold">취소</button>' +
+              '<button type="button" data-wn-save-unit="1" class="px-2.5 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-black">저장</button>' +
+            '</div>' +
+          '</div>';
         }
 
         function getFilteredWnStats() {
@@ -5695,13 +5874,35 @@
         function mergeWnRemoteBooksAndSubs(remoteBooks, remoteSubs, remoteClasses) {
           var changed = false;
           if (Array.isArray(remoteBooks) && remoteBooks.length > 0) {
-            var bSeen = {};
-            for (var i = 0; i < wnBooks.length; i++) bSeen[wnBooks[i].id] = true;
+            var bIndex = {};
+            for (var i = 0; i < wnBooks.length; i++) bIndex[wnBooks[i].id] = i;
             for (var rb = 0; rb < remoteBooks.length; rb++) {
               var bk = remoteBooks[rb];
-              if (bk && bk.id && !bSeen[bk.id] && !wnDeletedBookIds[bk.id] && bk.book && bk.unit) {
-                wnBooks.push(bk);
-                bSeen[bk.id] = true;
+              if (!bk || !bk.id || wnDeletedBookIds[bk.id] || !bk.book || !bk.unit) continue;
+              if (bIndex[bk.id] === undefined) {
+                wnBooks.push({ id: bk.id, book: bk.book, unit: bk.unit, start: Number(bk.start) || 1, end: Number(bk.end) || 100 });
+                bIndex[bk.id] = wnBooks.length - 1;
+                changed = true;
+                continue;
+              }
+              // 시트에서 교재명·단원명·번호를 수정해도 화면에 그대로 반영한다
+              var localBook = wnBooks[bIndex[bk.id]];
+              if (!localBook) continue;
+              var remoteBookName = String(bk.book);
+              var remoteUnitName = String(bk.unit);
+              var remoteStart = Number(bk.start) || 1;
+              var remoteEnd = Number(bk.end) || 100;
+              var bookRenamed = normalizeBookKey(localBook.book) !== normalizeBookKey(remoteBookName);
+              var unitRenamed = String(localBook.unit || "") !== remoteUnitName;
+              if (bookRenamed || unitRenamed || Number(localBook.start) !== remoteStart || Number(localBook.end) !== remoteEnd) {
+                var localBookKey = normalizeBookKey(localBook.book);
+                var localUnitName = String(localBook.unit || "");
+                if (bookRenamed) renameBookReferences(localBookKey, remoteBookName);
+                else if (unitRenamed) renameUnitReferences(localBookKey, localUnitName, remoteUnitName);
+                localBook.book = remoteBookName;
+                localBook.unit = remoteUnitName;
+                localBook.start = remoteStart;
+                localBook.end = remoteEnd;
                 changed = true;
               }
             }
@@ -5743,6 +5944,57 @@
           }
         }
 
+        // ntfy로 들어온 교재명·단원 수정 이벤트를 이 기기에 적용한다 (이미 반영된 건은 그대로 지나간다)
+        function applyWnRemoteBookEdits(renames, updates) {
+          var changed = false;
+          var i, r;
+          renames = renames || [];
+          updates = updates || [];
+          for (r = 0; r < renames.length; r++) {
+            var ev = renames[r];
+            if (!ev || !ev.newBook) continue;
+            var keys = [normalizeBookKey(ev.oldBook)];
+            if (Array.isArray(ev.oldNames)) {
+              for (i = 0; i < ev.oldNames.length; i++) keys.push(normalizeBookKey(ev.oldNames[i]));
+            }
+            var ids = Array.isArray(ev.ids) ? ev.ids : [];
+            for (i = 0; i < wnBooks.length; i++) {
+              var b = wnBooks[i];
+              var match = ids.indexOf(b.id) !== -1 || keys.indexOf(normalizeBookKey(b.book)) !== -1;
+              if (!match || b.book === ev.newBook) continue;
+              renameBookReferences(normalizeBookKey(b.book), ev.newBook);
+              b.book = ev.newBook;
+              if (SUBJECT_ORDER.indexOf(ev.subject) !== -1) b.subject = ev.subject;
+              changed = true;
+            }
+          }
+          for (r = 0; r < updates.length; r++) {
+            var up = updates[r];
+            if (!up || !up.id) continue;
+            for (i = 0; i < wnBooks.length; i++) {
+              if (wnBooks[i].id !== up.id) continue;
+              var item = wnBooks[i];
+              var bookKey = normalizeBookKey(item.book);
+              var oldUnitName = String(item.unit || "");
+              var newUnitName = up.unit ? String(up.unit) : oldUnitName;
+              if (newUnitName !== oldUnitName) renameUnitReferences(bookKey, oldUnitName, newUnitName);
+              if (newUnitName !== oldUnitName || Number(item.start) !== Number(up.start) || Number(item.end) !== Number(up.end)) {
+                item.unit = newUnitName;
+                if (isFinite(Number(up.start)) && Number(up.start) > 0) item.start = Number(up.start);
+                if (isFinite(Number(up.end)) && Number(up.end) > 0) item.end = Number(up.end);
+                changed = true;
+              }
+              break;
+            }
+          }
+          if (changed) {
+            saveStorage("lsh_wn_books_v1", wnBooks);
+            populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
+            populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView, "wnStatsSubjectSelect");
+            renderWnBookManagerList();
+          }
+        }
+
         function syncWrongNoteAll() {
           fetch("https://ntfy.sh/" + encodeURIComponent(WN_NTFY_CFG_TOPIC) + "/json?poll=1&since=all&_t=" + Date.now(), { cache: "no-store" })
             .then(function (r) { return r.text(); })
@@ -5780,6 +6032,8 @@
               var rBooks = [];
               var rSubs = [];
               var rClasses = [];
+              var rRenames = [];
+              var rBookUpdates = [];
               for (var i = 0; i < lines.length; i++) {
                 try {
                   var row = JSON.parse(lines[i]);
@@ -5787,6 +6041,8 @@
                     var ev = JSON.parse(row.message);
                     if (ev.action === "addBook") rBooks.push({ id: ev.id, book: ev.book, unit: ev.unit, start: ev.start, end: ev.end });
                     else if (ev.action === "delBook" && ev.id) wnDeletedBookIds[ev.id] = true;
+                    else if (ev.action === "renameBook" && ev.newBook) rRenames.push(ev);
+                    else if (ev.action === "updateBook" && ev.id) rBookUpdates.push(ev);
                     else if (ev.action === "addClass") rClasses.push({ id: ev.id, name: ev.name });
                     else if (ev.action === "delClass" && ev.id) wnDeletedClassIds[ev.id] = true;
                     else if (ev.action === "addSub") rSubs.push({ id: ev.id, date: ev.date || "", at: ev.at, className: ev.className || "", book: ev.book, unit: ev.unit, student: ev.student, nums: ev.nums || [] });
@@ -5801,6 +6057,7 @@
               wnClasses = wnClasses.filter(function (c) { return !wnDeletedClassIds[c.id]; });
               wnSubmissions = wnSubmissions.filter(function (s) { return !wnDeletedSubIds[s.id]; });
               mergeWnRemoteBooksAndSubs(rBooks, rSubs, rClasses);
+              applyWnRemoteBookEdits(rRenames, rBookUpdates);
             })
             .catch(function () {});
         }
@@ -6214,6 +6471,174 @@
           window.print();
         });
 
+        // === 교재·단원 수정 저장 ===
+        function refreshWnBookViews() {
+          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
+          populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView, "wnStatsSubjectSelect");
+          if (typeof populatePvBookUnitSelects === "function") {
+            try { populatePvBookUnitSelects(true); } catch (ePv) {}
+            try { updatePvCardBadge(); } catch (eBadge) {}
+          }
+        }
+
+        // 교재명이 바뀌면 이 기기에 쌓인 제출 기록·풀이영상도 같은 교재를 가리키게 맞춘다
+        function renameBookReferences(bookKey, newName) {
+          if (!bookKey || !newName) return;
+          var i, changed;
+          changed = false;
+          for (i = 0; i < wnSubmissions.length; i++) {
+            if (!wnSubmissions[i]) continue;
+            if (normalizeBookKey(wnSubmissions[i].book) === bookKey && wnSubmissions[i].book !== newName) {
+              wnSubmissions[i].book = newName;
+              changed = true;
+            }
+          }
+          if (changed) saveStorage("lsh_wn_subs_v1", wnSubmissions);
+          changed = false;
+          for (i = 0; i < wnMySubmissions.length; i++) {
+            if (!wnMySubmissions[i]) continue;
+            if (normalizeBookKey(wnMySubmissions[i].book) === bookKey && wnMySubmissions[i].book !== newName) {
+              wnMySubmissions[i].book = newName;
+              changed = true;
+            }
+          }
+          if (changed) saveStorage("lsh_wn_my_subs_v1", wnMySubmissions);
+          if (typeof pvVideos !== "undefined" && Array.isArray(pvVideos)) {
+            changed = false;
+            for (i = 0; i < pvVideos.length; i++) {
+              if (!pvVideos[i]) continue;
+              if (normalizeBookKey(pvVideos[i].book) === bookKey && pvVideos[i].book !== newName) {
+                pvVideos[i].book = newName;
+                changed = true;
+              }
+            }
+            if (changed) saveStorage("lsh_pv_videos_v1", pvVideos);
+          }
+        }
+
+        // 단원명이 바뀌면 이 기기의 제출 기록·풀이영상 단원명도 맞춘다
+        function renameUnitReferences(bookKey, oldUnitName, newUnitName) {
+          if (!bookKey || !oldUnitName || !newUnitName) return;
+          var oldKey = normalizeBookKey(oldUnitName);
+          if (oldKey === normalizeBookKey(newUnitName)) return;
+          var i, changed;
+          changed = false;
+          for (i = 0; i < wnSubmissions.length; i++) {
+            if (!wnSubmissions[i]) continue;
+            if (normalizeBookKey(wnSubmissions[i].book) === bookKey && normalizeBookKey(wnSubmissions[i].unit) === oldKey) {
+              wnSubmissions[i].unit = newUnitName;
+              changed = true;
+            }
+          }
+          if (changed) saveStorage("lsh_wn_subs_v1", wnSubmissions);
+          changed = false;
+          for (i = 0; i < wnMySubmissions.length; i++) {
+            if (!wnMySubmissions[i]) continue;
+            if (normalizeBookKey(wnMySubmissions[i].book) === bookKey && normalizeBookKey(wnMySubmissions[i].unit) === oldKey) {
+              wnMySubmissions[i].unit = newUnitName;
+              changed = true;
+            }
+          }
+          if (changed) saveStorage("lsh_wn_my_subs_v1", wnMySubmissions);
+          if (typeof pvVideos !== "undefined" && Array.isArray(pvVideos)) {
+            changed = false;
+            for (i = 0; i < pvVideos.length; i++) {
+              if (!pvVideos[i]) continue;
+              if (normalizeBookKey(pvVideos[i].book) === bookKey && normalizeBookKey(pvVideos[i].unit) === oldKey) {
+                pvVideos[i].unit = newUnitName;
+                changed = true;
+              }
+            }
+            if (changed) saveStorage("lsh_pv_videos_v1", pvVideos);
+          }
+        }
+
+        function saveWnBookRename() {
+          var key = wnEditingBookKey;
+          if (!key) return;
+          var spellings = bookNameSpellings(key);
+          if (spellings.length === 0) { wnEditingBookKey = ""; renderWnBookManagerList(); return; }
+          var oldName = spellings[0];
+          var nameEl = document.getElementById("wnEditBookNameInput");
+          var subjEl = document.getElementById("wnEditBookSubjectSelect");
+          var typed = String((nameEl && nameEl.value) || "").replace(/\s+/g, " ").trim();
+          if (!typed) { showToast("📚 교재명을 입력해 주세요!"); if (nameEl) nameEl.focus(); return; }
+          if (!stripTrailingSubjectAny(typed)) {
+            showToast("📚 교재명을 입력해 주세요! (과목명만으로는 저장할 수 없습니다)");
+            if (nameEl) nameEl.focus();
+            return;
+          }
+          var subject = subjEl ? subjEl.value : "";
+          if (SUBJECT_ORDER.indexOf(subject) === -1) subject = getSubjectForBookName(oldName);
+          var newName = composeBookName(typed, subject);
+          var newKey = normalizeBookKey(newName);
+          if (!newKey) { showToast("📚 교재명을 다시 확인해 주세요!"); return; }
+          var conflict = false;
+          for (var c = 0; c < wnBooks.length; c++) {
+            if (normalizeBookKey(wnBooks[c].book) === newKey && normalizeBookKey(wnBooks[c].book) !== key) { conflict = true; break; }
+          }
+          if (conflict) { showToast("⚠️ 같은 이름의 교재가 이미 있습니다: " + newName); return; }
+          var ids = [];
+          var changed = false;
+          for (var i = 0; i < wnBooks.length; i++) {
+            if (normalizeBookKey(wnBooks[i].book) !== key) continue;
+            ids.push(wnBooks[i].id);
+            if (wnBooks[i].book !== newName || wnBooks[i].subject !== subject) changed = true;
+            wnBooks[i].book = newName;
+            wnBooks[i].subject = subject;
+          }
+          wnEditingBookKey = "";
+          if (!changed) { renderWnBookManagerList(); showToast("변경된 내용이 없습니다."); return; }
+          saveStorage("lsh_wn_books_v1", wnBooks);
+          renameBookReferences(key, newName);
+          broadcastWnData({ action: "renameBook", oldBook: oldName, oldNames: spellings, newBook: newName, subject: subject, ids: ids });
+          renderWnBookManagerList();
+          refreshWnBookViews();
+          showToast("✏️ 교재명 수정 완료 · " + newName);
+        }
+
+        function saveWnUnitEdit() {
+          var id = wnEditingUnitId;
+          if (!id) return;
+          var item = null;
+          for (var i = 0; i < wnBooks.length; i++) {
+            if (wnBooks[i].id === id) { item = wnBooks[i]; break; }
+          }
+          if (!item) { wnEditingUnitId = ""; renderWnBookManagerList(); return; }
+          var nameEl = document.getElementById("wnEditUnitNameInput");
+          var startEl = document.getElementById("wnEditUnitStartInput");
+          var endEl = document.getElementById("wnEditUnitEndInput");
+          var unitName = String((nameEl && nameEl.value) || "").replace(/\s+/g, " ").trim();
+          var start = parseInt((startEl && startEl.value) || "", 10);
+          var end = parseInt((endEl && endEl.value) || "", 10);
+          if (!isFinite(start) || start < 1) start = 1;
+          if (!isFinite(end) || end < 1) end = start;
+          if (!unitName) { showToast("📖 단원명을 입력해 주세요!"); if (nameEl) nameEl.focus(); return; }
+          if (end < start) { showToast("끝 번호는 시작 번호보다 크거나 같아야 합니다!"); return; }
+          var bookKey = normalizeBookKey(item.book);
+          for (var c = 0; c < wnBooks.length; c++) {
+            var other = wnBooks[c];
+            if (other.id === id) continue;
+            if (normalizeBookKey(other.book) === bookKey && normalizeBookKey(other.unit) === normalizeBookKey(unitName)) {
+              showToast("⚠️ 이 교재에 이미 같은 이름의 단원이 있습니다.");
+              return;
+            }
+          }
+          var oldUnit = item.unit;
+          var changed = (String(oldUnit) !== unitName) || (Number(item.start) !== start) || (Number(item.end) !== end);
+          wnEditingUnitId = "";
+          if (!changed) { renderWnBookManagerList(); showToast("변경된 내용이 없습니다."); return; }
+          item.unit = unitName;
+          item.start = start;
+          item.end = end;
+          saveStorage("lsh_wn_books_v1", wnBooks);
+          renameUnitReferences(bookKey, oldUnit, unitName);
+          broadcastWnData({ action: "updateBook", id: id, book: item.book, unit: unitName, start: start, end: end, oldUnit: oldUnit });
+          renderWnBookManagerList();
+          refreshWnBookViews();
+          showToast("✏️ 단원 정보 수정 완료 · " + unitName + " (" + start + "~" + end + "번)");
+        }
+
         document.getElementById("wnAddBookUnitBtn").addEventListener("click", function () {
           var book = (document.getElementById("wnAddBookInput").value || "").trim();
           var unit = (document.getElementById("wnAddUnitInput").value || "").trim();
@@ -6258,6 +6683,36 @@
         }
 
         document.getElementById("wnBookListContainer").addEventListener("click", function (e) {
+          var editBookBtn = e.target.closest("[data-wn-edit-book]");
+          if (editBookBtn) {
+            wnEditingBookKey = editBookBtn.getAttribute("data-wn-edit-book") || "";
+            wnEditingUnitId = "";
+            renderWnBookManagerList();
+            var editNameBox = document.getElementById("wnEditBookNameInput");
+            if (editNameBox) editNameBox.focus();
+            return;
+          }
+          if (e.target.closest("[data-wn-cancel-book]")) {
+            wnEditingBookKey = "";
+            renderWnBookManagerList();
+            return;
+          }
+          if (e.target.closest("[data-wn-save-book]")) { saveWnBookRename(); return; }
+          var editUnitBtn = e.target.closest("[data-wn-edit-unit]");
+          if (editUnitBtn) {
+            wnEditingUnitId = editUnitBtn.getAttribute("data-wn-edit-unit") || "";
+            wnEditingBookKey = "";
+            renderWnBookManagerList();
+            var editUnitBox = document.getElementById("wnEditUnitNameInput");
+            if (editUnitBox) editUnitBox.focus();
+            return;
+          }
+          if (e.target.closest("[data-wn-cancel-unit]")) {
+            wnEditingUnitId = "";
+            renderWnBookManagerList();
+            return;
+          }
+          if (e.target.closest("[data-wn-save-unit]")) { saveWnUnitEdit(); return; }
           var pickBtn = e.target.closest("[data-wn-pick-book]");
           if (pickBtn) {
             var pickedBook = pickBtn.getAttribute("data-wn-pick-book") || "";
@@ -6283,6 +6738,26 @@
           populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
           populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView, "wnStatsSubjectSelect");
           showToast("🗑️ 교재/단원을 삭제했습니다.");
+        });
+
+        // 수정 폼에서 교재명을 고치면 과목 선택도 따라 움직인다
+        document.getElementById("wnBookListContainer").addEventListener("input", function (e) {
+          var t = e.target;
+          if (!t || t.id !== "wnEditBookNameInput") return;
+          var guessed = inferSubjectFromBook(t.value);
+          var sel = document.getElementById("wnEditBookSubjectSelect");
+          if (guessed && sel && sel.value !== guessed) sel.value = guessed;
+        });
+
+        // 폰 키보드의 엔터로 바로 저장
+        document.getElementById("wnBookListContainer").addEventListener("keydown", function (e) {
+          var t = e.target;
+          if (!t || !t.id) return;
+          if (t.id !== "wnEditBookNameInput" && t.id !== "wnEditUnitNameInput" && t.id !== "wnEditUnitStartInput" && t.id !== "wnEditUnitEndInput") return;
+          if (e.key !== "Enter") return;
+          e.preventDefault();
+          if (t.id === "wnEditBookNameInput") saveWnBookRename();
+          else saveWnUnitEdit();
         });
 
         document.getElementById("wnSaveSheetsUrlBtn").addEventListener("click", function () {
