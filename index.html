@@ -5135,6 +5135,85 @@
           return s.replace(/[\s\-_·•–—~]+/g, "").toLowerCase();
         }
 
+        // === 교재 표시명 정리 ===
+        // 시트 키("쎈B 공통수학1" 등)는 그대로 두고 화면에 보이는 이름에서만 과목명을 뺀다.
+        var BOOK_SUBJECT_ALIASES = [
+          "공통수학1", "공통수학2", "공통수학I", "공통수학II", "공수1", "공수2",
+          "미적분1", "미적분2", "미적분I", "미적분II", "미적1", "미적2",
+          "확률과 통계", "확률과통계", "확률통계", "확통",
+          "대수", "고3"
+        ];
+
+        function escapeRegexText(str) {
+          return String(str || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        }
+
+        // 과목명 안의 띄어쓰기·하이픈 변형까지 잡는 정규식 ("공통수학1", "공통수학 1", "공통수학-1")
+        function subjectAliasRegex(alias) {
+          var chars = String(alias || "").replace(/\s+/g, "").split("");
+          var src = "";
+          for (var i = 0; i < chars.length; i++) {
+            if (i > 0) src += "[\\s\\-_·•]?";
+            src += escapeRegexText(chars[i]);
+          }
+          return new RegExp(src, "gi");
+        }
+
+        function cleanBookLabel(str) {
+          var s = String(str == null ? "" : str);
+          if (s.normalize) s = s.normalize("NFC");
+          s = s.replace(/\s{2,}/g, " ");
+          s = s.replace(/^[\s\-_·•–—~/,([\]]+/, "");
+          s = s.replace(/[\s\-_·•–—~/,)\]]+$/, "");
+          return s.trim();
+        }
+
+        // "쎈B 공통수학1" · "쎈B-공통수학1" → "쎈B", "쎈B 미적분1" → "쎈B"
+        function formatBookShortName(bookName, subject) {
+          var original = String(bookName == null ? "" : bookName);
+          var work = original;
+          if (work.normalize) work = work.normalize("NFC");
+          work = work.trim();
+          if (!work) return original;
+
+          var aliases = BOOK_SUBJECT_ALIASES.slice();
+          var subjectKey = normalizeSubjectName(subject || "");
+          if (subjectKey && aliases.indexOf(subjectKey) === -1) aliases.push(subjectKey);
+          for (var i = 0; i < SUBJECT_ORDER.length; i++) {
+            if (aliases.indexOf(SUBJECT_ORDER[i]) === -1) aliases.push(SUBJECT_ORDER[i]);
+          }
+
+          for (var a = 0; a < aliases.length; a++) {
+            var next = work.replace(subjectAliasRegex(aliases[a]), " ");
+            if (next === work) continue;
+            if (!cleanBookLabel(next)) continue; // 과목명만 남는 교재는 그대로 둔다
+            work = next;
+          }
+          return cleanBookLabel(work) || cleanBookLabel(original) || original;
+        }
+
+        // 같은 과목 안에서 표시명이 겹치는 교재는 대표 키 하나만 남겨 옵션이 중복되지 않게 한다.
+        function buildBookOptionEntries(names, subject, unitCounter) {
+          var entries = [];
+          var indexByLabel = {};
+          names = names || [];
+          for (var i = 0; i < names.length; i++) {
+            var name = String(names[i] || "").trim();
+            if (!name) continue;
+            var label = formatBookShortName(name, subject);
+            var labelKey = normalizeBookKey(label) || normalizeBookKey(name);
+            if (!labelKey) continue;
+            if (indexByLabel[labelKey] === undefined) {
+              indexByLabel[labelKey] = entries.length;
+              entries.push({ value: name, label: label });
+            } else if (typeof unitCounter === "function") {
+              var cur = entries[indexByLabel[labelKey]];
+              if (unitCounter(name) > unitCounter(cur.value)) cur.value = name;
+            }
+          }
+          return entries;
+        }
+
         function getUniqueBookNames() {
           var map = getBookSubjectMap();
           var seen = {};
@@ -5312,7 +5391,7 @@
           }
 
           var names = subjectSelId ? getBookNamesForSubject(subject) : getUniqueBookNames();
-          var bookEntries = names.map(function (n) { return { value: n, label: n }; });
+          var bookEntries = buildBookOptionEntries(names, subject, function (n) { return getUnitsForBook(n).length; });
           var keepBook = (prevBook && names.indexOf(prevBook) !== -1) ? prevBook : "";
           setSelectOptions(bookSel, bookEntries, keepBook, "등록된 교재가 없습니다");
 
@@ -5454,7 +5533,7 @@
               html += '<div class="rounded-2xl p-3 bg-slate-50 border border-slate-200 space-y-2">' +
                 '<div class="flex items-center justify-between gap-2">' +
                   '<div class="min-w-0 flex items-center gap-1.5">' +
-                    '<span class="text-xs font-black text-slate-900 truncate">📘 ' + escapeHtml(bookTitle) + '</span>' +
+                    '<span class="text-xs font-black text-slate-900 truncate" title="' + escapeHtml(bookTitle) + '">📘 ' + escapeHtml(formatBookShortName(bookTitle, subjectName)) + '</span>' +
                     '<span class="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0">' + units.length + '개 단원</span>' +
                   '</div>' +
                   '<button type="button" data-wn-pick-book="' + escapeHtml(bookTitle) + '" class="px-2 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-700 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0 transition">+ 단원 추가</button>' +
@@ -6120,7 +6199,7 @@
           printArea.innerHTML =
             '<div style="font-family:Noto Sans KR,sans-serif;padding:24px;color:#0f172a;">' +
               '<h1 style="font-size:20px;font-weight:900;margin:0 0 6px;">LSH수능수학연구소 · 질문 문항 통계표</h1>' +
-              '<p style="font-size:13px;margin:0 0 16px;color:#334155;"><strong>교재:</strong> ' + escapeHtml(res.bookName) + ' &nbsp;|&nbsp; <strong>단원:</strong> ' + escapeHtml(res.unitName) + ' &nbsp;|&nbsp; <strong>반:</strong> ' + escapeHtml(res.classNameFilter || "전체 반") + ' &nbsp;|&nbsp; <strong>조회일:</strong> ' + escapeHtml(res.dateFilter || "전체 날짜") + ' &nbsp;|&nbsp; <strong>제출:</strong> ' + res.subs.length + '건</p>' +
+              '<p style="font-size:13px;margin:0 0 16px;color:#334155;"><strong>교재:</strong> ' + escapeHtml(formatBookShortName(res.bookName)) + ' &nbsp;|&nbsp; <strong>단원:</strong> ' + escapeHtml(res.unitName) + ' &nbsp;|&nbsp; <strong>반:</strong> ' + escapeHtml(res.classNameFilter || "전체 반") + ' &nbsp;|&nbsp; <strong>조회일:</strong> ' + escapeHtml(res.dateFilter || "전체 날짜") + ' &nbsp;|&nbsp; <strong>제출:</strong> ' + res.subs.length + '건</p>' +
               '<h2 style="font-size:15px;font-weight:800;margin:14px 0 8px;">1. 질문 우선순위 (많이 질문한 문항순)</h2>' +
               '<table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px;">' +
                 '<thead><tr style="background:#f1f5f9;"><th style="padding:8px;border:1px solid #cbd5e1;width:55px;">순위</th><th style="padding:8px;border:1px solid #cbd5e1;width:85px;">문항 번호</th><th style="padding:8px;border:1px solid #cbd5e1;width:75px;">질문 수</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:left;">질문 학생</th></tr></thead>' +
@@ -6365,7 +6444,11 @@
           function fillPvBooks(desiredBook) {
             var list = subjectSel ? booksForSubject(subjectSel.value) : booksForSubject(null);
             var keep = (desiredBook && list.indexOf(desiredBook) !== -1) ? desiredBook : "";
-            setSelectOptions(bookSel, list.map(function (b) { return { value: b, label: b }; }), keep, "등록된 교재가 없습니다");
+            setSelectOptions(bookSel, buildBookOptionEntries(list, subjectSel ? subjectSel.value : "", function (n) {
+              var cnt = 0;
+              for (var ci = 0; ci < combined.length; ci++) { if (combined[ci].book === n) cnt += 1; }
+              return cnt;
+            }), keep, "등록된 교재가 없습니다");
           }
 
           fillPvBooks(prevBook);
@@ -6633,7 +6716,7 @@
 
         // 훅: 틀린 문항을 누르면 호출된다. 나중에 문제·해설·영상 자산을 붙일 때 이 함수만 확장하면 된다.
         function openQuestionAsset(book, unit, qNo) {
-          showToast("📘 " + (book || "교재") + " · " + (unit || "단원") + " " + qNo + "번 — 문제·해설·영상 곧 연결됩니다");
+          showToast("📘 " + (book ? formatBookShortName(book) : "교재") + " · " + (unit || "단원") + " " + qNo + "번 — 문제·해설·영상 곧 연결됩니다");
         }
         window.openQuestionAsset = openQuestionAsset;
 
