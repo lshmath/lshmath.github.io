@@ -340,6 +340,7 @@
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="px-2 py-0.5 rounded-full bg-black/20 text-[10px] font-extrabold">STEP 3 · 문항별 영상</span>
                 <span id="pvCardCountBadge" class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-bold">구글 시트 연동</span>
+                <span id="pvCardReportBadge" class="hidden px-2 py-0.5 rounded-full bg-red-700/90 text-white text-[10px] font-black shadow-sm">🚨 제보 0건</span>
               </div>
               <h4 class="text-lg font-black tracking-tight mt-1">문항별 풀이 영상</h4>
               <p class="text-xs text-amber-50 font-medium mt-0.5 leading-snug">과목·교재·단원을 고르고 ▶ 표시된 번호를 누르면 해당 풀이 유튜브로 바로 열려요</p>
@@ -725,7 +726,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.3.1</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.3.2</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -1868,7 +1869,18 @@
         <button id="closeProblemVideoModalBtn" type="button" class="w-7 h-7 rounded-full bg-black/20 hover:bg-black/35 text-white font-bold text-xs flex-shrink-0">✕</button>
       </div>
 
+      <!-- Mode Switch Tabs (Videos vs Teacher Issue Reports) -->
+      <div class="px-3.5 pt-2.5 pb-2 bg-slate-50 border-b border-slate-200 grid grid-cols-2 gap-1.5 flex-shrink-0">
+        <button id="pvTabVideosBtn" type="button" class="py-2 rounded-xl bg-orange-500 text-white text-xs font-black shadow-sm transition">▶ 풀이 영상 보기</button>
+        <button id="pvTabReportsBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition flex items-center justify-center gap-1">
+          <span>🚨 오류 제보 확인</span>
+          <span id="pvTabReportCountBadge" class="hidden px-1.5 py-0.2 rounded-full bg-red-600 text-white text-[10px] font-black">0</span>
+        </button>
+      </div>
+
       <div class="p-4 overflow-y-auto flex-1 space-y-3">
+        <!-- VIEW A: VIDEOS & STUDENT REPORT FORM -->
+        <div id="pvVideosView" class="space-y-3">
         <!-- Book & Unit Selectors -->
         <div class="space-y-2">
           <div class="grid grid-cols-2 gap-2">
@@ -1909,6 +1921,65 @@
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span> 미등록</span>
           </div>
           <span class="text-slate-400">구글 시트 [풀이영상] 연동</span>
+        </div>
+
+        <!-- Student Video Issue Report Trigger & Collapsible Form -->
+        <div class="pt-1 border-t border-slate-100 space-y-2">
+          <button id="pvToggleReportFormBtn" type="button" class="w-full py-2 px-3 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-extrabold flex items-center justify-center gap-1.5 transition">
+            <span>🚨 시간 · 번호가 안 맞나요? 선생님께 오류 제보하기</span>
+          </button>
+
+          <div id="pvReportFormBox" class="hidden rounded-2xl p-3 bg-rose-50/70 border border-rose-200 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <p id="pvReportTargetLabel" class="text-[11px] font-black text-rose-950 truncate">현재 선택 교재 · 단원</p>
+              <span class="text-[10px] font-bold text-rose-600 whitespace-nowrap">즉시 알림 전송</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="min-w-0">
+                <label for="pvReportNumSelect" class="block text-[10px] font-extrabold text-slate-600 mb-1">오류 문항 번호</label>
+                <select id="pvReportNumSelect" class="w-full rounded-xl border border-rose-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500"></select>
+              </div>
+              <div class="min-w-0">
+                <label for="pvReportReasonSelect" class="block text-[10px] font-extrabold text-slate-600 mb-1">어떤 이상이 있나요?</label>
+                <select id="pvReportReasonSelect" class="w-full rounded-xl border border-rose-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                  <option value="시작 시간이 안 맞아요">시작 시간이 안 맞아요</option>
+                  <option value="다른 문제 풀이가 나와요">다른 문제 풀이가 나와요</option>
+                  <option value="영상이 안 열려요">영상이 안 열려요</option>
+                  <option value="기타 오류">기타 오류</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <input id="pvReportMemoInput" type="text" maxlength="80" placeholder="추가 메모 (선택 · 예: 12분 30초쯤에 나와요)" class="w-full rounded-xl border border-rose-200 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+            </div>
+            <button id="pvSubmitReportBtn" type="button" class="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black shadow-sm transition">
+              📩 선생님께 오류 제보 보내기
+            </button>
+          </div>
+        </div>
+        </div>
+
+        <!-- VIEW B: TEACHER REPORT LOCK (9037) -->
+        <div id="pvReportLockView" class="hidden rounded-2xl p-5 bg-slate-50 border border-dashed border-slate-300 text-center space-y-3">
+          <div class="text-3xl">🔐</div>
+          <div>
+            <p class="text-xs font-black text-slate-800">영상 오류 제보 목록 (선생님 전용)</p>
+            <p class="text-[11px] text-slate-500 mt-1">등록된 제보 개수만 표시되며,<br/>내용은 선생님 비밀번호 입력 후 확인할 수 있습니다.</p>
+          </div>
+          <div class="flex items-center gap-2 max-w-[220px] mx-auto">
+            <input id="pvReportPinInput" type="password" inputmode="numeric" maxlength="10" placeholder="비밀번호 4자리" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-center text-xs font-black tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            <button id="pvReportPinUnlockBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black whitespace-nowrap transition">열기</button>
+          </div>
+          <p id="pvReportPinError" class="hidden text-[11px] font-bold text-rose-600">비밀번호가 일치하지 않습니다.</p>
+        </div>
+
+        <!-- VIEW C: TEACHER REPORT ADMIN LIST -->
+        <div id="pvReportAdminView" class="hidden space-y-3">
+          <div class="flex items-center justify-between gap-2 rounded-2xl px-3 py-2 bg-rose-50 border border-rose-200">
+            <span id="pvReportAdminSummary" class="text-xs font-black text-rose-900">미처리 제보 0건</span>
+            <button id="pvReportRefreshBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 text-[11px] font-extrabold hover:bg-rose-100 transition">🔄 새로고침</button>
+          </div>
+          <div id="pvReportListContainer" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
         </div>
       </div>
     </div>
@@ -5047,6 +5118,7 @@
           "  var counselSheet = getOrCreateSheet(ss, '상담신청', ['ID','기록날짜','제출시각','제목','내용','확인여부']);",
           "  var makeupSheet = getOrCreateSheet(ss, '보충신청', ['ID','기록날짜','제출시각','제목','내용','확인여부']);",
           "  var videoSheet = getOrCreateSheet(ss, '풀이영상', ['교재','단원','문항번호','유튜브링크','시작시간(초)','메모']);",
+          "  var reportSheet = getOrCreateSheet(ss, '영상오류제보', ['ID','기록날짜','제출시각','교재','단원','문항번호','오류유형','메모','처리여부']);",
           "  var subs = readRows(subSheet).map(function(r){",
           "    if (r.length >= 8) {",
           "      return { id:String(r[0]), date:formatDateCell(r[1]), at:Number(r[2])||0, className:String(r[3]||''), book:String(r[4]), unit:String(r[5]), student:String(r[6]), nums:String(r[7]).split(',').map(Number).filter(Boolean) };",
@@ -5059,7 +5131,8 @@
           "  var counsels = readRows(counselSheet).map(function(r){ return { id:String(r[0]), time:String(r[2]||''), title:String(r[3]||'상담 신청'), summary:String(r[4]||''), done:String(r[5])==='완료' }; });",
           "  var makeups = readRows(makeupSheet).map(function(r){ return { id:String(r[0]), time:String(r[2]||''), title:String(r[3]||'보충 신청'), summary:String(r[4]||''), done:String(r[5])==='완료' }; });",
           "  var videos = readRows(videoSheet).map(function(r){ return { book:String(r[0]||'').trim(), unit:String(r[1]||'').trim(), num:Number(String(r[2]||'').replace(/[^0-9]/g,''))||0, url:String(r[3]||'').trim(), startSec:String(r[4]||'').trim(), memo:String(r[5]||'').trim() }; }).filter(function(v){ return v.book && v.unit && v.num > 0 && v.url; });",
-          "  return ContentService.createTextOutput(JSON.stringify({ ok:true, subs:subs, books:books, classes:classes, memos:memos, counsels:counsels, makeups:makeups, videos:videos, scores:scoresPayload_(ss) })).setMimeType(ContentService.MimeType.JSON);",
+          "  var videoReports = readRows(reportSheet).map(function(r){ return { id:String(r[0]), date:formatDateCell(r[1]), time:String(r[2]||''), book:String(r[3]||''), unit:String(r[4]||''), num:Number(r[5])||0, reason:String(r[6]||''), memo:String(r[7]||''), done:String(r[8])==='수정완료' }; }).filter(function(x){ return x.id && x.book; });",
+          "  return ContentService.createTextOutput(JSON.stringify({ ok:true, subs:subs, books:books, classes:classes, memos:memos, counsels:counsels, makeups:makeups, videos:videos, videoReports:videoReports, scores:scoresPayload_(ss) })).setMimeType(ContentService.MimeType.JSON);",
           "}",
           "function doPost(e) {",
           "  var data = JSON.parse(e.postData.contents || '{}');",
@@ -5070,6 +5143,7 @@
           "  var memoSheet = getOrCreateSheet(ss, '질문신청', ['ID','기록날짜','제출시각','학년/이름','내용','확인여부']);",
           "  var counselSheet = getOrCreateSheet(ss, '상담신청', ['ID','기록날짜','제출시각','제목','내용','확인여부']);",
           "  var makeupSheet = getOrCreateSheet(ss, '보충신청', ['ID','기록날짜','제출시각','제목','내용','확인여부']);",
+          "  var reportSheet = getOrCreateSheet(ss, '영상오류제보', ['ID','기록날짜','제출시각','교재','단원','문항번호','오류유형','메모','처리여부']);",
           "  var dStr = data.date || Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');",
           "  if (data.action === 'addSub') {",
           "    var numStr = (data.nums && data.nums.length > 0) ? data.nums.join(',') : '질문없음';",
@@ -5088,6 +5162,9 @@
           "  } else if (data.action === 'addMakeup') { makeupSheet.appendRow([data.id, dStr, data.time||'', data.title||'보충 신청', data.summary||'', '미확인']);",
           "  } else if (data.action === 'toggleMakeup') { updateDoneById(makeupSheet, data.id, data.done ? '완료' : '미확인');",
           "  } else if (data.action === 'delMakeup') { deleteRowById(makeupSheet, data.id);",
+          "  } else if (data.action === 'addVideoReport') { reportSheet.appendRow([data.id, dStr, data.time||'', data.book||'', data.unit||'', data.num||'', data.reason||'', data.memo||'', '미처리']);",
+          "  } else if (data.action === 'toggleVideoReport') { updateColById(reportSheet, data.id, 9, data.done ? '수정완료' : '미처리');",
+          "  } else if (data.action === 'delVideoReport') { deleteRowById(reportSheet, data.id);",
           "  } else if (data.action === 'updateBook') { updateBookRow_(ss, bookSheet, data);",
           "  } else if (data.action === 'renameBook') { renameBookEverywhere_(ss, data); }",
           "  return ContentService.createTextOutput(JSON.stringify({ ok:true })).setMimeType(ContentService.MimeType.JSON);",
@@ -5124,7 +5201,7 @@
           "  if (data.oldNames && data.oldNames.length) {",
           "    for (var n = 0; n < data.oldNames.length; n++) oldKeys.push(normBookKey_(data.oldNames[n]));",
           "  }",
-          "  var names = ['교재목록', '풀이영상', '오답제출', '시험성적'];",
+          "  var names = ['교재목록', '풀이영상', '오답제출', '시험성적', '영상오류제보'];",
           "  for (var s = 0; s < names.length; s++) renameBookColumn_(ss, names[s], oldKeys, newName);",
           "}",
           "function renameBookColumn_(ss, sheetName, oldKeys, newName) {",
@@ -5147,7 +5224,7 @@
           "  var bookKey = normBookKey_(bookName);",
           "  var oldUnitKey = normBookKey_(oldUnit);",
           "  if (oldUnitKey === normBookKey_(newUnit)) return;",
-          "  var names = ['교재목록', '풀이영상', '오답제출', '시험성적'];",
+          "  var names = ['교재목록', '풀이영상', '오답제출', '시험성적', '영상오류제보'];",
           "  for (var n = 0; n < names.length; n++) {",
           "    var sh = ss.getSheetByName(names[n]);",
           "    if (!sh || sh.getLastRow() < 2) continue;",
@@ -5181,6 +5258,12 @@
           "  var last = sh.getLastRow();",
           "  if (last <= 1) return [];",
           "  return sh.getRange(2, 1, last - 1, sh.getLastColumn()).getValues();",
+          "}",
+          "function updateColById(sh, id, colIdx, val) {",
+          "  var rows = readRows(sh);",
+          "  for (var i = rows.length - 1; i >= 0; i--) {",
+          "    if (String(rows[i][0]) === String(id)) sh.getRange(i + 2, colIdx).setValue(val);",
+          "  }",
           "}",
           "function updateDoneById(sh, id, status) {",
           "  var rows = readRows(sh);",
@@ -6137,6 +6220,9 @@
                     populatePvBookUnitSelects(true);
                   }
                 }
+                if (Array.isArray(data.videoReports)) {
+                  mergePvReports(data.videoReports);
+                }
               }
             })
             .catch(function () {});
@@ -6824,6 +6910,17 @@
         var pvOnlyVideoMode = false;
         var problemVideoModal = document.getElementById("problemVideoModal");
 
+        // === STEP 3 오류 제보 (학생 → 선생님) ===
+        var PV_REPORT_NTFY_TOPIC = "lsh_math_pv_reports_9037_v1";
+        var pvReports = loadStorage("lsh_pv_reports_v1", []);
+        if (!Array.isArray(pvReports)) pvReports = [];
+        var pvDeletedReportIds = loadStorage("lsh_pv_del_reports_v1", {});
+        if (!pvDeletedReportIds || typeof pvDeletedReportIds !== "object") pvDeletedReportIds = {};
+        var pvDoneReportIds = loadStorage("lsh_pv_done_reports_v1", {});
+        if (!pvDoneReportIds || typeof pvDoneReportIds !== "object") pvDoneReportIds = {};
+        var pvLastClickedNum = 0;
+        var pvActiveTab = "videos";
+
         function parseStartSeconds(val) {
           var s = String(val || "").trim();
           if (!s) return 0;
@@ -7048,6 +7145,13 @@
               linkEl.title = vItem.memo ? (n + "번 풀이 영상 · " + vItem.memo) : (n + "번 풀이 영상 바로보기");
               linkEl.className = "py-2 px-1 rounded-xl border border-red-400 bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 text-white text-xs font-black shadow-sm hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-0.5 text-center";
               linkEl.innerHTML = '<span class="text-[9px] leading-none">▶</span><span>' + n + '</span>';
+              (function (clickedNum) {
+                linkEl.addEventListener("click", function () {
+                  pvLastClickedNum = clickedNum;
+                  var rSel = document.getElementById("pvReportNumSelect");
+                  if (rSel) rSel.value = String(clickedNum);
+                });
+              })(n);
               frag.appendChild(linkEl);
             } else {
               var btn = document.createElement("button");
@@ -7068,17 +7172,364 @@
           } else {
             grid.appendChild(frag);
           }
+          populatePvReportNumSelect();
+        }
+
+        function populatePvReportNumSelect() {
+          var bookSel = document.getElementById("pvBookSelect");
+          var unitSel = document.getElementById("pvUnitSelect");
+          var rSel = document.getElementById("pvReportNumSelect");
+          var lbl = document.getElementById("pvReportTargetLabel");
+          if (!bookSel || !unitSel || !rSel) return;
+          var curBook = bookSel.value || "";
+          var curUnit = unitSel.value || "";
+          if (lbl) lbl.textContent = "📘 " + (curBook || "교재") + " · " + (curUnit || "단원");
+
+          var combined = getCombinedPvBooks();
+          var unitObj = combined.filter(function (item) {
+            return normalizeBookKey(item.book) === normalizeBookKey(curBook) && normalizeBookKey(item.unit) === normalizeBookKey(curUnit);
+          })[0];
+
+          var videoNums = [];
+          var vSeen = {};
+          for (var i = 0; i < pvVideos.length; i++) {
+            var v = pvVideos[i];
+            if (normalizeBookKey(v.book) === normalizeBookKey(curBook) && normalizeBookKey(v.unit) === normalizeBookKey(curUnit)) {
+              var vn = Number(v.num) || 0;
+              if (vn > 0 && !vSeen[vn]) { vSeen[vn] = true; videoNums.push(vn); }
+            }
+          }
+          videoNums.sort(function (a, b) { return a - b; });
+
+          var keep = parseInt(rSel.value, 10) || 0;
+          rSel.innerHTML = "";
+          var opts = [];
+          if (videoNums.length > 0) {
+            opts = videoNums;
+          } else if (unitObj) {
+            var s = Math.max(1, Number(unitObj.start) || 1);
+            var e = Math.min(s + 299, Math.max(s, Number(unitObj.end) || s));
+            for (var n = s; n <= e; n++) opts.push(n);
+          }
+          if (opts.length === 0) {
+            var emptyO = document.createElement("option");
+            emptyO.value = "";
+            emptyO.textContent = "번호 없음";
+            rSel.appendChild(emptyO);
+            return;
+          }
+          for (var k = 0; k < opts.length; k++) {
+            var o = document.createElement("option");
+            o.value = String(opts[k]);
+            o.textContent = opts[k] + "번";
+            rSel.appendChild(o);
+          }
+          if (pvLastClickedNum && opts.indexOf(pvLastClickedNum) >= 0) {
+            rSel.value = String(pvLastClickedNum);
+          } else if (keep && opts.indexOf(keep) >= 0) {
+            rSel.value = String(keep);
+          }
+        }
+
+        function updatePvReportBadges() {
+          var pending = 0;
+          for (var i = 0; i < pvReports.length; i++) {
+            if (!pvDeletedReportIds[pvReports[i].id] && !pvReports[i].done) pending++;
+          }
+          var cardBadge = document.getElementById("pvCardReportBadge");
+          var tabBadge = document.getElementById("pvTabReportCountBadge");
+          if (cardBadge) {
+            cardBadge.textContent = "🚨 제보 " + pending + "건";
+            cardBadge.classList.toggle("hidden", pending === 0);
+          }
+          if (tabBadge) {
+            tabBadge.textContent = String(pending);
+            tabBadge.classList.toggle("hidden", pending === 0);
+          }
+        }
+
+        function renderPvReportList() {
+          updatePvReportBadges();
+          var box = document.getElementById("pvReportListContainer");
+          var sumEl = document.getElementById("pvReportAdminSummary");
+          if (!box) return;
+          var list = pvReports.filter(function (r) { return r && r.id && !pvDeletedReportIds[r.id]; });
+          var pending = list.filter(function (r) { return !r.done; }).length;
+          if (sumEl) sumEl.textContent = "미처리 제보 " + pending + "건 · 전체 " + list.length + "건";
+          if (list.length === 0) {
+            box.innerHTML = '<div class="rounded-2xl p-5 bg-slate-50 border border-slate-200 text-center text-xs text-slate-400 font-bold">접수된 영상 오류 제보가 없습니다.</div>';
+            return;
+          }
+          var html = "";
+          for (var i = 0; i < list.length; i++) {
+            var r = list[i];
+            html += '<div class="rounded-2xl p-3 border ' + (r.done ? 'bg-slate-50 border-slate-200 opacity-75' : 'bg-white border-rose-200 shadow-sm') + ' space-y-1.5">' +
+              '<div class="flex items-start justify-between gap-2">' +
+                '<div class="min-w-0">' +
+                  '<p class="text-xs font-black text-slate-900">' + escapeHtml(r.book) + ' · ' + escapeHtml(r.unit) + ' · <span class="text-rose-600">' + r.num + '번</span></p>' +
+                  '<div class="flex items-center gap-1.5 flex-wrap mt-0.5">' +
+                    '<span class="px-1.5 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[10px] font-extrabold">' + escapeHtml(r.reason) + '</span>' +
+                    '<span class="text-[10px] font-bold text-slate-400">' + escapeHtml(r.time || r.date || "") + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="flex items-center gap-1 flex-shrink-0">' +
+                  '<button type="button" data-pv-toggle-report="' + escapeHtml(r.id) + '" class="px-2 py-1 rounded-lg text-[10px] font-extrabold transition ' + (r.done ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 hover:bg-emerald-100 text-slate-700') + '">' + (r.done ? '✅ 수정 완료' : '✓ 수정 완료') + '</button>' +
+                  '<button type="button" data-pv-del-report="' + escapeHtml(r.id) + '" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[10px] font-bold">삭제</button>' +
+                '</div>' +
+              '</div>' +
+              (r.memo ? '<p class="text-[11px] font-bold text-slate-600 bg-slate-50 rounded-lg px-2.5 py-1.5">💬 ' + escapeHtml(r.memo) + '</p>' : '') +
+            '</div>';
+          }
+          box.innerHTML = html;
+        }
+
+        function mergePvReports(remoteList) {
+          if (!Array.isArray(remoteList)) return;
+          var byId = {};
+          for (var i = 0; i < pvReports.length; i++) byId[pvReports[i].id] = pvReports[i];
+          var changed = false;
+          for (var j = 0; j < remoteList.length; j++) {
+            var r = remoteList[j];
+            if (!r || !r.id || pvDeletedReportIds[r.id]) continue;
+            if (!byId[r.id]) {
+              r.done = !!(r.done || pvDoneReportIds[r.id]);
+              pvReports.unshift(r);
+              byId[r.id] = r;
+              changed = true;
+            } else if (typeof r.done === "boolean" && byId[r.id].done !== r.done) {
+              byId[r.id].done = r.done;
+              pvDoneReportIds[r.id] = r.done;
+              changed = true;
+            }
+          }
+          if (changed) {
+            saveStorage("lsh_pv_reports_v1", pvReports);
+            saveStorage("lsh_pv_done_reports_v1", pvDoneReportIds);
+            renderPvReportList();
+          }
+        }
+
+        function syncPvReportsFromNtfy() {
+          fetch("https://ntfy.sh/" + encodeURIComponent(PV_REPORT_NTFY_TOPIC) + "/json?poll=1&since=all&_t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.text(); })
+            .then(function (txt) {
+              if (!txt) return;
+              var lines = txt.trim().split("\n");
+              var incoming = [];
+              for (var i = 0; i < lines.length; i++) {
+                try {
+                  var row = JSON.parse(lines[i]);
+                  if (row && row.event === "message" && row.message) {
+                    var ev = JSON.parse(row.message);
+                    if (ev.action === "addVideoReport" && ev.id) incoming.push(ev);
+                    else if (ev.action === "delVideoReport" && ev.id) pvDeletedReportIds[ev.id] = true;
+                    else if (ev.action === "toggleVideoReport" && ev.id) pvDoneReportIds[ev.id] = !!ev.done;
+                  }
+                } catch (e) {}
+              }
+              saveStorage("lsh_pv_del_reports_v1", pvDeletedReportIds);
+              saveStorage("lsh_pv_done_reports_v1", pvDoneReportIds);
+              pvReports = pvReports.filter(function (x) { return !pvDeletedReportIds[x.id]; });
+              for (var k = 0; k < pvReports.length; k++) {
+                if (typeof pvDoneReportIds[pvReports[k].id] === "boolean") pvReports[k].done = pvDoneReportIds[pvReports[k].id];
+              }
+              mergePvReports(incoming);
+              renderPvReportList();
+            })
+            .catch(function () {});
+        }
+
+        function broadcastPvReport(payload) {
+          postToGoogleSheets(payload);
+          fetch("https://ntfy.sh", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              topic: PV_REPORT_NTFY_TOPIC,
+              title: "LSH_PV_REPORT",
+              message: JSON.stringify(payload),
+              priority: 2
+            })
+          }).catch(function () {});
+        }
+
+        function setPvModalTab(tab) {
+          pvActiveTab = tab;
+          var vBtn = document.getElementById("pvTabVideosBtn");
+          var rBtn = document.getElementById("pvTabReportsBtn");
+          if (tab === "videos") {
+            if (vBtn) vBtn.className = "py-2 rounded-xl bg-orange-500 text-white text-xs font-black shadow-sm transition";
+            if (rBtn) rBtn.className = "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition flex items-center justify-center gap-1";
+          } else {
+            if (rBtn) rBtn.className = "py-2 rounded-xl bg-slate-900 text-amber-300 text-xs font-black shadow-sm transition flex items-center justify-center gap-1";
+            if (vBtn) vBtn.className = "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition";
+          }
+          var vView = document.getElementById("pvVideosView");
+          var lockView = document.getElementById("pvReportLockView");
+          var adminView = document.getElementById("pvReportAdminView");
+          if (vView) vView.classList.toggle("hidden", tab !== "videos");
+          if (lockView) lockView.classList.toggle("hidden", tab !== "reports" || wnTeacherUnlocked);
+          if (adminView) adminView.classList.toggle("hidden", tab !== "reports" || !wnTeacherUnlocked);
+          if (tab === "reports") {
+            syncPvReportsFromNtfy();
+            syncFromGoogleSheetsDirect();
+            renderPvReportList();
+          }
+        }
+
+        function tryUnlockPvReports() {
+          var pinEl = document.getElementById("pvReportPinInput");
+          var errEl = document.getElementById("pvReportPinError");
+          var val = (pinEl ? pinEl.value : "").trim();
+          if (val === String(state.adminPin || "9037")) {
+            wnTeacherUnlocked = true;
+            if (errEl) errEl.classList.add("hidden");
+            if (pinEl) pinEl.value = "";
+            setPvModalTab("reports");
+            showToast("🔓 영상 오류 제보 목록이 열렸습니다.");
+          } else {
+            if (errEl) errEl.classList.remove("hidden");
+            if (pinEl) { pinEl.value = ""; pinEl.focus(); }
+          }
         }
 
         function openProblemVideoModal() {
           if (!problemVideoModal) return;
+          setPvModalTab("videos");
           populatePvBookUnitSelects(false);
+          populatePvReportNumSelect();
           problemVideoModal.classList.remove("hidden");
           syncFromGoogleSheetsDirect();
+          syncPvReportsFromNtfy();
         }
 
         var openPvBtn = document.getElementById("openProblemVideoBtn");
         if (openPvBtn) openPvBtn.addEventListener("click", openProblemVideoModal);
+
+        var pvTabVideosBtn = document.getElementById("pvTabVideosBtn");
+        if (pvTabVideosBtn) pvTabVideosBtn.addEventListener("click", function () { setPvModalTab("videos"); });
+        var pvTabReportsBtn = document.getElementById("pvTabReportsBtn");
+        if (pvTabReportsBtn) pvTabReportsBtn.addEventListener("click", function () { setPvModalTab("reports"); });
+
+        var pvToggleRepBtn = document.getElementById("pvToggleReportFormBtn");
+        var pvRepFormBox = document.getElementById("pvReportFormBox");
+        if (pvToggleRepBtn && pvRepFormBox) {
+          pvToggleRepBtn.addEventListener("click", function () {
+            populatePvReportNumSelect();
+            pvRepFormBox.classList.toggle("hidden");
+          });
+        }
+
+        var pvSubmitRepBtn = document.getElementById("pvSubmitReportBtn");
+        if (pvSubmitRepBtn) {
+          pvSubmitRepBtn.addEventListener("click", function () {
+            var book = (document.getElementById("pvBookSelect").value || "").trim();
+            var unit = (document.getElementById("pvUnitSelect").value || "").trim();
+            var num = parseInt(document.getElementById("pvReportNumSelect").value, 10) || 0;
+            var reason = document.getElementById("pvReportReasonSelect").value || "시작 시간이 안 맞아요";
+            var memo = (document.getElementById("pvReportMemoInput").value || "").trim();
+            if (!book || !unit || !num) {
+              showToast("교재·단원과 문항 번호를 선택해 주세요!");
+              return;
+            }
+            var now = new Date();
+            var timeStr = (now.getMonth() + 1) + "/" + now.getDate() + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+            var rep = {
+              id: "pvr_" + Date.now(),
+              date: getKstDateKey(),
+              time: timeStr,
+              book: book,
+              unit: unit,
+              num: num,
+              reason: reason,
+              memo: memo,
+              done: false
+            };
+            pvReports.unshift(rep);
+            saveStorage("lsh_pv_reports_v1", pvReports);
+            document.getElementById("pvReportMemoInput").value = "";
+            if (pvRepFormBox) pvRepFormBox.classList.add("hidden");
+            renderPvReportList();
+
+            broadcastPvReport({
+              action: "addVideoReport",
+              id: rep.id,
+              date: rep.date,
+              time: rep.time,
+              book: rep.book,
+              unit: rep.unit,
+              num: rep.num,
+              reason: rep.reason,
+              memo: rep.memo
+            });
+
+            var pushTopic = state.ntfyTopic || "lsh_math_memo_9037";
+            fetch("https://ntfy.sh", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                topic: pushTopic,
+                title: "🚨 영상 오류 제보 (" + book + " " + num + "번)",
+                message: "[" + book + " · " + unit + " · " + num + "번]\n사유: " + reason + (memo ? "\n메모: " + memo : ""),
+                priority: 4,
+                tags: ["warning", "movie_camera"]
+              })
+            }).catch(function () {});
+
+            showToast("✅ 선생님께 영상 오류 제보를 보냈습니다. 고마워요!");
+          });
+        }
+
+        var pvPinBtn = document.getElementById("pvReportPinUnlockBtn");
+        var pvPinInp = document.getElementById("pvReportPinInput");
+        if (pvPinBtn) pvPinBtn.addEventListener("click", tryUnlockPvReports);
+        if (pvPinInp) pvPinInp.addEventListener("keydown", function (e) { if (e.key === "Enter") tryUnlockPvReports(); });
+
+        var pvRepRefBtn = document.getElementById("pvReportRefreshBtn");
+        if (pvRepRefBtn) {
+          pvRepRefBtn.addEventListener("click", function () {
+            syncPvReportsFromNtfy();
+            syncFromGoogleSheetsDirect();
+            showToast("🔄 최신 오류 제보를 불러왔습니다.");
+          });
+        }
+
+        var pvRepListBox = document.getElementById("pvReportListContainer");
+        if (pvRepListBox) {
+          pvRepListBox.addEventListener("click", function (e) {
+            var togBtn = e.target.closest("[data-pv-toggle-report]");
+            if (togBtn) {
+              var tid = togBtn.getAttribute("data-pv-toggle-report");
+              for (var i = 0; i < pvReports.length; i++) {
+                if (pvReports[i].id === tid) {
+                  pvReports[i].done = !pvReports[i].done;
+                  pvDoneReportIds[tid] = pvReports[i].done;
+                  saveStorage("lsh_pv_reports_v1", pvReports);
+                  saveStorage("lsh_pv_done_reports_v1", pvDoneReportIds);
+                  broadcastPvReport({ action: "toggleVideoReport", id: tid, done: pvReports[i].done });
+                  renderPvReportList();
+                  showToast(pvReports[i].done ? "✅ 수정 완료 처리했습니다." : "미처리로 되돌렸습니다.");
+                  break;
+                }
+              }
+              return;
+            }
+            var delBtn = e.target.closest("[data-pv-del-report]");
+            if (delBtn) {
+              var did = delBtn.getAttribute("data-pv-del-report");
+              pvDeletedReportIds[did] = true;
+              saveStorage("lsh_pv_del_reports_v1", pvDeletedReportIds);
+              pvReports = pvReports.filter(function (x) { return x.id !== did; });
+              saveStorage("lsh_pv_reports_v1", pvReports);
+              broadcastPvReport({ action: "delVideoReport", id: did });
+              renderPvReportList();
+              showToast("🗑️ 제보를 삭제했습니다.");
+            }
+          });
+        }
+
+        updatePvReportBadges();
+        syncPvReportsFromNtfy();
 
         var closePvBtn = document.getElementById("closeProblemVideoModalBtn");
         if (closePvBtn) {
