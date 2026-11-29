@@ -6655,13 +6655,14 @@
                 + '<div class="text-sm font-black leading-tight ' + c.cls + '">' + c.val + '</div></div>';
             }).join("");
 
-            var topRank = st.per.slice().sort(function (a, b) { return b.n - a.n; }).slice(0, 3).map(function (x) { return x.q; });
+            var perSorted = st.per.slice().sort(function (a, b) { return (b.n - a.n) || (a.q - b.q); });
+            var topRank = perSorted.slice(0, 3).map(function (x) { return x.q; });
             var chart = '<div class="rounded-2xl border border-slate-200 bg-white p-3">'
               + '<div class="flex items-center justify-between mb-2">'
               + '<span class="text-[11px] font-extrabold text-slate-700">문항별 오답률</span>'
               + '<span class="text-[10px] font-bold text-rose-500">TOP ' + topRank.join("·") + '번</span></div>'
               + '<div class="space-y-1">';
-            st.per.forEach(function (p) {
+            perSorted.forEach(function (p) {
               var pct = st.n ? Math.round((p.n / st.n) * 100) : 0;
               var isTop = topRank.indexOf(p.q) !== -1 && p.n > 0;
               chart += '<div>'
