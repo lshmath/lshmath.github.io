@@ -411,16 +411,19 @@
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
                 <span class="px-2 py-0.5 rounded-full bg-black/20 text-[10px] font-extrabold">STEP 5 · 성적 확인</span>
-                <span class="px-2 py-0.5 rounded-full bg-amber-300/95 text-slate-900 text-[10px] font-extrabold">COMING SOON</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-400/95 text-slate-900 text-[10px] font-extrabold">OPEN · 성적 &amp; 통계</span>
               </div>
               <h4 class="text-lg font-black tracking-tight mt-1">시험 성적 &amp; 오답 분석</h4>
-              <p class="text-xs text-slate-200 font-medium mt-0.5 leading-snug">내신·모의고사 성적과 문항별 오답 분석 리포트를 한곳에서 확인할 수 있어요</p>
+              <p class="text-xs text-slate-200 font-medium mt-0.5 leading-snug">이름·비밀번호로 내 성적·등수·문항별 정오표를 바로 확인하세요</p>
             </div>
           </div>
 
           <div class="mt-3.5 pt-3 border-t border-white/20 flex items-center gap-2">
-            <button id="openScoreComingSoonBtn" type="button" class="w-full py-2.5 px-3 rounded-2xl bg-white/90 text-slate-700 font-extrabold text-[11px] sm:text-xs shadow-md hover:bg-white flex items-center justify-center gap-1.5 whitespace-nowrap transition">
-              <span>🚧 Coming Soon · 오픈 준비 중</span>
+            <button id="openScoreBtn" type="button" class="flex-1 py-2.5 px-3 rounded-2xl bg-white text-slate-800 font-extrabold text-[11px] sm:text-xs shadow-md hover:bg-slate-50 flex items-center justify-center gap-1.5 whitespace-nowrap transition">
+              <span>📊 내 성적 확인하기</span>
+            </button>
+            <button id="openScoreTeacherBtn" type="button" class="py-2.5 px-2.5 rounded-2xl bg-black/25 hover:bg-black/35 text-white font-bold text-[11px] flex items-center justify-center gap-1 whitespace-nowrap transition">
+              <span>🔐 선생님 통계</span>
             </button>
           </div>
         </div>
@@ -1859,6 +1862,115 @@
   <div id="wrongNotePrintArea" class="hidden"></div>
 
   <!-- Toast Notification -->
+  <!-- STEP 5: EXAM SCORE & WRONG-ANSWER ANALYSIS (STUDENT + TEACHER STATS) -->
+  <div id="scoreModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-indigo-200 flex flex-col max-h-[92vh]">
+      <div class="bg-gradient-to-r from-slate-700 via-indigo-700 to-indigo-600 px-4 py-3.5 text-white flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-lg">📊</span>
+          <div class="min-w-0">
+            <h3 class="text-sm font-black leading-tight truncate">시험 성적 &amp; 오답 분석</h3>
+            <p id="scoreHeaderSubText" class="text-[10px] text-indigo-100 font-bold truncate">이름과 비밀번호로 내 성적을 확인하세요</p>
+          </div>
+        </div>
+        <button id="closeScoreModalBtn" type="button" class="w-7 h-7 rounded-full bg-black/20 hover:bg-black/35 text-white font-bold text-xs flex-shrink-0">✕</button>
+      </div>
+
+      <div class="px-3.5 pt-2.5 pb-2 bg-slate-50 border-b border-slate-200 grid grid-cols-2 gap-1.5 flex-shrink-0">
+        <button id="scoreTabStudentBtn" type="button" class="py-2 rounded-xl bg-indigo-600 text-white text-xs font-black shadow-sm transition">📊 내 성적 확인</button>
+        <button id="scoreTabTeacherBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition">🔐 선생님 통계</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto flex-1 space-y-3.5">
+
+        <!-- STUDENT VIEW -->
+        <div id="scoreStudentView" class="space-y-3">
+
+          <!-- login -->
+          <div id="scoreLoginBox" class="space-y-3">
+            <div>
+              <label for="scoreNameInput" class="block text-[11px] font-extrabold text-slate-600 mb-1">이름</label>
+              <input id="scoreNameInput" type="text" autocomplete="name" placeholder="예: 홍길동" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+              <label for="scorePinInput" class="block text-[11px] font-extrabold text-slate-600 mb-1">비밀번호 (고유번호)</label>
+              <input id="scorePinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="예: 3300" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold tracking-[0.3em] text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <button id="scoreLoginBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-black shadow-md hover:from-indigo-700 hover:to-violet-700 transition">📊 성적 조회하기</button>
+            <div id="scoreLoginError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-[11px] font-extrabold text-rose-600"></div>
+            <p class="text-[10px] text-slate-400 font-bold leading-snug">선생님이 안내한 이름과 4자리 비밀번호를 입력하면 시험지별 성적·등수·문항별 정오표를 볼 수 있어요. 성공하면 이 기기에 기억해 두었다가 다음에 자동으로 조회합니다.</p>
+          </div>
+
+          <!-- result -->
+          <div id="scoreResultBox" class="hidden space-y-3">
+            <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-100 px-3 py-2">
+              <span id="scoreAccountText" class="text-[11px] font-extrabold text-slate-700 truncate"></span>
+              <button id="scoreLogoutBtn" type="button" class="text-[10px] font-extrabold text-slate-500 hover:text-rose-600 whitespace-nowrap underline underline-offset-2">계정 전환</button>
+            </div>
+
+            <div id="scoreExamSelectWrap" class="hidden">
+              <label for="scoreExamSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">시험지 선택</label>
+              <select id="scoreExamSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            </div>
+
+            <div id="scoreExamMeta" class="rounded-xl bg-indigo-50/70 border border-indigo-100 px-3 py-2 text-[10px] font-extrabold text-indigo-700 leading-snug"></div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div class="rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white p-3 shadow-sm">
+                <div class="text-[10px] font-extrabold text-indigo-100">내 점수</div>
+                <div class="mt-0.5 flex items-baseline gap-0.5"><span id="scoreMyScore" class="text-2xl font-black leading-none">-</span><span id="scoreMyMax" class="text-[11px] font-bold text-indigo-100">/100</span></div>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200 p-3 shadow-sm">
+                <div class="text-[10px] font-extrabold text-slate-400">반 평균</div>
+                <div class="mt-0.5 flex items-baseline gap-0.5"><span id="scoreClassAvg" class="text-2xl font-black leading-none text-slate-800">-</span><span class="text-[11px] font-bold text-slate-400">점</span></div>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200 p-3 shadow-sm">
+                <div class="text-[10px] font-extrabold text-slate-400">최고점</div>
+                <div class="mt-0.5 flex items-baseline gap-0.5"><span id="scoreTopScore" class="text-2xl font-black leading-none text-amber-500">-</span><span class="text-[11px] font-bold text-slate-400">점</span></div>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200 p-3 shadow-sm">
+                <div class="text-[10px] font-extrabold text-slate-400">등수</div>
+                <div class="mt-0.5 flex items-baseline gap-0.5"><span id="scoreMyRank" class="text-2xl font-black leading-none text-emerald-600">-</span><span id="scoreRankTotal" class="text-[11px] font-bold text-slate-400">/ -등</span></div>
+              </div>
+            </div>
+
+            <div id="scoreCompareLine" class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] font-extrabold text-slate-600"></div>
+
+            <div id="scoreOxTableWrap"></div>
+            <div id="scoreWrongWrap"></div>
+          </div>
+        </div>
+
+        <!-- TEACHER VIEW -->
+        <div id="scoreTeacherView" class="hidden space-y-3">
+          <div id="scoreTeacherLockBox" class="space-y-3">
+            <div>
+              <label for="scoreTeacherPinInput" class="block text-[11px] font-extrabold text-slate-600 mb-1">선생님 비밀번호</label>
+              <input id="scoreTeacherPinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="선생님 비밀번호" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold tracking-[0.3em] text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <button id="scoreTeacherUnlockBtn" type="button" class="w-full py-3 rounded-2xl bg-slate-800 text-white text-sm font-black shadow-md hover:bg-slate-900 transition">🔐 통계 열기</button>
+            <div id="scoreTeacherError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-[11px] font-extrabold text-rose-600"></div>
+          </div>
+
+          <div id="scoreTeacherStatsBox" class="hidden space-y-3">
+            <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-100 px-3 py-2">
+              <span class="text-[11px] font-extrabold text-slate-700">🔓 선생님 통계 열람 중</span>
+              <button id="scoreTeacherLockBtn" type="button" class="text-[10px] font-extrabold text-slate-500 hover:text-rose-600 whitespace-nowrap underline underline-offset-2">잠그기</button>
+            </div>
+            <div>
+              <label for="scoreTeacherExamSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">시험지 선택</label>
+              <select id="scoreTeacherExamSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+            </div>
+            <div id="scoreTeacherSummary" class="grid grid-cols-4 gap-1.5"></div>
+            <div id="scoreTeacherChart" class="space-y-1"></div>
+            <div id="scoreTeacherTable" class="space-y-1"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
   <div id="toastBox" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs font-bold shadow-xl border border-white/15 backdrop-blur-md whitespace-nowrap">
     알림 메시지
   </div>
@@ -3869,9 +3981,7 @@
         });
         updateOxSubjectUI();
 
-        document.getElementById("openScoreComingSoonBtn").addEventListener("click", function () {
-          showToast("📊 시험 성적·오답 분석 확인 기능이 곧 오픈됩니다!");
-        });
+        // STEP 5 성적 확인·선생님 통계 모달은 이 파일 아래쪽 "STEP 5 · 시험 성적 & 선생님 통계" 블록에서 연결한다.
 
         document.getElementById("openMathGameBtn").addEventListener("click", function () {
           renderGameLauncherSummary();
@@ -6259,6 +6369,402 @@
             }
           }, { passive: true });
         }
+
+        // ================= STEP 5 · 시험 성적 & 선생님 통계 =================
+        var scoreAllCache = null;
+        var scoreMyRows = null;
+        var scoreMyActiveExam = "";
+        var scoreTeacherExam = "";
+        var scoreLoginInfo = loadStorage("lsh_score_login_v1", null);
+        var scoreTeacherUnlocked = loadStorage("lsh_score_teacher_v1", false) === true;
+        var SCORE_TEACHER_PIN = "0323";
+
+        function scoreApiUrl() {
+          return wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
+        }
+
+        function scoreEl(id) {
+          return document.getElementById(id);
+        }
+
+        // 훅: 틀린 문항을 누르면 호출된다. 나중에 문제·해설·영상 자산을 붙일 때 이 함수만 확장하면 된다.
+        function openQuestionAsset(book, unit, qNo) {
+          showToast("📘 " + (book || "교재") + " · " + (unit || "단원") + " " + qNo + "번 — 문제·해설·영상 곧 연결됩니다");
+        }
+        window.openQuestionAsset = openQuestionAsset;
+
+        function scoreSetView(view) {
+          var isStudent = view !== "teacher";
+          scoreEl("scoreStudentView").classList.toggle("hidden", !isStudent);
+          scoreEl("scoreTeacherView").classList.toggle("hidden", isStudent);
+          scoreEl("scoreTabStudentBtn").className = isStudent
+            ? "py-2 rounded-xl bg-indigo-600 text-white text-xs font-black shadow-sm transition"
+            : "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition";
+          scoreEl("scoreTabTeacherBtn").className = isStudent
+            ? "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition"
+            : "py-2 rounded-xl bg-indigo-600 text-white text-xs font-black shadow-sm transition";
+          scoreEl("scoreHeaderSubText").textContent = isStudent
+            ? "이름과 비밀번호로 내 성적을 확인하세요"
+            : "선생님 비밀번호로 전체 통계를 확인하세요";
+        }
+
+        function scoreMsg(id, msg, isError) {
+          var box = scoreEl(id);
+          if (!box) return;
+          if (!msg) { box.classList.add("hidden"); box.textContent = ""; return; }
+          box.classList.remove("hidden");
+          box.textContent = msg;
+          box.className = (isError === false
+            ? "rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-[11px] font-extrabold text-emerald-700"
+            : "rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-[11px] font-extrabold text-rose-600");
+        }
+
+        function scoreFetchAll() {
+          if (scoreAllCache) return Promise.resolve(scoreAllCache);
+          return fetch(scoreApiUrl())
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              scoreAllCache = Array.isArray(data.scores) ? data.scores : [];
+              return scoreAllCache;
+            });
+        }
+
+        function scoreLoginRequest(name, code) {
+          var url = scoreApiUrl() + "?action=scoreLogin&name=" + encodeURIComponent(name) + "&code=" + encodeURIComponent(code);
+          return fetch(url).then(function (r) { return r.json(); });
+        }
+
+        function scoreRankOf(score, rows) {
+          var rank = 1;
+          rows.forEach(function (r) { if ((Number(r.score) || 0) > (Number(score) || 0)) rank++; });
+          return rank;
+        }
+
+        function scoreRenderOxTable(row) {
+          var ox = String(row.ox || "");
+          var html = '<div class="rounded-2xl border border-slate-200 bg-white p-3">'
+            + '<div class="flex items-center justify-between mb-2">'
+            + '<span class="text-[11px] font-extrabold text-slate-700">문항별 정오표 (1~20번)</span>'
+            + '<span class="text-[10px] font-bold text-slate-400">O 맞음 · X 틀림</span>'
+            + '</div><div class="grid grid-cols-5 gap-1.5">';
+          for (var i = 0; i < 20; i++) {
+            var ch = ox.charAt(i) || "O";
+            var isWrong = ch === "X";
+            html += '<div class="rounded-xl border px-1 py-1.5 text-center '
+              + (isWrong ? "border-rose-200 bg-rose-50 text-rose-600" : "border-emerald-200 bg-emerald-50 text-emerald-600")
+              + '"><div class="text-[9px] font-bold opacity-70">' + (i + 1) + '번</div>'
+              + '<div class="text-sm font-black leading-tight">' + (isWrong ? "X" : "O") + '</div></div>';
+          }
+          return html + '</div></div>';
+        }
+
+        function scoreRenderWrongList(row) {
+          var wrong = Array.isArray(row.wrong) ? row.wrong : [];
+          var html = '<div class="rounded-2xl border border-slate-200 bg-white p-3">'
+            + '<div class="flex items-center justify-between mb-2">'
+            + '<span class="text-[11px] font-extrabold text-slate-700">틀린 문항 <span class="text-rose-600">' + wrong.length + '개</span></span>'
+            + '<span class="text-[10px] font-bold text-slate-400">눌러서 해설 확인</span>'
+            + '</div>';
+          if (!wrong.length) {
+            html += '<p class="text-[11px] font-extrabold text-emerald-600">전 문항 정답입니다. 완벽해요 👏</p>';
+          } else {
+            html += '<div class="flex flex-wrap gap-1.5">';
+            wrong.forEach(function (q) {
+              html += '<button type="button" class="score-wrong-chip rounded-xl bg-rose-500 text-white text-[11px] font-black px-2.5 py-1.5 shadow-sm hover:bg-rose-600 active:scale-95 transition" data-q="' + q + '">' + q + '번</button>';
+            });
+            html += '</div>';
+          }
+          return html + '</div>';
+        }
+
+        function scoreRenderStudent() {
+          if (!scoreMyRows || !scoreMyRows.length) return;
+          scoreEl("scoreLoginBox").classList.add("hidden");
+          scoreEl("scoreResultBox").classList.remove("hidden");
+          var login = scoreLoginInfo || {};
+          scoreEl("scoreAccountText").textContent = (login.name || "학생") + " 님의 성적";
+
+          var exams = [];
+          scoreMyRows.forEach(function (r) { if (exams.indexOf(r.exam) === -1) exams.push(r.exam); });
+          if (exams.indexOf(scoreMyActiveExam) === -1) scoreMyActiveExam = exams[0] || "";
+
+          var selWrap = scoreEl("scoreExamSelectWrap");
+          if (exams.length > 1) {
+            selWrap.classList.remove("hidden");
+            scoreEl("scoreExamSelect").innerHTML = exams.map(function (ex) {
+              return '<option value="' + escapeHtml(ex) + '"' + (ex === scoreMyActiveExam ? " selected" : "") + '>' + escapeHtml(ex) + ' 시험지</option>';
+            }).join("");
+          } else {
+            selWrap.classList.add("hidden");
+          }
+
+          var row = scoreMyRows.filter(function (r) { return r.exam === scoreMyActiveExam; })[0] || scoreMyRows[0];
+          var score = Number(row.score) || 0;
+          var max = Number(row.max) || 100;
+          var avg = Number(row.avg) || 0;
+          var top = Number(row.top) || 0;
+          var rank = Number(row.rank) || 0;
+          var total = Number(row.total) || 0;
+
+          scoreEl("scoreMyScore").textContent = String(score);
+          scoreEl("scoreMyMax").textContent = "/" + max;
+          scoreEl("scoreClassAvg").textContent = String(avg);
+          scoreEl("scoreTopScore").textContent = String(top);
+          scoreEl("scoreMyRank").textContent = rank ? String(rank) : "-";
+          scoreEl("scoreRankTotal").textContent = total ? "/ " + total + "등" : "";
+
+          var meta = [];
+          if (row.exam) meta.push("시험지 " + row.exam);
+          if (row.book) meta.push(row.book);
+          if (row.unit) meta.push(row.unit);
+          if (row.className) meta.push((row.className.indexOf("반") === -1 ? row.className + "반" : row.className));
+          if (row.date) meta.push(row.date + " 응시");
+          scoreEl("scoreExamMeta").textContent = meta.join(" · ");
+
+          var diff = Math.round((score - avg) * 10) / 10;
+          var compareText;
+          if (diff > 0) compareText = "반 평균보다 " + diff + "점 높아요. 이 흐름 그대로 가요!";
+          else if (diff === 0) compareText = "반 평균과 같은 점수예요. 한 문제만 더 잡으면 올라갑니다.";
+          else compareText = "반 평균보다 " + Math.abs(diff) + "점 낮아요. 틀린 문항부터 다시 보면 금방 올라갑니다.";
+          scoreEl("scoreCompareLine").textContent = "📈 " + compareText;
+
+          scoreEl("scoreOxTableWrap").innerHTML = scoreRenderOxTable(row);
+          scoreEl("scoreWrongWrap").innerHTML = scoreRenderWrongList(row);
+        }
+
+        function scoreRunLogin(name, code, silent) {
+          if (!name || !code) {
+            scoreMsg("scoreLoginError", "이름과 비밀번호를 모두 입력해 주세요.");
+            return Promise.resolve();
+          }
+          scoreMsg("scoreLoginError", "");
+          var btn = scoreEl("scoreLoginBtn");
+          if (btn && !silent) { btn.disabled = true; btn.textContent = "조회 중…"; }
+          return scoreLoginRequest(name, code)
+            .then(function (data) {
+              if (data && data.ok && Array.isArray(data.scores) && data.scores.length) {
+                scoreLoginInfo = { name: name, code: code };
+                saveStorage("lsh_score_login_v1", scoreLoginInfo);
+                scoreMyRows = data.scores;
+                scoreMyActiveExam = "";
+                scoreRenderStudent();
+              } else if (silent) {
+                scoreEl("scoreLoginBox").classList.remove("hidden");
+                scoreEl("scoreResultBox").classList.add("hidden");
+                if (scoreLoginInfo) {
+                  scoreEl("scoreNameInput").value = scoreLoginInfo.name || "";
+                  scoreEl("scorePinInput").value = "";
+                }
+                scoreMsg("scoreLoginError", "저장된 계정으로 조회되지 않았어요. 이름과 비밀번호를 다시 입력해 주세요.");
+              } else {
+                scoreMsg("scoreLoginError", "일치하는 성적이 없어요. 이름과 비밀번호를 확인해 주세요.");
+              }
+            })
+            .catch(function () {
+              scoreMsg("scoreLoginError", "성적 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
+            })
+            .then(function () {
+              if (btn && !silent) { btn.disabled = false; btn.textContent = "📊 성적 조회하기"; }
+            });
+        }
+
+        function scoreTeacherStats(rows) {
+          var n = rows.length;
+          var scores = rows.map(function (r) { return Number(r.score) || 0; });
+          var sum = scores.reduce(function (a, b) { return a + b; }, 0);
+          var avg = n ? Math.round((sum / n) * 10) / 10 : 0;
+          var max = n ? Math.max.apply(null, scores) : 0;
+          var min = n ? Math.min.apply(null, scores) : 0;
+          var qCount = 20;
+          var per = [];
+          for (var q = 1; q <= qCount; q++) {
+            var names = [];
+            rows.forEach(function (r) {
+              var w = Array.isArray(r.wrong) ? r.wrong : [];
+              if (w.indexOf(q) !== -1) names.push(r.name);
+            });
+            per.push({ q: q, n: names.length, names: names });
+          }
+          var ranked = rows.slice().sort(function (a, b) {
+            return (Number(b.score) || 0) - (Number(a.score) || 0) || String(a.name).localeCompare(String(b.name), "ko");
+          });
+          return { n: n, avg: avg, max: max, min: min, per: per, ranked: ranked };
+        }
+
+        function scoreRenderTeacher() {
+          scoreFetchAll().then(function (rows) {
+            if (scoreTeacherUnlocked) {
+              scoreEl("scoreTeacherLockBox").classList.add("hidden");
+              scoreEl("scoreTeacherStatsBox").classList.remove("hidden");
+            }
+            if (!scoreTeacherUnlocked) return;
+            if (!rows.length) {
+              scoreEl("scoreTeacherExamSelect").innerHTML = '<option value="">등록된 시험이 없습니다</option>';
+              return;
+            }
+            var exams = [];
+            rows.forEach(function (r) { if (exams.indexOf(r.exam) === -1) exams.push(r.exam); });
+            if (exams.indexOf(scoreTeacherExam) === -1) scoreTeacherExam = exams[0];
+            scoreEl("scoreTeacherExamSelect").innerHTML = exams.map(function (ex) {
+              return '<option value="' + escapeHtml(ex) + '"' + (ex === scoreTeacherExam ? " selected" : "") + '>' + escapeHtml(ex) + ' 시험지</option>';
+            }).join("");
+
+            var examRows = rows.filter(function (r) { return r.exam === scoreTeacherExam; });
+            var st = scoreTeacherStats(examRows);
+
+            scoreEl("scoreTeacherSummary").innerHTML = [
+              { label: "응시 인원", val: st.n + "명", cls: "text-slate-800" },
+              { label: "평균", val: st.avg + "점", cls: "text-indigo-600" },
+              { label: "최고", val: st.max + "점", cls: "text-amber-500" },
+              { label: "최저", val: st.min + "점", cls: "text-rose-500" }
+            ].map(function (c) {
+              return '<div class="rounded-xl bg-white border border-slate-200 px-1.5 py-2 text-center shadow-sm">'
+                + '<div class="text-[9px] font-extrabold text-slate-400">' + c.label + '</div>'
+                + '<div class="text-sm font-black leading-tight ' + c.cls + '">' + c.val + '</div></div>';
+            }).join("");
+
+            var topRank = st.per.slice().sort(function (a, b) { return b.n - a.n; }).slice(0, 3).map(function (x) { return x.q; });
+            var chart = '<div class="rounded-2xl border border-slate-200 bg-white p-3">'
+              + '<div class="flex items-center justify-between mb-2">'
+              + '<span class="text-[11px] font-extrabold text-slate-700">문항별 오답률</span>'
+              + '<span class="text-[10px] font-bold text-rose-500">TOP ' + topRank.join("·") + '번</span></div>'
+              + '<div class="space-y-1">';
+            st.per.forEach(function (p) {
+              var pct = st.n ? Math.round((p.n / st.n) * 100) : 0;
+              var isTop = topRank.indexOf(p.q) !== -1 && p.n > 0;
+              chart += '<div>'
+                + '<div class="flex items-center gap-1.5">'
+                + '<div class="w-8 text-[10px] font-black ' + (isTop ? "text-rose-600" : "text-slate-500") + ' text-right">' + p.q + '번</div>'
+                + '<div class="flex-1 bg-slate-100 rounded-full h-2.5 overflow-hidden">'
+                + '<div class="h-2.5 rounded-full ' + (isTop ? "bg-rose-500" : "bg-indigo-400") + '" style="width:' + Math.max(pct, p.n ? 4 : 0) + '%"></div></div>'
+                + '<div class="w-14 text-[10px] font-extrabold ' + (isTop ? "text-rose-600" : "text-slate-500") + '">' + p.n + '명 ' + pct + '%</div>'
+                + '</div>';
+              if (p.n) {
+                chart += '<div class="pl-9 text-[9px] font-bold text-slate-400 leading-snug">' + escapeHtml(p.names.join("·")) + '</div>';
+              }
+              chart += '</div>';
+            });
+            chart += '</div></div>';
+            scoreEl("scoreTeacherChart").innerHTML = chart;
+
+            var table = '<div class="rounded-2xl border border-slate-200 bg-white overflow-hidden">'
+              + '<div class="flex items-center justify-between px-3 py-2 bg-slate-50 border-b border-slate-200">'
+              + '<span class="text-[11px] font-extrabold text-slate-700">학생별 성적 · 오답번호</span>'
+              + '<span class="text-[10px] font-bold text-slate-400">등수순</span></div>'
+              + '<div class="divide-y divide-slate-100">';
+            st.ranked.forEach(function (r) {
+              var wrong = Array.isArray(r.wrong) ? r.wrong : [];
+              var rank = scoreRankOf(r.score, examRows);
+              table += '<div class="flex items-center gap-2 px-3 py-2">'
+                + '<div class="w-7 text-[11px] font-black text-slate-500 text-center">' + rank + '</div>'
+                + '<div class="w-14 text-[11px] font-extrabold text-slate-800 truncate">' + escapeHtml(r.name) + '</div>'
+                + '<div class="w-10 text-[11px] font-black text-indigo-600">' + (Number(r.score) || 0) + '점</div>'
+                + '<div class="flex-1 flex flex-wrap gap-1 justify-end">'
+                + (wrong.length
+                  ? wrong.map(function (q) { return '<span class="rounded-md bg-rose-50 border border-rose-200 text-rose-600 text-[9px] font-extrabold px-1 py-0.5">' + q + '</span>'; }).join("")
+                  : '<span class="text-[9px] font-extrabold text-emerald-600">만점</span>')
+                + '</div></div>';
+            });
+            table += '</div></div>';
+            scoreEl("scoreTeacherTable").innerHTML = table;
+          }).catch(function () {
+            scoreMsg("scoreTeacherError", "성적 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
+          });
+        }
+
+        function openScoreModal(view) {
+          scoreEl("scoreModal").classList.remove("hidden");
+          scoreSetView(view === "teacher" ? "teacher" : "student");
+          if (view === "teacher") {
+            scoreRenderTeacher();
+            if (scoreTeacherUnlocked) scoreEl("scoreTeacherLockBox").classList.add("hidden");
+          } else if (scoreLoginInfo && scoreLoginInfo.name && scoreLoginInfo.code) {
+            scoreRunLogin(scoreLoginInfo.name, scoreLoginInfo.code, true);
+          } else {
+            scoreEl("scoreLoginBox").classList.remove("hidden");
+            scoreEl("scoreResultBox").classList.add("hidden");
+          }
+        }
+
+        document.getElementById("openScoreBtn").addEventListener("click", function () {
+          openScoreModal("student");
+        });
+        document.getElementById("openScoreTeacherBtn").addEventListener("click", function () {
+          openScoreModal("teacher");
+        });
+        document.getElementById("closeScoreModalBtn").addEventListener("click", function () {
+          scoreEl("scoreModal").classList.add("hidden");
+        });
+        scoreEl("scoreModal").addEventListener("click", function (e) {
+          if (e.target === this) scoreEl("scoreModal").classList.add("hidden");
+        });
+        document.getElementById("scoreTabStudentBtn").addEventListener("click", function () {
+          scoreSetView("student");
+          if (scoreLoginInfo && scoreLoginInfo.name && !scoreMyRows) scoreRunLogin(scoreLoginInfo.name, scoreLoginInfo.code, true);
+        });
+        document.getElementById("scoreTabTeacherBtn").addEventListener("click", function () {
+          scoreSetView("teacher");
+          scoreRenderTeacher();
+        });
+        document.getElementById("scoreLoginBtn").addEventListener("click", function () {
+          scoreRunLogin(scoreEl("scoreNameInput").value.trim(), scoreEl("scorePinInput").value.trim(), false);
+        });
+        document.getElementById("scorePinInput").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            scoreRunLogin(scoreEl("scoreNameInput").value.trim(), scoreEl("scorePinInput").value.trim(), false);
+          }
+        });
+        document.getElementById("scoreLogoutBtn").addEventListener("click", function () {
+          scoreLoginInfo = null;
+          scoreMyRows = null;
+          saveStorage("lsh_score_login_v1", null);
+          scoreEl("scoreNameInput").value = "";
+          scoreEl("scorePinInput").value = "";
+          scoreMsg("scoreLoginError", "");
+          scoreEl("scoreResultBox").classList.add("hidden");
+          scoreEl("scoreLoginBox").classList.remove("hidden");
+        });
+        document.getElementById("scoreExamSelect").addEventListener("change", function () {
+          scoreMyActiveExam = this.value;
+          scoreRenderStudent();
+        });
+        scoreEl("scoreResultBox").addEventListener("click", function (e) {
+          var chip = e.target && e.target.closest ? e.target.closest(".score-wrong-chip") : null;
+          if (!chip) return;
+          var row = (scoreMyRows || []).filter(function (r) { return r.exam === scoreMyActiveExam; })[0] || {};
+          openQuestionAsset(row.book, row.unit, chip.getAttribute("data-q"));
+        });
+        document.getElementById("scoreTeacherUnlockBtn").addEventListener("click", function () {
+          var val = scoreEl("scoreTeacherPinInput").value.trim();
+          if (val === SCORE_TEACHER_PIN) {
+            scoreTeacherUnlocked = true;
+            saveStorage("lsh_score_teacher_v1", true);
+            scoreMsg("scoreTeacherError", "");
+            scoreEl("scoreTeacherPinInput").value = "";
+            scoreEl("scoreTeacherLockBox").classList.add("hidden");
+            scoreEl("scoreTeacherStatsBox").classList.remove("hidden");
+            scoreRenderTeacher();
+          } else {
+            scoreMsg("scoreTeacherError", "비밀번호가 맞지 않습니다.");
+          }
+        });
+        document.getElementById("scoreTeacherPinInput").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            document.getElementById("scoreTeacherUnlockBtn").click();
+          }
+        });
+        document.getElementById("scoreTeacherLockBtn").addEventListener("click", function () {
+          scoreTeacherUnlocked = false;
+          saveStorage("lsh_score_teacher_v1", false);
+          scoreEl("scoreTeacherStatsBox").classList.add("hidden");
+          scoreEl("scoreTeacherLockBox").classList.remove("hidden");
+        });
+        document.getElementById("scoreTeacherExamSelect").addEventListener("change", function () {
+          scoreTeacherExam = this.value;
+          scoreRenderTeacher();
+        });
 
         renderGameLauncherSummary();
         syncRemoteRankingsFromNtfy();
