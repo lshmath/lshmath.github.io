@@ -325,7 +325,7 @@
               <span>✍️ 질문 번호 체크하기</span>
             </button>
             <button id="openWrongNoteStatsShortcutBtn" type="button" class="py-2.5 px-3 rounded-2xl bg-black/25 hover:bg-black/35 text-white font-bold text-xs flex items-center gap-1 transition whitespace-nowrap" title="선생님 통계 및 교재 관리">
-              <span>📊 통계</span>
+              <span>🔒 통계</span>
             </button>
           </div>
         </div>
@@ -333,19 +333,8 @@
         <!-- CARD 3: PROBLEM-BY-PROBLEM VIDEO (문항별 풀이 영상) -->
         <div class="card-bounce shine-effect rounded-3xl p-4 bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 text-white shadow-lg shadow-orange-500/25 border border-white/25">
           <div class="flex items-start gap-3.5">
-            <div class="w-14 h-14 rounded-2xl overflow-hidden bg-white shadow-md border-2 border-white/60 flex-shrink-0 flex items-center justify-center">
-              <svg viewBox="0 0 64 64" class="w-11 h-11" aria-hidden="true">
-                <defs>
-                  <linearGradient id="pvIconGrad" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#ef4444"/>
-                    <stop offset="100%" stop-color="#f97316"/>
-                  </linearGradient>
-                </defs>
-                <rect x="4" y="10" width="56" height="44" rx="13" fill="url(#pvIconGrad)"/>
-                <polygon points="26,22 26,42 44,32" fill="#ffffff"/>
-                <rect x="40" y="38" width="17" height="12" rx="4" fill="#111827" fill-opacity="0.88"/>
-                <text x="48.5" y="47" text-anchor="middle" fill="#fbbf24" font-size="8.5" font-weight="900" font-family="sans-serif">#N</text>
-              </svg>
+            <div class="w-14 h-14 rounded-2xl overflow-hidden bg-white shadow-md border-2 border-white/60 flex-shrink-0">
+              <img src="data:image/jpeg;base64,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" alt="네이버 카페 이승환 강사 아이콘" class="w-full h-full object-cover object-top" />
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
@@ -367,8 +356,51 @@
         <!-- CARD 4: CLASS VIDEOS & NAVER CAFE (https://cafe.naver.com/pgalsh) -->
         <div class="card-bounce shine-effect rounded-3xl p-4 bg-gradient-to-br from-rose-500 via-pink-500 to-orange-400 text-white shadow-lg shadow-rose-500/25 border border-white/25">
           <div class="flex items-start gap-3.5">
-            <div class="w-14 h-14 rounded-2xl overflow-hidden bg-white shadow-md border-2 border-white/60 flex-shrink-0">
-              <img src="data:image/jpeg;base64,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" alt="네이버 카페 이승환 강사 아이콘" class="w-full h-full object-cover object-top" />
+            <div class="w-14 h-14 rounded-2xl overflow-hidden bg-[#143527] shadow-md border-2 border-white/70 flex-shrink-0 flex items-center justify-center">
+              <svg viewBox="0 0 120 120" class="w-full h-full" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cbWoodGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#c97b38"/>
+                    <stop offset="50%" stop-color="#9c5520"/>
+                    <stop offset="100%" stop-color="#733a12"/>
+                  </linearGradient>
+                  <radialGradient id="cbBoardGrad" cx="45%" cy="40%" r="68%">
+                    <stop offset="0%" stop-color="#21543d"/>
+                    <stop offset="65%" stop-color="#143828"/>
+                    <stop offset="100%" stop-color="#0d261b"/>
+                  </radialGradient>
+                  <linearGradient id="cbPlayGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f97316"/>
+                    <stop offset="100%" stop-color="#dc2626"/>
+                  </linearGradient>
+                </defs>
+                <!-- Wooden Chalkboard Frame -->
+                <rect x="0" y="0" width="120" height="120" fill="url(#cbWoodGrad)"/>
+                <!-- Dark Green Chalkboard Surface -->
+                <rect x="8" y="8" width="104" height="94" rx="5" fill="url(#cbBoardGrad)" stroke="#5c2d0c" stroke-width="2"/>
+                <!-- Subtle Chalk Dust Glow -->
+                <ellipse cx="46" cy="46" rx="34" ry="22" fill="#ffffff" fill-opacity="0.05"/>
+                <!-- Top-left Chalk Math Writing -->
+                <text x="16" y="29" fill="#f8fafc" fill-opacity="0.95" font-size="14" font-weight="700" font-style="italic" font-family="Georgia, serif">f'(x) = 0</text>
+                <line x1="16" y1="35" x2="72" y2="35" stroke="#fde047" stroke-opacity="0.75" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 2.5"/>
+                <!-- Chalk Coordinate Axes & Parabola Graph -->
+                <line x1="20" y1="78" x2="66" y2="78" stroke="#cbd5e1" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round"/>
+                <line x1="43" y1="44" x2="43" y2="88" stroke="#cbd5e1" stroke-opacity="0.65" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M 24 50 Q 43 92 62 50" fill="none" stroke="#fde047" stroke-width="2.6" stroke-linecap="round"/>
+                <circle cx="43" cy="71" r="2.6" fill="#fb7185"/>
+                <!-- Right-side Chalk Equation Notes -->
+                <text x="74" y="47" fill="#bae6fd" fill-opacity="0.92" font-size="13" font-weight="700" font-family="Georgia, serif">∫ dx</text>
+                <line x1="74" y1="56" x2="102" y2="56" stroke="#f8fafc" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+                <line x1="74" y1="64" x2="96" y2="64" stroke="#f8fafc" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+                <!-- Bottom Chalk Ledge + Chalk Sticks & Eraser -->
+                <rect x="6" y="101" width="108" height="9" rx="3" fill="#6b3410"/>
+                <rect x="16" y="97" width="18" height="4.5" rx="2" fill="#f8fafc"/>
+                <rect x="38" y="97" width="14" height="4.5" rx="2" fill="#fde047"/>
+                <rect x="57" y="95" width="16" height="6.5" rx="2" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+                <!-- Crisp Video Play Badge (Bottom-Right) -->
+                <circle cx="94" cy="88" r="18" fill="url(#cbPlayGrad)" stroke="#ffffff" stroke-width="2.8"/>
+                <polygon points="89,80 89,96 103,88" fill="#ffffff"/>
+              </svg>
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
@@ -423,7 +455,7 @@
               <span>📊 내 성적 확인하기</span>
             </button>
             <button id="openScoreTeacherBtn" type="button" class="py-2.5 px-2.5 rounded-2xl bg-black/25 hover:bg-black/35 text-white font-bold text-[11px] flex items-center justify-center gap-1 whitespace-nowrap transition">
-              <span>🔐 선생님 통계</span>
+              <span>🔒 선생님 통계</span>
             </button>
           </div>
         </div>
@@ -693,7 +725,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.2.9</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.3.0</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -1598,7 +1630,7 @@
       <!-- Mode Switch Tabs (Student Check vs Teacher Admin) -->
       <div class="px-3.5 pt-2.5 pb-2 bg-slate-50 border-b border-slate-200 grid grid-cols-2 gap-1.5 flex-shrink-0">
         <button id="wnTabStudentBtn" type="button" class="py-2 rounded-xl bg-purple-600 text-white text-xs font-black shadow-sm transition">✍️ 학생 문항 체크</button>
-        <button id="wnTabTeacherBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition">📊 선생님 통계 · 관리</button>
+        <button id="wnTabTeacherBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition">🔒 선생님 통계 · 관리</button>
       </div>
 
       <!-- Modal Scrollable Body -->
@@ -1902,7 +1934,7 @@
 
       <div class="px-3.5 pt-2.5 pb-2 bg-slate-50 border-b border-slate-200 grid grid-cols-2 gap-1.5 flex-shrink-0">
         <button id="scoreTabStudentBtn" type="button" class="py-2 rounded-xl bg-indigo-600 text-white text-xs font-black shadow-sm transition">📊 내 성적 확인</button>
-        <button id="scoreTabTeacherBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition">🔐 선생님 통계</button>
+        <button id="scoreTabTeacherBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition">🔒 선생님 통계</button>
       </div>
 
       <div class="p-4 overflow-y-auto flex-1 space-y-3.5">
