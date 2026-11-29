@@ -726,7 +726,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.3.2</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.3.3</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -1879,6 +1879,21 @@
       </div>
 
       <div class="p-4 overflow-y-auto flex-1 space-y-3">
+        <!-- VIEW 0: STUDENT LOCK (비밀번호 한 번 입력 → 이 기기에 저장) -->
+        <div id="pvLockView" class="hidden rounded-2xl p-6 bg-gradient-to-b from-amber-50 via-orange-50 to-white border border-orange-200 text-center space-y-3">
+          <div class="text-4xl leading-none">🔐</div>
+          <div>
+            <p class="text-sm font-black text-slate-900">수강생 전용 · 문항별 풀이 영상</p>
+            <p class="text-[11px] text-slate-500 font-bold mt-1.5 leading-snug">수강생 전용입니다. 선생님이 안내한 4자리 비밀번호를 한 번만 입력하면 이 기기에 저장됩니다.</p>
+          </div>
+          <div class="flex items-center gap-2 max-w-[240px] mx-auto">
+            <input id="pvLockPinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="예: 0323" class="w-full rounded-xl border border-orange-300 bg-white px-3 py-2.5 text-center text-sm font-bold tracking-[0.3em] placeholder:tracking-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            <button id="pvLockUnlockBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-black whitespace-nowrap shadow-sm hover:opacity-95 transition disabled:opacity-60">열기</button>
+          </div>
+          <p id="pvLockError" class="hidden text-[11px] font-bold text-rose-600"></p>
+          <p class="text-[10px] text-slate-400 font-bold leading-snug">한 번 열면 이 기기에 기억되어 다음부터는 자동으로 열립니다.</p>
+        </div>
+
         <!-- VIEW A: VIDEOS & STUDENT REPORT FORM -->
         <div id="pvVideosView" class="space-y-3">
         <!-- Book & Unit Selectors -->
@@ -5109,7 +5124,14 @@
 
         var APPS_SCRIPT_TEMPLATE = [
           "function doGet(e) {",
-          "  if (e && e.parameter && e.parameter.action === 'scoreLogin') return scoreLogin_(e.parameter);",
+          "  var p = (e && e.parameter) ? e.parameter : {};",
+          "  if (p.action === 'scoreLogin') return scoreLogin_(p);",
+          "  if (p.action === 'getVideos') {",
+          "    var vPin = String(p.pin || '').trim();",
+          "    if (vPin !== '0323' && vPin !== '9037') return jsonOut_({ ok:false, error:'invalid_pin' });",
+          "    var openedVideos = videoRows_(SpreadsheetApp.getActiveSpreadsheet());",
+          "    return jsonOut_({ ok:true, videos:openedVideos, videoCount:openedVideos.length });",
+          "  }",
           "  var ss = SpreadsheetApp.getActiveSpreadsheet();",
           "  var subSheet = getOrCreateSheet(ss, '오답제출', ['ID','기록날짜','제출시각','반이름','교재','단원','학생이름','문항번호']);",
           "  var bookSheet = getOrCreateSheet(ss, '교재목록', ['ID','교재','단원','시작번호','끝번호']);",
@@ -5130,9 +5152,9 @@
           "  var memos = readRows(memoSheet).map(function(r){ return { id:String(r[0]), time:String(r[2]||''), student:String(r[3]||'학생'), content:String(r[4]||''), done:String(r[5])==='완료' }; });",
           "  var counsels = readRows(counselSheet).map(function(r){ return { id:String(r[0]), time:String(r[2]||''), title:String(r[3]||'상담 신청'), summary:String(r[4]||''), done:String(r[5])==='완료' }; });",
           "  var makeups = readRows(makeupSheet).map(function(r){ return { id:String(r[0]), time:String(r[2]||''), title:String(r[3]||'보충 신청'), summary:String(r[4]||''), done:String(r[5])==='완료' }; });",
-          "  var videos = readRows(videoSheet).map(function(r){ return { book:String(r[0]||'').trim(), unit:String(r[1]||'').trim(), num:Number(String(r[2]||'').replace(/[^0-9]/g,''))||0, url:String(r[3]||'').trim(), startSec:String(r[4]||'').trim(), memo:String(r[5]||'').trim() }; }).filter(function(v){ return v.book && v.unit && v.num > 0 && v.url; });",
+          "  var videos = videoRows_(ss);",
           "  var videoReports = readRows(reportSheet).map(function(r){ return { id:String(r[0]), date:formatDateCell(r[1]), time:String(r[2]||''), book:String(r[3]||''), unit:String(r[4]||''), num:Number(r[5])||0, reason:String(r[6]||''), memo:String(r[7]||''), done:String(r[8])==='수정완료' }; }).filter(function(x){ return x.id && x.book; });",
-          "  return ContentService.createTextOutput(JSON.stringify({ ok:true, subs:subs, books:books, classes:classes, memos:memos, counsels:counsels, makeups:makeups, videos:videos, videoReports:videoReports, scores:scoresPayload_(ss) })).setMimeType(ContentService.MimeType.JSON);",
+          "  return ContentService.createTextOutput(JSON.stringify({ ok:true, subs:subs, books:books, classes:classes, memos:memos, counsels:counsels, makeups:makeups, videos:[], videoCount:videos.length, videoReports:videoReports, scores:scoresPayload_(ss) })).setMimeType(ContentService.MimeType.JSON);",
           "}",
           "function doPost(e) {",
           "  var data = JSON.parse(e.postData.contents || '{}');",
@@ -5276,6 +5298,11 @@
           "  for (var i = rows.length - 1; i >= 0; i--) {",
           "    if (String(rows[i][0]) === String(id)) sh.deleteRow(i + 2);",
           "  }",
+          "}",
+          "// ===== STEP 3 풀이영상: PIN 검증 후에만 링크 반환 =====",
+          "function videoRows_(ss) {",
+          "  var sh = getOrCreateSheet(ss, '풀이영상', ['교재','단원','문항번호','유튜브링크','시작시간(초)','메모']);",
+          "  return readRows(sh).map(function(r){ return { book:String(r[0]||'').trim(), unit:String(r[1]||'').trim(), num:Number(String(r[2]||'').replace(/[^0-9]/g,''))||0, url:String(r[3]||'').trim(), startSec:String(r[4]||'').trim(), memo:String(r[5]||'').trim() }; }).filter(function(v){ return v.book && v.unit && v.num > 0 && v.url; });",
           "}",
           "// ===== STEP 5 성적 확인 / 선생님 통계 (시트 탭: 시험성적) =====",
           "var SCORE_SHEET_NAME = '시험성적';",
@@ -6212,12 +6239,12 @@
                 mergeSheetRequests(data.memos, state.memos, state.deletedMemoIds, state.doneMemoIds, "lsh_memos_v2", renderMemos);
                 mergeSheetRequests(data.counsels, state.counselings, state.deletedCounselIds, state.doneCounselIds, "lsh_counselings_v1", renderCounselings);
                 mergeSheetRequests(data.makeups, state.makeups, state.deletedMakeupIds, state.doneMakeupIds, "lsh_makeups_v1", renderMakeups);
-                if (Array.isArray(data.videos)) {
-                  pvVideos = data.videos;
-                  saveStorage("lsh_pv_videos_v1", pvVideos);
+                // 기본 GET은 유튜브 링크를 주지 않는다(v8). 건수만 받아 카드 배지에 쓴다.
+                if (typeof data.videoCount === "number") {
+                  pvVideoCountRemote = Number(data.videoCount) || 0;
                   updatePvCardBadge();
-                  if (problemVideoModal && !problemVideoModal.classList.contains("hidden")) {
-                    populatePvBookUnitSelects(true);
+                  if (problemVideoModal && !problemVideoModal.classList.contains("hidden") && pvAccessPin) {
+                    populatePvReportNumSelect();
                   }
                 }
                 if (Array.isArray(data.videoReports)) {
@@ -6905,7 +6932,11 @@
 
 
         // === STEP 3: PROBLEM-BY-PROBLEM VIDEO FINDER (문항별 풀이 영상) ===
-        var pvVideos = loadStorage("lsh_pv_videos_v1", []);
+        // 서버(v8)는 PIN 검증(getVideos)을 통과했을 때만 유튜브 링크를 내려준다. 저장된 PIN이 있으면 열 때마다 조용히 다시 검증한다.
+        var pvAccessPin = loadStorage("lsh_pv_pin_v1", "");
+        if (typeof pvAccessPin !== "string") pvAccessPin = "";
+        var pvVideoCountRemote = 0;
+        var pvVideos = pvAccessPin ? loadStorage("lsh_pv_videos_v1", []) : [];
         if (!Array.isArray(pvVideos)) pvVideos = [];
         var pvOnlyVideoMode = false;
         var problemVideoModal = document.getElementById("problemVideoModal");
@@ -6943,11 +6974,86 @@
           return u;
         }
 
+        function pvSheetApiBase() {
+          return wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
+        }
+
+        // PIN을 서버(?action=getVideos)에 검증한다. 결과: "ok" | "invalid" | "error"
+        function verifyPvPin(pin) {
+          var val = String(pin || "").trim();
+          if (!/^[0-9]{4}$/.test(val)) return Promise.resolve("invalid");
+          var base = pvSheetApiBase();
+          if (!base || base.indexOf("https://script.google.com/") !== 0) return Promise.resolve("error");
+          return fetch(base + "?action=getVideos&pin=" + encodeURIComponent(val) + "&_t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              if (!data || typeof data !== "object") return "error";
+              if (data.ok === true && Array.isArray(data.videos)) {
+                pvAccessPin = val;
+                saveStorage("lsh_pv_pin_v1", val);
+                pvVideos = data.videos;
+                saveStorage("lsh_pv_videos_v1", pvVideos);
+                pvVideoCountRemote = pvVideos.length;
+                return "ok";
+              }
+              if (data.ok === false && data.error === "invalid_pin") return "invalid";
+              return "error";
+            })
+            .catch(function () { return "error"; });
+        }
+
+        function lockPvVideos() {
+          pvAccessPin = "";
+          saveStorage("lsh_pv_pin_v1", "");
+          pvVideos = [];
+          saveStorage("lsh_pv_videos_v1", []);
+          renderPvLockState();
+        }
+
+        function renderPvLockState() {
+          var locked = !pvAccessPin;
+          var lockEl = document.getElementById("pvLockView");
+          var vView = document.getElementById("pvVideosView");
+          if (lockEl) lockEl.classList.toggle("hidden", !(locked && pvActiveTab === "videos"));
+          if (vView) vView.classList.toggle("hidden", pvActiveTab !== "videos" || locked);
+          updatePvCardBadge();
+        }
+
+        function tryUnlockPvVideos() {
+          var pinEl = document.getElementById("pvLockPinInput");
+          var errEl = document.getElementById("pvLockError");
+          var btn = document.getElementById("pvLockUnlockBtn");
+          var val = (pinEl && pinEl.value ? pinEl.value : "").trim();
+          if (!/^[0-9]{4}$/.test(val)) {
+            if (errEl) { errEl.textContent = "4자리 숫자를 입력해 주세요."; errEl.classList.remove("hidden"); }
+            if (pinEl) pinEl.focus();
+            return;
+          }
+          if (errEl) errEl.classList.add("hidden");
+          if (btn) { btn.disabled = true; btn.textContent = "확인 중"; }
+          verifyPvPin(val).then(function (res) {
+            if (btn) { btn.disabled = false; btn.textContent = "열기"; }
+            if (res === "ok") {
+              if (pinEl) pinEl.value = "";
+              renderPvLockState();
+              populatePvBookUnitSelects(false);
+              populatePvReportNumSelect();
+              showToast("🔓 문항별 풀이 영상이 열렸습니다.");
+            } else if (res === "invalid") {
+              if (errEl) { errEl.textContent = "비밀번호가 일치하지 않습니다. 선생님께 문의해 주세요."; errEl.classList.remove("hidden"); }
+              if (pinEl) { pinEl.value = ""; pinEl.focus(); }
+            } else {
+              if (errEl) { errEl.textContent = "연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요."; errEl.classList.remove("hidden"); }
+            }
+          });
+        }
+
         function updatePvCardBadge() {
           var badge = document.getElementById("pvCardCountBadge");
           if (!badge) return;
-          if (pvVideos.length > 0) {
-            badge.textContent = "등록 영상 " + pvVideos.length + "개";
+          var count = pvVideoCountRemote > 0 ? pvVideoCountRemote : pvVideos.length;
+          if (count > 0) {
+            badge.textContent = pvAccessPin ? ("등록 영상 " + count + "개") : ("🔒 수강생 전용 · " + count + "개");
           } else {
             var connected = !!(wnSheetsUrl && wnSheetsUrl.indexOf("https://script.google.com/") === 0);
             badge.textContent = connected ? "구글 시트 연동됨" : "구글 시트 연동";
@@ -7364,10 +7470,9 @@
             if (rBtn) rBtn.className = "py-2 rounded-xl bg-slate-900 text-amber-300 text-xs font-black shadow-sm transition flex items-center justify-center gap-1";
             if (vBtn) vBtn.className = "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition";
           }
-          var vView = document.getElementById("pvVideosView");
           var lockView = document.getElementById("pvReportLockView");
           var adminView = document.getElementById("pvReportAdminView");
-          if (vView) vView.classList.toggle("hidden", tab !== "videos");
+          renderPvLockState();
           if (lockView) lockView.classList.toggle("hidden", tab !== "reports" || wnTeacherUnlocked);
           if (adminView) adminView.classList.toggle("hidden", tab !== "reports" || !wnTeacherUnlocked);
           if (tab === "reports") {
@@ -7395,16 +7500,38 @@
 
         function openProblemVideoModal() {
           if (!problemVideoModal) return;
+          renderPvLockState();
+          problemVideoModal.classList.remove("hidden");
           setPvModalTab("videos");
+          var pinEl = document.getElementById("pvLockPinInput");
+          var errEl = document.getElementById("pvLockError");
+          if (errEl) errEl.classList.add("hidden");
+          if (pinEl && !pvAccessPin) pinEl.value = "";
           populatePvBookUnitSelects(false);
           populatePvReportNumSelect();
-          problemVideoModal.classList.remove("hidden");
+          if (pvAccessPin) {
+            verifyPvPin(pvAccessPin).then(function (res) {
+              if (res === "ok") {
+                renderPvLockState();
+                populatePvBookUnitSelects(true);
+                populatePvReportNumSelect();
+              } else if (res === "invalid") {
+                lockPvVideos();
+                if (errEl) { errEl.textContent = "저장된 비밀번호가 만료되었습니다. 다시 입력해 주세요."; errEl.classList.remove("hidden"); }
+              }
+            });
+          }
           syncFromGoogleSheetsDirect();
           syncPvReportsFromNtfy();
         }
 
         var openPvBtn = document.getElementById("openProblemVideoBtn");
         if (openPvBtn) openPvBtn.addEventListener("click", openProblemVideoModal);
+
+        var pvLockUnlockBtn = document.getElementById("pvLockUnlockBtn");
+        var pvLockPinInput = document.getElementById("pvLockPinInput");
+        if (pvLockUnlockBtn) pvLockUnlockBtn.addEventListener("click", tryUnlockPvVideos);
+        if (pvLockPinInput) pvLockPinInput.addEventListener("keydown", function (e) { if (e.key === "Enter") tryUnlockPvVideos(); });
 
         var pvTabVideosBtn = document.getElementById("pvTabVideosBtn");
         if (pvTabVideosBtn) pvTabVideosBtn.addEventListener("click", function () { setPvModalTab("videos"); });
@@ -7559,7 +7686,20 @@
         if (pvRefBtn) {
           pvRefBtn.addEventListener("click", function () {
             syncFromGoogleSheetsDirect();
+            if (!pvAccessPin) {
+              showToast("🔄 최신 정보를 불러오는 중...");
+              return;
+            }
             showToast("🔄 구글 시트에서 최신 풀이영상을 불러오는 중...");
+            verifyPvPin(pvAccessPin).then(function (res) {
+              if (res === "ok") {
+                renderPvLockState();
+                populatePvBookUnitSelects(true);
+                populatePvReportNumSelect();
+              } else if (res === "invalid") {
+                lockPvVideos();
+              }
+            });
           });
         }
 
