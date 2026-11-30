@@ -5528,13 +5528,15 @@
           if (s.indexOf("고3(모의고사)") !== -1) return "고3(모의고사)";
           // 모의고사는 교재명에 과목명이 같이 적혀 있어도 모의고사로 본다.
           if (s.indexOf("모의고사") !== -1 || s.indexOf("모평") !== -1 || s.indexOf("학평") !== -1 || s.indexOf("학력평가") !== -1) return "고3(모의고사)";
+          // 수특·수완 같은 고3 교재는 교재명에 "미적분1" 같은 과목명이 같이 있어도 고3(교재)로 본다.
+          if (s.indexOf("수특") !== -1 || s.indexOf("수완") !== -1 || s.indexOf("수능") !== -1) return "고3(교재)";
           if (s.indexOf("공통수학1") !== -1 || s === "공수1" || s.indexOf("공통수학i") !== -1) return "공통수학1";
           if (s.indexOf("공통수학2") !== -1 || s === "공수2" || s.indexOf("공통수학ii") !== -1) return "공통수학2";
           if (s.indexOf("확률과통계") !== -1 || s.indexOf("확률통계") !== -1 || s.indexOf("확통") !== -1) return "확률과 통계";
           if (s.indexOf("미적분1") !== -1 || s === "미적1" || s.indexOf("미적분i") !== -1) return "미적분1";
           if (s.indexOf("대수") !== -1) return "대수";
-          // 예전 시트의 "고3" 한 값은 교재(수특·수완 포함)로 본다.
-          if (s.indexOf("고3") !== -1 || s.indexOf("수능") !== -1 || s.indexOf("수특") !== -1 || s.indexOf("수완") !== -1) return "고3(교재)";
+          // 예전 시트의 "고3" 한 값은 교재로 본다.
+          if (s.indexOf("고3") !== -1) return "고3(교재)";
           return "";
         }
 
@@ -5542,13 +5544,13 @@
           return normalizeSubjectName(bookName) || "";
         }
 
-        // 과목 필드와 교재명이 어긋날 때의 우선순위.
-        // 예전 시트는 과목이 "고3" 하나뿐이므로, 교재명이 모의고사면 모의고사로 본다.
+        // 과목 ↔ 교재명이 어긋날 때의 우선순위.
+        // 구글 시트 교재목록에는 과목 열이 없어서 교재명이 모든 기기에서 같은 기준이 된다. 그래서 교재명에서 읽히는 과목을 먼저 쓰고,
+        // 교재명에 과목명이 없을 때만 저장된 과목값을 쓴다.
         function resolveSubjectForBook(explicitRaw, bookName) {
-          var explicit = normalizeSubjectName(explicitRaw);
           var inferred = inferSubjectFromBook(bookName);
-          if (inferred === "고3(모의고사)" && (!explicit || normalizeBookKey(explicitRaw) === "고3")) return inferred;
-          return explicit || inferred || "";
+          if (inferred) return inferred;
+          return normalizeSubjectName(explicitRaw) || "";
         }
 
         // 시트의 과목 필드(있으면 우선) → 없으면 교재명에서 자동 판별
