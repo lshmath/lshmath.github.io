@@ -63,6 +63,23 @@
         transform: translateY(-3px);
       }
     }
+    /* STEP 3 문항 번호: 길게 누르기(롱프레스) 지원 — 텍스트 선택·iOS 링크 미리보기 방지 */
+    .pv-num-btn {
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    /* 문제·해설 이미지 확대 모드: 원본 크기로 보여 주고 팝업 안에서 스크롤 */
+    #pvImageProblemImg.pv-img-zoom,
+    #pvImageSolutionImg.pv-img-zoom {
+      width: auto !important;
+      max-width: none !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
     .bg-mesh-colorful {
       background-color: #f8fafc;
       background-image: 
@@ -726,7 +743,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.3.7</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.3.8</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -1930,6 +1947,9 @@
         <!-- Number Pad Grid -->
         <div id="pvNumberGrid" class="grid grid-cols-5 gap-1.5 max-h-72 overflow-y-auto p-1.5 bg-slate-50 rounded-2xl border border-slate-200"></div>
 
+        <!-- 문제·해설 이미지가 있는 단원에서만 보이는 안내 -->
+        <p id="pvImageHint" class="hidden text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 leading-snug">📄 문항 번호를 길게 누르면 문제·해설 이미지를 볼 수 있어요.</p>
+
         <!-- Legend & Sheet Info -->
         <div class="flex items-center justify-between gap-2 px-1 text-[10px] font-bold text-slate-500">
           <div class="flex items-center gap-2">
@@ -1997,6 +2017,54 @@
           </div>
           <div id="pvReportListContainer" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 14: PROBLEM & SOLUTION IMAGE VIEWER (문항 번호 길게 누르기) -->
+  <div id="pvImageModal" class="fixed inset-0 z-[70] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl border border-orange-200 flex flex-col max-h-[96vh]">
+      <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 px-3.5 py-2.5 text-white flex items-center justify-between gap-2 flex-shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-base">📄</span>
+          <div class="min-w-0">
+            <h3 id="pvImageTitle" class="text-sm font-black leading-tight truncate">문항 이미지</h3>
+            <p id="pvImageSubTitle" class="text-[10px] text-amber-100 font-bold truncate">문제 · 해설</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button id="pvImageZoomBtn" type="button" class="h-7 px-2.5 rounded-full bg-black/20 hover:bg-black/35 text-white text-[10px] font-black transition">확대</button>
+          <button id="closePvImageModalBtn" type="button" class="w-7 h-7 rounded-full bg-black/20 hover:bg-black/35 text-white font-bold text-xs">✕</button>
+        </div>
+      </div>
+
+      <div id="pvImageBody" class="p-3 overflow-auto flex-1 bg-slate-50">
+        <div id="pvImageProblemBox" class="space-y-1.5">
+          <div class="flex items-center justify-between px-0.5">
+            <span class="px-2 py-0.5 rounded-full bg-orange-100 text-orange-800 text-[10px] font-black">문제</span>
+            <span id="pvImageNumBadge1" class="text-[10px] font-extrabold text-slate-400">1번</span>
+          </div>
+          <div class="rounded-2xl bg-white border border-slate-200 p-2">
+            <img id="pvImageProblemImg" alt="문제 이미지" class="block w-full h-auto mx-auto transition-opacity duration-200 opacity-0" referrerpolicy="no-referrer" />
+          </div>
+          <p id="pvImageProblemStatus" class="hidden text-[11px] font-bold text-rose-600 text-center py-1"></p>
+        </div>
+
+        <div id="pvImageSolutionBox" class="hidden mt-3 space-y-1.5">
+          <div class="flex items-center justify-between px-0.5">
+            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">해설</span>
+            <span id="pvImageNumBadge2" class="text-[10px] font-extrabold text-slate-400">1번 해설</span>
+          </div>
+          <div class="rounded-2xl bg-white border border-emerald-200 p-2">
+            <img id="pvImageSolutionImg" alt="해설 이미지" class="block w-full h-auto mx-auto transition-opacity duration-200" referrerpolicy="no-referrer" />
+          </div>
+          <p id="pvImageSolutionStatus" class="hidden text-[11px] font-bold text-rose-600 text-center py-1"></p>
+        </div>
+      </div>
+
+      <div class="px-3 py-2.5 bg-white border-t border-slate-200 flex items-center gap-2 flex-shrink-0">
+        <button id="pvImageSolutionToggleBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-black shadow-sm hover:opacity-95 transition">해설 보기</button>
+        <button id="pvImageCloseBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">닫기</button>
       </div>
     </div>
   </div>
@@ -6977,6 +7045,327 @@
         if (!pvDoneReportIds || typeof pvDoneReportIds !== "object") pvDoneReportIds = {};
         var pvLastClickedNum = 0;
         var pvActiveTab = "videos";
+        // === STEP 3 문항 이미지(문제·해설) 데이터 — 긴 누르기 팝업 ===
+        // 쎈B 공통수학1 · 09.순열과 조합 1~106번. 각 값: [문제 이미지 ID, 해설 이미지 ID]
+        // 원본: work/perm_comb/map_ssb1_09_v2.json (Google Drive 업로드본, 1600px PNG)
+        var PV_IMG_URL_TEMPLATE = "https://lh3.googleusercontent.com/d/{id}=w1600";
+        var PV_IMAGE_SETS = [
+          {
+            book: "쎈B 공통수학1",
+            unit: "09.순열과 조합",
+            start: 1,
+            end: 106,
+            items: {
+        "1":["1k6756NUfAljMsE5TEl2b29RW4VHye_Cc","1MjXkUC39oqTA_4ZZ-zv2TSn_RdXO3jFi"],
+        "2":["1KihxBaOy9jofDGu9i_HL2XMDXHgfoc5K","1ylrHau08J6mJgZEAvZZp1NWNMjggCxdo"],
+        "3":["1PCPHKUQS5Nbe4JRRdyr0QwS23AuoDLs3","1ZpdrK90lIozPdWLSb_aqQJjqiiQvQVWH"],
+        "4":["1Sfy9blwPvnw45Dzww8j5Zy0001929mk1","1IVqkx3tm_afMIG8YH7syoczcnLIsI88G"],
+        "5":["1Dd8xhkVQz6yTLv6zjvBWhkvhEEvm6te_","10HrnhpuTt-G81GrIWknW6eG6RjMiw-iD"],
+        "6":["1krwJxhvgYOiu1dkFL6COcfjkAMDDBUBh","19u-dQ_exesi55tPWJJ73zEqPC41gll9e"],
+        "7":["1mh-1oj9S-4LyERiSjhPmslyv8q7vBCku","193bQx8ogccIyX_xkJ7qm3zp1NV-je5xo"],
+        "8":["1-HE17gBH2ffpRMST0Ofxtqt9Dz1i1k7r","12nG5rVy7r_gQgT77Cr5g4qKr6OjvajIc"],
+        "9":["1jQ26k7dNkhG9GyIlmsnMqBhM9YVrtlGL","1zClqRD6c8OTtGM7C1iZjV3J9DWBPVMu-"],
+        "10":["1zGYStlcdtmPwRE-9MNdoNDZDz3A20Nxp","10Lxv0NK2seIOSe22qqVOdTz-tmDMolbF"],
+        "11":["1yaRXhdQPDzoVjrAHqjeaHrQ1Wa-dpa38","1aE38VKXm5phcSNd89i7Xkds5r58jCy6X"],
+        "12":["1C0ByKHqTeJ-NAQAUsokgceXxgGoJMsoH","1HI3pf3lyEdqFW7O2vMZOBel_-s-I8cVE"],
+        "13":["1S-5GfNCs8DlhU_C6gdtkHVZtuK2Sj6l6","1qNnfKqrslNNWJO5pK5-usODM_fH80f08"],
+        "14":["1Tw5LekJxc7UqrdWtYFIZ9NrKPKLCw7kq","1kypvp4EF4gk_HXSQd1g94nkPZtEFix-d"],
+        "15":["1Jc8qvTYnrBnoBN8TWz-snvT3TUwn--VD","1XeCPKTPS1y1qcXm6_wXTClJgZPFu7_UU"],
+        "16":["197CALEPjJJNi-kafTGjQU23GTO9PzOfo","1c9qv9GYx9ksvNqjBjOpBNO8z9ZM3hSKm"],
+        "17":["1cZz2ifghgJelhhKz_I0OPKFqwcf3hQ3I","1sZXtdicoWGfVPCK3PPBJbDkEJPmOOGIR"],
+        "18":["153Z7JY30dfdXFB3xuHwL6z5iA2CB_Dtf","1O_Ytn5e-12Q3RgHPsf81G2t-hTayztE1"],
+        "19":["11XpQR2rEAE3Mk16eoewOSVjUF-ZF67pF","1dQQV8ayzRvhIHk4ZjxoDVldbhF1gT4xW"],
+        "20":["1jj7UKQ5wY6kTwqEhhItCjOkat4Wstf-d","1piyt27AZ6bBrjHtkfAVsPrsD-yGnPUfU"],
+        "21":["1x_4akb5ZOnLuKzXx5weqZluEMT2JdRaE","1-4HNX3j4HjDxhzLLiak9gq448pCn71S7"],
+        "22":["1_5lE2Bn-z49qChr3WO5bjZo1Qp2N1br0","13jIGux94mFgLQWRji1kCeKBSmivI_Tbo"],
+        "23":["1OFrY3PrAK30oex2b7UYuRz4n1wmNZSIL","1ku9FbUPROCjuejrxgyLjNp7aW15uy86W"],
+        "24":["1AQ_M8lMUSG5RJWHAreTKJ-CcErLWwvdB","1VbOSbkpaQNFpPnPW7L5HKfDvCBQrA3tO"],
+        "25":["1c4q1AP_LPCZxd7K7VaMLCzKHuJSTH6Ju","1H0ta3WH8uzc8WE475n2ek9nPgjHISqq2"],
+        "26":["1WHz393KuDCJ_75dn0g3Yc7RfvvPGcptA","18mB-5N6qUKIlzAVf7VQy1YZa-7YhUStk"],
+        "27":["1MAfV7SzivHAzJxXbvFLwOpilWWWKv4BM","17W9BQkOce6Ue-qXMkge6D2ICssgqT5hx"],
+        "28":["1alLoDmK1O2ZyRcfWeS7AUR53t69f52aJ","1Pc_QaCpwKTghSOUWyFbCdDUu2i5XA39_"],
+        "29":["1QvOYZOUM2UdbMMXj76ujgRneSF71gvsB","1t15CcnoRbpMoF2HIKQzj7JD0YviimgAp"],
+        "30":["1941PV8XeVdqzjMXknEVkwv8sEj6yz2-K","1cn8FbgCDtXU6_QCCzpEnZWNDliOHa7ww"],
+        "31":["1rlB7hYRPDd2c9JiwMefj3cBQO53EdiVD","1ybVNMK8SeX24SIEGGagjLA0dat6fZ6e3"],
+        "32":["1mUW44D3ZW30gPhlC0-d5YLMXFy9bx-OR","1wassTcr54xm-bz7dkla2D724aVewp5EJ"],
+        "33":["19gtUATm-GwNu08ws1g9ZrjuzaMOEBjBE","1zfUy7F6kFK4oGQKiQGRQSgM-PalJaWwz"],
+        "34":["1yqp1jCZwfEzsuQlC7SykQz6CxJokMPRS","1b94ve5EMZv0FKOXkniygWAn_D0wCt9YT"],
+        "35":["1BkPRe9_g74wjgL3Gw3X36KqB8DFKAlED","1K_OPDCytXkjuGYzzWRjS43P30zPkWOzs"],
+        "36":["1Pf2lFEPL_8yxe2GEOBovEFEBSvCCtDEZ","1GL70xHCuvai-AbpHCI0Va9xJAYzFwFlI"],
+        "37":["1kFVT3RcgC4GBl4I8mM5iyaou9Tph_yBh","1zjOTnWvsjRwrZTPYrGoyrtF9LzZADd07"],
+        "38":["1HDTZx-cX3OVFPztgwftLzmx8ppgE7H0f","15TWmaWkzdepGEH60JPecwQRhZ0RbIN9T"],
+        "39":["1ZrPNzDJzoxlqMIiLzBhARQpcNhdOQwOb","1WRjzm_aBi1qAIIQZDUI4VDJs0-T_g31O"],
+        "40":["1EQUAkmNrfHK2VwkDTUTUbV1Vnm-e2vyl","1T58HZcxptX76K3yYp_Aje02am0N6RIs_"],
+        "41":["1rWNGHHPcWo1fOmqNuLHKLSQxupYCpsfI","1shRiHoUZAgfZ_isfWddC9-qTzCs3tomR"],
+        "42":["19iIEVyBLmUiAvFcTXjomy6ZrB3zYStfU","1f665dVAUaRbqvLcstqMx96eUaBMqo9t5"],
+        "43":["1PBaBemO90E7JnIrgxYhnfLezRYZZmFWH","1MMQoATrnZBtvpKTVJndcShQJsZR18Qt8"],
+        "44":["1QxyAV_V6p-UYNgNX36k1VWw7JIyFwU19","1HUWphMQGtRI5mGUUBuBg0Kg-TayZfbKg"],
+        "45":["13Mlzduc4khlvfF73DVECAZpCyaJq19yY","1KeR8Lhr-ugoAnF5vwrMH6HzVRQ65sO-u"],
+        "46":["1S7retWGpQRocijuIQcsTxSnufFE18ne9","1VzER1t-G1ZLocgtXMWlxhe-fo8k1ghaR"],
+        "47":["1P_3dE-1Vl_skldnyHnnZ5WIKCZGO0qEA","1Rlt3o90GME56_0a0aZV0Bu5DxyN9eciM"],
+        "48":["10qiegdrhBwScgdTIOboBgU1EIOyCHRf8","1oH4Jc9nNXNVte_fp_qjPtQHiJ6t5iD7F"],
+        "49":["13oHNV2fm6rRkaqYcYMf9l_Vg7JiAVYaK","1Vs9Zb5KVW1G0MZNRn1xKrMjqGX8W3FVw"],
+        "50":["1MWvHeTxRiGaj-UMkDxrBrpiyK5fhZMco","1qjbSfBuVfo9fjAjzylxEN9GvWgseJdzE"],
+        "51":["1lLZTboOOqX3q8a3uf8JSKxjG-QNd97pm","1eaxGZBpQ8YWRB2Q1a_fdwICwTUozaDnZ"],
+        "52":["1-K9w4tERzgJRJfiXZG2sF7AnT_hiudk2","1hh8kY2tzfeQcLbC-_cjBPGkhsd7PRyNW"],
+        "53":["1c_WbcdBSN0KB282-Tlg2S7mVC_XUR_3F","1q7s-31vprD8_gp8NU9Tuk_EE54qWJCwL"],
+        "54":["1zxs4fAmEArKiNnYhGbPA7s9eqpIC7LXZ","1iOLDZGbple4boVYVTCll9aLmHK-3csvj"],
+        "55":["1CdvVQN2SaQaUPNX8YU3KJ6drLB2BaWe_","1GKgZGuw-DJJfkR9Vc9-4AUNmvlA0WuiL"],
+        "56":["18ToA2dnApT16E9rVRCumr1KtcHtXoeYh","1JpRKT3nyyKobBJ2ksr4FQhNX49VsAQm8"],
+        "57":["1fMYVZqFnZDYjj-zSOUULp8YE5IcTevDk","1QvyjlN0qpHP3hNaXUp7hNrWAYC4W6tH6"],
+        "58":["1omQgiWQVZ4sNExTUvUenABPB9x7ipJLR","1PVJed6in6IHguY-pjShD5K1IO5c1P3k2"],
+        "59":["1IX_KbtO0CXGIbAnv_fbMAD38T77PNNfW","11UVC_z3XFCsa91u3sfbQQfMkYXWaObut"],
+        "60":["13MFbIeuqA-9X_fBsLNaqcMb6rDOkDtNX","1Z7TfKCW9WXyc1w2yFpXsKNe2_61LpfK_"],
+        "61":["1_UByfSIU3NLkJJHeqRam03yAx9q8dlhj","1M3Cpnlokx5NxD-WYOV708-1EEiadtkoW"],
+        "62":["1Mktt6gtVzgZ2WvIt1cTFpM6OZU20xShE","1WJiAFu9cYpMuvk8y9fUWXbAw4AfGsQVs"],
+        "63":["1CaE0tS6DlxEZPWr3gkP9S2bYiYGBY0p3","1TDWVIpDY8yxuhHAv_ScUSkMp4OWSprJg"],
+        "64":["1viukKlU_254NHTEp8hp78BElHDqmjgZq","1cX3aDt6gUkHOJ1Y3HMGX0b1ytyPMlMRT"],
+        "65":["14WojJuJbacjnc-Zgz5t76VoruTMWm-3g","1NPA2Ty3igB-IikBkdCHPybBAVkXKWfu3"],
+        "66":["17f7mPkIs_GSdbeeiQ9j3W8SuctTz5h2j","1xpVzRdu7vb1eZoxVItsZTfYPLxTiAP8Y"],
+        "67":["1wJuwQUQlC7UEPXSHv7YuNbmEWDZ2KpQy","1aTnDD_y5Za75ZNyNTTw6-VF7Ar5JtnD5"],
+        "68":["1povmwo3RzOepgr-YhlhsXb_zKJ1rLmSd","1EOcwC6A5ELngTycrmFAS_AHJAOriM8g5"],
+        "69":["1NJNVbdq95xiVoA_3yteieg_-EGd2VX7_","1Lj6djiIgk_zcnEGNtDiIN2q77AO7vczO"],
+        "70":["17YKpG39Dh_nDL9sKe7KPdC6B4ScWcdhG","1SWVHm0npOBEZiaJN_C10UYCKoOf7qvay"],
+        "71":["1Jw03soEkmGCbQBihP4YWyTE41Jzp1Bfx","15_CygZfYWnK3Q8o7kKitT2H79peRRnCU"],
+        "72":["1P2lqk4-WOmjpciOLgqv5Segqzynjztiv","1Q-Csyx-G2J2g1d5YGMMkKeGsDUtrOqDp"],
+        "73":["1T06XtbwcqbpN1zyOSpy-Sg2mC4sqEJDN","19Mhp3zgU_3HD18f3Ns_yt5FDbiEFagBj"],
+        "74":["1hgUiQGthdtrxXzH-Vkj2123IBDhUrDvB","1AmMbaS62DrhN-QbziNT7UbBid149SBlq"],
+        "75":["1CTiLi3ZmN5dsimLAbCDAFLPM8wrkYX4a","1Q5GcMuI-tsUzLHYFtSFyTPpcoFrkH2JD"],
+        "76":["1xju_owY0dVxQ41bjvltxN5Da9Y3PE-yr","1XGor3sX9sWNmtHHDqldTZqqhY01gl7MX"],
+        "77":["1Prii9LGEjrdICP4aZuwv6QoYNhVNsZ_l","1SV1fhBQ3M5GDQeJDZYEq7XeHao2EgX-3"],
+        "78":["1Gb6_EADILdwOKBouXbqaqkCsUis0GTqp","1CNeJy18NwLb2Hk1_KecQO75HhtKA14zH"],
+        "79":["1HIhyh9AeWJi96V6b7_l7t1sA6XZ_Q-uL","1utMTukJYCon04dCqmxiVCPRindHjFB-M"],
+        "80":["1blidYdPnxz_SVq6hiXWcsqToxFdZ9O_O","1X5C5iFi5fsnDqvkX39i1Qnykz2ewz0DC"],
+        "81":["1xTkq75QuOGyL0zddVUmC8bN6fpzNbKRu","10ZabRhqzamzxsc3XI7jblLAZ6n5gHCSl"],
+        "82":["119ZYObziVlM626GmVnfgfygVWASbrffE","1OpYGrzHp9uY3MV77a9lMp4JWpzhzTTIS"],
+        "83":["14EgtSNsnQYiLewxt0vsZwyaMPnPSDDLR","1FawrFEIXJfcowQ5Sn6YTFHJ4c_We4IkI"],
+        "84":["1nDqLsxar3NXaSjttBdmGpa1reQT17xWt","15QfooP8WXkxlRuZ6ynBCHaszSdRs25sw"],
+        "85":["1XmDMsUVQLqU7hialsbseumK7YhR7hobM","1Qgy95d6HddT50msp9g2cZElBENxPEtqn"],
+        "86":["13CbhgWeSt7VjBrAC82jGWfPUZcJ4lh62","1ypZl8eHfpOfYVq2yMHjnm0zyZlxygPaz"],
+        "87":["1cg_YWnX3FavL1fo2YsLGQcReLDUWDXKI","1pPH2GadIGXPzwZMkkUlDyTRETpIDnaDT"],
+        "88":["13E3Hq5m6AOK8u91coFbZ-0Ll1yNEeXVw","1ueF4HXOFCT1Nqz07QGb5zz_o5l8eC4_X"],
+        "89":["1_m6LNEGy1ZM9b7lMRqbUESjB7FjH0se6","1dF73wUFiiNz3tEt_-YNp0tF6yN_7vpfw"],
+        "90":["1DEo-Q5Km5MIjuvwqONxUsi2oiTswnbdr","1rGmlKr8_S-6f5WGdVLOU-A-2NQPHByui"],
+        "91":["1aTJAEhyWEtS22EXAiGH7Eet_VS09zxeh","1ekChbuhyQdHBqTjiq6-DrC4uvfhUcJ50"],
+        "92":["1GDri-EZfhqHDSXG3wUu1UA_twNnXu8im","1uyxy1lFDdln2kKrWFVqSpNsATIO-dC18"],
+        "93":["1gNDub05xlDygcqzWySNNCi9KEvxu2O7n","1Nq31VAEvZiJ77SEFr1xbL2I5NCGyK9mP"],
+        "94":["1FhYQOkGLWlxA-TKNzFiKVix7C9ssCUmi","19qUtrdVAtHawJ_yOHeGjg2TuWKkHOeZ4"],
+        "95":["1_riVZh536A0w4VAH24TjewKOWwTWIvTQ","1NFYRi4aok-KHJAKTSEO1IveC_c6_ZWGH"],
+        "96":["1mTZYjWgtW0Re3nPW8FjRd5UBs5V3I9RG","1f8kBZS-_d3Owctqvd-fPv5il1QjzJ0K8"],
+        "97":["1E3BYNI3WDFIhICo8BCUsWCJvyi2ZbRFi","1cE9sDcjoRGqKAwOQ4cjo9KRzpL3XGkT7"],
+        "98":["1--f8JBx5jDFm-f2E7VKPVs2tE-b9uaAK","1z9V5311C7JhaLG3NaFH1X9HlNLAjR4Pg"],
+        "99":["1u8QXcDUfJMTHTkngEpa_LFnFsfU-M9iH","1l2NTvxNqaPzs9Vpgr65lVgaeEnjzBCJm"],
+        "100":["1Odb9Nmn7Bpf6CxRUSgXHqNo7GZhEnniZ","1ertdHxfMUarVHiLHHe4aVACbKwCK3ZuZ"],
+        "101":["1UllsK6ON5F6hYlHug726AUBGjfL1X2QP","15oQwLGKP8AuWR7neAqe2Wy3QpZaG-YdF"],
+        "102":["1R_xWnUINklISjQ1l-XGtcsG0W-9xal1T","1In5qF0NzZiQUGf0ihqp74rYSbBBKm-T8"],
+        "103":["1EwXyXF58S63lT5e7goyPfD37xqjzjuxT","1zX7iWcMrdvG2cdJbdGAuXvTXkuXxht8V"],
+        "104":["10y9RVg6m5yaQL1xF_NGO242q0J6eWnco","1GnZ_GCJLT_yve_PrDlweT_21-k71-39I"],
+        "105":["18jHPn8I5YaRbFEuJQ1g_8UEHGkw86BY0","1vr_igH4lcaPzZpAxODaxMUlbC5l0989I"],
+        "106":["1ywzUs-I5juXT544Wwj3M75O34aHEpGEz","1himgkN5abVtqBAxOHfj08v7ChNbPZuKL"]
+            }
+          }
+        ];
+
+        var pvImageCurrentNum = 0;
+        var pvImageSolutionOpen = false;
+        var pvImageZoomed = false;
+
+        function pvImageUrl(id) {
+          var key = String(id || "").trim();
+          if (!key) return "";
+          return PV_IMG_URL_TEMPLATE.replace("{id}", key);
+        }
+
+        // 현재 선택한 교재·단원에 문제/해설 이미지가 등록되어 있으면 그 세트를 돌려준다.
+        function getPvImageSet(book, unit) {
+          var bk = normalizeBookKey(book);
+          var uk = normalizeBookKey(unit);
+          if (!bk || !uk) return null;
+          for (var i = 0; i < PV_IMAGE_SETS.length; i++) {
+            var s = PV_IMAGE_SETS[i];
+            if (normalizeBookKey(s.book) === bk && normalizeBookKey(s.unit) === uk) return s;
+          }
+          return null;
+        }
+
+        function getPvImagePair(set, num) {
+          if (!set || !set.items) return null;
+          var pair = set.items[String(num)];
+          if (!pair || !pair.length) return null;
+          var q = pvImageUrl(pair[0]);
+          var a = pair.length > 1 ? pvImageUrl(pair[1]) : "";
+          if (!q) return null;
+          return { q: q, a: a };
+        }
+
+        // 긴 누르기 뒤에 따라오는 click 한 번을 삼킨다 (영상 링크 이동/토스트 방지).
+        function pvTapSuppressed(el) {
+          if (el && el.__pvLongFired) {
+            el.__pvLongFired = false;
+            return true;
+          }
+          return false;
+        }
+
+        // 문항 번호 버튼/링크에 긴 누르기(약 450ms)를 붙인다. 짧은 탭은 기존 동작 그대로.
+        function bindPvImageLongPress(el, num, set) {
+          if (!el) return;
+          if (!set) return;
+          el.classList.add("pv-num-btn");
+          var timer = null;
+          var startX = 0;
+          var startY = 0;
+          function cancelTimer() {
+            if (timer) { clearTimeout(timer); timer = null; }
+          }
+          el.addEventListener("pointerdown", function (e) {
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            el.__pvLongFired = false;
+            startX = e.clientX;
+            startY = e.clientY;
+            cancelTimer();
+            timer = setTimeout(function () {
+              timer = null;
+              el.__pvLongFired = true;
+              try { if (navigator.vibrate) navigator.vibrate(15); } catch (err) {}
+              openPvImageModal(num);
+            }, 450);
+          });
+          el.addEventListener("pointermove", function (e) {
+            if (!timer) return;
+            if (Math.abs(e.clientX - startX) > 12 || Math.abs(e.clientY - startY) > 12) cancelTimer();
+          });
+          el.addEventListener("pointerup", cancelTimer);
+          el.addEventListener("pointercancel", cancelTimer);
+          el.addEventListener("pointerleave", cancelTimer);
+          el.addEventListener("contextmenu", function (e) {
+            e.preventDefault();
+            openPvImageModal(num);
+          });
+        }
+
+        function pvSetImageState(imgEl, statusEl, state) {
+          if (!imgEl) return;
+          if (state === "loading") {
+            imgEl.classList.add("opacity-0");
+            if (statusEl) {
+              statusEl.textContent = "이미지를 불러오는 중…";
+              statusEl.classList.remove("hidden");
+            }
+          } else if (state === "ok") {
+            imgEl.classList.remove("opacity-0");
+            imgEl.classList.add("opacity-100");
+            if (statusEl) statusEl.classList.add("hidden");
+          } else if (state === "error") {
+            imgEl.classList.remove("opacity-0");
+            if (statusEl) {
+              statusEl.textContent = "이미지를 불러오지 못했어요. 잠시 후 다시 열어 주세요.";
+              statusEl.classList.remove("hidden");
+            }
+          }
+        }
+
+        function pvLoadImage(imgEl, statusEl, url) {
+          if (!imgEl || !url) return;
+          pvSetImageState(imgEl, statusEl, "loading");
+          imgEl.onload = function () { pvSetImageState(imgEl, statusEl, "ok"); };
+          imgEl.onerror = function () { pvSetImageState(imgEl, statusEl, "error"); };
+          imgEl.src = url;
+        }
+
+        function setPvImageZoom(on) {
+          pvImageZoomed = !!on;
+          var imgs = [document.getElementById("pvImageProblemImg"), document.getElementById("pvImageSolutionImg")];
+          for (var i = 0; i < imgs.length; i++) {
+            if (!imgs[i]) continue;
+            imgs[i].classList.toggle("pv-img-zoom", pvImageZoomed);
+          }
+          var btn = document.getElementById("pvImageZoomBtn");
+          if (btn) btn.textContent = pvImageZoomed ? "원래대로" : "확대";
+        }
+
+        function setPvImageSolutionOpen(open) {
+          var solBox = document.getElementById("pvImageSolutionBox");
+          var solImg = document.getElementById("pvImageSolutionImg");
+          var solStatus = document.getElementById("pvImageSolutionStatus");
+          var btn = document.getElementById("pvImageSolutionToggleBtn");
+          var body = document.getElementById("pvImageBody");
+          var bookSel = document.getElementById("pvBookSelect");
+          var unitSel = document.getElementById("pvUnitSelect");
+          var pair = getPvImagePair(getPvImageSet(bookSel ? bookSel.value : "", unitSel ? unitSel.value : ""), pvImageCurrentNum);
+          pvImageSolutionOpen = !!open && !!(pair && pair.a);
+          if (solBox) solBox.classList.toggle("hidden", !pvImageSolutionOpen);
+          if (btn) btn.textContent = pvImageSolutionOpen ? "해설 접기" : (pair && pair.a ? "해설 보기" : "해설 준비 중");
+          if (pvImageSolutionOpen && solImg && solImg.getAttribute("src") !== pair.a) {
+            pvLoadImage(solImg, solStatus, pair.a);
+          }
+          if (!pvImageSolutionOpen && solImg) {
+            solImg.removeAttribute("src");
+            if (solStatus) solStatus.classList.add("hidden");
+            if (solBox) solBox.classList.add("hidden");
+          }
+          if (body) {
+            if (pvImageSolutionOpen && solBox) {
+              setTimeout(function () {
+                try { body.scrollTo({ top: solBox.offsetTop - 8, behavior: "smooth" }); } catch (err) {}
+              }, 30);
+            } else {
+              try { body.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) {}
+            }
+          }
+        }
+
+        function openPvImageModal(num) {
+          var bookSel = document.getElementById("pvBookSelect");
+          var unitSel = document.getElementById("pvUnitSelect");
+          var book = bookSel ? String(bookSel.value || "") : "";
+          var unit = unitSel ? String(unitSel.value || "") : "";
+          var set = getPvImageSet(book, unit);
+          var pair = getPvImagePair(set, num);
+          if (!pair) return;
+          // 수강생 확인 코드(PIN) 게이트: 열려 있지 않으면 팝업 대신 잠금 화면을 보여 준다.
+          if (!pvAccessPin) {
+            showToast("🔐 수강생 전용입니다. 확인 코드를 먼저 입력해 주세요.");
+            renderPvLockState();
+            return;
+          }
+          var modal = document.getElementById("pvImageModal");
+          if (!modal) return;
+          pvImageCurrentNum = Number(num) || 0;
+          pvImageSolutionOpen = false;
+          var titleEl = document.getElementById("pvImageTitle");
+          var subEl = document.getElementById("pvImageSubTitle");
+          var numBadge1 = document.getElementById("pvImageNumBadge1");
+          var numBadge2 = document.getElementById("pvImageNumBadge2");
+          if (titleEl) titleEl.textContent = pvImageCurrentNum + "번 문제 · 해설";
+          if (subEl) subEl.textContent = "📘 " + book + " · " + unit;
+          if (numBadge1) numBadge1.textContent = pvImageCurrentNum + "번";
+          if (numBadge2) numBadge2.textContent = pvImageCurrentNum + "번 해설";
+          setPvImageZoom(false);
+          var solBox = document.getElementById("pvImageSolutionBox");
+          if (solBox) solBox.classList.add("hidden");
+          var solImg = document.getElementById("pvImageSolutionImg");
+          if (solImg) solImg.removeAttribute("src");
+          var solStatus = document.getElementById("pvImageSolutionStatus");
+          if (solStatus) solStatus.classList.add("hidden");
+          var toggleBtn = document.getElementById("pvImageSolutionToggleBtn");
+          if (toggleBtn) toggleBtn.textContent = pair.a ? "해설 보기" : "해설 준비 중";
+          pvLoadImage(document.getElementById("pvImageProblemImg"), document.getElementById("pvImageProblemStatus"), pair.q);
+          modal.classList.remove("hidden");
+          var body = document.getElementById("pvImageBody");
+          if (body) { try { body.scrollTo({ top: 0 }); } catch (err) {} }
+        }
+
+        function closePvImageModal() {
+          var modal = document.getElementById("pvImageModal");
+          if (modal) modal.classList.add("hidden");
+          setPvImageZoom(false);
+          var solBox = document.getElementById("pvImageSolutionBox");
+          if (solBox) solBox.classList.add("hidden");
+          var solImg = document.getElementById("pvImageSolutionImg");
+          if (solImg) solImg.removeAttribute("src");
+          pvImageSolutionOpen = false;
+        }
 
         function parseStartSeconds(val) {
           var s = String(val || "").trim();
@@ -7247,11 +7636,21 @@
             }
           }
 
+          var imgSet = getPvImageSet(curBook, curUnit);
+          var hintEl = document.getElementById("pvImageHint");
+          if (hintEl) hintEl.classList.toggle("hidden", !imgSet);
+
           if (badge) badge.textContent = "▶ " + videoCount + "문항";
           if (statusEl) {
-            statusEl.textContent = videoCount > 0
-              ? "주황색 ▶ 번호를 누르면 바로 재생됩니다"
-              : "이 단원에 등록된 풀이 영상이 아직 없어요";
+            if (videoCount > 0) {
+              statusEl.textContent = imgSet
+                ? "▶ 번호를 누르면 재생 · 길게 누르면 문제·해설"
+                : "주황색 ▶ 번호를 누르면 바로 재생됩니다";
+            } else {
+              statusEl.textContent = imgSet
+                ? "영상은 아직 없지만, 번호를 길게 누르면 문제·해설을 볼 수 있어요"
+                : "이 단원에 등록된 풀이 영상이 아직 없어요";
+            }
           }
 
           grid.innerHTML = "";
@@ -7278,24 +7677,28 @@
               linkEl.title = vItem.memo ? (n + "번 풀이 영상 · " + vItem.memo) : (n + "번 풀이 영상 바로보기");
               linkEl.className = "py-2 px-1 rounded-xl border border-red-400 bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 text-white text-xs font-black shadow-sm hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-0.5 text-center";
               linkEl.innerHTML = '<span class="text-[9px] leading-none">▶</span><span>' + n + '</span>';
-              (function (clickedNum) {
-                linkEl.addEventListener("click", function () {
+              bindPvImageLongPress(linkEl, n, imgSet);
+              (function (el, clickedNum) {
+                el.addEventListener("click", function (e) {
+                  if (pvTapSuppressed(el)) { e.preventDefault(); e.stopPropagation(); return; }
                   pvLastClickedNum = clickedNum;
                   var rSel = document.getElementById("pvReportNumSelect");
                   if (rSel) rSel.value = String(clickedNum);
                 });
-              })(n);
+              })(linkEl, n);
               frag.appendChild(linkEl);
             } else {
               var btn = document.createElement("button");
               btn.type = "button";
               btn.textContent = String(n);
               btn.className = "py-2 rounded-xl border border-slate-200 bg-white text-slate-300 text-xs font-bold hover:bg-slate-100 transition";
-              (function (numVal) {
-                btn.addEventListener("click", function () {
+              bindPvImageLongPress(btn, n, imgSet);
+              (function (el, numVal) {
+                el.addEventListener("click", function (e) {
+                  if (pvTapSuppressed(el)) { e.preventDefault(); e.stopPropagation(); return; }
                   showToast(numVal + "번 풀이 영상은 아직 등록되지 않았습니다.");
                 });
-              })(n);
+              })(btn, n);
               frag.appendChild(btn);
             }
           }
@@ -7685,9 +8088,43 @@
         updatePvReportBadges();
         syncPvReportsFromNtfy();
 
+        // === 문제·해설 이미지 팝업(문항 번호 길게 누르기) 핸들러 ===
+        var pvImageZoomBtn = document.getElementById("pvImageZoomBtn");
+        if (pvImageZoomBtn) {
+          pvImageZoomBtn.addEventListener("click", function () { setPvImageZoom(!pvImageZoomed); });
+        }
+        var pvImageSolutionToggleBtn = document.getElementById("pvImageSolutionToggleBtn");
+        if (pvImageSolutionToggleBtn) {
+          pvImageSolutionToggleBtn.addEventListener("click", function () {
+            setPvImageSolutionOpen(!pvImageSolutionOpen);
+          });
+        }
+        var pvImageCloseBtn = document.getElementById("pvImageCloseBtn");
+        if (pvImageCloseBtn) pvImageCloseBtn.addEventListener("click", closePvImageModal);
+        var closePvImageModalBtn = document.getElementById("closePvImageModalBtn");
+        if (closePvImageModalBtn) closePvImageModalBtn.addEventListener("click", closePvImageModal);
+        var pvImageModalEl = document.getElementById("pvImageModal");
+        if (pvImageModalEl) {
+          pvImageModalEl.addEventListener("click", function (e) {
+            if (e.target === pvImageModalEl) closePvImageModal();
+          });
+        }
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Escape" && e.key !== "Esc") return;
+          var m = document.getElementById("pvImageModal");
+          if (m && !m.classList.contains("hidden")) closePvImageModal();
+        });
+        // 문항별 영상 팝업을 닫으면 이미지 팝업도 함께 닫는다.
+        if (problemVideoModal) {
+          problemVideoModal.addEventListener("click", function (e) {
+            if (e.target === problemVideoModal) closePvImageModal();
+          });
+        }
+
         var closePvBtn = document.getElementById("closeProblemVideoModalBtn");
         if (closePvBtn) {
           closePvBtn.addEventListener("click", function () {
+            closePvImageModal();
             if (problemVideoModal) problemVideoModal.classList.add("hidden");
           });
         }
