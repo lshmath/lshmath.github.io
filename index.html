@@ -134,8 +134,8 @@
       line-height: 1;
       cursor: pointer;
       color: #334155;
-      background: linear-gradient(180deg, #ffffff 0%, #f7fafc 52%, #e6edf6 100%);
-      border: 1px solid #dbe3ee;
+      background: linear-gradient(180deg, #ffffff 0%, #f6f9fd 52%, #dfe8f4 100%);
+      border: 1px solid #d5dfec;
       box-shadow: inset 0 1px 0 #ffffff, inset 0 -2px 2px rgba(15, 23, 42, 0.07), 0 1px 1px rgba(15, 23, 42, 0.16), 0 3px 8px rgba(15, 23, 42, 0.22);
       transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
       -webkit-tap-highlight-color: transparent;
@@ -154,6 +154,38 @@
       box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.18), 0 1px 2px rgba(15, 23, 42, 0.14);
     }
     .mx-btn:focus-visible {
+      outline: 2px solid #94a3b8;
+      outline-offset: 2px;
+    }
+    /* 문제·해설 이미지 팝업 헤더의 [확대] 알약: X 버튼과 같은 흰색 입체 재질 */
+    .mx-pill {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      color: #334155;
+      background: linear-gradient(180deg, #ffffff 0%, #f6f9fd 52%, #dfe8f4 100%);
+      border: 1px solid #d5dfec;
+      box-shadow: inset 0 1px 0 #ffffff, inset 0 -2px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.14), 0 2px 6px rgba(15, 23, 42, 0.18);
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .mx-pill:hover {
+      color: #0f172a;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f6fc 52%, #d7e2f1 100%);
+    }
+    .mx-pill:active {
+      transform: scale(0.95);
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.16), 0 1px 2px rgba(15, 23, 42, 0.12);
+    }
+    .mx-pill:focus-visible {
       outline: 2px solid #94a3b8;
       outline-offset: 2px;
     }
@@ -2198,7 +2230,7 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5 flex-shrink-0">
-          <button id="pvImageZoomBtn" type="button" class="h-7 px-2.5 rounded-full bg-black/20 hover:bg-black/35 text-white text-[10px] font-black transition">확대</button>
+          <button id="pvImageZoomBtn" type="button" class="mx-pill">확대</button>
           <button id="closePvImageModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
       </div>
