@@ -691,7 +691,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.2</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.3</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -7048,8 +7048,10 @@
         var pvLastClickedNum = 0;
         var pvActiveTab = "videos";
         // === STEP 3 문항 이미지(문제·해설) 데이터 — 긴 누르기 팝업 ===
-        // 쎈B 공통수학1 · 09.순열과 조합 1~106번. 각 값: [문제 이미지 ID, 해설 이미지 ID]
-        // 원본: work/perm_comb/map_ssb1_09_v2.json (Google Drive 업로드본, 1600px PNG)
+        // 여러 교재·단원의 문항 이미지를 배열로 둔다. 각 값: [문제 이미지 ID, 해설 이미지 ID]
+        //  - 쎈B 공통수학1 · 09.순열과 조합 1~106번 (원본: work/perm_comb/map_ssb1_09_v2.json)
+        //  - 쎈B 미적분1 · 05.도함수의 활용(2) 1~86번 (원본: work/ssbm1_05/map_ssbm1_05.json)
+        // 두 원본 모두 Google Drive 업로드본(1600px PNG) 기준이다.
         var PV_IMG_URL_TEMPLATE = "https://lh3.googleusercontent.com/d/{id}=w1600";
         var PV_IMAGE_SETS = [
           {
@@ -7164,6 +7166,100 @@
         "104":["10y9RVg6m5yaQL1xF_NGO242q0J6eWnco","1GnZ_GCJLT_yve_PrDlweT_21-k71-39I"],
         "105":["18jHPn8I5YaRbFEuJQ1g_8UEHGkw86BY0","1vr_igH4lcaPzZpAxODaxMUlbC5l0989I"],
         "106":["1ywzUs-I5juXT544Wwj3M75O34aHEpGEz","1himgkN5abVtqBAxOHfj08v7ChNbPZuKL"]
+            }
+          },
+          {
+            book: "쎈B 미적분1",
+            unit: "05.도함수의 활용(2)",
+            start: 1,
+            end: 86,
+            items: {
+        "1":["1prIMUohGjcSIDSvz4rUwZAC4O-fDa4Xm","1nnK5Jpe_KmPalIgIHmxq9gdFcGP8IEwZ"],
+        "2":["1f9g0ppDx0QeGiVFU2BUvBmvQkwtXE1Yu","1OIDzDHHQgWch5ou-ZOkxhA6q6Pa7u6qp"],
+        "3":["1zDxHaH2FvWE7TKP9YFYpw-zeSerQQH1n","1yIEHLMJ76iLE40AXC_WsK3Eijhud2bNv"],
+        "4":["1A1JdLj79uCjCA8q6zt8p58mdFLBXJZUN","1oVTxats8aPkJmayX6bpc0OdjzU__5_G1"],
+        "5":["1Uf4WmfdJMd08qQ_X4_uorOf0tkiTf7lD","1_iueK2_IVr_GB-GQ-0n054shXpUprB_9"],
+        "6":["1vF3xyblPw8MZ8FRBFqF1mKvJ0EuUTzhC","1oKsTD4YNHvJipgg453S_uFS1OrUeA1mW"],
+        "7":["1NdNFtiULHtJLzPPYjJd7UuTtcsL1Y0o8","18OZI6zYfPHmXrmHRf6L4nuQZRVppiTwT"],
+        "8":["166bUxrhdfGbFSmQO342mr89PnKq8h4GJ","18dZthVty3Jd8EhArvcX8ukeNdAvKsVE8"],
+        "9":["1_Mla4heGXkMkayY0aUHMR5Vc2_bKX5Rl","1haRFrDLvWbWXOIvN6aXapGvdY2ZqR8vg"],
+        "10":["1kZoSsdVB3t1zkzpqrmm9rNuJP-sBcQCY","14wL9KgFlMm6RNAxh2_HqRfdyo627p4vy"],
+        "11":["1i4B1S-nXusgR66w7dPRc9QNxy3kZiNWt","1U44XDTby3M6sGrpj-XtMOMozusPR2LSM"],
+        "12":["1LE-9wQ8AkVMwMJ47aGdBPYy0ayMA_vHw","1uWIPG68W4YsnxiZKuII6IUW4UoOWzaB9"],
+        "13":["1ycVVIuSmvrx5q4quqF1vm_dQMVU2vnU8","15YzbIqlHPK4Be07mIpEoaWLC7JjwNZ1j"],
+        "14":["1u_lD1dN8h44l9WLNAsBbGrbeVvGuCUjs","1-TJJHmXwzYRNGv_hHNUuGm2W1duapyiZ"],
+        "15":["1n0yPp1fOlRlWwhLiz8jYS3hnwHXHgtbJ","18Ew_rj3_jzkyEUXd5x0u4WUxVMU1tqZS"],
+        "16":["10oEPfTP8Y26ESyOdZSg1laqMItfi7_uH","1Mp2UOgnwUx8scYCR9a5mnAsq47l9TAW2"],
+        "17":["1lD33Q6uwrrjxXdoVmCWZsIKBLSklUOM_","1SHSSoj0OsTSgVGc2yKYVRfK290ZBv4p2"],
+        "18":["1HTe8rFchaqhotS2I98HGuoQXcKlA2huw","1kcH_V2oOrLM_Wg__yvDxxuaerjb7-KSf"],
+        "19":["1UL9-3ifPbOpg8MZch1HvP_hl63r4YB1r","12-4RdHgIlXDu9GlongLMEgaS0P4dmAER"],
+        "20":["1FfuKBky6kI3YCP3D6Lr03FdwF-QCmkbr","1Yv7UPjWNL1Ppxgi1r9u2e4R8NIlh-4yd"],
+        "21":["1lgiC1lneWW3yxJSU9QWV3rnSAsbtc4s2","1kI1U9unZQFQEMR9zVOHmLvkUjmv3dLnS"],
+        "22":["1QOL1-S2vjwWgVAqETCAe3wXNcLyhkVlm","1mjGKQu3944k7d4nwnG_uvz6XKVcOvQ_I"],
+        "23":["1CdnkXqDzuMkw1ASV2oCDnruKbOa4QgTp","1M1yEVydM_OaTAxB4_4XDCtdDA6mZgOOq"],
+        "24":["1KgFd6-FbyDwZ76bB9-fUXEMnCjOWipnN","1MnXWBM2S5QEPZvkitHxN7XYwYH-L4_iK"],
+        "25":["1-h1TsO75wu3FnwBRkruPyENmZV9C0a9Z","1wSrB5mH9nR5Togagvw0Ck0zSfAtB0Jod"],
+        "26":["1l0taegugH56NraouJuGxgTjGj2eqLe02","1ZfuNJboQyYL6SW6d_EX3XpETcc7hYDoi"],
+        "27":["1Ow9wAb8eu36OQEMI07V1LCBLSPkWqynk","1uIdwHlPZ990iGXfwwq49tHxm8EeBYkVi"],
+        "28":["1WDNf0wURMv8QMFKz5oBYDDP3ZwZ6Jmtg","11cjamD0lPhIydRvZvDZAIVUEDo36YPW5"],
+        "29":["1Ww4fcRhyPXEPa_3f_iQUyGqkWEE24hsO","1tRk_qK8C5iOxDM8GKvFD_5S650PgGEus"],
+        "30":["1upGOURu-oVhzs6JS4f2YDtH07M88G2m3","1HV_8aoX9uubVmRVAoYfVi3BNCaFEy7Aa"],
+        "31":["11tQqBYjyXWPM_x4lr49P1x3MC9eKvy3-","1DW0GppBet7D3S1W50dajf61FfrVh330U"],
+        "32":["1YkErFCUOi0cKgL4RORwJkIN2Vey5W34X","1R-J97Zk0oY3otwDZKpwNRmWAZHidlCqb"],
+        "33":["14zOREcxAPrVjvqQ5XRAadaDakgW7kimS","1SY9GOu_9MXyh8JR_HPXH8-lzbClM427Y"],
+        "34":["1s_Zx4vcZjf2rEW0XpL_U-FUJggZcKCH3","1mCTvcFaBDEV0tHVao2ZFye94n9LRTHgZ"],
+        "35":["1OuyyqoUWJZL0xvwc77mPHOuvnr6j3FMt","1CMkFebKCo7h2tPYYvOi_esKrQKcUfETQ"],
+        "36":["1SsG3xookCooiOPuWxXcSRCc8E9ZnxOOv","1N3HVgmcVfUS6Rq7lWWp4PJcxmCEbWdyK"],
+        "37":["1N5FW_WBDdZI4sqRWMOm_QbJiPyO-nV96","1DNXL2k9Az4kYJGWkwNjSIcjc_UC17G-1"],
+        "38":["156s8NNWihxU2_QTbE2KooHT41dl-yD7d","1VAtr8HBWXQvYl6bWruEXwel_0BF4pMM3"],
+        "39":["1OBs8cCzXkwe-x5abcFMgeyOOKcBHNbs_","1NxHZLpDCUATQeiJaBfKIe2tGdA8AymaV"],
+        "40":["1XXRcdVyoknAk_qQ0MhB2TIH6dtL1iCdY","1BysPQGja1dXaBJSjgglKokIXULcf65lG"],
+        "41":["1P4ptMrbOxg90F7WHyPiD0bfK-eHNYN-e","1bbwFYC4F-o6dytfUZ4EHfsE05p5O3x9N"],
+        "42":["1b0y3OqM4M3m4S4cKETpYOepGhGMocOgA","1TuvgaQn6tBMd9Gtire8suiclQQ-cfoRg"],
+        "43":["1fnbf8YS551xNzbt7FXERmqAHPkQGnJ2K","1wOmSE9nioaHZJnsG2k1TKQvaqycjc_ft"],
+        "44":["1I6tL2oTuJD88LK9hNTR_a9pF7USYQds3","1NdxT2gyjfLoKrt8hVxDm1Luqi-s45iXQ"],
+        "45":["1RoDsvqF7auZ-HCCHWaLvD7nSS1aBUvLv","1NSg167nOpH_o19MwYt2kBEdzx0x6GdRa"],
+        "46":["1ZJ3-Jlyio8-U80SdaCBbMY4Rjzg2XkPX","1Ej7HCrFKFbHNfDZMixm36NzDo8CVv7w6"],
+        "47":["1gh36Pcw-LeXXWbbjhGC57-CKjoMSUw8A","1xonlZBH4vthojnpT9aV4ZqhSfvstyNde"],
+        "48":["1XASl2dTcNzF3jx6zeJi_pxDzD4dIG9EH","1BYr2OW1VTrq62KpG9LREEukdC2KFrFZl"],
+        "49":["1j7c706MBR3WKe6Tfhsvpbh5ucitK19I_","1jq4QdY4NKR_xyTa5x10tWWWw9Y47-Inx"],
+        "50":["1E_LivDb1EkbqLZJoSHdPZ38e_nkau5bC","1rYCH2a9T6NmVB0eOUejW3ai9kbyauqXb"],
+        "51":["1Js25aRyZzU0P3p9S82qg4RCEGhb6KrZ0","18vJ3nZVAqkxkD8rUEE1ccBwUx1rMIJh-"],
+        "52":["1IFy4rw6ympNzot8FIDuca1G16jTroz4-","1TtZ3Q04tYqXKX1k7KAQUZtpgPUxB4zr0"],
+        "53":["1r3ii-7s9p3OrPwaFBp1eGULg8a2o2Bco","1NLuu0C434IzKDGT-Bp88k4nycAmr_-qe"],
+        "54":["1doxSxMsQ8ikcROTuFfMtthXR7s7SJDPk","1cPWB373aWNqNRMECCgDNtXzxHht4yjgZ"],
+        "55":["1sDMLEJbqPX4QdTSelRYGJA1E_XvpSsB-","15lvSeVJFJ7UN0CiEczWW0ZFu6OLWeVbE"],
+        "56":["1l-Kfojohc7LK49my-fAq8R2bVIskSjO8","18EkWMIbcFUxHGPF_DiJTnui5IdrU7YQN"],
+        "57":["17CmP4oRFvsuoVq8MgVNvRJHuwrblahay","19ZKPeHI3cEoX-hv3G7_0pHlR5qYBe3LJ"],
+        "58":["1OUv1R7LxemO5v7SCT22LpGcrX4AH0g3T","1uQjjUEO069PUnw_qMbaNUvhNBTk-Ta_8"],
+        "59":["1vWOqoitChMRn25Oy2mADlqKTPpH0pPhP","1W0eqaJCLzj-m9TETScbwP_Gq3u8-4Dx-"],
+        "60":["1z5NzHqLARqTNw4eP6ux302RAfAtEP3Xt","1FaYUaSwlc04TE-zp069I50VwQ_ljHYR4"],
+        "61":["10fWSSWcxu83dEDdBjKaTwm1-cS7owe7S","1kpAgiIVdQb2intPTklgzeQuLbZP--jFC"],
+        "62":["1ctITn2KIs2ZqdcmSt8Sr62Lhm2BwmRDw","1Q3TNcryIIxki67LAnMvS766b6qSGiR0v"],
+        "63":["1qZUO-ws0HyBDd5zkIbxqjaugt4IDAXbk","12KC-V_LO3ekn9mvFofyAxK_49X6ogTjs"],
+        "64":["1ECdzxQPRP0gAPyr_wS6clZHpP_TIsvqB","1W08Z-7f8_wUKDuENUGl8T9aFvwcorqG9"],
+        "65":["1uSrNxe_vsyqGCBYAy2c18TxzfwKRKbM2","16rzw6DXxsNh0Uc_MpQ2DDP_rZsU3EKcY"],
+        "66":["1fDE0kp3nWmNrnfRlfgSgpSWnbAci6yYy","1WWBuFdaHmX62ri7gBnyOCGR7yQqwAYQ0"],
+        "67":["1Lwm85dv22Asi9POYce4GK4bphLp21DDn","1ZQ1teEtMrlqUXbKKwx_VTuRWS1Q46nN_"],
+        "68":["1htWOzJN6uXqv3o22BFfzKZb_WN-W0cWW","1FAnKmyXTCojMTTO49LJq5JgcQrlcVNxK"],
+        "69":["1xyh8WORqEDiq-IbYEXznihIE21iN4eXb","16_V0MZSNK5cnQ1twaJhN_C9CqGGWh0HN"],
+        "70":["159vNKyEb2xJkfSBXrt_kOSWMI3MGjXNn","1NgIGS7h_kgVikrY4MzNl6wCABnbUdqxM"],
+        "71":["1DwiOS-_rOF1vJxf5dlMNrc7dZgQIgJWM","1M7J2LytosmWrUvLpIx6l5hy59DckEvlo"],
+        "72":["1UpYapE9RftApfuHIm79r03a_K0qDwMr7","1E9wZlhGIUoXwbeqx3r1dIabqZ5VD6zkF"],
+        "73":["1LjwlfaSsJuO3pz0Qas6tH-Og4kcuarNT","1YpkqFDM0fb-YStWCN6u42JLnBBQmHv3A"],
+        "74":["15wBxgax7SBwdfJ91Cxdn-wa2Hgv6AZgl","1G2jK6AefNJ-rjVPCDudAKYk84PcLMmaT"],
+        "75":["12xhxs917vMz_1b3yAQTf1Q516uNXOlW-","1gDfpd0aVmDotOioxaVRL6IGNfOhDSWQQ"],
+        "76":["1lbxRQrBxC2k-WArCGY3Xg9DdYPJOq1TA","143kUUys1vIEwK30RY59BJaSiMggg2VQe"],
+        "77":["1Z_bw7zqUa23VBwWk8wzCgGfvSBRqn4tb","1NGsz0rEsZSdj2QamuoSz00Ly47BNbuR8"],
+        "78":["1oVGlu9ltji46kXxf6Km06fet1e-Fn0GQ","1_uxDQWGgmq8e7h1ygJBm593AOkH32Sqi"],
+        "79":["1l6N5vaab9Pr7oieoFqrYWrTjBgKZ5SMd","1EvBDXxgSNY3oqhlbrD274DkyGlQGh5ny"],
+        "80":["1G-HGqtwgzihw372zhYDeq5-UpkjDTFV9","1JksaiU6St-lnv7v32wS4Ae_t_W7MeD-A"],
+        "81":["1OENf8aVwTcrFpIqPMxSJNPArUKsbZuU3","1utxNY0eystxQXK3r3xjAlDcg34Cx9MpA"],
+        "82":["14N_5qStoaHvjZjFDrR4mcy8CnbYW5yXf","1Uiuwd1-Q4WlN8mq3YRovLpZVozcu9GqA"],
+        "83":["1A6pyH6V4Klg7HT-fT7ujBuZfQ1-B1rwy","1Zon3FDilSwVQ1pwCsqXhKw6Rzl4_cIGf"],
+        "84":["1ZQpOZPJwg4IAr-0rrErpXSH8IDjUpQzZ","1zuMyLTZODbvdaf-4vdyqhAfYpkaiCe9o"],
+        "85":["1dURfexQG_xk81mPC7qwTI38PQIKUa2Jo","1WS7APl_yMAQLz0qjXaMRxgOc4eU8XJ8s"],
+        "86":["1r7mqYkbeFrQcHlPh0qesO8BHO_ng3LAT","1oz6XjRAjr_RX4tobkhPnNZeyIHa1OGNd"]
             }
           }
         ];
