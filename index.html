@@ -119,6 +119,7 @@
     }
 
     /* === 모달 닫기 X 버튼: 모든 모달에서 같은 아이콘·같은 입체감 === */
+    /* 밝은 카드 헤더든 컬러/어두운 헤더든 똑같이 보이도록, 흰 원형 버튼 하나로 통일했다. */
     .mx-btn {
       width: 36px;
       height: 36px;
@@ -132,7 +133,11 @@
       padding: 0;
       line-height: 1;
       cursor: pointer;
-      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease;
+      color: #334155;
+      background: linear-gradient(180deg, #ffffff 0%, #f7fafc 52%, #e6edf6 100%);
+      border: 1px solid #dbe3ee;
+      box-shadow: inset 0 1px 0 #ffffff, inset 0 -2px 2px rgba(15, 23, 42, 0.07), 0 1px 1px rgba(15, 23, 42, 0.16), 0 3px 8px rgba(15, 23, 42, 0.22);
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background 0.15s ease, color 0.15s ease;
       -webkit-tap-highlight-color: transparent;
     }
     .mx-btn svg {
@@ -140,39 +145,17 @@
       height: 17px;
       pointer-events: none;
     }
+    .mx-btn:hover {
+      color: #0f172a;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f6fc 52%, #dbe6f4 100%);
+    }
     .mx-btn:active {
       transform: scale(0.92);
+      box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.18), 0 1px 2px rgba(15, 23, 42, 0.14);
     }
     .mx-btn:focus-visible {
-      outline: 2px solid rgba(255, 255, 255, 0.9);
+      outline: 2px solid #94a3b8;
       outline-offset: 2px;
-    }
-    /* 컬러·어두운 헤더 위: 유리에 도드라진 듯한 반투명 원 + 흰 X */
-    .mx-btn.mx-dark {
-      color: #ffffff;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.10) 45%, rgba(0, 0, 0, 0.16) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.38);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 2px rgba(0, 0, 0, 0.14), 0 2px 6px rgba(15, 23, 42, 0.26);
-      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.18);
-    }
-    .mx-btn.mx-dark:hover {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.18) 45%, rgba(0, 0, 0, 0.18) 100%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65), inset 0 -1px 2px rgba(0, 0, 0, 0.16), 0 3px 8px rgba(15, 23, 42, 0.3);
-    }
-    /* 밝은 본문 위: 흰 원 + 옅은 테두리 + 아래로 떨어지는 그림자 */
-    .mx-btn.mx-light {
-      color: #475569;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-      border: 1px solid #e2e8f0;
-      box-shadow: inset 0 1px 0 #ffffff, 0 1px 2px rgba(15, 23, 42, 0.10), 0 3px 8px rgba(15, 23, 42, 0.08);
-    }
-    .mx-btn.mx-light:hover {
-      color: #0f172a;
-      background: linear-gradient(180deg, #ffffff 0%, #e8eef7 100%);
-      box-shadow: inset 0 1px 0 #ffffff, 0 2px 3px rgba(15, 23, 42, 0.12), 0 4px 10px rgba(15, 23, 42, 0.1);
-    }
-    .mx-btn.mx-light:focus-visible {
-      outline-color: #94a3b8;
     }
   </style>
 </head>
@@ -1004,7 +987,7 @@
           <h3 class="text-sm font-black leading-tight flex items-center gap-1.5"><span>🔒</span><span>개인정보처리방침 · 이용안내</span></h3>
           <p class="text-[10px] text-slate-300 font-bold mt-1">LSH수능수학연구소 · 시행일 2026.11.30</p>
         </div>
-        <button id="closePrivacyModalBtn" type="button" aria-label="닫기" class="mx-btn mx-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closePrivacyModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <div data-privacy-body class="px-4 py-3.5 overflow-y-auto flex-1 space-y-3.5 text-slate-700">
@@ -1120,7 +1103,7 @@
           <span class="text-xl">📸</span>
           <h3 class="text-base font-black text-slate-900">네이버 밴드 연결 설정</h3>
         </div>
-        <button id="closeBandModalBtn" type="button" aria-label="닫기" class="mx-btn mx-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closeBandModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <p class="text-xs text-slate-600 leading-relaxed">
@@ -1157,7 +1140,7 @@
           <span class="px-2.5 py-1 rounded-full bg-white text-rose-600 text-xs font-black tracking-tight shadow-sm">📢 공지사항</span>
           <span class="text-xs font-bold text-white/90">LSH 수능수학연구소</span>
         </div>
-        <button id="closeUrgentNoticeXBtn" type="button" aria-label="닫기" class="mx-btn mx-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closeUrgentNoticeXBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <!-- Notice Body Content -->
@@ -1204,7 +1187,7 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-100 space-y-3.5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-black text-slate-900">📢 공지사항 팝업 설정 및 수정</h3>
-        <button id="closeNoticeModalBtn" type="button" aria-label="닫기" class="mx-btn mx-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closeNoticeModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <!-- Toggle Popup On/Off -->
@@ -1268,7 +1251,7 @@
             <h3 class="text-base font-black text-slate-900 mt-0.5 leading-snug">바탕화면에 아이콘 만드는 법</h3>
           </div>
         </div>
-        <button id="closeWelcomeInstallBtn" type="button" aria-label="닫기" class="mx-btn mx-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closeWelcomeInstallBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <p id="welcomeInstallDesc" class="text-xs text-slate-600 leading-relaxed">
@@ -1341,7 +1324,7 @@
     <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl border border-slate-200 space-y-4 text-center">
       <div class="flex items-center justify-between">
         <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[10px] font-extrabold">관리자 전용</span>
-        <button id="closeAdminPinBtn" type="button" aria-label="닫기" class="mx-btn mx-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closeAdminPinBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div>
         <div class="text-2xl mb-1">🔐</div>
@@ -1365,7 +1348,7 @@
           <h3 class="text-sm font-black">지금까지 올린 공지 목록</h3>
           <span id="noticeHistoryCountBadge" class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-black">1건</span>
         </div>
-        <button id="closeNoticeHistoryBtn" type="button" aria-label="닫기" class="mx-btn mx-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closeNoticeHistoryBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div id="noticeHistoryListContainer" class="p-4 space-y-2.5 overflow-y-auto flex-1 bg-slate-50/70"></div>
       <div class="p-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2 flex-shrink-0">
@@ -1380,7 +1363,7 @@
     <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-emerald-200 space-y-3.5">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-black text-slate-900">📅 상담 희망 날짜 선택</h3>
-        <button id="closeCalendarModalBtn" type="button" aria-label="닫기" class="mx-btn mx-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closeCalendarModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <div class="rounded-xl px-3 py-2 bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800">
@@ -1450,7 +1433,7 @@
           <span class="text-base">🎮</span>
           <h3 class="text-sm font-black">LSH 수학 미니게임</h3>
         </div>
-        <button id="closeMathGameModalBtn" type="button" aria-label="닫기" class="mx-btn mx-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closeMathGameModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <div class="p-4 overflow-y-auto flex-1 space-y-3.5">
@@ -1709,7 +1692,7 @@
             <p class="text-[10px] text-white/90 font-bold">각 기록의 [본인인증]으로 진짜 본인인지 증명하세요</p>
           </div>
         </div>
-        <button id="closeMathRankModalBtn" type="button" aria-label="닫기" class="mx-btn mx-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closeMathRankModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <!-- Sort Toggle -->
@@ -1744,7 +1727,7 @@
     <div class="bg-white rounded-3xl max-w-xs w-full p-5 shadow-2xl border-2 border-indigo-300 text-center space-y-3.5">
       <div class="flex items-center justify-between">
         <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold">본인 증명</span>
-        <button id="closeVerifyPlayerBtn" type="button" aria-label="닫기" class="mx-btn mx-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closeVerifyPlayerBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
       <div class="space-y-1">
         <div id="verifyPlayerIcon" class="text-3xl">🔐</div>
@@ -1778,7 +1761,7 @@
             <p id="wnHeaderSubText" class="text-[10px] text-purple-100 font-bold truncate">과목·교재·단원 선택 후 질문 번호를 클릭하세요</p>
           </div>
         </div>
-        <button id="closeWrongNoteModalBtn" type="button" aria-label="닫기" class="mx-btn mx-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closeWrongNoteModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <!-- Mode Switch Tabs (Student Check vs Teacher Admin) -->
@@ -2022,7 +2005,7 @@
             <p class="text-[10px] text-amber-100 font-bold truncate">▶ 표시된 번호를 누르면 해당 풀이 시점으로 바로 열립니다</p>
           </div>
         </div>
-        <button id="closeProblemVideoModalBtn" type="button" aria-label="닫기" class="mx-btn mx-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closeProblemVideoModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <!-- Mode Switch Tabs (Videos vs Teacher Issue Reports vs Student Roster) -->
@@ -2216,7 +2199,7 @@
         </div>
         <div class="flex items-center gap-1.5 flex-shrink-0">
           <button id="pvImageZoomBtn" type="button" class="h-7 px-2.5 rounded-full bg-black/20 hover:bg-black/35 text-white text-[10px] font-black transition">확대</button>
-          <button id="closePvImageModalBtn" type="button" aria-label="닫기" class="mx-btn mx-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <button id="closePvImageModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
       </div>
 
@@ -2266,7 +2249,7 @@
             <p id="scoreHeaderSubText" class="text-[10px] text-indigo-100 font-bold truncate">이름과 비밀번호로 내 성적을 확인하세요</p>
           </div>
         </div>
-        <button id="closeScoreModalBtn" type="button" aria-label="닫기" class="mx-btn mx-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <button id="closeScoreModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
       <div class="px-3.5 pt-2.5 pb-2 bg-slate-50 border-b border-slate-200 grid grid-cols-2 gap-1.5 flex-shrink-0">
