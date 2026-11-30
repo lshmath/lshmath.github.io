@@ -5,7 +5,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LSH수능수학연구소</title>
   <meta name="application-name" content="LSH수능수학연구소" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -543,7 +543,7 @@
           </div>
         </div>
 
-        <!-- CARD 6: PGA NEO WI-FI GUIDE (PIN-Protected 0323) -->
+        <!-- CARD 6: PGA NEO WI-FI GUIDE (서버 확인 후 표시 · 비밀번호는 서버에만 있음) -->
         <div id="wifiGuideCard" class="rounded-3xl p-4 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-sm space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -576,53 +576,11 @@
             <p id="wifiPinErrorText" class="hidden text-[11px] font-bold text-rose-600 text-center">확인 코드 4자리가 일치하지 않습니다.</p>
           </div>
 
-          <!-- Unlocked Wi-Fi List -->
-          <div id="wifiUnlockedList" class="hidden space-y-2">
-            <!-- 본관 7층 -->
-            <div class="rounded-2xl px-3.5 py-2.5 bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-1.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[10px] font-black">본관 7층</span>
-                  <span class="text-xs font-extrabold text-slate-900">PGA NEO 7F</span>
-                </div>
-                <p class="text-[11px] font-bold text-slate-500 mt-0.5">비번: <code class="text-slate-800 font-black select-all">pn712345a</code></p>
-              </div>
-              <button type="button" data-copy-url="pn712345a" data-copy-label="본관 7층 와이파이 비밀번호" class="copy-url-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-sky-700 text-[11px] font-extrabold shadow-sm whitespace-nowrap flex-shrink-0 transition">
-                📋 비번 복사
-              </button>
-            </div>
-
-            <!-- 본관 8층 -->
-            <div class="rounded-2xl px-3.5 py-2.5 bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-1.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-black">본관 8층</span>
-                  <span class="text-xs font-extrabold text-slate-900">PGA NEO_S1 · S2</span>
-                </div>
-                <p class="text-[11px] font-bold text-slate-500 mt-0.5">비번: <code class="text-slate-800 font-black select-all">pga26468767</code></p>
-              </div>
-              <button type="button" data-copy-url="pga26468767" data-copy-label="본관 8층 와이파이 비밀번호" class="copy-url-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-sky-700 text-[11px] font-extrabold shadow-sm whitespace-nowrap flex-shrink-0 transition">
-                📋 비번 복사
-              </button>
-            </div>
-
-            <!-- 고등전문관 4층 -->
-            <div class="rounded-2xl px-3.5 py-2.5 bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="px-1.5 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-black">고등전문관 4층</span>
-                  <span class="text-xs font-extrabold text-slate-900">pganeo_S1 · S2</span>
-                </div>
-                <p class="text-[11px] font-bold text-slate-500 mt-0.5">비번: <code class="text-slate-800 font-black select-all">pga26468767</code></p>
-              </div>
-              <button type="button" data-copy-url="pga26468767" data-copy-label="고등전문관 4층 와이파이 비밀번호" class="copy-url-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-sky-700 text-[11px] font-extrabold shadow-sm whitespace-nowrap flex-shrink-0 transition">
-                📋 비번 복사
-              </button>
-            </div>
-          </div>
+          <!-- Unlocked Wi-Fi List (서버가 내려준 안내로 채운다) -->
+          <div id="wifiUnlockedList" class="hidden space-y-2"></div>
         </div>
 
-        <!-- CARD 7: MATHOLIC LOGIN GUIDE (PIN-Protected 0323) -->
+        <!-- CARD 7: MATHOLIC LOGIN GUIDE (서버 확인 후 표시 · 안내 내용은 서버에서 내려줌) -->
         <div id="matholicGuideCard" class="rounded-3xl p-4 bg-white/95 backdrop-blur-md border border-slate-200/90 shadow-sm space-y-2.5">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
@@ -648,23 +606,8 @@
             <p id="matholicPinErrorText" class="hidden text-[11px] font-bold text-rose-600 text-center">확인 코드 4자리가 일치하지 않습니다.</p>
           </div>
 
-          <!-- Unlocked Matholic Login Info -->
-          <div id="matholicUnlockedBox" class="hidden space-y-2">
-            <div class="rounded-2xl px-3.5 py-2.5 bg-violet-50/70 border border-violet-200 flex items-center justify-between gap-2">
-              <div class="min-w-0">
-                <span class="px-1.5 py-0.5 rounded-md bg-violet-600 text-white text-[10px] font-black">아이디</span>
-                <p class="text-xs font-black text-slate-900 mt-1">3Ga이름 <span class="text-[10px] font-bold text-slate-500">(예: 3Ga홍길동)</span></p>
-              </div>
-              <button type="button" data-copy-url="3Ga" data-copy-label="매쓰홀릭 아이디 앞부분(3Ga)" class="copy-url-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-violet-50 border border-violet-200 text-violet-700 text-[11px] font-extrabold shadow-sm whitespace-nowrap flex-shrink-0 transition">
-                📋 3Ga 복사
-              </button>
-            </div>
-            <div class="rounded-2xl px-3.5 py-2.5 bg-slate-50 border border-slate-200/80">
-              <span class="px-1.5 py-0.5 rounded-md bg-slate-800 text-white text-[10px] font-black">비밀번호</span>
-              <p class="text-xs font-black text-slate-900 mt-1">부모님 연락처 숫자만 11자리</p>
-              <p class="text-[10px] font-bold text-slate-500 mt-0.5">하이픈(-) 없이 숫자만 입력 (예: 01012345678)</p>
-            </div>
-          </div>
+          <!-- Unlocked Matholic Login Info (서버가 내려준 안내로 채운다) -->
+          <div id="matholicUnlockedBox" class="hidden space-y-2"></div>
         </div>
 
       </div>
@@ -748,7 +691,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.1</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.2</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -962,7 +905,7 @@
         <div id="myMakeupListContainer" class="space-y-2"></div>
       </div>
 
-      <!-- Teacher-Only Makeup Inbox (Unified Admin PIN: 9037) -->
+      <!-- Teacher-Only Makeup Inbox (선생님 코드는 서버에서 확인) -->
       <div class="rounded-3xl p-4 bg-white/95 border border-slate-200 shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5 min-w-0">
@@ -991,7 +934,7 @@
       <button type="button" data-open-privacy class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/75 border border-slate-200 text-[11px] font-extrabold text-slate-500 hover:text-slate-800 hover:border-slate-300 hover:bg-white shadow-sm transition">
         <span>🔒</span><span class="underline decoration-slate-300 underline-offset-2">개인정보처리방침 · 이용안내</span>
       </button>
-      <p class="text-[10px] font-bold text-slate-400 leading-relaxed">LSH수능수학연구소 · 대표 이승환 · ars3300@gmail.com</p>
+      <p class="text-[10px] font-bold text-slate-400 leading-relaxed">LSH수능수학연구소 · 대표 이승환 · <a href="tel:010-8637-3300" class="font-extrabold text-slate-500 hover:text-slate-700 underline decoration-slate-300 underline-offset-2">010-8637-3300</a></p>
     </footer>
 
   </main>
@@ -1004,7 +947,7 @@
           <h3 class="text-sm font-black leading-tight flex items-center gap-1.5"><span>🔒</span><span>개인정보처리방침 · 이용안내</span></h3>
           <p class="text-[10px] text-slate-300 font-bold mt-1">LSH수능수학연구소 · 시행일 2026.11.30</p>
         </div>
-        <button id="closePrivacyModalBtn" type="button" aria-label="개인정보처리방침 닫기" class="w-7 h-7 rounded-full bg-black/25 hover:bg-black/40 text-white font-bold text-xs flex-shrink-0">✕</button>
+        <button id="closePrivacyModalBtn" type="button" aria-label="개인정보처리방침 닫기" class="w-7 h-7 rounded-full bg-black/25 hover:bg-black/40 text-white font-black text-xl leading-none flex items-center justify-center flex-shrink-0">✕</button>
       </div>
 
       <div data-privacy-body class="px-4 py-3.5 overflow-y-auto flex-1 space-y-3.5 text-slate-700">
@@ -1016,7 +959,7 @@
           <h4 class="text-[12px] font-black text-slate-900">1. 개인정보처리자</h4>
           <ul class="text-[11px] leading-relaxed space-y-1 text-slate-600 list-disc pl-4">
             <li>상호: <strong class="text-slate-800">LSH수능수학연구소</strong> (대표: 이승환)</li>
-            <li>문의: <a href="mailto:ars3300@gmail.com" class="font-extrabold text-indigo-700 underline decoration-indigo-200 underline-offset-2">ars3300@gmail.com</a></li>
+            <li>문의(전화·문자): <a href="tel:010-8637-3300" class="font-extrabold text-indigo-700 underline decoration-indigo-200 underline-offset-2">010-8637-3300</a></li>
           </ul>
         </section>
 
@@ -1058,7 +1001,7 @@
           <h4 class="text-[12px] font-black text-slate-900">6. 정보주체(학생·보호자)의 권리</h4>
           <ul class="text-[11px] leading-relaxed space-y-1 text-slate-600 list-disc pl-4">
             <li>본인 또는 자녀의 개인정보를 언제든지 열람·정정·삭제 요청할 수 있으며, 요청 시 지체 없이 조치합니다.</li>
-            <li>요청 방법: ars3300@gmail.com 으로 학생 이름과 요청 내용을 보내주세요.</li>
+            <li>요청 방법: <a href="tel:010-8637-3300" class="font-extrabold text-indigo-700 underline decoration-indigo-200 underline-offset-2">010-8637-3300</a> 으로 전화·문자 주시면 학생 이름과 요청 내용을 확인해 처리합니다.</li>
           </ul>
         </section>
 
@@ -1094,7 +1037,20 @@
       </div>
 
       <div class="px-4 py-3 border-t border-slate-100 bg-slate-50 flex-shrink-0">
-        <button id="privacyModalConfirmBtn" type="button" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black shadow-sm transition">확인했습니다</button>
+        <div class="flex items-center gap-2">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-[10px] font-extrabold text-slate-600">✍️ 서명 (학생·보호자)</span>
+              <button id="privacySignClearBtn" type="button" class="px-1.5 py-0.5 rounded-md border border-slate-300 bg-white text-[9px] font-extrabold text-slate-500 hover:bg-slate-100 transition">지우기</button>
+            </div>
+            <div class="relative rounded-xl border border-dashed border-slate-300 bg-white overflow-hidden">
+              <canvas id="privacySignCanvas" class="block w-full h-14 touch-none"></canvas>
+              <span id="privacySignHint" class="pointer-events-none absolute inset-0 flex items-center justify-center text-[10px] font-bold text-slate-300">손가락으로 서명해 주세요</span>
+            </div>
+            <p id="privacySignedAt" class="hidden text-[9px] font-bold text-emerald-600 mt-0.5"></p>
+          </div>
+          <button id="privacyModalConfirmBtn" type="button" class="flex-shrink-0 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black shadow-sm transition whitespace-nowrap">확인했습니다</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1223,10 +1179,7 @@
         <button type="button" data-notice-preset="주말 클리닉 및 토실모고 안내" data-highlight-preset="토실모고 & 주말 클리닉 시간표 공식 블로그 확인 🔥" data-sub-preset="본인 신청 시간대에 맞춰 늦지 않게 입실해 주세요!" class="notice-preset-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">주말 클리닉 공지</button>
       </div>
 
-      <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
-        <label for="noticePinChangeInput" class="block text-[11px] font-extrabold text-slate-700">🔐 관리자 비밀번호 변경</label>
-        <input id="noticePinChangeInput" type="text" inputmode="numeric" maxlength="8" placeholder="새 비밀번호 입력" class="w-full rounded-xl border border-slate-300 px-3 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-900" />
-      </div>
+      <p class="px-1 text-[10px] font-bold text-slate-400 leading-snug">🔐 관리자(선생님) 비밀번호는 서버(Apps Script)에서 관리됩니다. 변경은 선생님 Apps Script의 TEACHER_PIN 값에서 하세요.</p>
 
       <div class="space-y-2 pt-1">
         <button id="saveNoticeBtn" type="button" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs shadow-md transition">
@@ -1848,7 +1801,7 @@
           </div>
         </div>
 
-        <!-- VIEW B: TEACHER PIN LOCK (9037) -->
+        <!-- VIEW B: TEACHER PIN LOCK (서버 확인) -->
         <div id="wnTeacherLockView" class="hidden rounded-2xl p-5 bg-slate-50 border border-dashed border-slate-300 text-center space-y-3">
           <div class="text-3xl">🔐</div>
           <div>
@@ -1983,17 +1936,14 @@
                 <label for="wnSheetsUrlInput" class="block text-[10px] font-extrabold text-slate-600 mb-1">Apps Script 웹 앱 주소 (https://script.google.com/.../exec)</label>
                 <input id="wnSheetsUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-xl border border-emerald-300 bg-white px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               </div>
-              <div class="grid grid-cols-2 gap-2">
-                <button id="wnSaveSheetsUrlBtn" type="button" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-sm transition">💾 주소 저장·연결</button>
-                <button id="wnCopyAppsScriptBtn" type="button" class="py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black shadow-sm transition">📋 스크립트 코드 복사</button>
-              </div>
+              <button id="wnSaveSheetsUrlBtn" type="button" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-sm transition">💾 주소 저장·연결</button>
             </div>
 
             <div class="rounded-2xl p-3 bg-slate-50 border border-slate-200 space-y-1.5 text-[11px] text-slate-600 leading-relaxed">
               <p class="font-black text-slate-800">📖 3분 만에 구글 시트 연결하는 법</p>
               <p>1. 구글 드라이브에서 <strong>새 구글 스프레드시트</strong>를 만듭니다.</p>
               <p>2. 상단 메뉴 <strong>[확장 프로그램] → [Apps Script]</strong>를 엽니다.</p>
-              <p>3. 기존 코드를 지우고 위 <strong>[스크립트 코드 복사]</strong> 내용을 붙여넣고 저장(Ctrl+S)합니다.</p>
+              <p>3. 이 앱은 이미 선생님 Apps Script(오답노트 시트)에 연결되어 있습니다. 새 시트로 옮길 때만 같은 스크립트를 그 시트에 붙여넣고 저장(Ctrl+S)합니다.</p>
               <p>4. 우측 상단 <strong>[배포] → [새 배포] → 유형: 웹 앱 / 액세스 권한: 모든 사용자</strong>로 배포합니다.</p>
               <p>5. 발급된 <code>https://script.google.com/.../exec</code> 주소를 위 칸에 넣고 <strong>[주소 저장·연결]</strong>을 누르면 모든 학생 폰에도 자동 연결됩니다!</p>
             </div>
@@ -2015,7 +1965,7 @@
             <p class="text-[10px] text-amber-100 font-bold truncate">▶ 표시된 번호를 누르면 해당 풀이 시점으로 바로 열립니다</p>
           </div>
         </div>
-        <button id="closeProblemVideoModalBtn" type="button" class="w-7 h-7 rounded-full bg-black/20 hover:bg-black/35 text-white font-bold text-xs flex-shrink-0">✕</button>
+        <button id="closeProblemVideoModalBtn" type="button" aria-label="닫기" class="w-7 h-7 rounded-full bg-black/20 hover:bg-black/35 text-white font-black text-xl leading-none flex items-center justify-center flex-shrink-0">✕</button>
       </div>
 
       <!-- Mode Switch Tabs (Videos vs Teacher Issue Reports vs Student Roster) -->
@@ -2132,7 +2082,7 @@
         </div>
         </div>
 
-        <!-- VIEW B: TEACHER REPORT LOCK (9037) -->
+        <!-- VIEW B: TEACHER REPORT LOCK (서버 확인) -->
         <div id="pvReportLockView" class="hidden rounded-2xl p-5 bg-slate-50 border border-dashed border-slate-300 text-center space-y-3">
           <div class="text-3xl">🔐</div>
           <div>
@@ -2155,7 +2105,7 @@
           <div id="pvReportListContainer" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
         </div>
 
-        <!-- VIEW D: TEACHER STUDENT ROSTER LOCK (9037) -->
+        <!-- VIEW D: TEACHER STUDENT ROSTER LOCK (서버 확인) -->
         <div id="pvStudentsLockView" class="hidden rounded-2xl p-5 bg-slate-50 border border-dashed border-slate-300 text-center space-y-3">
           <div class="text-3xl">👥</div>
           <div>
@@ -2392,7 +2342,6 @@
         noticeText: loadStorage("lsh_notice_title_v4", ""),
         noticeHighlight: loadStorage("lsh_notice_highlight_v4", ""),
         noticeSub: loadStorage("lsh_notice_sub_v4", ""),
-        adminPin: loadStorage("lsh_admin_pin_v3", "9037"),
         /* DEFAULT_NOTICE_END */
         routine: loadStorage("lsh_routine", { homework: false, nattona: false, video: false }),
         memos: loadStorage("lsh_memos_v2", []),
@@ -3228,10 +3177,36 @@
         var noticeSubInput = document.getElementById("noticeSubInput");
         var noticeEnableCheckbox = document.getElementById("noticePopupEnableCheckbox");
 
+        // === 선생님 코드(서버 검증) — index.html 안에는 코드 값이 없다 ===
+        // 확인에 성공하면 이 탭(sessionStorage)에만 기억한다. 브라우저/탭을 닫으면 지워진다.
+        var TEACHER_PIN_KEY = "lsh_teacher_pin_s";
+        var teacherPinSession = "";
+        try { teacherPinSession = sessionStorage.getItem(TEACHER_PIN_KEY) || ""; } catch (ePin) { teacherPinSession = ""; }
+        function getTeacherPin() { return teacherPinSession; }
+        function setTeacherPin(pin) {
+          teacherPinSession = String(pin || "").trim();
+          try {
+            if (teacherPinSession) sessionStorage.setItem(TEACHER_PIN_KEY, teacherPinSession);
+            else sessionStorage.removeItem(TEACHER_PIN_KEY);
+          } catch (ePin) {}
+        }
+        function verifyTeacherPin(pin) {
+          var val = String(pin || "").trim();
+          var base = wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
+          if (!val || !base || base.indexOf("https://script.google.com/") !== 0) return Promise.resolve(false);
+          return fetch(base + "?action=verifyTeacherPin&pin=" + encodeURIComponent(val) + "&_t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              var ok = !!(d && d.ok === true);
+              if (ok) setTeacherPin(val);
+              return ok;
+            })
+            .catch(function () { return false; });
+        }
+
         var adminPinModal = document.getElementById("adminPinModal");
         var adminPinInput = document.getElementById("adminPinInput");
         var adminPinErrorText = document.getElementById("adminPinErrorText");
-        var noticePinChangeInput = document.getElementById("noticePinChangeInput");
         var pendingAdminAction = "notice";
 
         function actuallyOpenNoticeEditor() {
@@ -3241,7 +3216,6 @@
           noticeHighlightInput.value = state.noticeHighlight || "";
           noticeSubInput.value = state.noticeSub || "";
           noticeEnableCheckbox.checked = hasActiveNotice() ? !!state.noticePopupEnabled : true;
-          if (noticePinChangeInput) noticePinChangeInput.value = state.adminPin || "9037";
           noticeModal.classList.remove("hidden");
         }
 
@@ -3271,8 +3245,20 @@
         });
         document.getElementById("verifyAdminPinBtn").addEventListener("click", function () {
           var entered = (adminPinInput.value || "").trim();
-          var expected = String(state.adminPin || "9037");
-          if (entered === expected) {
+          var vBtn = document.getElementById("verifyAdminPinBtn");
+          if (!entered) {
+            adminPinErrorText.classList.remove("hidden");
+            return;
+          }
+          if (vBtn) vBtn.disabled = true;
+          verifyTeacherPin(entered).then(function (ok) {
+            if (vBtn) vBtn.disabled = false;
+            if (!ok) {
+              adminPinErrorText.classList.remove("hidden");
+              adminPinInput.value = "";
+              adminPinInput.focus();
+              return;
+            }
             adminPinModal.classList.add("hidden");
             if (pendingAdminAction === "memo" || pendingAdminAction === "counsel" || pendingAdminAction === "makeup") {
               isAdminUnlocked = true;
@@ -3285,11 +3271,7 @@
             } else {
               actuallyOpenNoticeEditor();
             }
-          } else {
-            adminPinErrorText.classList.remove("hidden");
-            adminPinInput.value = "";
-            adminPinInput.focus();
-          }
+          });
         });
         adminPinInput.addEventListener("keydown", function (e) {
           if (e.key === "Enter") {
@@ -3788,10 +3770,6 @@
           saveStorage("lsh_notice_title_v4", state.noticeText);
           saveStorage("lsh_notice_highlight_v4", state.noticeHighlight);
           saveStorage("lsh_notice_sub_v4", state.noticeSub);
-          if (noticePinChangeInput && noticePinChangeInput.value.trim()) {
-            state.adminPin = noticePinChangeInput.value.trim();
-            saveStorage("lsh_admin_pin_v3", state.adminPin);
-          }
           state.noticeUpdatedAt = Date.now();
           saveStorage("lsh_notice_updated_at_v4", state.noticeUpdatedAt);
           if (state.noticeText) {
@@ -3846,7 +3824,6 @@
             "        noticeText: loadStorage(\"lsh_notice_title_" + verKey + "\", " + JSON.stringify(state.noticeText) + "),\n" +
             "        noticeHighlight: loadStorage(\"lsh_notice_highlight_" + verKey + "\", " + JSON.stringify(state.noticeHighlight) + "),\n" +
             "        noticeSub: loadStorage(\"lsh_notice_sub_" + verKey + "\", " + JSON.stringify(state.noticeSub) + "),\n" +
-            "        adminPin: loadStorage(\"lsh_admin_pin_" + verKey + "\", " + JSON.stringify(state.adminPin) + "),\n" +
             "        /* DEFAULT_NOTICE_END */";
           docHtml = docHtml.replace(/\/\* DEFAULT_NOTICE_START \*\/[\s\S]*?\/\* DEFAULT_NOTICE_END \*\//, replacementBlock);
           var blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
@@ -5057,32 +5034,82 @@
         });
 
 
-        // === WI-FI PIN PROTECTION (0323, 학생 공통 확인코드) ===
+        // === WI-FI 안내 (서버 확인 후 표시 — 비밀번호는 index.html에 없음) ===
         var wifiUnlocked = false;
+        var wifiGuideData = null;
+
+        function guideEsc(v) {
+          return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+            return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+          });
+        }
+
+        function fetchProtectedGuide(kind, pin) {
+          var base = wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
+          if (!base || base.indexOf("https://script.google.com/") !== 0) return Promise.resolve(null);
+          return fetch(base + "?action=getProtectedGuide&kind=" + encodeURIComponent(kind) + "&pin=" + encodeURIComponent(String(pin || "")) + "&_t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.json(); })
+            .catch(function () { return null; });
+        }
+
+        function renderWifiGuideItems(guide) {
+          var listEl = document.getElementById("wifiUnlockedList");
+          if (!listEl) return;
+          var items = (guide && guide.items) ? guide.items : [];
+          var toneMap = { indigo: "bg-indigo-100 text-indigo-800", emerald: "bg-emerald-100 text-emerald-800", amber: "bg-amber-100 text-amber-800" };
+          listEl.innerHTML = items.map(function (it) {
+            var tone = toneMap[it.tone] || toneMap.indigo;
+            return '<div class="rounded-2xl px-3.5 py-2.5 bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">'
+              + '<div class="min-w-0">'
+              + '<div class="flex items-center gap-1.5 flex-wrap">'
+              + '<span class="px-1.5 py-0.5 rounded-md text-[10px] font-black ' + tone + '">' + guideEsc(it.floor) + '</span>'
+              + '<span class="text-xs font-extrabold text-slate-900">' + guideEsc(it.ssid) + '</span>'
+              + '</div>'
+              + '<p class="text-[11px] font-bold text-slate-500 mt-0.5">비번: <code class="text-slate-800 font-black select-all">' + guideEsc(it.pw) + '</code></p>'
+              + '</div>'
+              + '<button type="button" data-copy-url="' + guideEsc(it.pw) + '" data-copy-label="' + guideEsc(it.floor) + ' 와이파이 비밀번호" class="copy-url-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-sky-50 border border-slate-200 text-sky-700 text-[11px] font-extrabold shadow-sm whitespace-nowrap flex-shrink-0 transition">📋 비번 복사</button>'
+              + '</div>';
+          }).join("");
+        }
+
         function renderWifiLockState() {
           var lockedBox = document.getElementById("wifiLockedBox");
           var unlockedList = document.getElementById("wifiUnlockedList");
           var badgeBtn = document.getElementById("wifiLockToggleBtn");
           if (lockedBox) lockedBox.classList.toggle("hidden", wifiUnlocked);
           if (unlockedList) unlockedList.classList.toggle("hidden", !wifiUnlocked);
-          if (badgeBtn) {
-            badgeBtn.textContent = wifiUnlocked ? "🔓 숨기기" : "🔒 잠금됨";
-          }
+          if (badgeBtn) badgeBtn.textContent = wifiUnlocked ? "🔓 숨기기" : "🔒 잠금됨";
         }
+
         function tryUnlockWifi() {
           var pinEl = document.getElementById("wifiPinInput");
           var errEl = document.getElementById("wifiPinErrorText");
+          var btn = document.getElementById("wifiUnlockBtn");
           var val = (pinEl ? pinEl.value : "").trim();
-          if (val === "0323") {
-            wifiUnlocked = true;
-            if (errEl) errEl.classList.add("hidden");
-            if (pinEl) pinEl.value = "";
-            renderWifiLockState();
-            showToast("📶 와이파이 정보가 잠금 해제되었습니다!");
-          } else {
+          if (!/^[0-9]{4,8}$/.test(val)) {
             if (errEl) errEl.classList.remove("hidden");
             if (pinEl) { pinEl.value = ""; pinEl.focus(); }
+            return;
           }
+          if (errEl) errEl.classList.add("hidden");
+          if (btn) { btn.disabled = true; btn.textContent = "확인 중"; }
+          fetchProtectedGuide("wifi", val).then(function (res) {
+            if (btn) { btn.disabled = false; btn.textContent = "🔓 확인"; }
+            if (res && res.ok === true && res.guide) {
+              wifiGuideData = res.guide;
+              renderWifiGuideItems(res.guide);
+              wifiUnlocked = true;
+              if (pinEl) pinEl.value = "";
+              renderWifiLockState();
+              showToast("📶 와이파이 정보가 잠금 해제되었습니다!");
+            } else if (res && res.error === "invalid") {
+              if (errEl) errEl.classList.remove("hidden");
+              if (pinEl) { pinEl.value = ""; pinEl.focus(); }
+            } else {
+              showToast("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.");
+              if (pinEl) { pinEl.value = ""; pinEl.focus(); }
+            }
+          });
         }
         document.getElementById("wifiUnlockBtn").addEventListener("click", tryUnlockWifi);
         document.getElementById("wifiPinInput").addEventListener("keydown", function (e) {
@@ -5100,8 +5127,15 @@
         });
         renderWifiLockState();
 
+        // 서버가 그려 준 안내 카드의 [복사] 버튼 (동적으로 생기므로 위임 처리)
+        document.addEventListener("click", function (e) {
+          var btn = (e.target && e.target.closest) ? e.target.closest("#wifiUnlockedList .copy-url-btn, #matholicUnlockedBox .copy-url-btn") : null;
+          if (!btn) return;
+          e.preventDefault();
+          copyText(btn.getAttribute("data-copy-url"), btn.getAttribute("data-copy-label") || "안내 내용");
+        });
 
-        // === MAKEUP CLASS REQUEST TAB (보충 신청, 선생님 PIN 9037) ===
+        // === MAKEUP CLASS REQUEST TAB (보충 신청, 선생님 코드는 서버에서 확인) ===
         /* makeup shares unified isAdminUnlocked */
         var makeupDateInput = document.getElementById("makeupDateInput");
         if (makeupDateInput && !makeupDateInput.value) {
@@ -5366,220 +5400,7 @@
         var wnEditingBookKey = "";
         var wnEditingUnitId = "";
 
-        var APPS_SCRIPT_TEMPLATE = [
-          "function doGet(e) {",
-          "  var p = (e && e.parameter) ? e.parameter : {};",
-          "  if (p.action === 'scoreLogin') return scoreLogin_(p);",
-          "  if (p.action === 'getVideos') {",
-          "    var vPin = String(p.pin || '').trim();",
-          "    if (vPin !== '0323' && vPin !== '9037') return jsonOut_({ ok:false, error:'invalid_pin' });",
-          "    var openedVideos = videoRows_(SpreadsheetApp.getActiveSpreadsheet());",
-          "    return jsonOut_({ ok:true, videos:openedVideos, videoCount:openedVideos.length });",
-          "  }",
-          "  var ss = SpreadsheetApp.getActiveSpreadsheet();",
-          "  var subSheet = getOrCreateSheet(ss, '오답제출', ['ID','기록날짜','제출시각','반이름','교재','단원','학생이름','문항번호']);",
-          "  var bookSheet = getOrCreateSheet(ss, '교재목록', ['ID','교재','단원','시작번호','끝번호']);",
-          "  var classSheet = getOrCreateSheet(ss, '반목록', ['ID','반이름']);",
-          "  var memoSheet = getOrCreateSheet(ss, '질문신청', ['ID','기록날짜','제출시각','학년/이름','내용','확인여부']);",
-          "  var counselSheet = getOrCreateSheet(ss, '상담신청', ['ID','기록날짜','제출시각','제목','내용','확인여부']);",
-          "  var makeupSheet = getOrCreateSheet(ss, '보충신청', ['ID','기록날짜','제출시각','제목','내용','확인여부']);",
-          "  var videoSheet = getOrCreateSheet(ss, '풀이영상', ['교재','단원','문항번호','유튜브링크','시작시간(초)','메모']);",
-          "  var reportSheet = getOrCreateSheet(ss, '영상오류제보', ['ID','기록날짜','제출시각','교재','단원','문항번호','오류유형','메모','처리여부']);",
-          "  var subs = readRows(subSheet).map(function(r){",
-          "    if (r.length >= 8) {",
-          "      return { id:String(r[0]), date:formatDateCell(r[1]), at:Number(r[2])||0, className:String(r[3]||''), book:String(r[4]), unit:String(r[5]), student:String(r[6]), nums:String(r[7]).split(',').map(Number).filter(Boolean) };",
-          "    }",
-          "    return { id:String(r[0]), date:'', at:Number(r[1])||0, className:'', book:String(r[2]), unit:String(r[3]), student:String(r[4]), nums:String(r[5]).split(',').map(Number).filter(Boolean) };",
-          "  });",
-          "  var books = readRows(bookSheet).map(function(r){ return { id:String(r[0]), book:String(r[1]), unit:String(r[2]), start:Number(r[3])||1, end:Number(r[4])||100 }; });",
-          "  var classes = readRows(classSheet).map(function(r){ return { id:String(r[0]), name:String(r[1]) }; });",
-          "  var memos = readRows(memoSheet).map(function(r){ return { id:String(r[0]), time:String(r[2]||''), student:String(r[3]||'학생'), content:String(r[4]||''), done:String(r[5])==='완료' }; });",
-          "  var counsels = readRows(counselSheet).map(function(r){ return { id:String(r[0]), time:String(r[2]||''), title:String(r[3]||'상담 신청'), summary:String(r[4]||''), done:String(r[5])==='완료' }; });",
-          "  var makeups = readRows(makeupSheet).map(function(r){ return { id:String(r[0]), time:String(r[2]||''), title:String(r[3]||'보충 신청'), summary:String(r[4]||''), done:String(r[5])==='완료' }; });",
-          "  var videos = videoRows_(ss);",
-          "  var videoReports = readRows(reportSheet).map(function(r){ return { id:String(r[0]), date:formatDateCell(r[1]), time:String(r[2]||''), book:String(r[3]||''), unit:String(r[4]||''), num:Number(r[5])||0, reason:String(r[6]||''), memo:String(r[7]||''), done:String(r[8])==='수정완료' }; }).filter(function(x){ return x.id && x.book; });",
-          "  return ContentService.createTextOutput(JSON.stringify({ ok:true, subs:subs, books:books, classes:classes, memos:memos, counsels:counsels, makeups:makeups, videos:[], videoCount:videos.length, videoReports:videoReports, scores:scoresPayload_(ss) })).setMimeType(ContentService.MimeType.JSON);",
-          "}",
-          "function doPost(e) {",
-          "  var data = JSON.parse(e.postData.contents || '{}');",
-          "  var ss = SpreadsheetApp.getActiveSpreadsheet();",
-          "  var subSheet = getOrCreateSheet(ss, '오답제출', ['ID','기록날짜','제출시각','반이름','교재','단원','학생이름','문항번호']);",
-          "  var bookSheet = getOrCreateSheet(ss, '교재목록', ['ID','교재','단원','시작번호','끝번호']);",
-          "  var classSheet = getOrCreateSheet(ss, '반목록', ['ID','반이름']);",
-          "  var memoSheet = getOrCreateSheet(ss, '질문신청', ['ID','기록날짜','제출시각','학년/이름','내용','확인여부']);",
-          "  var counselSheet = getOrCreateSheet(ss, '상담신청', ['ID','기록날짜','제출시각','제목','내용','확인여부']);",
-          "  var makeupSheet = getOrCreateSheet(ss, '보충신청', ['ID','기록날짜','제출시각','제목','내용','확인여부']);",
-          "  var reportSheet = getOrCreateSheet(ss, '영상오류제보', ['ID','기록날짜','제출시각','교재','단원','문항번호','오류유형','메모','처리여부']);",
-          "  var dStr = data.date || Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');",
-          "  if (data.action === 'addSub') {",
-          "    var numStr = (data.nums && data.nums.length > 0) ? data.nums.join(',') : '질문없음';",
-          "    subSheet.appendRow([data.id, dStr, data.at, data.className||'', data.book, data.unit, data.student, numStr]);",
-          "  } else if (data.action === 'delSub') { deleteRowById(subSheet, data.id);",
-          "  } else if (data.action === 'addBook') { bookSheet.appendRow([data.id, data.book, data.unit, data.start, data.end]);",
-          "  } else if (data.action === 'delBook') { deleteRowById(bookSheet, data.id);",
-          "  } else if (data.action === 'addClass') { classSheet.appendRow([data.id, data.name]);",
-          "  } else if (data.action === 'delClass') { deleteRowById(classSheet, data.id);",
-          "  } else if (data.action === 'addMemo') { memoSheet.appendRow([data.id, dStr, data.time||'', data.student||'학생', data.content||'', '미확인']);",
-          "  } else if (data.action === 'toggleMemo') { updateDoneById(memoSheet, data.id, data.done ? '완료' : '미확인');",
-          "  } else if (data.action === 'delMemo') { deleteRowById(memoSheet, data.id);",
-          "  } else if (data.action === 'addCounsel') { counselSheet.appendRow([data.id, dStr, data.time||'', data.title||'상담 신청', data.summary||'', '미확인']);",
-          "  } else if (data.action === 'toggleCounsel') { updateDoneById(counselSheet, data.id, data.done ? '완료' : '미확인');",
-          "  } else if (data.action === 'delCounsel') { deleteRowById(counselSheet, data.id);",
-          "  } else if (data.action === 'addMakeup') { makeupSheet.appendRow([data.id, dStr, data.time||'', data.title||'보충 신청', data.summary||'', '미확인']);",
-          "  } else if (data.action === 'toggleMakeup') { updateDoneById(makeupSheet, data.id, data.done ? '완료' : '미확인');",
-          "  } else if (data.action === 'delMakeup') { deleteRowById(makeupSheet, data.id);",
-          "  } else if (data.action === 'addVideoReport') { reportSheet.appendRow([data.id, dStr, data.time||'', data.book||'', data.unit||'', data.num||'', data.reason||'', data.memo||'', '미처리']);",
-          "  } else if (data.action === 'toggleVideoReport') { updateColById(reportSheet, data.id, 9, data.done ? '수정완료' : '미처리');",
-          "  } else if (data.action === 'delVideoReport') { deleteRowById(reportSheet, data.id);",
-          "  } else if (data.action === 'updateBook') { updateBookRow_(ss, bookSheet, data);",
-          "  } else if (data.action === 'renameBook') { renameBookEverywhere_(ss, data); }",
-          "  return ContentService.createTextOutput(JSON.stringify({ ok:true })).setMimeType(ContentService.MimeType.JSON);",
-          "}",
-          "// ===== 교재·단원 수정 (교재명 변경 / 단원 정보 변경) =====",
-          "function normBookKey_(v) {",
-          "  var s = String(v == null ? '' : v);",
-          "  try { if (s.normalize) s = s.normalize('NFC'); } catch (err) {}",
-          "  return s.replace(/[\\s_·•–—~-]+/g, '').toLowerCase();",
-          "}",
-          "function columnOf_(sh, headerName) {",
-          "  var last = sh.getLastColumn();",
-          "  if (last < 1) return -1;",
-          "  var headers = sh.getRange(1, 1, 1, last).getValues()[0];",
-          "  for (var i = 0; i < headers.length; i++) {",
-          "    if (String(headers[i]).trim() === headerName) return i;",
-          "  }",
-          "  return -1;",
-          "}",
-          "function updateBookRow_(ss, bookSheet, data) {",
-          "  var rows = readRows(bookSheet);",
-          "  for (var i = 0; i < rows.length; i++) {",
-          "    if (String(rows[i][0]) !== String(data.id)) continue;",
-          "    bookSheet.getRange(i + 2, 2, 1, 4).setValues([[data.book, data.unit, data.start, data.end]]);",
-          "  }",
-          "  if (data.oldUnit && normBookKey_(data.oldUnit) !== normBookKey_(data.unit)) {",
-          "    renameUnitEverywhere_(ss, data.book, data.oldUnit, data.unit);",
-          "  }",
-          "}",
-          "function renameBookEverywhere_(ss, data) {",
-          "  var newName = String(data.newBook || '');",
-          "  if (!newName) return;",
-          "  var oldKeys = [normBookKey_(data.oldBook)];",
-          "  if (data.oldNames && data.oldNames.length) {",
-          "    for (var n = 0; n < data.oldNames.length; n++) oldKeys.push(normBookKey_(data.oldNames[n]));",
-          "  }",
-          "  var names = ['교재목록', '풀이영상', '오답제출', '시험성적', '영상오류제보'];",
-          "  for (var s = 0; s < names.length; s++) renameBookColumn_(ss, names[s], oldKeys, newName);",
-          "}",
-          "function renameBookColumn_(ss, sheetName, oldKeys, newName) {",
-          "  var sh = ss.getSheetByName(sheetName);",
-          "  if (!sh || sh.getLastRow() < 2) return;",
-          "  var bookCol = columnOf_(sh, '교재');",
-          "  if (bookCol < 0) return;",
-          "  var numRows = sh.getLastRow() - 1;",
-          "  var values = sh.getRange(2, bookCol + 1, numRows, 1).getValues();",
-          "  var touched = false;",
-          "  for (var r = 0; r < values.length; r++) {",
-          "    if (oldKeys.indexOf(normBookKey_(values[r][0])) === -1) continue;",
-          "    values[r][0] = newName;",
-          "    touched = true;",
-          "  }",
-          "  if (touched) sh.getRange(2, bookCol + 1, values.length, 1).setValues(values);",
-          "}",
-          "function renameUnitEverywhere_(ss, bookName, oldUnit, newUnit) {",
-          "  if (!bookName || !oldUnit || !newUnit) return;",
-          "  var bookKey = normBookKey_(bookName);",
-          "  var oldUnitKey = normBookKey_(oldUnit);",
-          "  if (oldUnitKey === normBookKey_(newUnit)) return;",
-          "  var names = ['교재목록', '풀이영상', '오답제출', '시험성적', '영상오류제보'];",
-          "  for (var n = 0; n < names.length; n++) {",
-          "    var sh = ss.getSheetByName(names[n]);",
-          "    if (!sh || sh.getLastRow() < 2) continue;",
-          "    var bookCol = columnOf_(sh, '교재');",
-          "    var unitCol = columnOf_(sh, '단원');",
-          "    if (bookCol < 0 || unitCol < 0) continue;",
-          "    var numRows = sh.getLastRow() - 1;",
-          "    var bookValues = sh.getRange(2, bookCol + 1, numRows, 1).getValues();",
-          "    var unitValues = sh.getRange(2, unitCol + 1, numRows, 1).getValues();",
-          "    var touched = false;",
-          "    for (var r = 0; r < unitValues.length; r++) {",
-          "      if (normBookKey_(bookValues[r][0]) !== bookKey) continue;",
-          "      if (normBookKey_(unitValues[r][0]) !== oldUnitKey) continue;",
-          "      unitValues[r][0] = newUnit;",
-          "      touched = true;",
-          "    }",
-          "    if (touched) sh.getRange(2, unitCol + 1, unitValues.length, 1).setValues(unitValues);",
-          "  }",
-          "}",
-          "function formatDateCell(v) {",
-          "  if (!v) return '';",
-          "  if (v instanceof Date) return Utilities.formatDate(v, 'Asia/Seoul', 'yyyy-MM-dd');",
-          "  return String(v).slice(0, 10);",
-          "}",
-          "function getOrCreateSheet(ss, name, headers) {",
-          "  var sh = ss.getSheetByName(name);",
-          "  if (!sh) { sh = ss.insertSheet(name); sh.appendRow(headers); }",
-          "  return sh;",
-          "}",
-          "function readRows(sh) {",
-          "  var last = sh.getLastRow();",
-          "  if (last <= 1) return [];",
-          "  return sh.getRange(2, 1, last - 1, sh.getLastColumn()).getValues();",
-          "}",
-          "function updateColById(sh, id, colIdx, val) {",
-          "  var rows = readRows(sh);",
-          "  for (var i = rows.length - 1; i >= 0; i--) {",
-          "    if (String(rows[i][0]) === String(id)) sh.getRange(i + 2, colIdx).setValue(val);",
-          "  }",
-          "}",
-          "function updateDoneById(sh, id, status) {",
-          "  var rows = readRows(sh);",
-          "  for (var i = rows.length - 1; i >= 0; i--) {",
-          "    if (String(rows[i][0]) === String(id)) sh.getRange(i + 2, 6).setValue(status);",
-          "  }",
-          "}",
-          "function deleteRowById(sh, id) {",
-          "  var rows = readRows(sh);",
-          "  for (var i = rows.length - 1; i >= 0; i--) {",
-          "    if (String(rows[i][0]) === String(id)) sh.deleteRow(i + 2);",
-          "  }",
-          "}",
-          "// ===== STEP 3 풀이영상: PIN 검증 후에만 링크 반환 =====",
-          "function videoRows_(ss) {",
-          "  var sh = getOrCreateSheet(ss, '풀이영상', ['교재','단원','문항번호','유튜브링크','시작시간(초)','메모']);",
-          "  return readRows(sh).map(function(r){ return { book:String(r[0]||'').trim(), unit:String(r[1]||'').trim(), num:Number(String(r[2]||'').replace(/[^0-9]/g,''))||0, url:String(r[3]||'').trim(), startSec:String(r[4]||'').trim(), memo:String(r[5]||'').trim() }; }).filter(function(v){ return v.book && v.unit && v.num > 0 && v.url; });",
-          "}",
-          "// ===== STEP 5 성적 확인 / 선생님 통계 (시트 탭: 시험성적) =====",
-          "var SCORE_SHEET_NAME = '시험성적';",
-          "var SCORE_HEADERS = ['시험명','교재','단원','반','학생이름','비밀번호','점수','만점','등수','전체인원','반평균','최고점','오답번호','문항별정오','응시일'];",
-          "function jsonOut_(obj) {",
-          "  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);",
-          "}",
-          "function scoreSheet_(ss) {",
-          "  return getOrCreateSheet(ss, SCORE_SHEET_NAME, SCORE_HEADERS);",
-          "}",
-          "function pinText_(v) {",
-          "  if (v === null || v === undefined) return '';",
-          "  if (typeof v === 'number') return String(Math.round(v));",
-          "  return String(v).replace(/\\.0+$/, '').trim();",
-          "}",
-          "function scoreRecord_(r) {",
-          "  return { exam:String(r[0]||'').trim(), book:String(r[1]||'').trim(), unit:String(r[2]||'').trim(), className:String(r[3]||'').trim(), name:String(r[4]||'').trim(), score:Number(r[6])||0, max:Number(r[7])||100, rank:Number(r[8])||0, total:Number(r[9])||0, avg:Number(r[10])||0, top:Number(r[11])||0, wrong:String(r[12]||'').split(',').map(Number).filter(Boolean), ox:String(r[13]||'').trim().toUpperCase(), date:formatDateCell(r[14]) };",
-          "}",
-          "function scoresPayload_(ss) {",
-          "  return readRows(scoreSheet_(ss)).map(scoreRecord_).filter(function(s){ return s.exam && s.name; });",
-          "}",
-          "function scoreLogin_(p) {",
-          "  var name = String((p && p.name) || '').trim();",
-          "  var code = pinText_((p && p.code) || '');",
-          "  if (!name || !code) return jsonOut_({ ok:false, error:'missing' });",
-          "  var rows = readRows(scoreSheet_(SpreadsheetApp.getActiveSpreadsheet()));",
-          "  var hits = [];",
-          "  for (var i = 0; i < rows.length; i++) {",
-          "    if (String(rows[i][4] || '').trim() === name && pinText_(rows[i][5]) === code) hits.push(scoreRecord_(rows[i]));",
-          "  }",
-          "  return jsonOut_({ ok: hits.length > 0, count: hits.length, scores: hits });",
-          "}",
-        ].join("\n");
+        // (구 APPS_SCRIPT_TEMPLATE 제거: 서버 비밀번호가 담긴 v8 스크립트 전문이 index.html에 노출되지 않도록 함)
 
         function updateWnSyncBadges() {
           var cardBadge = document.getElementById("wnSyncModeBadge");
@@ -6731,9 +6552,20 @@
         function tryUnlockWnTeacher() {
           var pinEl = document.getElementById("wnTeacherPinInput");
           var errEl = document.getElementById("wnTeacherPinErr");
+          var btn = document.getElementById("wnTeacherUnlockBtn");
           var entered = (pinEl ? pinEl.value : "").trim();
-          var expected = String(state.adminPin || "9037");
-          if (entered === expected) {
+          if (!entered) {
+            if (errEl) errEl.classList.remove("hidden");
+            return;
+          }
+          if (btn) btn.disabled = true;
+          verifyTeacherPin(entered).then(function (ok) {
+            if (btn) btn.disabled = false;
+            if (!ok) {
+              if (errEl) errEl.classList.remove("hidden");
+              if (pinEl) { pinEl.value = ""; pinEl.focus(); }
+              return;
+            }
             wnTeacherUnlocked = true;
             if (errEl) errEl.classList.add("hidden");
             if (pinEl) pinEl.value = "";
@@ -6741,10 +6573,7 @@
             setWnTeacherSubTab("stats");
             syncWrongNoteAll();
             showToast("🔓 선생님 통계 · 관리 화면이 열렸습니다!");
-          } else {
-            if (errEl) errEl.classList.remove("hidden");
-            if (pinEl) { pinEl.value = ""; pinEl.focus(); }
-          }
+          });
         }
         document.getElementById("wnTeacherUnlockBtn").addEventListener("click", tryUnlockWnTeacher);
         document.getElementById("wnTeacherPinInput").addEventListener("keydown", function (e) {
@@ -7192,10 +7021,6 @@
           }
         });
 
-        document.getElementById("wnCopyAppsScriptBtn").addEventListener("click", function () {
-          copyText(APPS_SCRIPT_TEMPLATE, "구글 시트 Apps Script 코드");
-        });
-
         updateWnSyncBadges();
         syncWrongNoteAll();
 
@@ -7583,7 +7408,7 @@
         // ==== 수강생 인증 (이름 + 휴대폰 뒷4자리) ====
         // 서버는 매 요청마다 '수강생' 탭을 다시 읽으므로, 시트에서 상태를 '차단'으로 바꾸면
         // 다음 확인부터 바로 막힌다. 결과 코드: "ok" | "invalid" | "blocked" | "error"
-        var PV_TEACHER_PIN = "9037";
+        // 선생님 코드는 서버에서 확인하고(getTeacherPin / verifyTeacherPin), 코드 값은 index.html에 두지 않는다.
         var pvLockedNotice = "";
         var PV_BLOCKED_MESSAGE = "수강이 종료된 학생입니다. 선생님께 문의해 주세요.";
 
@@ -7596,14 +7421,19 @@
         function pvCredentialQuery(name, last4) {
           var nm = String(name || "").trim();
           var code = String(last4 || "").trim();
-          if (!nm && code === PV_TEACHER_PIN) return "pin=" + PV_TEACHER_PIN;
           if (!nm || !/^[0-9]{4}$/.test(code)) return "";
           return "name=" + encodeURIComponent(nm) + "&last4=" + encodeURIComponent(code);
         }
 
+        // 선생님으로 확인된 이 탭의 코드로만 서버를 부른다.
+        function pvTeacherQuery() {
+          var tp = getTeacherPin();
+          return tp ? "pin=" + encodeURIComponent(tp) : "";
+        }
+
         function pvStoredQuery() {
           if (!pvStudent) return "";
-          if (pvStudent.teacher) return "pin=" + PV_TEACHER_PIN;
+          if (pvStudent.teacher) return pvTeacherQuery();
           return "name=" + encodeURIComponent(String(pvStudent.name || "")) + "&last4=" + encodeURIComponent(String(pvStudent.last4 || ""));
         }
 
@@ -7636,10 +7466,27 @@
         // 처음 입력받은 이름·뒷4자리를 확인(studentLogin)한 뒤 영상 목록(getVideos)을 받아 저장한다.
         function pvLogin(name, last4) {
           var base = pvApiBaseOk();
-          var q = pvCredentialQuery(name, last4);
+          var nm = String(name || "").trim();
+          var code = String(last4 || "").trim();
           if (!base) return Promise.resolve("error");
+          if (!nm) {
+            // 선생님: 이름 칸을 비우고 선생님 코드만 입력 → 서버에서 확인
+            if (!code) return Promise.resolve("invalid");
+            return verifyTeacherPin(code).then(function (ok) {
+              if (!ok) return "invalid";
+              return pvJson(base + "?action=getVideos&pin=" + encodeURIComponent(code)).then(function (v) {
+                var res = pvApplyVideos(v);
+                if (res !== "ok") return res;
+                pvStudent = { teacher: true, name: "선생님", last4: "", className: "" };
+                saveStorage("lsh_pv_student_v1", pvStudent);
+                saveStorage("lsh_pv_pin_v1", "");
+                pvLockedNotice = "";
+                return "ok";
+              });
+            }).catch(function () { return "error"; });
+          }
+          var q = pvCredentialQuery(nm, code);
           if (!q) return Promise.resolve("invalid");
-          var isTeacher = (q.indexOf("pin=") === 0);
           return pvJson(base + "?action=studentLogin&" + q)
             .then(function (data) {
               if (!data || typeof data !== "object") return "error";
@@ -7651,17 +7498,13 @@
               return pvJson(base + "?action=getVideos&" + q).then(function (v) {
                 var res = pvApplyVideos(v);
                 if (res !== "ok") return res;
-                if (isTeacher) {
-                  pvStudent = { teacher: true, name: "선생님", last4: "", className: "" };
-                } else {
-                  var s = (v && v.student && typeof v.student === "object") ? v.student : null;
-                  pvStudent = {
-                    teacher: false,
-                    name: s && s.name ? String(s.name) : String(name || "").trim(),
-                    last4: String(last4 || "").trim(),
-                    className: s && s.className ? String(s.className) : ""
-                  };
-                }
+                var s = (v && v.student && typeof v.student === "object") ? v.student : null;
+                pvStudent = {
+                  teacher: false,
+                  name: s && s.name ? String(s.name) : String(name || "").trim(),
+                  last4: String(last4 || "").trim(),
+                  className: s && s.className ? String(s.className) : ""
+                };
                 saveStorage("lsh_pv_student_v1", pvStudent);
                 saveStorage("lsh_pv_pin_v1", ""); // 옛 공통 비밀번호 키는 더 쓰지 않는다.
                 pvLockedNotice = "";
@@ -7717,7 +7560,8 @@
           var btn = document.getElementById("pvLockUnlockBtn");
           var nameVal = (nameEl && nameEl.value ? nameEl.value : "").trim();
           var codeVal = (codeEl && codeEl.value ? codeEl.value : "").trim();
-          if (!pvCredentialQuery(nameVal, codeVal)) {
+          var isTeacherEntry = !nameVal && /^[0-9]{4,8}$/.test(codeVal);
+          if (!isTeacherEntry && !pvCredentialQuery(nameVal, codeVal)) {
             if (errEl) {
               errEl.textContent = nameVal ? "휴대폰 뒷 4자리 숫자를 입력해 주세요." : "이름을 입력해 주세요. (선생님은 이름 없이 선생님 코드를 입력하세요.)";
               errEl.classList.remove("hidden");
@@ -8234,7 +8078,7 @@
           }
         }
 
-        // ===== 수강생 관리 (선생님 9037) =====
+        // ===== 수강생 관리 (선생님 코드는 서버에서 확인) =====
         var pvStudentList = [];
 
         function pvPostJson(payload) {
@@ -8265,7 +8109,7 @@
           var base = pvApiBaseOk();
           if (!base) { if (sumEl) sumEl.textContent = "구글 시트 연결이 필요합니다."; return; }
           if (sumEl) sumEl.textContent = "명단을 불러오는 중...";
-          fetch(base + "?action=getStudents&pin=" + PV_TEACHER_PIN + "&_t=" + Date.now(), { cache: "no-store" })
+          fetch(base + "?action=getStudents&pin=" + encodeURIComponent(getTeacherPin()) + "&_t=" + Date.now(), { cache: "no-store" })
             .then(function (r) { return r.json(); })
             .then(function (data) {
               if (!data || data.ok !== true || !Array.isArray(data.students)) {
@@ -8320,7 +8164,7 @@
           if (code.length !== 4) { pvSetStudentFormError("휴대폰 뒷 4자리 숫자를 입력해 주세요."); if (codeEl) codeEl.focus(); return; }
           pvSetStudentFormError("");
           if (btn) { btn.disabled = true; btn.textContent = "등록 중"; }
-          pvPostJson({ action: "addStudent", pin: PV_TEACHER_PIN, name: name, last4: code, status: "재원", className: cls }).then(function (res) {
+          pvPostJson({ action: "addStudent", pin: getTeacherPin(), name: name, last4: code, status: "재원", className: cls }).then(function (res) {
             if (btn) { btn.disabled = false; btn.textContent = "등록"; }
             if (!res) { pvSetStudentFormError("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요."); return; }
             if (res.ok === true) {
@@ -8354,7 +8198,7 @@
             var isActive = s.status === "재원";
             var next = isActive ? "차단" : "재원";
             if (isActive && !window.confirm(s.name + " 학생을 차단할까요?\n차단하면 그 학생 기기는 바로 잠깁니다.")) return;
-            pvPostJson({ action: "setStudentStatus", pin: PV_TEACHER_PIN, name: s.name, last4: s.last4, status: next }).then(function (res) {
+            pvPostJson({ action: "setStudentStatus", pin: getTeacherPin(), name: s.name, last4: s.last4, status: next }).then(function (res) {
               if (res && res.ok === true) {
                 showToast(next === "차단" ? ("🔒 " + s.name + " 학생을 차단했습니다.") : ("🔓 " + s.name + " 학생을 다시 열었습니다."));
                 loadPvStudents();
@@ -8364,7 +8208,7 @@
             });
           } else {
             if (!window.confirm(s.name + " 학생을 명단에서 삭제할까요?\n삭제하면 되돌릴 수 없습니다.")) return;
-            pvPostJson({ action: "delStudent", pin: PV_TEACHER_PIN, name: s.name, last4: s.last4 }).then(function (res) {
+            pvPostJson({ action: "delStudent", pin: getTeacherPin(), name: s.name, last4: s.last4 }).then(function (res) {
               if (res && res.ok === true) {
                 showToast("🗑 " + s.name + " 학생을 삭제했습니다.");
                 loadPvStudents();
@@ -8378,33 +8222,66 @@
         function tryUnlockPvStudents() {
           var pinEl = document.getElementById("pvStudentsPinInput");
           var errEl = document.getElementById("pvStudentsPinError");
+          var btn = document.getElementById("pvStudentsPinUnlockBtn");
           var val = (pinEl ? pinEl.value : "").trim();
-          if (val === String(state.adminPin || "9037")) {
+          if (!val) { if (errEl) errEl.classList.remove("hidden"); return; }
+          if (btn) btn.disabled = true;
+          verifyTeacherPin(val).then(function (ok) {
+            if (btn) btn.disabled = false;
+            if (!ok) {
+              if (errEl) errEl.classList.remove("hidden");
+              if (pinEl) { pinEl.value = ""; pinEl.focus(); }
+              return;
+            }
             wnTeacherUnlocked = true;
             if (errEl) errEl.classList.add("hidden");
             if (pinEl) pinEl.value = "";
             setPvModalTab("students");
             showToast("🔓 수강생 관리가 열렸습니다.");
-          } else {
-            if (errEl) errEl.classList.remove("hidden");
-            if (pinEl) { pinEl.value = ""; pinEl.focus(); }
-          }
+          });
         }
 
         function tryUnlockPvReports() {
           var pinEl = document.getElementById("pvReportPinInput");
           var errEl = document.getElementById("pvReportPinError");
+          var btn = document.getElementById("pvReportPinUnlockBtn");
           var val = (pinEl ? pinEl.value : "").trim();
-          if (val === String(state.adminPin || "9037")) {
+          if (!val) { if (errEl) errEl.classList.remove("hidden"); return; }
+          if (btn) btn.disabled = true;
+          verifyTeacherPin(val).then(function (ok) {
+            if (btn) btn.disabled = false;
+            if (!ok) {
+              if (errEl) errEl.classList.remove("hidden");
+              if (pinEl) { pinEl.value = ""; pinEl.focus(); }
+              return;
+            }
             wnTeacherUnlocked = true;
             if (errEl) errEl.classList.add("hidden");
             if (pinEl) pinEl.value = "";
             setPvModalTab("reports");
             showToast("🔓 영상 오류 제보 목록이 열렸습니다.");
-          } else {
-            if (errEl) errEl.classList.remove("hidden");
-            if (pinEl) { pinEl.value = ""; pinEl.focus(); }
-          }
+          });
+        }
+
+        // 세 탭(풀이 영상 / 오류 제보 / 수강생 관리)을 오가도 창 크기가 튀지 않도록
+        // '풀이 영상 보기' 탭의 자연 높이를 재서 모달 카드 높이를 고정한다.
+        function pvFixModalHeight() {
+          if (!problemVideoModal || problemVideoModal.classList.contains("hidden")) return;
+          var card = problemVideoModal.firstElementChild;
+          var vView = document.getElementById("pvVideosView");
+          var lockView = document.getElementById("pvLockView");
+          if (!card || !vView) return;
+          card.style.height = "";
+          var vHidden = vView.classList.contains("hidden");
+          var lockShown = lockView ? !lockView.classList.contains("hidden") : false;
+          if (vHidden) vView.classList.remove("hidden");
+          if (lockView && lockShown) lockView.classList.add("hidden");
+          var natural = Math.round(card.getBoundingClientRect().height);
+          if (vHidden) vView.classList.add("hidden");
+          if (lockView && lockShown) lockView.classList.remove("hidden");
+          if (!natural) return;
+          var cap = Math.round(window.innerHeight * 0.92);
+          card.style.height = Math.min(natural, cap) + "px";
         }
 
         function openProblemVideoModal() {
@@ -8433,14 +8310,19 @@
                 pvHandleBlocked();
                 showToast("🔒 " + PV_BLOCKED_MESSAGE);
               } else if (res === "invalid") {
-                pvLockedNotice = "등록된 수강생 정보가 바뀌었습니다. 이름과 뒷 4자리를 다시 입력해 주세요.";
+                pvLockedNotice = "이 기기의 인증 정보가 만료되었습니다. 이름·뒷 4자리(선생님은 코드)를 다시 입력해 주세요.";
                 lockPvVideos();
               }
             });
           }
           syncFromGoogleSheetsDirect();
           syncPvReportsFromNtfy();
+          requestAnimationFrame(pvFixModalHeight);
         }
+
+        window.addEventListener("resize", function () {
+          if (problemVideoModal && !problemVideoModal.classList.contains("hidden")) pvFixModalHeight();
+        });
 
         var openPvBtn = document.getElementById("openProblemVideoBtn");
         if (openPvBtn) openPvBtn.addEventListener("click", openProblemVideoModal);
@@ -8677,7 +8559,7 @@
                 pvHandleBlocked();
                 showToast("🔒 " + PV_BLOCKED_MESSAGE);
               } else if (res === "invalid") {
-                pvLockedNotice = "등록된 수강생 정보가 바뀌었습니다. 이름과 뒷 4자리를 다시 입력해 주세요.";
+                pvLockedNotice = "이 기기의 인증 정보가 만료되었습니다. 이름·뒷 4자리(선생님은 코드)를 다시 입력해 주세요.";
                 lockPvVideos();
               }
             });
@@ -8699,15 +8581,35 @@
               pvHandleBlocked();
               showToast("🔒 " + PV_BLOCKED_MESSAGE);
             } else if (res === "invalid") {
-              pvLockedNotice = "등록된 수강생 정보가 바뀌었습니다. 이름과 뒷 4자리를 다시 입력해 주세요.";
+              pvLockedNotice = "이 기기의 인증 정보가 만료되었습니다. 이름·뒷 4자리(선생님은 코드)를 다시 입력해 주세요.";
               lockPvVideos();
             }
           });
         }
 
 
-        // === MATHOLIC LOGIN PIN PROTECTION (0323, 학생 공통 확인코드) ===
+        // === 매쓰홀릭 로그인 안내 (서버 확인 후 표시 — 안내 내용은 서버에만 있음) ===
         var matholicUnlocked = false;
+
+        function renderMatholicGuide(guide) {
+          var box = document.getElementById("matholicUnlockedBox");
+          if (!box) return;
+          var g = guide || {};
+          var idCopy = g.idCopy || "";
+          box.innerHTML = '<div class="rounded-2xl px-3.5 py-2.5 bg-violet-50/70 border border-violet-200 flex items-center justify-between gap-2">'
+            + '<div class="min-w-0">'
+            + '<span class="px-1.5 py-0.5 rounded-md bg-violet-600 text-white text-[10px] font-black">' + guideEsc(g.idLabel || "아이디") + '</span>'
+            + '<p class="text-xs font-black text-slate-900 mt-1">' + guideEsc(g.idValue || "") + ' <span class="text-[10px] font-bold text-slate-500">' + guideEsc(g.idHint || "") + '</span></p>'
+            + '</div>'
+            + '<button type="button" data-copy-url="' + guideEsc(idCopy) + '" data-copy-label="매쓰홀릭 아이디 앞부분(' + guideEsc(idCopy) + ')" class="copy-url-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-violet-50 border border-violet-200 text-violet-700 text-[11px] font-extrabold shadow-sm whitespace-nowrap flex-shrink-0 transition">📋 ' + guideEsc(idCopy) + ' 복사</button>'
+            + '</div>'
+            + '<div class="rounded-2xl px-3.5 py-2.5 bg-slate-50 border border-slate-200/80">'
+            + '<span class="px-1.5 py-0.5 rounded-md bg-slate-800 text-white text-[10px] font-black">' + guideEsc(g.pwLabel || "비밀번호") + '</span>'
+            + '<p class="text-xs font-black text-slate-900 mt-1">' + guideEsc(g.pwValue || "") + '</p>'
+            + '<p class="text-[10px] font-bold text-slate-500 mt-0.5">' + guideEsc(g.pwHint || "") + '</p>'
+            + '</div>';
+        }
+
         function renderMatholicLockState() {
           var lockedBox = document.getElementById("matholicLockedBox");
           var unlockedBox = document.getElementById("matholicUnlockedBox");
@@ -8718,20 +8620,35 @@
             badgeBtn.textContent = matholicUnlocked ? "🔓 숨기기" : "🔒 잠금됨";
           }
         }
+
         function tryUnlockMatholic() {
           var pinEl = document.getElementById("matholicPinInput");
           var errEl = document.getElementById("matholicPinErrorText");
+          var btn = document.getElementById("matholicUnlockBtn");
           var val = (pinEl ? pinEl.value : "").trim();
-          if (val === "0323") {
-            matholicUnlocked = true;
-            if (errEl) errEl.classList.add("hidden");
-            if (pinEl) pinEl.value = "";
-            renderMatholicLockState();
-            showToast("🔐 매쓰홀릭 로그인 안내가 잠금 해제되었습니다!");
-          } else {
+          if (!/^[0-9]{4,8}$/.test(val)) {
             if (errEl) errEl.classList.remove("hidden");
             if (pinEl) { pinEl.value = ""; pinEl.focus(); }
+            return;
           }
+          if (errEl) errEl.classList.add("hidden");
+          if (btn) { btn.disabled = true; btn.textContent = "확인 중"; }
+          fetchProtectedGuide("matholic", val).then(function (res) {
+            if (btn) { btn.disabled = false; btn.textContent = "🔓 확인"; }
+            if (res && res.ok === true && res.guide) {
+              renderMatholicGuide(res.guide);
+              matholicUnlocked = true;
+              if (pinEl) pinEl.value = "";
+              renderMatholicLockState();
+              showToast("🔐 매쓰홀릭 로그인 안내가 잠금 해제되었습니다!");
+            } else if (res && res.error === "invalid") {
+              if (errEl) errEl.classList.remove("hidden");
+              if (pinEl) { pinEl.value = ""; pinEl.focus(); }
+            } else {
+              showToast("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.");
+              if (pinEl) { pinEl.value = ""; pinEl.focus(); }
+            }
+          });
         }
         document.getElementById("matholicUnlockBtn").addEventListener("click", tryUnlockMatholic);
         document.getElementById("matholicPinInput").addEventListener("keydown", function (e) {
@@ -8748,7 +8665,6 @@
           }
         });
         renderMatholicLockState();
-
 
         // === HORIZONTAL SWIPE NAVIGATION ACROSS 5 TABS ===
         var TAB_ORDER = ["home", "memo", "counsel", "makeup", "contact"];
@@ -8802,7 +8718,6 @@
         var scoreTeacherExam = "";
         var scoreLoginInfo = loadStorage("lsh_score_login_v1", null);
         var scoreTeacherUnlocked = loadStorage("lsh_score_teacher_v2", false) === true;
-        var SCORE_TEACHER_PIN = "9037";
 
         function scoreApiUrl() {
           return wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
@@ -9162,8 +9077,13 @@
           openQuestionAsset(row.book, row.unit, chip.getAttribute("data-q"));
         });
         document.getElementById("scoreTeacherUnlockBtn").addEventListener("click", function () {
+          var btn = document.getElementById("scoreTeacherUnlockBtn");
           var val = scoreEl("scoreTeacherPinInput").value.trim();
-          if (val === SCORE_TEACHER_PIN) {
+          if (!val) { scoreMsg("scoreTeacherError", "비밀번호를 입력해 주세요."); return; }
+          if (btn) btn.disabled = true;
+          verifyTeacherPin(val).then(function (ok) {
+            if (btn) btn.disabled = false;
+            if (!ok) { scoreMsg("scoreTeacherError", "비밀번호가 맞지 않습니다."); return; }
             scoreTeacherUnlocked = true;
             saveStorage("lsh_score_teacher_v2", true);
             scoreMsg("scoreTeacherError", "");
@@ -9171,9 +9091,7 @@
             scoreEl("scoreTeacherLockBox").classList.add("hidden");
             scoreEl("scoreTeacherStatsBox").classList.remove("hidden");
             scoreRenderTeacher();
-          } else {
-            scoreMsg("scoreTeacherError", "비밀번호가 맞지 않습니다.");
-          }
+          });
         });
         document.getElementById("scoreTeacherPinInput").addEventListener("keydown", function (e) {
           if (e.key === "Enter") {
@@ -9199,7 +9117,7 @@
     })();
   </script>
 
-  <!-- 개인정보처리방침 · 이용안내 모달 열기/닫기 -->
+  <!-- 개인정보처리방침 · 이용안내 모달 열기/닫기 + 서명 -->
   <script>
     (function () {
       function ready(fn) {
@@ -9213,23 +9131,148 @@
         var modal = document.getElementById("privacyModal");
         if (!modal) return;
         var body = modal.querySelector("[data-privacy-body]");
+        var canvas = document.getElementById("privacySignCanvas");
+        var ctx = canvas ? canvas.getContext("2d") : null;
+        var hint = document.getElementById("privacySignHint");
+        var stampEl = document.getElementById("privacySignedAt");
+        var clearBtn = document.getElementById("privacySignClearBtn");
+        var SIGN_KEY = "lsh_privacy_sign_v1";
+        var drawing = false;
+        var hasInk = false;
+        var lastPoint = null;
 
+        function showHint() {
+          if (hint) hint.classList.remove("hidden");
+        }
+        function hideHint() {
+          if (hint) hint.classList.add("hidden");
+        }
+        function paintStamp(ts) {
+          if (!stampEl) return;
+          if (!ts) {
+            stampEl.textContent = "";
+            stampEl.classList.add("hidden");
+            return;
+          }
+          stampEl.textContent = "✍️ 서명 완료 · " + ts;
+          stampEl.classList.remove("hidden");
+        }
+        function sizeCanvas() {
+          if (!canvas || !ctx) return;
+          var rect = canvas.getBoundingClientRect();
+          var w = Math.max(1, rect.width);
+          var h = Math.max(1, rect.height);
+          var dpr = window.devicePixelRatio || 1;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, w, h);
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = "round";
+          ctx.lineJoin = "round";
+          ctx.strokeStyle = "#0f172a";
+          hasInk = false;
+          showHint();
+        }
+        function pointFrom(e) {
+          var rect = canvas.getBoundingClientRect();
+          return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        }
+        function penDown(e) {
+          if (!ctx || !canvas) return;
+          e.preventDefault();
+          try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+          drawing = true;
+          lastPoint = pointFrom(e);
+        }
+        function penMove(e) {
+          if (!drawing || !ctx || !lastPoint) return;
+          e.preventDefault();
+          var p = pointFrom(e);
+          ctx.beginPath();
+          ctx.moveTo(lastPoint.x, lastPoint.y);
+          ctx.lineTo(p.x, p.y);
+          ctx.stroke();
+          lastPoint = p;
+          if (!hasInk) {
+            hasInk = true;
+            hideHint();
+          }
+        }
+        function penUp() {
+          drawing = false;
+          lastPoint = null;
+        }
+        function readStamp() {
+          try {
+            var saved = JSON.parse(localStorage.getItem(SIGN_KEY) || "null");
+            return (saved && saved.at) ? String(saved.at) : "";
+          } catch (err) {
+            return "";
+          }
+        }
         function openPrivacy(e) {
           if (e && e.preventDefault) e.preventDefault();
           modal.classList.remove("hidden");
           if (body) body.scrollTop = 0;
+          sizeCanvas();
+          paintStamp(readStamp());
         }
         function closePrivacy() {
           modal.classList.add("hidden");
         }
+        function stampNow() {
+          var d = new Date();
+          var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+          return d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate()) + " "
+            + pad(d.getHours()) + ":" + pad(d.getMinutes());
+        }
+        function saveSignature() {
+          var ts = stampNow();
+          try {
+            localStorage.setItem(SIGN_KEY, JSON.stringify({ at: ts, savedAt: Date.now() }));
+          } catch (err) {}
+          paintStamp(ts);
+        }
+
+        if (canvas && ctx) {
+          canvas.addEventListener("pointerdown", penDown, { passive: false });
+          canvas.addEventListener("pointermove", penMove, { passive: false });
+          canvas.addEventListener("pointerup", penUp);
+          canvas.addEventListener("pointercancel", penUp);
+          canvas.addEventListener("pointerleave", penUp);
+        }
+        if (clearBtn) {
+          clearBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            try { localStorage.removeItem(SIGN_KEY); } catch (err) {}
+            sizeCanvas();
+            paintStamp("");
+          });
+        }
 
         document.addEventListener("click", function (e) {
-          var trigger = e.target && e.target.closest ? e.target.closest("[data-open-privacy]") : null;
+          var trigger = (e.target && e.target.closest) ? e.target.closest("[data-open-privacy]") : null;
           if (trigger) {
             openPrivacy(e);
             return;
           }
-          if (e.target === modal || (e.target && e.target.id === "closePrivacyModalBtn") || (e.target && e.target.id === "privacyModalConfirmBtn")) {
+          if (e.target && e.target.id === "privacyModalConfirmBtn") {
+            if (!hasInk) {
+              showHint();
+              if (hint) {
+                hint.classList.remove("hidden");
+                hint.classList.add("text-rose-500");
+                setTimeout(function () { hint.classList.remove("text-rose-500"); }, 1200);
+              }
+              return;
+            }
+            saveSignature();
+            closePrivacy();
+            return;
+          }
+          if (e.target === modal || (e.target && e.target.id === "closePrivacyModalBtn")) {
             closePrivacy();
           }
         });
