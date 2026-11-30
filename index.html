@@ -763,7 +763,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.3</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.4</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -1110,19 +1110,63 @@
 
       <div class="px-4 py-3 border-t border-slate-100 bg-slate-50 flex-shrink-0">
         <div class="flex items-center gap-2">
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-1 mb-1">
+          <button id="privacyOpenConsentBtn" type="button" class="min-w-0 flex-1 text-left rounded-xl border border-dashed border-slate-300 bg-white px-3 py-2 hover:border-emerald-400 hover:bg-emerald-50/60 active:scale-[0.99] transition">
+            <span class="flex items-center justify-between gap-1">
               <span class="text-[10px] font-extrabold text-slate-600">✍️ 서명 (학생·보호자)</span>
-              <button id="privacySignClearBtn" type="button" class="px-1.5 py-0.5 rounded-md border border-slate-300 bg-white text-[9px] font-extrabold text-slate-500 hover:bg-slate-100 transition">지우기</button>
-            </div>
-            <div class="relative rounded-xl border border-dashed border-slate-300 bg-white overflow-hidden">
-              <canvas id="privacySignCanvas" class="block w-full h-14 touch-none"></canvas>
-              <span id="privacySignHint" class="pointer-events-none absolute inset-0 flex items-center justify-center text-[10px] font-bold text-slate-300">손가락으로 서명해 주세요</span>
-            </div>
-            <p id="privacySignedAt" class="hidden text-[9px] font-bold text-emerald-600 mt-0.5"></p>
-          </div>
+              <span class="text-[9px] font-extrabold text-slate-400">눌러서 서명 ›</span>
+            </span>
+            <span id="privacySignStatusText" class="mt-0.5 flex items-center gap-1 text-[11px] font-black text-slate-400">
+              <span class="text-sm leading-none">🖐</span><span>손가락으로 서명해 주세요</span>
+            </span>
+          </button>
           <button id="privacyModalConfirmBtn" type="button" class="flex-shrink-0 px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black shadow-sm transition whitespace-nowrap">확인했습니다</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONSENT SIGNATURE (이름 입력 + 손글씨 서명 → 암호화 저장) -->
+  <div id="consentModal" class="fixed inset-0 z-[75] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 flex flex-col max-h-[92vh] overflow-hidden">
+      <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 px-4 py-3.5 text-white flex items-start justify-between gap-2 flex-shrink-0">
+        <div class="min-w-0">
+          <h3 class="text-sm font-black leading-tight flex items-center gap-1.5"><span>✍️</span><span>개인정보 수집·이용 동의 서명</span></h3>
+          <p class="text-[10px] text-emerald-100 font-bold mt-1">LSH수능수학연구소 · 동의서명 v1</p>
+        </div>
+        <button id="closeConsentModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+
+      <div class="px-4 py-3.5 overflow-y-auto flex-1 space-y-3">
+        <p class="text-[11px] leading-relaxed text-slate-600 rounded-2xl bg-slate-50 border border-slate-200 p-3">
+          개인정보처리방침과 이용안내를 확인했으며, <strong class="text-slate-800">개인정보 수집·이용(이름·휴대폰 뒷 4자리·반, 학습 관리 목적)</strong>에 동의합니다.
+        </p>
+
+        <div>
+          <label for="consentNameInput" class="block text-[11px] font-extrabold text-slate-700 mb-1">이름 <span class="text-rose-500">*</span></label>
+          <input id="consentNameInput" type="text" maxlength="20" autocomplete="name" placeholder="이름을 입력해 주세요" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-black text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <p id="consentClassLine" class="hidden text-[10px] font-bold text-slate-400 mt-1"></p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-1 mb-1">
+            <span class="text-[11px] font-extrabold text-slate-700">손글씨 서명 <span class="text-rose-500">*</span></span>
+            <button id="consentClearBtn" type="button" class="px-2 py-0.5 rounded-md border border-slate-300 bg-white text-[10px] font-extrabold text-slate-500 hover:bg-slate-100 transition">지우기</button>
+          </div>
+          <div class="relative rounded-2xl border-2 border-dashed border-slate-300 bg-white overflow-hidden">
+            <canvas id="consentCanvas" class="block w-full h-36 touch-none"></canvas>
+            <span id="consentHint" class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1 text-[11px] font-bold text-slate-300">
+              <span class="text-xl leading-none">🖐</span><span>손가락으로 서명해 주세요</span>
+            </span>
+          </div>
+        </div>
+
+        <p id="consentFormError" class="hidden text-[11px] font-bold text-rose-600"></p>
+        <p id="consentFormNotice" class="hidden text-[11px] font-bold text-emerald-600"></p>
+        <p class="text-[10px] leading-snug text-slate-400">서명은 <strong class="text-slate-500">암호화되어</strong> 구글 시트에 저장되고, 선생님만 확인할 수 있습니다.</p>
+      </div>
+
+      <div class="px-4 py-3 border-t border-slate-100 bg-slate-50 flex-shrink-0">
+        <button id="consentSubmitBtn" type="button" class="w-full rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-sm font-black py-3 shadow-sm active:scale-[0.99] transition">서명 완료 및 동의</button>
       </div>
     </div>
   </div>
@@ -2213,6 +2257,22 @@
           </div>
 
           <div id="pvStudentListContainer" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[11px] font-black text-slate-700">✍️ 동의서명 명단</p>
+              <button id="pvConsentRefreshBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-700 text-[11px] font-extrabold hover:bg-emerald-100 transition">🔄 불러오기</button>
+            </div>
+            <p id="pvConsentSummary" class="text-[10px] font-bold text-slate-500">‘불러오기’를 누르면 서명 완료 명단을 확인할 수 있습니다.</p>
+            <div id="pvConsentListContainer" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
+            <div id="pvConsentImageView" class="hidden rounded-xl border border-slate-200 bg-white p-2 space-y-1">
+              <div class="flex items-center justify-between gap-2">
+                <p id="pvConsentImageTitle" class="text-[10px] font-black text-slate-700 truncate"></p>
+                <button id="pvConsentImageCloseBtn" type="button" class="px-1.5 py-0.5 rounded-md border border-slate-300 bg-white text-[9px] font-extrabold text-slate-500 hover:bg-slate-100">닫기</button>
+              </div>
+              <img id="pvConsentImageEl" alt="동의 서명" class="w-full rounded-lg border border-slate-100 bg-white" />
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -7123,7 +7183,13 @@
         // 여러 교재·단원의 문항 이미지를 배열로 둔다. 각 값: [문제 이미지 ID, 해설 이미지 ID]
         //  - 쎈B 공통수학1 · 09.순열과 조합 1~106번 (원본: work/perm_comb/map_ssb1_09_v2.json)
         //  - 쎈B 미적분1 · 05.도함수의 활용(2) 1~86번 (원본: work/ssbm1_05/map_ssbm1_05.json)
-        // 두 원본 모두 Google Drive 업로드본(1600px PNG) 기준이다.
+        //  - 쎈B 미적분1 · 05.도함수의 활용(2) 1~86번 (원본: work/ssbm1_05/map_ssbm1_05.json)
+        //  - 쎈B 공통수학1 · 10.행렬과 그 연산 1~69번 (원본: work/ssb1_10/map_ssb1_10.json)
+        //  - 쎈B 미적분1 · 06.도함수의 활용(3) 1~77번 (원본: work/ssbm1_06/map_ssbm1_06.json)
+        //  - 쎈B 미적분1 · 07.부정적분 1~52번 (원본: work/ssbm1_07/map_ssbm1_07.json)
+        //  - 쎈B 미적분1 · 08.정적분 1~88번 (원본: work/ssbm1_08/map_ssbm1_08.json)
+        //  - 쎈B 미적분1 · 09.정적분의 활용 1~68번 (원본: work/ssbm1_09/map_ssbm1_09.json)
+        // 모든 원본은 Google Drive 업로드본(1600px PNG) 기준이다.
         var PV_IMG_URL_TEMPLATE = "https://lh3.googleusercontent.com/d/{id}=w1600";
         var PV_IMAGE_SETS = [
           {
@@ -7332,6 +7398,400 @@
         "84":["1ZQpOZPJwg4IAr-0rrErpXSH8IDjUpQzZ","1zuMyLTZODbvdaf-4vdyqhAfYpkaiCe9o"],
         "85":["1dURfexQG_xk81mPC7qwTI38PQIKUa2Jo","1WS7APl_yMAQLz0qjXaMRxgOc4eU8XJ8s"],
         "86":["1r7mqYkbeFrQcHlPh0qesO8BHO_ng3LAT","1oz6XjRAjr_RX4tobkhPnNZeyIHa1OGNd"]
+            }
+          },
+          {
+            book: "쎈B 공통수학1",
+            unit: "10.행렬과 그 연산",
+            start: 1,
+            end: 69,
+            items: {
+        "1":["1yWp4rNLFkZzUupeRZOm9S1x7OGHmWLZF","1MupLenksv_fReo2Fu_D6yT7HXsCgZPTm"],
+        "2":["10NxOXlMwi9HLBuwQ0-NYBdr5zIuxIHvV","1wKBz_bZF0gCdR3UI3iEIffRiueve6_an"],
+        "3":["1WbP2Ent2sOKl8B_uTLY-lgDeydLyqhaH","1xwyuAmlIYh8FWrN-g-PlPlO4gGphfZjo"],
+        "4":["1Frxxnu0NWOKR4vySa0VWEL2uv1DlphYa","1eMGusjVwFRXTiIqdKLw36JXB5eQssNaf"],
+        "5":["1ArZWVq43qlv4mLg29QLNZx3T5BEYajoG","1U3Guq_WSqkBf82W1sE0BPI_1sbTx5yK2"],
+        "6":["1UUaJjNdiy0liMZRj1lGQCYZ9wRKvNQFl","1dhnyAGQcaoKS4HSDb3wvfsP8-glGnCGD"],
+        "7":["1lUYihFo16qS6kKV5lNzEicJw-VkAj234","1qRk3U1j8lVqP4_ukLjYU_T-QcT-aZMP_"],
+        "8":["1O9W5_MwUxVfV7yl1HRsxehOZfsuwaq9d","1dpv6fB0U_oJ7dr8PhVM2CehLas_pDa7K"],
+        "9":["1Zs4dyOvp8mwgSTG52nvwZJD6t2H3nQ1m","1Z93iZu6huUra65sO0AL4xwOyYA7JqBr6"],
+        "10":["1Jmi3eZb_3OXY5Z1mNgpJqmkHS2EB5Snj","1gZSiLksGlceNkMqazkfLnP6Ma1zzW1U0"],
+        "11":["12qzjjb2bY_J_eOFtmHfub3R-Kt7oz0eI","1yLiT-FrAghOai_yUoaC9RBKoUM9eL35l"],
+        "12":["18j9yjATIjXb-2YnqD6Xd6oSgQkC3vcVQ","1fvlHG3egzdG1cfZpVgC9JMJHshJQGH6s"],
+        "13":["12bICsRC0fPeSYb0RwEupxhFFpFOPPLZ1","1D3EDaXm9vBLpj7FMtoDGu33xW3hpXbCI"],
+        "14":["1SRqc7iuMl0Sbv143P1Sln5Oirk5VIwP-","1lVd2wab7nBTOLU0JfCYJh9-p27ZQtPQD"],
+        "15":["18z3Iu_3EDOyWoHgOzCc9sM07YRwHLPkc","1203f_ZDPeVL6LUbRC8wRD52_ZAIwjurU"],
+        "16":["1DI_WbGHAAGICf_HCQjcZeI1Qft9P7X1B","1ewixosPpjED5Q2Bk4KnOw1OybkI_oxxJ"],
+        "17":["1D04FQlEEkabf1I0NlHEmkXowKT4Up_0P","1b4K6wPppzrmo6twPn4-vfbLsmDm2Ze4Z"],
+        "18":["12B2KV-H-_YEvuyxz0tXz0vryDauf_MiB","19RLlE8cIjwNwu13Z-Zi0yt_eV18LK2S8"],
+        "19":["1m1YpvuGbs-WHfr4omIISguKfobFwoqbU","1XdCnosohVxMwYHRmyqJ7U73m1TsA1eP5"],
+        "20":["17GNT_Su8F-au6XVWwmyc6G9X2ZROWKiN","1pM4ncOf9zwnCitUiTR-LpRDIpYf9g8cn"],
+        "21":["1YeC0HjLc91d88NEzxBiNDCNjBBX8wwKS","1iNockg08dJJuaygArsDzBoY7JTefEkaZ"],
+        "22":["13SNfR3aWR1zt-dtPuxbTx_X-bNs0H2hl","13WCxEOAovwR0FbjkSOXcwjpFwHN-xNxz"],
+        "23":["1Y99-4vS_R63oOgwKZHG695YAeucFzuWR","1P0kIsWoW6sRpyzL4AkLfqvTKRnXYusm_"],
+        "24":["1XciED6FaVQnNIB_ZQvw0TNx0eGTmFkjk","1-Fv3Y3urRq-QW8HfxwLSktWlpo81fUeV"],
+        "25":["1VIE_jrBGETollBfniLs6_JR-ux2ybO74","1Zc0gSQlsXjUuO4I-bYAcrkj3w5jS1i5Z"],
+        "26":["1sylwaX_zVTLk9TniqF0saEuqC7hbWCFx","1Rp5-VxGL6oBKV3LKLtv0C5piL50nRZoX"],
+        "27":["1kC8ASQqwYTwSkzI1SM1TyBM17N5b7M4L","1Uhu6Ir3YfmNpiQluW5VFla0kkhxknDI3"],
+        "28":["1Y8aLcfWHXk68cF1F1iYHLEG8SKoo2h5y","1O_rcP5IRBexyIrvNcxk3LcNV_jIyzPXV"],
+        "29":["1togpzONc6Or_7k_jK-vSJdOwaqarSDKv","1BoQjLJm7jjclK92q_EArq7PEGmR-bwRH"],
+        "30":["136fg7aOTKz_iRfDYIhhNkvcesduY1LXT","1ybmeowfIXrBF5VP0sfTmlJkoTL8Up82V"],
+        "31":["12UioMGfElpDrtlQtmMMP9zclEzk06m5S","1NjStLDd_0EA17gsGwVdPQuWym0zO72td"],
+        "32":["1Vl9uGvIarrBdOrGsKPkX_VpjxCD3S3x-","1apwKEPcvU4nfSm_cFID0sbZDTJgcRtQ_"],
+        "33":["1smmJy5Pe5Yot-qXrL28ucDDhQGzcj0C-","1Ncie2U_sGf-P78VQPPEV5AXKr3ReKPBV"],
+        "34":["1q4SgVrU_1fp3w8I5_HDCvM8ESEJwHjzD","1qHskqmU5AbP9KZxWiXnIH01r_EJTcB4n"],
+        "35":["1S_jMXMWblm8MTHuUOBe25_OWU531iyHG","1VkDACiH9XPLiQ86UgHSqt6Cn2iIDfNEn"],
+        "36":["1FnvT9E4Hm_PJ-OBD6TJjNSem5JPXW-VY","1KwRIRgjrkNGarLPv2SWNIxDQGp3fK2O9"],
+        "37":["1wZ4s3DX2W0HqQshBwkiMzkcr1Wuh7LIY","1V2YUYpA5C526TNybOAQIFXRHA4dRDPyz"],
+        "38":["1jEWBgezL9M3FkL8WGVSFCjkTYa_Rmajk","1_LnwHJaisRaw74PppS5OmX-a_8aCIef9"],
+        "39":["1uFNFYcA75XU2DaxMXtcHUePtbY7ljJiU","1lFdcdBVpXW89B9RiJXvmCHWMeubQpuLL"],
+        "40":["1SLswLPe2QaGOFgiUp7Mv3wpxPiogW00F","1YdPy5-uPsVi6HRXyFDi8wwCTOFkkFmTQ"],
+        "41":["1AMJ08THatFjFN7SaAygJ0oruJZohIXey","1Ss8A3NsLm3afP-kN3Hpat6Ffi-DtDOKS"],
+        "42":["1hBCizp3cBEzZeYNd5RKSa3hM4AyOJF4w","1aL7OewwFThxQYsZ-1xDXwEPsOCUstyUe"],
+        "43":["1ETq-v8oVSRLBJO2hWIqmKMMcLwEgjifb","1-LOszk-DT79js66ENcgJJUHHNV6mej4a"],
+        "44":["1M76uawofr8MY9_uaxqtMYBjY4k9T9kS9","1wyJ6a2zosqDkkGGskOzLyI3UEPj-rEYj"],
+        "45":["1zCdw5ffbdOS2OzGUhPfdmB0OHksN-qWj","1B9JAyaGWvAXLGLjoexNexC8R2nOFBsjp"],
+        "46":["1TBVd6yl7AZjarrSHY6bUOFujP1zcCc-E","1rEChg5FtztRBZ6fo5wRS5lbd29iq3X9J"],
+        "47":["1YU_kPivo8QCh7SRjkVhmPPyCxiX55OH_","1kzjUSlsiGp3Ojk8eJGsYNoMxkz6jAvMP"],
+        "48":["1le0Jhn08p3DcW15YqivvDAgu1RX1T-Fc","1P9W7KsPzJQ9fEO5OjIlSNvNnKvZkhSRP"],
+        "49":["1tji8WWqiAHxcRgs_wVEJHhJ0044NOsnD","1gtLe6Sfxq5TbLqVORHwvBhsT0dcbaoMw"],
+        "50":["1A4ePGqG6iaV-cI2HxdoaWOsr-UnnInME","1avmGn3OIyvHGGm8F-FDlIxrgRppNE4Hj"],
+        "51":["11b_Ryri-l-W0Ud04jKZLb8AuSoqfUskK","1KdDt9_ZSEXGO3A7PO3D_Jofj_fpLSV17"],
+        "52":["1WcLbJD_VO_aM4YzS-hqntb6X1bGfGl9G","1q-mOpgqoW6UKnK4MVWryAHNReP6yx_cp"],
+        "53":["1iUK0GXAnp4y6a2biPhC-klyxhrSb-sZH","1GIoOUgOy9o-0J9ZUTBv0Bp8BO9Gze88d"],
+        "54":["1KunABi3Kf-5MnkPxskpD6ddjKsw1_lOW","1dfYSY8DVoeFPPiMTYAcDrGvsANcSj7NV"],
+        "55":["1viyjqzaxS7KwjH2XjCTrScCnnrLVAIMl","1tFSblpk9wAjt1tW4yDlboiRXE6cero35"],
+        "56":["1ztD8s8OVeLQJjI6_bYDNGMNQgzevPsCc","1UpJuEbqv3b_7Sq5mpLCj27kpCZcvO3_Z"],
+        "57":["1jenUw4jUjWUvRqPvFcV9KIc_dV_0xEE1","1x13SAPcS3sUvysUxbbQG9UJq5FSuNq0A"],
+        "58":["1oUiDFpGxG7cWm7s24T45LI6s4nddokFL","1JWj7LEv0tPJWbqrZc_IPcSlDqlrdrIF9"],
+        "59":["10lAK-RvPqCEbBE_dydjaK91djnz9ySXU","1URgB2ZiL6nWq9FJPqg96Ou20mzzRPpY6"],
+        "60":["1wEfIAg3GxFUsVaWr1_RYLXo4z10GI2ni","1_gyahReanAS6ttp-MAOV9K31S3H8c-0M"],
+        "61":["1fHwRZMcoY8YEfeSPKZ10SToa8UoXFRo1","12_xbB0-l48IfWNCjxTTx8rkjKoLFx1jg"],
+        "62":["18UYFYLAREYKiyplXCFvC4wNBQyQbagLB","1Zj3U6YqYnl3u6jYfj3x2V_3p6HJKw7xG"],
+        "63":["1gYEfM57n9DsNpiXlG1miy73LuYFsZLrj","1dnRk_ZVnzPOEI0dqdHeW-O3CtJhypqBR"],
+        "64":["12OuNq_GSaB0qH9RQOCHbjsqEAezQSI-F","1HRHl7j3hUqXYc3L31t-qSJauwan0aTsL"],
+        "65":["1Rp1kkFE0a_ZdZy_vNTgB9flWmoRnodtc","1ztMZy56cB0kMgU22ypM8CSgVhT7fm46R"],
+        "66":["1Go8fe_bvY_7QnDgPlrlqe_uHgLlY7d6M","19gG_aHm8eshXLAmJFUdU9RcS8MHi_pZB"],
+        "67":["1bSmPBbIsahd2-uCltvudRClxd5n6SYCO","1Lsz6tiouEZ6pnXGmrlUzdVIl2d9no-dk"],
+        "68":["1bzTKCeXGmQEXZ6s94cf0cPmGKx1EoaPH","1Ye2w3DuYcQR5_NQLRpCmQEAN11RUkHZM"],
+        "69":["15ievxN21YCWzxnuTVWs7KuH62S-XABVx","1gmkK0pw9uTYL9MQHzQjnYfeV3i_uXhpK"]
+            }
+          },
+          {
+            book: "쎈B 미적분1",
+            unit: "06.도함수의 활용(3)",
+            start: 1,
+            end: 77,
+            items: {
+        "1":["12VKM1yvmiuMwli7GciEbKAL6TosBwdBk","1uBB7e67PdgT6vpDFt3eJj02fBccbeF43"],
+        "2":["1o8W7GCIgpOIiUd2fFWroe4q2xX7y0wKP","1Wtu5ieTKRF8P6MO0V1muIX8MJw16llaS"],
+        "3":["1FI8JJucqRQt1ueSljYDyLG9MFLfs6ik7","1w82Q_RbwYNXNtqHm52xKE-cVROypTmoX"],
+        "4":["1llI2-4mnz4z3N_LElLUEizn1F6yvu7Q2","1Z8ARI-EIPszldjw26LGudzhte2aSHU1S"],
+        "5":["1aBmcVf11iVHfJx77URfehcpDjWJNBHeh","10SdXu65Kh11WqINaBeLUrfjfbQZRxCC5"],
+        "6":["10HXdo-uz7F6YViRcMCfm5iVBInKyE9zc","1IBYVffmTOC9_zG735OJbryosX98oqRgG"],
+        "7":["1ElKoU5P4pFYYaH3M6vG1JzLAjtOG8p0y","1jL2dtUxaN6olI4rVcKoKowJC99Cjs3e7"],
+        "8":["1jm-W-KMo2TSo_h2ckshWnTxL8cFr4K2V","18rhQOcmTsDTQ1KxoRjRC1sqCITTAznyL"],
+        "9":["1AcAk352T0IUeTcAPSJPvTKXzbqVoPMxA","1JaxFZWuh96Cob5m7wwUQ3cKoH1VH9xN0"],
+        "10":["1iLAbPTA_T610NGhfWoiXh7m7T4PMu5Vz","1RPDh2EN3wuOpGFxG4quYGhr-CBblL-Ob"],
+        "11":["1ZDg6MPTGAPHSjbsd2KWhWEtvvbk5vB74","1vzEd62U_IZRq58wRuozFAAZeU_lb9agK"],
+        "12":["1SB0dTzqnlKLzUc0OtEiUXYrLeOxucgN9","11aaFTUE6uGxjto6ujMFw1Pcc0CJDfysA"],
+        "13":["1UsZnTCQFPp_44JkHS4MEPGFSOt3sNtkr","1pbBpig8NZDCkF0eyjth8MJ_ycxaL1D8Q"],
+        "14":["1cwSXIaiONaTk0frek5rEUvVz4Ie7r9nb","1foJLDMdjCgj1elSijZq1uVsrj7ExK2Bd"],
+        "15":["1cGNwmi3AaGLJzLZkQbCsZ7WzqplTcgN2","1O__NN6UTOC9_r7Addkx29_N5ewTCdATc"],
+        "16":["1_kT_UNF0PFy-R4zaHqUTQFthg04Se2yr","1fj7-7y5WHZwgZFj_yeARhdUMxZsyLv9z"],
+        "17":["1WVepntCXxvwEaAqW_XyNPC52R35KZ_gw","1fZ6DeIzow94MaxbPKetsqS8PtBbWeELH"],
+        "18":["1aDWvQfBllqttbTJ6NhUf10vkNDfwHDWP","1XAhjsKV4-Ed3qRO6CXI_r6DQH6Xql7Ic"],
+        "19":["1iaKe76OrOg89ZvQJ3EDElyab9loDR68n","1UzZYxDys5oBCcxk7Tx3zgCnCSivOi1_4"],
+        "20":["11bnFUEPyD1a9_RIMOyi9Bh2d6DAueL_k","1K3NBJOdtMDFhWsKioDhDBr7zSV6uGYwO"],
+        "21":["1ExhcLsqRtXTHusn9FSS6ildgz63l6asv","19TXbe3rxdLEoj77dBTZ6p_AuDjfE5gkY"],
+        "22":["1lrJ1EjoRonXJD3kOlumMMVU_6-ptVXn1","10j1Tawl3nqQEvEnDzL6Oi3le6qRanaQR"],
+        "23":["1WERZPk2hbPclhRnGHWfZPTMGEPRFmzAh","10LxL8kuJsLMSHjQ6k0p9crQP5SASHmQu"],
+        "24":["1CtzqOe5zQ5EoSJ6JQ-_qBOArZHcekefZ","1XdEpPlm3wplp_zdrNZ6zPer_v0dfRlx8"],
+        "25":["176Z1J4i41CV1CclriZCS0ZByLVzlKBzh","1_M-iulKxj1GpNs1wegRXfbYO6cBvcp1y"],
+        "26":["12G3--HS94wunPDCR8kUjT3Bzwly07pod","136sh6Ud7Mtq_2zu55djKcYvgWaCnQ1vo"],
+        "27":["1GWPfUo3IgfkU6BMDxhwEHsgXhql6WO_O","1ME5I_oavmIet9RJOFn3sNFCCLsDsRaWC"],
+        "28":["1nc43QkMDTmmAuQUOI23uqoTqpLpfsqVW","1MGz0417Hn2COlDnWWE7vxlQhYfDq2DF9"],
+        "29":["1jAv3YR-ZVMnQaMq9VuZth_9spw232PHm","1BCtiVE3sbD1zQpAHD3jfvU2fMXeMHPpb"],
+        "30":["11h9Svurm0POIYNzfGbT4Brt6YQFk_-18","1LUktThkDnbutzj4P4xUs9u9FkaBnFMOH"],
+        "31":["1w9b5edjIOVxRlDUhC3-viBGAUu8B4UnB","1FAfMS62I4b0XS-fTT5JOmiD506pESW2_"],
+        "32":["1OXDVQiOyg3TXpqB1U9tWJ5Iw4JRNQCpF","1zK7_tXyKtSbUBKnfS5bRbKAvM444S8uO"],
+        "33":["1HgVfGQfGalFkAyXu8916W4w0YF0u1s75","10O0jbQAgVOyxRHJI209weOKNbl3ovZ2H"],
+        "34":["1ubvxj21b7Zba2ACy0KSMULbxXWT-oi_3","1PJeuKP-SWbbVbsCqUD-sI1ZLcoBEEV-e"],
+        "35":["11YNUPvJjAhrm7F4vfvjPy9URpqU_IM6L","1bJOyvVB9Oo8eLnHy9VGWxtUvvpbTmXvv"],
+        "36":["1bbuTDMETGJnwq4saY1ZZ9neNVRtk5_0l","1NdanPOhPXxISsQ1RboRXVLx9wMMGQR65"],
+        "37":["1MYriwByGkHm1iWsM4uxqGIAX5UFSM6kx","1t6I_El9hhOZeoyJp75Bn-InRz5b1Zp_7"],
+        "38":["1xRYXBNBZ7ZtfH_lqeRw6DhWQ6SQBCoSE","1rdZ1GNwGnmFMGLvNproghkTSwsDxKLhB"],
+        "39":["1TDkkKVEqMpmrFDXVEs7BR-CqjQBKN-ux","1XGK4biJT2qhJntSssEy6VpbeZIDOVO1J"],
+        "40":["1PcUNOYVwR7IWwr4k4-YC9SldWsGuYsE4","1PUY1KCB79wzRxqOW1AefRLGBGGE_Bdu5"],
+        "41":["1QjAdqDsl-vCShRUcX_-sE085n0r2DaI9","1u-f_-d0ekMjRukZajBZywb9v2osDDH1c"],
+        "42":["1eOheP6HFBs_v-8J6ALEQNra-zruRsRXe","1CIxQFtS1GvtrQVt47AFYapNfIrMMYsv3"],
+        "43":["1cRtdPGgVT6zHtvdyaoVQj1Z1QHyUaLsg","1Px1HLj9akrVxM8coBjj_qAN09FrpRSGv"],
+        "44":["1vcbipsY_cRxHA8cPvpNaw4sJKVkjUWg6","1kuKISYSaV8wfh1Mow-Ub475N2sxRBM4J"],
+        "45":["1VSSWQn38d5wkv1WTtFM0YjsVPcqQt3qY","1IoHd7mQt4j6PFNYlALHLhdz_HavR0hay"],
+        "46":["1vimoeMYTHQOKuNz0Y88OHsoSX1hJ5zgq","1W2Uvt-CjGx4iJJw6-ZPJjToGnn27Zfmd"],
+        "47":["17juUHOBjqFKx1BWwRRWqcUednVHO6PYU","1dPv3z4VPspQoLEgGs5og8vHE_LNH9WXG"],
+        "48":["1EcQQYoZ1ee8IIIzoY9wdx8GLS5Vff5w-","1u7zhwzQFB7MEW3b1xodP81EtInjme4-F"],
+        "49":["1SOjm2pEAXeLnLZGIllB5aaesZ-B9RnoF","1-gIGooYFms-FKbfuVd17aQ0KYtplgx0j"],
+        "50":["14StWZhsb8QPBg8B2SDyXqypiS72l8CTB","1r8KgrIV5ejASb-NSq9xtHVOdLCVP0cFT"],
+        "51":["1AMKoYiV0SGVyfepC1W8imyOs6R40YOgS","1dFGRAea3h5T4xPRO4Tm9k8HWvuy63-2Y"],
+        "52":["1F8eaUQJp_UpxmvInvJB_xuJSCxE3pr6V","1EqIDyu1oJ0RSMUDKaR2Hy3fbQKMNHr8m"],
+        "53":["1NiastYlh7QDY3h7FtP04eyloMEABNrnb","1XAPm-E1EOkEJ7CdpSURTEIwqijgE0add"],
+        "54":["1L0pHJsDHW-51nol6bZXBm1ZpIwtIJs-4","13CThJU0P85hvh8XlwnWOwufZIxtpLsQw"],
+        "55":["1SFi8xA81byMiV1-hPMPMY3J0SZ6KUais","1PbM1TGOcZiy8_vNeHtCUEK3JdWXl6pLS"],
+        "56":["1Ia4ZEqsvn4LQYBLtfMy7bx3ti9jOV5zA","1NAfXL0jodux_W_-1tMGCaUR8VG9hMm9z"],
+        "57":["1eeKxPCqo8L5i_p2Np1IUXSoWg4Etk-Bi","1xlpHb4_yVbRbXVyihZweXVDH5wluRo5n"],
+        "58":["1eF_fF3nH-pSX81WFkNJxK2JczPGnKezn","1Rp4oFq0rH99dagVFVtoxhzhgWeaVCoBq"],
+        "59":["1Q6E6ymvVBjAsYwl3JcRuf3PVsvNzgEOs","1kj7OxFQ9rICd6GCgMWQIq5Z1hFtrzoxE"],
+        "60":["1DP8tLq7b21OVt-NzerqEYtYYzUSSEQKN","1dWyXnVmN1wA7LWbnlg5WwYx1SZ7EH0uJ"],
+        "61":["10ghFHVNwWiSKm5D6eNV8W9aorthcZXby","1mTYkTohXWViaTc_v_okfLSWWgtB4owfH"],
+        "62":["1mpaWzPl7qOi1a9riPL4l2bOIWK4nn8Pr","1Uz5cYKgNU6VHYG8-xRE98nKZAXuAGZZ1"],
+        "63":["1NAilREA7VixnHOPer76CcXUISg1KzlpD","1wSxDAaaTdUV75IbV6W0d11kPjC2lQGJV"],
+        "64":["1P56gwbXXqVSdRtg37lX7uPoOvYqklf6K","1nnexbR9_PO8hcOQ0Ndpq_lQHiajIkjq7"],
+        "65":["1KqUT6rzvKnI3ck5h2YE_fdADqK97606j","14n4CckujisAzGdgP3GZa6I1zOLqFVLKx"],
+        "66":["1Dpvjj88q9NjispULh3QHVH5rIpDOf3Wv","1qYLgwuosAueyEQ7Ky6RmeKnoKWg1458S"],
+        "67":["1hJ8llz7DEKWyHZ8g2y9ULOjaYEz9DwBQ","1jiEX5XYLRKSs55u6y4fQZNLLby4Jp_Tn"],
+        "68":["1c3TYCKam1btCkv0A0WMWQpiHh2G-7oqZ","1bd1pf-rWoeGrD9gK66s-5uxialCh_4iI"],
+        "69":["1zOrnF879wDEjYrMesi0yxy8XL16ZO6G-","1n48keZj1TjZrkUG-y6LIsoTG_jj5fM99"],
+        "70":["1P7d6svrLTnmNqMeVqs9njn_-lrSvPlDR","1Ks3b2N_QI7-DoAOHqpmULyKwSdl2Lyxs"],
+        "71":["1f9GsQSj13nKpYW2WRO2O2nXzuC1CCl1y","1yNS7vXinyEMjND8sJGCHAlr6zWXTvbdj"],
+        "72":["1dU445ZmgUZHf9LYKh0XGbS_lKhIUrjTe","15aVP10Ep1cgY_swjEBzmlUP8C3VfFG7O"],
+        "73":["1YtjL6aBhAF614Pf0bL4eahZF2LtIGMMy","1uEtK9G5vKEsnUNwzzsnqIYaxv02EUzIM"],
+        "74":["1CpLJ6Q8SQEgyDcHSgVA2OAecu1wQK33s","1qP_t_LSUZCdmhMAS2-fp8LYJkDpEdMej"],
+        "75":["1L-IVjCEdN2dUsPpUytFGBj4PSmvsk7cB","1FyEALBnLBkpiQAlAlGXMXPxOj_DGkNdB"],
+        "76":["1HfO1F2oH96DK4Tq2FjIlN1ZXVEr4QAY8","1VhjIpYfeW4-Sb_EFzYSJVIemRp_nkwNH"],
+        "77":["10R8Qqp0U2qUAL2A1SEqwCnNOdHNDfKAm","1j2Vynx9D3K3EJfsfG70GxiyH-0vX_cZ5"]
+            }
+          },
+          {
+            book: "쎈B 미적분1",
+            unit: "07.부정적분",
+            start: 1,
+            end: 52,
+            items: {
+        "1":["10FCIhHO0-tZjAAWQGfp_3HxW2W4V9wDy","1EE5JXxRn4kYQFuUvJe8EfPn6YnDQuxK1"],
+        "2":["1hr71B1E8-5A2ICwLmLKSPtwGkDNpJ4jS","1oaoouWzKX0_fxI-K7Ez_h_bPudT7tjV-"],
+        "3":["1ZMB_ke6hNqEp6VRlH_iOlrwAc5lkvrLG","19W8iKIGK3eO_doC-DgIeTeUn9lyGb9Qg"],
+        "4":["1wfN8X7NnnjmJvrisp3xGAXl2wHDAUFtb","1rlEXQ77oJyhA2ikehK-sOktnCbph2qgB"],
+        "5":["1WyI7p6eNqY3NWlXht4BpvrX07H9M6CXo","1nrUjxCAHqOPx42FhyB4FX_8bFkZmf72l"],
+        "6":["1xKPVkopS4K-znJ5KzLKVp33ki3rlVBMB","1m11WBggSLqKP3BAGaClK2fCwBre9YjAF"],
+        "7":["1DniZzyFQwYsAmL5iyCwQBl8hvWMbHZ1c","1aGCJcGKp3AoIygr8MxCl9kRrrU8HVoPG"],
+        "8":["1MWCU6FZ8r5xRctbEPoDymm5m_R-fKPA5","1Dth6vAcnjxGO3FdTWH0t5gBt9GOrABeh"],
+        "9":["188nOPUn8C67hq7TpDx4w9-I3US7RM4IX","1F9aYNSz0GhMuPsn6bt1dLIPr2DQmdOKm"],
+        "10":["1xqKxmxPKonQjjV_b2QI898kGfQBuLPoi","1E9FMSkRlDUAW-a1tZ1xQMJqj7KV11_3d"],
+        "11":["1RAfVklYiJ_T04JlDqAj70qYlLcNNsuA9","1AQTh7Tw6FiQGpvbut57WRIL2iohVLB9T"],
+        "12":["1qgdD63Mg2baaqcWEc356Fg2fkOmrnbYk","1ftH-WBjwG-i4pBYkd3Yf-bE1mD4UEcvb"],
+        "13":["1cVWXxTwgxaTaTQaFu7HmiOvBRgdqLB8H","1ZY2VbTOYpt4AZkj6UXvV7Ml55JD61sBd"],
+        "14":["1RGWWzYar7fj0zVqWKWq8uq0-dr10vIzG","1Z6Vgabj6HcWzJuuz6CD5taK7oGw66neB"],
+        "15":["17HMibbF2pVKwRly0yfVYXkMUrK2Grr9K","1-cQixWimaBulGZLpkKMTuvIcgNsGk0wY"],
+        "16":["1T5SHZ-dUv08dEIw5xMTGULRQJ_T7xCM0","1BkBKnJtSkAj3iiYK5q5TTs-VGkZUle-O"],
+        "17":["1RzT9vh-jVgtpIhyMcxcsbLyz_K-y7olz","1zaBPsfKq3o8rdpw63rlh8wuu2UTbcWO6"],
+        "18":["1vAMyBlc79fzJtbHQ_BgXQBLXTqc93F3D","1XjQI9f8y_LPNWvSeIcwXQNUexCAST_ry"],
+        "19":["1GL8NVReQkMWc75XgQLObwUTMlvfsBt4L","1L5yGx1hDKr7BCaLsPH59SP7f_EriMWrM"],
+        "20":["1MxWNewQuJ48PJlHEGjtzIGK-SQ_XdQjG","15lDATSmqOCtxRk9nlgm4Db5CspBysDF6"],
+        "21":["1hoYwQB9EwNVl05n0T4_biUv0lQGii2GC","1u27qBhyGQLO1ePhsybRreUp7mn_vvxr_"],
+        "22":["1Y11SovE8FndZZyi7QWTpMTLcrVsqbbmU","1uft5zYftF-hl-963myqmBqY6wPh6YWta"],
+        "23":["1XFInv_l2xbkHbfNTsMxkIDelGYmzxKNv","12xlPLbm7Ita2Z0214Unj2My6nHgjlBgT"],
+        "24":["1tTj7Y4KLOCfvH0CS3FUb0S_zAkCqc_a4","1SYGoEmGd9rH0h-EYryfXwSMfO2iBOR28"],
+        "25":["1VStwWJUk01sfy7G4ZTHZsiXe5P0pTd-j","1Tn0XFaG-M_T1AOqCODMk45gCjX0Q2K7t"],
+        "26":["1rpQBaxeFB45NwtAkxzZxaDbWt15QHPNK","1UthDtL6ZMpU8FqLLtBwuncgnDMFE13Uc"],
+        "27":["1xwqgjSm7f753-_jTXEsLyWbe6VgILFjW","1GwwZgN4DNEXPLLz5oUhQeX1kKUgX-Rv-"],
+        "28":["1unCPB0P93Q3lOODpI0uQ3UzfC9nlSdrC","1AwkYun7j4cqyyrhHmtFkO0CUgidpv2Ek"],
+        "29":["17a0lQva0FULxh98aSH-2q-2J6FAZ3giY","18XMVHEC8_CtXobeRk3naMq96CJ8Jz2LS"],
+        "30":["1Zjp-EJlf2jRN7S4IwiNZEqmxro1xyBhF","1PhXBMc6QQBviwgqTAAF4bKZXyPZfAoNW"],
+        "31":["1b0jk01UZSTMyO-FkElozr5jfaSI448XF","18bAMiCnjiNS--Xo4viTORQYwu0voj8lY"],
+        "32":["110_bSmgPXoYIGBTsssSppmfyKXMrzMb9","1zS9UZZveMg4z4LUwORANqvFJHJl2n3JU"],
+        "33":["1foaG0Vj8RfUHnND8Hcf_XTR29qN6AJ-i","18Pay-vNGv8L9BKBIIqLhJFpbY4pdQELA"],
+        "34":["1ztRJsGwy4Xi5QivQs9-DX8jxqzgaD7Hs","1872iSNBh4Ab9fvnhPaguC2HonD1q6r8c"],
+        "35":["1qmUZPmM3piCrQo7nYsZRIqD33977GOqu","1osmYS1d0hexaTClLnvGCcubFpOEm5i24"],
+        "36":["1d3vkknqdKqh3O3rRE41AYqH08ZFhFA62","1OtYnFQNbc7G0RvDjOMzppUAmOIYUV3Wp"],
+        "37":["1uJ5BsU67KXcllDTDatkNpGjoyfAlYB96","1D0tUuiog7dIdw_63Ua0LRp8LX1jS4V_0"],
+        "38":["19OZVLYPBNNh77YotthTCWUEewcbaxWbQ","1fDwmkwrN5U2VWA6REqo5qG_JQs7_b4Yy"],
+        "39":["1SjKe9eiWFsYQHRqY-fiLwk3tGQ4QhyPo","1cJC6d57uvzlwv0IisxpSSH0iY39xGC0h"],
+        "40":["18LtfCWrrbf0izAuduClO8UHVDEyTjYUE","12WBRLGx5wO-nfivxQPuH7odB00fxnv15"],
+        "41":["1jadssGKcQBdqGlJ4OvMPd44UC03rN-ob","1NMtylocTYwyCZxaPX17mkPIKNF3S6ev0"],
+        "42":["1TEk7smdg16UzTbhkHdCHidvBHLboxFZa","17RXjSyvDUjSTv3_pqg1d1Mb4pGE3d-Y5"],
+        "43":["1-zem8jJ2rWk9f9E63mkt3vwDVl52OeiG","18Fw04lcgtJ6MYEG4fdDQsV0KvbkQ3H7Q"],
+        "44":["1P0kU9Yi6GSmPCt1had8iKjHhe4QKR5tx","1RXMbUHCDyPtwB8FdCLHguT9UeDGeYV0A"],
+        "45":["1ZORbqrd9RdW7PiS9Mok_xRcOfpkaxTeJ","1GJqWPTk2ggRmfU1mziLCiqP87oXEKtC2"],
+        "46":["12oiSYf1SvkQo2JcXYRg2slWcVgpqbr8u","1bKRcuLIIkUngeISGeCM1XVl3mPne6-Jl"],
+        "47":["1ohXRMipN6GFQs94eN68VIIx8JDeix3dZ","1VgP1wL3t5UOqs5CPuUVkFzfnv-0Sqpea"],
+        "48":["1DcgBdJNqCgAgVsOFrzPJsnWPm23Xmd5L","1ljfsgW1ZgiWVtYloDqyq_YUD5MdRrLh-"],
+        "49":["15tA8JP5S_buEbI1rn9upBEdzMZyvjLcq","10hD2mMUjmyVT9MRUNSNV2MGp6YOYScFc"],
+        "50":["17ksqbNJMbXu26BbvJqdlwQRNoWKdoUuk","1TZNBBFOslXJAfCUkI0AoQqpumCZxzPUT"],
+        "51":["1H1c5lDah3Npt_XEYJkhw_vYw_073WJIT","1vvVEe8UKa1T2j1gs7oiDnqdMuTbBlHZd"],
+        "52":["19Eb7Q95GPRaewU_nuhhK_dlr3WVD1GK6","1Pa07SKlC9iYcWY3Lh7CBzZkxaOH-r_XC"]
+            }
+          },
+          {
+            book: "쎈B 미적분1",
+            unit: "08.정적분",
+            start: 1,
+            end: 88,
+            items: {
+        "1":["12y8s-NOUdy9hSrPVGowxAr5Idn1A4eVZ","1VNLbcMSXayrLp48uQXGyeoOUo64NFUhp"],
+        "2":["1tHAdj8rEmLoi_nE6DmhfFWgDEc4e7LNt","1n0_t-gVG_MtxbWSx3PQSTbhpjsaaLhE_"],
+        "3":["1gooiOj9v6mR7M2NJNHiLiKXO9e2ZTT2S","1JhWdz4gpIpy8EnV8DCZPoeJpXs5caLPa"],
+        "4":["1n7yR94larSbuzul34wf5RJwxPNKK7_1j","1S8RYtOa5ecfgTjM2Jn8xz-1kTlvrmilZ"],
+        "5":["11B3vt-NiUwzEwdda_Cgye4mwHz7YyjHg","1S8V-D4Xy56E3MWReNsvK8oTMKktpXvmO"],
+        "6":["1Ox9bB-Z2iJwDt0kjpcGU4_urFaueF_nQ","1KYA_HdXM3u9d5LbHYYEh1sKsE8a2Zk1V"],
+        "7":["1jz-ohRCu-KbrpbAUsfI4UESvvGZA41GS","1YOuX0-zWcnnqw4vSrA3Saq_UBsIwx9U2"],
+        "8":["1B0rakmAptZtTeDUDTFfxC-h0CSl9Eof9","1C7fEyQMPrRGx4zMHep0r9Utb-L6zDi7I"],
+        "9":["1GvnTmP_dM0XUGwimsHUm6v8iUa6VR7-S","1JIgVB_IEPhJp0OMypyHaQ1Ae7RYI9XIO"],
+        "10":["1aXXUzg5XsMDTKGgzYnTJNSXPC6zHPgF5","1rTHXld88kgiN-k9jiyIYbrbB8yXHRwxR"],
+        "11":["1It-02HKx54thRnvVrsFm8Hysv1qzXbsO","1Nrty2kJJf6m8R5DS0G_Nt3SPt1MFmgjt"],
+        "12":["1sRreEPyhV1BCU-zV4IxTbRdA_c0RcgcF","19UYXD9yaIJCIMFEWgP_K0VTrikS3csVv"],
+        "13":["1hnRdyhhqV20fbdFwkBVAfSfHu7SW0Akk","1X5LBikVlhrNFiwogJD0f_YEfW7FcKkEq"],
+        "14":["1Ho5UnNJGP_D102AnplOfEIfvd7lKjtLA","1YZf54YhfX_jv-Lycmpgb2ddrPka5j3Vq"],
+        "15":["1TdERxuiwIoDg0SJ8wae8Jmrl0pYGUtEe","1G_HKLjt4RIG_n9nW7XGnwJQ5nGyZV5Dr"],
+        "16":["1OOKa5X3tWpHY0qe_eRNJAiTx1Z7ZPulj","1d1sX1A4IS8oAYoQWwUJ8t7yaFtlv9xeu"],
+        "17":["1en0hBogh0gAAFrkGdAja9x58en5dDEGe","11c6v2uEpBMGdHyFrJiDLDfdv2qrqn1ro"],
+        "18":["1CVlSgi_8o9x8AXmKyjXLBPfuGPQy3p62","1LTM13JcU2Dqiz-ZGYMH3B30Ot9NsC5CP"],
+        "19":["1S2DjmMyZza7qRj14qgpLlIaR6EnMwQhk","1r0ZBBo3lx8rPApb8cRGOO_Jzoshrb0Zk"],
+        "20":["1wIYvLPIE8AqxMqQYTl4iAWeh5ZuGH_KV","1DXH9oqE0HdaSfyLKCAgIoWf0RFr9KVCZ"],
+        "21":["1QXUnxZ5kyj1wirqFZAqEjjyaTGjMn9OU","1dLYsP6zkHuw7UpVdrOxeDHD6JiU5PXfK"],
+        "22":["1h9qqMEt0l7t12nwZA7Xf4Govp7awfvHl","16oTzwgQ1EVSEOqOdmL2xCM_wI5OJ79-L"],
+        "23":["11q4SkKuMBoruqSAs8AP6JJvMpQCT4YEO","1AMdh-bfNu98J-bqvY8zY8imJIzJ8pHkn"],
+        "24":["10qpsasLw1G0AZF4Vu8StfmQa44TH6Tec","1WYaoCvw5Qy_F9x2uatgJloBIqR7LXzH9"],
+        "25":["1gwK1c2ano-vOCireb4_YcY6i2SRR2q4G","1N-K7EQAOG6zEycvs56uooLSy1tb1P5t2"],
+        "26":["1aoq_MaD7bv3j1ziVTcLnAKYvPxUgi6LE","1CgWcvy-4Mg1p8LwSwqkJehqIYJ5hwlqL"],
+        "27":["1oioP0dOUC_oe5rHGOJRrrEb8noiPos1G","1g6YabNpGHNs0VLznG-ial9ulgNAR7UZL"],
+        "28":["1OVU_2m9PrcEnjyqJuzSikq-4UXYCOrzr","12zxU5Ep1oYYS2JN0qIvBSiZDsW2brhKE"],
+        "29":["1G282sxwVzkuMS9m0hTOGYL-3whdkmj3V","16Y7iMRK9iKjHCrh5IcLQi6W71cVgUfP1"],
+        "30":["1FSTP2FOsOwM3vaklSd5pG8r8IxKmQ00u","1lbeRjCrL3PFuWYCiUijl9kP_0T6HWknV"],
+        "31":["1n-xlBQru5vcST82DgjOG2kZGVhbfnr1H","16NRkjgmheviweq14V2MGz5BLDDNXbRGN"],
+        "32":["1oY8AezaO4vJzvgpzglgKNNy5zFhoiL_O","1NFP2n7oUlIFiXz6QkT-J6dlA4bkmAYL8"],
+        "33":["1xfPFmS2_XBbfC1N15RFZq4OVgek3I4Sl","1_UFuqHVHeeLWBZbC4wdsKWxK5jqeR8BF"],
+        "34":["1kZMG8BkeNxbcd6Ty2dSKluUOOftr6-dg","173ydETFo_PRDORvcrOt6fxyGjmce6294"],
+        "35":["1DiUaShocvUqaMegpm77IIO74sTgrvADp","1SnENmsZV4h4P3zg4yEDrqM6UeQoG0Ygs"],
+        "36":["1rMU5_D7-dUNpjhZ0go5GiE7Kxs47dZzA","1kFowhLnyLueESmRxbeEmV7MSS_ciweyG"],
+        "37":["1z8EBziPR-dc1o5ft5FpjpA8I7Rl2vQTM","1Bn_bk_PHv0sD4sRj5AR3GlWav7PbN1Ff"],
+        "38":["1rAtksEeQxVLHz4pEzBEyXQpTwaAeLmrn","1AVfQbcdNvmuDf4_HWwrzFQsHT9E-g244"],
+        "39":["1ur7E3WwXqg21wrmRvM5NmIjW4r_hQUDl","1gNxLKQfF_zDj-dRntgsewP5SjyTmhmaS"],
+        "40":["1F35qmYHOW_uh91eCetuxGT2xkgv8o5zw","1290ClRpNuA-aEIoljOQ0s99umFK65QcP"],
+        "41":["1KaeqeCag7CuLN_wTn4gXhTlFSBXpAes-","1blk7MqnVcFUz70_l_mWH59EcFse_a3yE"],
+        "42":["1X5bvl9WCvTFJ6dNBkCHFlgpixfFwEXxh","1acDrk-psRX673DDw3vCLxYBZPDJN7dAJ"],
+        "43":["1KaxwOtazuiXYegKOiqGDqRqVz_E5Nvy2","1ohY2GBALmrpotOnCKB1JoJUZ5iAa4B9q"],
+        "44":["18jl_wh2T3k3yD8nvB92XPOrjjMkNCi38","1O_geD-8y9X8NV_WHC7H7plpgtYi9z9gr"],
+        "45":["1O-W640xutaL0BbcDMVTSHEEIpA5yH2xf","1T7wFt4jaiHG2hm5-ZEYKnuvi6Ew9qgxe"],
+        "46":["1U-hTw-06mO7XBO0wMCuVP7wmEiJg4Tbr","1LqFCsQ7mR20z-xaCgy3u5V9ywlSEcnjg"],
+        "47":["1Dw_9zytEx2bucIhhXAf2Lw5UvtY3IjA1","1EsCZsdDtZD4wXllmAHgNYmMj2zVqXY8L"],
+        "48":["1dd7Gu_dtqON3P7SoqPvT2UAThFBbRn_W","1Q54rai2tEUqNqwmFXUxLM3bAf_JpMftE"],
+        "49":["1q7mIKZ8gKcyYrtgodo2Yz0h5FaHC9F7S","1nQUxonVcCCJLcNBMWu3cYyHZEkFg3q_l"],
+        "50":["1MU1nFrEWrW6oHzPRAurtYwOZhNn6UI9I","1TX-j7faSlH9MGmBazqOfNx9g6URSXnXO"],
+        "51":["1TqseySa5uiIamNAV9AW6RdjwJJ-J09SC","1nGsDE3u9excAavoO-vkRkOjKPU1U1xrK"],
+        "52":["1uCJvblsareCvCsl3zBnzUjgA7UTIEap0","1J7kNCd92ltEW0h-ZgEWjLL-2lGTVJWp6"],
+        "53":["1mb-YhtuTY1LlelfY4gqhPFnO5uP7ZGsU","1TF1LGpTk78L0hA4XG5b1YQIV9xZexLOD"],
+        "54":["1ZvNYX3FCdbZsjQEwJDlcB6n3M2pwZDZV","1t8NcY6kox0G6PlicCmdIKKiujeM6wqAP"],
+        "55":["1-szd3g9Pq6G31_zCEXWOGbK5ECxuu8md","1Ri2VWN4f19fyJwfa0LUEPcYj1CupAbCq"],
+        "56":["1SZ_bPT6N4p3cith8rQs3VtaMA0vKlFTe","1NWJGkoxAOPlFqF1eeCe_J05uiPl0AkT2"],
+        "57":["1VaNj4tRT8h13ryHCRraLNU9lU2uc8ic2","1N6RV_N8QD0Z0nbF4mlhYrjmPXvLxPF-p"],
+        "58":["1qJlEW5J1oqGDZVtR4VhdhCAG-AfTryOQ","1-PgXb9JJjnbT_QrErEwixSr6pyrRQ_U2"],
+        "59":["175nIDDfM3qIWFNWV32ccX1ejdoVgUk8g","109YM4EFz7Kd0nfuEfK2MoQ68GVVK3rW5"],
+        "60":["14waVQEr4spQvGiad1wq7yWIsG1soS7Tw","13hVMGKfeMmKgCxgzlh1tte1gAwyGmAUG"],
+        "61":["1yTTKJhEyM-xFmTG3x8xpeo-exfdyYCGl","1CKYlTJFwqOhoxmtWvYrG2FmwVhaE3hLC"],
+        "62":["1qMMMWo7rxbFvNBOsuJIS2ScANFguW4uh","1eZr_g453NLo1uyTZpVs1pR9m9HyznICw"],
+        "63":["1YMt2xCoC9030DUk0ZO6LjtpOK9dSiw28","1wq1IT1VYc7RFGMcX0TNfCot6Th_c5ipH"],
+        "64":["1fQsJxH1N5VrbZF0Ub2VpFY8-cutEif0H","1h2dlwtsjeoCgWBTm7OPZy3Xbc36Bv4FY"],
+        "65":["1XD68lrjmIuhQmz3AMQ6pJVkx6I1YN2yI","19NHa79q-oJK8Hq4XxtX0MDHxztQ6b3ha"],
+        "66":["1zL8IYOD3mYejt5_zVqmG_u4k1o57wK5r","16NQH0JhTu9N8VW7PmkXGgxXBy6niZhiu"],
+        "67":["1RGcgqAG66r307dhh5h_cO7naJLEi_2dV","1QdPBYJTCCHYU2cNrtYDAB1wReUcFq0ND"],
+        "68":["1227p3cXbdiECFym0S_5QsfJEpPLzGMdH","1wNkIMfPOBGkQN2DAYJFPHpiyWes2FA0v"],
+        "69":["1HzufOiPvi24F1h3-F5gDom_bjR4orV1-","1L5ZUig0U6PKfR5KACWoQtoJnmq2t9T7k"],
+        "70":["1OnO6bHFzJHaxLZedJ_b8CEpebVVCloIZ","1-PBOOJNGPN1BwujWG-Ua3s45w8r9fxYk"],
+        "71":["177ZHMpkxDoEQFRBiBoJ7HXYyMDniI6ij","10duwfCSb8VqLeYCevG6NlN58PSq8C6pM"],
+        "72":["1H9_iwuh5j1_UeHN2oY5zpPqumUFrc3bq","1bjlkvRo9xI0P3tk72NhFQwRLCdp-KE8w"],
+        "73":["1QcR4q0ZaiVBwvzwqux1fZC0Uobh1sN8k","1Aq3euJ9PIbwpeB5RtiN1CBLDN9JMDeiY"],
+        "74":["1puLQbLvBaVgksNKR1adXYe7XjbJ9yd_Z","1uPSuSTDseCW6zELsIfuGK8frDnt0FMG0"],
+        "75":["1WO1tSa9J_hO2C0ZUpLK20T1BowKGuKxJ","1s-h-UbBZvF0S2DjJtyubpll_AMozvzoC"],
+        "76":["1C8s8dVKotE3-oPLOp4mWdd_ByJ5bo0Vy","1Ed14qxn2BuhqW-QTmrm83X3D2M3iUrEN"],
+        "77":["1Ln7PBsZwbanP2I6mpSNAVR8XGJ_6reFU","1asAP2inKdwi-nTCd2E9en7X4MLBv_Adk"],
+        "78":["10MGOGK-2-H2xjFSg5jUZyxEAHgb4REcO","10WW2drFSc_fSHf5bnI4e3LzPwmO0umRK"],
+        "79":["1H1hanGydxdXO3qzFkuG4mSJfH2vqrzW-","1vMjYim_Mbg9b7PoCNOGHqkyGBpNu3WO5"],
+        "80":["1vx742OIV1BI7wSnxnrRCRn3rccriKNO5","15PGE4ROHdAJpilxBkzkJDtpASXjlrXg7"],
+        "81":["1tOKOi0wyg0Z8AUX_omtZhhMgGsI_Zb73","1XZqk69l3n1zI7tIewXKOc2cRQwSrDEET"],
+        "82":["1s6MMTbISsdHdTttWLXrdfBuEKgbaMgiL","1yk2k9n6bVmYaeogBRu6t5dv9I8Ci6eAo"],
+        "83":["1YdTxiNpSE6pVzqBXS2aObsjpk5XnUJlp","1vxnvl6jgCKO8XwDctjKF0miGdVLlbM4J"],
+        "84":["1eTbN_pCTUQiQl7E8_V4S2Q6x56FLReLl","125BbTCMgLDSufFqDwTAsR4PbaGFVSFo-"],
+        "85":["1hG3Ks7HOYqOfKzgW8hqQT5h2nnUnWnFE","15Wa0wO7WL84zp7bFS0W9qyQ8ieRYjxTa"],
+        "86":["1owXmwkg7TWRF55bv9jUXIgHklXKuvzVe","17ATQX_YFyNkwnkF9XjkOkZI6tW1uNbnW"],
+        "87":["1xz7YSnsgtni-o5k1ccW5lFy4lX51RJSX","1Py54ZuwImLfkTj7rQGKfGIK-QHSHouud"],
+        "88":["13YpCXGym0DUNcB4OeiEEan0kBAxHYcR0","1jU0T0OtLds7mHegbBsxFnzsmwpyU2NAC"]
+            }
+          },
+          {
+            book: "쎈B 미적분1",
+            unit: "09.정적분의 활용",
+            start: 1,
+            end: 68,
+            items: {
+        "1":["1K25sp5VvLfBV_7OKIPZ_qgtjJygqoakl","1X1XjxsP5FKdXaviB6i9Hc5BPHI3r2DW_"],
+        "2":["1L1njR3S4wgwOIXRssSkfMoa2sh_qJTeo","1JNQcibabPy4NBdDR0B8SKZDwtFuQePX0"],
+        "3":["1UwZGbCNkiH5STNvQfA-5h02ZlBBZy3K8","1crKw1q2IGNfrmeP2FmPS-gRL8KyT_W7y"],
+        "4":["1zYF0yNl57GxrQMHI7AJagxa9i4wOXYNO","1vTAGqabNMF2s3IpP24A7BH_TI8yjgX-y"],
+        "5":["1IGGisJHIM5bDpt3882s8cvFPMI7yDD-0","1BbLPSphn8tGzC_YMt8llK0YY2gyFa8So"],
+        "6":["1kwyixuxCVqQR60QPiNGbizZKCYMDt5e5","1EmLXUP3r90c9mES1FeDSOtpOKm7RWd5a"],
+        "7":["1IQPF2hlY-u10Z0b5LlP9fNwd0PbU33ga","1UNe3m0brTh82pNdF4INWXlApBUDcCUN3"],
+        "8":["1WV2-iwF3M16F34InB8U9HF9diyd8e6C4","1xo98LeQI9m1-kGA8D5b8YppqlLkaQYx1"],
+        "9":["16Z5rW635pVkEa4CdbgYq837o_W8URYpd","1XRtf-t1CrJtLLwy1WvfWBG6AcUzHkgpV"],
+        "10":["1wHBh5kgYv00E-wHWole7MkneLLXunn3n","11SYh7lVIMEKigyPvMKlc83AJ2U2wzohW"],
+        "11":["1FXZub0GcivUknyude4_O9gcE4H-EKns8","1QXvh9B7dS7rTouIadYYVV9zsTeXnTpFX"],
+        "12":["1SQ74FHJbOjBb-bxsOLKkvy8aHBWgKW2c","12lAGs9rbaz0zoD62VxML5M-cGmDmB9IE"],
+        "13":["15rsjm8qXfcteUY0rkNoUc89tceKjey1Y","12yGd6T3NQXgG4WLnXILYsu8DkEZtxum-"],
+        "14":["1vx-vbaRSdiHsu7gdN-DLWV9rQfjxtDBC","1CDhjKufUdgWjP6gGAZJOGyznJV5Rk73H"],
+        "15":["1AkzkWghtc9tkDniXDrThjEZTUcvQ-5-W","1Yo7NtwhE1MCDYTJv9i0PTIU9i7BsSGj0"],
+        "16":["1W61FeYRFFjcjra6QMlIW-3CFnADh9iKB","1ewXxUsMVT5XcZnhayFpWoHVlPv6LzIFj"],
+        "17":["16GTI-T47LDoll9ubrkKsAJi26G84YNwR","1676YZXM3oZKUkJH3cMIkZvkXi-ONKtLA"],
+        "18":["1W7F06oMh7gQ6EQBh4dk8ETk_rVsJFn_m","16ruNnL2h-Cq67LKp9FmKkSbBpoNwvQZS"],
+        "19":["1q215TizaBwQVw83UCl1kpEIkD-Hv05qB","1MXgH75OuTn_-phAwttBik8brBpmoFBEi"],
+        "20":["1JQzG51UB1vqfoyOR6K-t4YJ6gxtc-32x","1kKLU1VB__NsX1H7XZFReECLlVCIWXgHp"],
+        "21":["1jWMpGzDSQ3kuq5prs9jvzRZmjeX8px5_","1AxD4A-Rq6BGp8WzRkdSqy0FlIv7_ugAN"],
+        "22":["1m10B_HPO94j1hz6Lt4A1M0ogLOQajgI6","1mopW2JjX3nHRu_Ysko-nblTm2FVcavhG"],
+        "23":["1GIw0vy8B1lCL7qfqD_RQo4lnKRoipunr","1OPdp7cSu6QR3J0ewaKQ2GZuLRZczugEw"],
+        "24":["1MySHUYCdRvyZQR37e9DUhcIx4ABkUeNV","1pPkEgRxEKGInwMv10Jk0NU75W376gNYB"],
+        "25":["1S7SqBGzyKhDu3SO9hIluHUYfLGb59FBr","1yb0ELMD_1-uRcKqrq_cPpKZ2nUwNX4Y_"],
+        "26":["1kAc5V0JwLWec63HrwUJ-CQytpA4qJTwg","1uG5cim_Zldwzfj66Sv3HvrTpEBzOQJEc"],
+        "27":["1P9e2IC2pPgIRexXVHBCDwEOr4iHiNUGe","1veOoWkjtitQrd0Bv4hXT8ritn4oO8GqS"],
+        "28":["1PTL-3NU2KJXvmhajq0o1-IR_EbE60qBU","1J2ScBkyvKADzWVXTmPnbNpwz1BSYL7pV"],
+        "29":["1n88Ci99S2mkBCvyJHIOK4llav47TZcgd","1CDHHJKnkU9Pd6z9w9TmBxPapOSu4hhpN"],
+        "30":["16Iej35Q3um58My9X5pQAFnMizmdkieia","1b8vpoZy1lt9h0rLaYkG8rzEm7ADgaT21"],
+        "31":["1wckZcmRJnsehSdYqPsVpkSgkYv-eRA8b","13CBos9_Pa4MgRoz_Zm78aNhP_Jrspf7W"],
+        "32":["1Hr0LPeHte3ghuPyYds_hQeHDIuVhdDWp","1vVI8wiLoonwkg2TUdTIIAtCeiSXX-QRM"],
+        "33":["1fHobRYXeyWW8HuSE3ZJhVEcmKXBKXuax","15SgxlJzW-ZHgkQUJdYTbNFZvzgkIqrcX"],
+        "34":["163DG27dAIXUQGWMu6oMyw2_saOGXCJ21","1IvF0C1vNPRBMRUifKoHtEJzHrvpSpjUc"],
+        "35":["1oirTKmaGu5YLfbO6gk47cbRSICD4PUib","1vPc6k4Zm8Ege4JTg7I81JGqVUxn2qGQO"],
+        "36":["158gU4djkfjrqRfxLD-1qN76NAKwMkG-g","1N_ONjK11cnKNPUg8OfeasMfJj-as5Wfj"],
+        "37":["1-w-AgDwpDAB8KgjDK2KiENJMpHG2bPG2","1rZZJdkg1anxeUkQDz4JHHN5omg7o-wQp"],
+        "38":["1zK1duZRv71LgiYglHM4ME47baIkpcnd7","1T9Tjy-QiVVcMv_JxP4q288T66_U6d2fY"],
+        "39":["1weNsrzhiiFlr26qp9wYfpufk0K9zeYIx","1Rnbok6x9HuLmewrNDrOHnB0WMd9FMhdM"],
+        "40":["1zW_3syNt1C74pPHJVWudRlt8zGXUg75o","1YzwMoS-skZob7MWHOswpKoPm6HhVjN38"],
+        "41":["1ySzKNlfLG42KORbIJRYroDfoVnIS1En-","1dI9dfoa5R9q3kLKaL9nhbUpQPKgkp2_K"],
+        "42":["1199nLH5w7zDHbWCZUzEI_4hGub3MBQLB","1wBTu0p-oEQgE1D-w-F7t3TTpCiwwvVBS"],
+        "43":["1kpbhX7Rx6YoQHv1o_554C0GqhFbNZGMP","185HVrSbAgBqws-udnD5IPUnfXcQWnQCH"],
+        "44":["11FEiK29sBtxbl4d7j9n1W24vHuZ9feAT","1zPXUaGN1xs3gmXhBT-6y93Dhxj5kLnKA"],
+        "45":["1DT9JxZ7_Khb1m9je6xfZwcw96CgVBFWR","1yLa31JyjSBhvLEJVIhUMWXsg-POkhS_r"],
+        "46":["19wIFFKVAEfM06eQHU0d2_o9XntvU4jig","18dmzq6x2ucAPBRjIZdVIrqB3sFmuJC7b"],
+        "47":["1_qrU0S03jb9swgjfV2DMTVuo9ohYJGja","1dU1907pabBnbm7jSMJMs_KFd48dnXGRQ"],
+        "48":["16u445_6NTUAlpy8oZlO1F8t7xkezVjr7","1idSG6W_egksvuldOfGCLn7lKknzObI94"],
+        "49":["1QoKqeq39Vl6IwSLeLUNVtPTklaaMscLj","1LsxYY13o6IIxhkml9pfkrPHaP4XovSOX"],
+        "50":["18CseIm5pgIWgvLAjBN1ciH3HwRYQQlqQ","1Pm182PM2tD6ziPPdnYTawqnkrfqnuTz3"],
+        "51":["11ldgRKAViynPy7dsqYOXPqp1NsFiG5e0","1syKnN_ylLM2Vajuvt_vcnJozgRpydVwz"],
+        "52":["16qdJj9PXJ4byfv-tMWqBZTgBgVCWGf7a","1FS0XH3hZ1b_MqWVePeRvoO6VIFS-gRp9"],
+        "53":["1zZrRxXK-X5bYXFI9p1yxz1_yIqnqbUpC","15Fpk2ZCMch-rc_8_3XTfyDkxy4p8XFHF"],
+        "54":["1VnnY2F_TJ0IzuANXyewym76q3NTp2dh4","14X4vcdWMv5idTXIjRDbVWv8Z-LcEbcPP"],
+        "55":["1m5IvuC_EN3DIkXJHXbzioyVjeH8Ffuc6","1wijjZMan7tILqNNVmMJxeLBurEOf9G_x"],
+        "56":["1DPIKhkppYUPJ2mgnt-Oh5FSIqYwNVt6J","1CAwY_PzSisWkJqqGTyS8j_7lnTJVv4p6"],
+        "57":["1-3LGKSxb2pLrCKhvWdTxsugT7Tz-FxIR","14JMxrwd4S0T7BhMeGUtebjHMEkCHlq1x"],
+        "58":["1kYxRT1QFB74fq5WB8oRbGeKODbQl2F2h","1-7SEV4i1xyRqdiukuKD54oAgh7bec8M1"],
+        "59":["1V4HivkR26KeWR284U5WgGIhozsTEGCu2","1T-boZBD8Zrnkf-8GHUKdQypfI1C1766A"],
+        "60":["1k8fEKll82Yq-7sGAPcE8rt_W63BF3LMD","1f1gApQyF9b70pRzuBBQHl9xOU3mw05Ix"],
+        "61":["1yfrhSKSllN8BP6EaIq7iZ91D6DRbqGIn","1rA1m3x2TqRNePQRQot3TRqewp64l9FKV"],
+        "62":["18GO12wkWYdcxWAKPV3pNZhAHJW98In27","1emdIpzgLKfoZbYaINzlxoS1dl4bp5ApI"],
+        "63":["11P3T7Opgp3TuZLjRsGcLiOZ4aLRrry4j","13VSWBJUE7o7BrmvuvmbfniD-r7BFinub"],
+        "64":["18HgrRaZTEn4_jI25r7tSLlFgtlgaVWCA","1mLNERR7U4LXeucwsfwbzG6gpL7hVmBth"],
+        "65":["1qXmt4VTdA3A2d5BNt7OBS25gMFnzY2Mu","1fatwnaW6sfzCUR0EoKaq03elYuRYxHEV"],
+        "66":["1DczJH49bijoWH8ErhhTSy1Hx0ZLsHK67","1j2itipXGBMnEMZKlxwmJmQONlQqw2HcD"],
+        "67":["1Ppsi7paBhBqLmbcVLZ75-XSOwLASJZM6","1KJUYAvGgMnyw4_a7gENP6rusL9AzXU3d"],
+        "68":["1DSm2l43V9hYicuhnjOyxg-xZNLTENBAR","1JBEycfOKfqVh_TlDTQNyFCv8ElJcjKUS"]
             }
           }
         ];
@@ -8239,6 +8699,7 @@
           if (tab === "students") {
             if (wnTeacherUnlocked) {
               loadPvStudents();
+              loadPvConsentSignatures();
             } else {
               var spErr = document.getElementById("pvStudentsPinError");
               if (spErr) spErr.classList.add("hidden");
@@ -8318,6 +8779,75 @@
               + '</div>';
           });
           listEl.innerHTML = html.join("");
+        }
+
+        // ===== 동의서명 명단 (암호화 저장 · 선생님만 복호화 확인) =====
+        var pvConsentList = [];
+
+        function loadPvConsentSignatures() {
+          var sumEl = document.getElementById("pvConsentSummary");
+          var base = pvApiBaseOk();
+          if (!base) { if (sumEl) sumEl.textContent = "구글 시트 연결이 필요합니다."; return; }
+          if (sumEl) sumEl.textContent = "서명 명단을 불러오는 중...";
+          fetch(base + "?action=listConsentSignatures&pin=" + encodeURIComponent(getTeacherPin()) + "&_t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              if (!data || data.ok !== true || !Array.isArray(data.signatures)) {
+                if (sumEl) sumEl.textContent = (data && data.error === "forbidden")
+                  ? "선생님 비밀번호가 확인되지 않았습니다. 탭을 다시 열어 주세요."
+                  : "서명 명단을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+                return;
+              }
+              pvConsentList = data.signatures;
+              renderPvConsentList();
+            })
+            .catch(function () { if (sumEl) sumEl.textContent = "서명 명단을 불러오지 못했습니다."; });
+        }
+
+        function renderPvConsentList() {
+          var sumEl = document.getElementById("pvConsentSummary");
+          var listEl = document.getElementById("pvConsentListContainer");
+          if (!listEl) return;
+          var okCount = 0;
+          for (var i = 0; i < pvConsentList.length; i++) if (pvConsentList[i].verified) okCount++;
+          if (sumEl) sumEl.textContent = "서명 " + pvConsentList.length + "건 · 검증 통과 " + okCount + "건";
+          if (!pvConsentList.length) {
+            listEl.innerHTML = '<p class="text-[11px] font-bold text-slate-400 text-center py-3">아직 동의 서명을 남긴 학생이 없습니다.</p>';
+            return;
+          }
+          var rows = pvConsentList.slice().reverse().map(function (s) {
+            var badge = s.verified
+              ? '<span class="text-emerald-600">검증 OK</span>'
+              : '<span class="text-rose-600">검증 실패</span>';
+            return '<div class="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5">'
+              + '<div class="min-w-0 flex-1">'
+              + '<p class="text-[11px] font-black text-slate-800 truncate">' + pvEscText(s.name) + (s.className ? ' <span class="text-[10px] text-slate-400 font-bold">' + pvEscText(s.className) + '</span>' : '') + '</p>'
+              + '<p class="text-[10px] font-bold text-slate-500 truncate">' + pvEscText(s.at) + ' · ' + badge + '</p>'
+              + '</div>'
+              + '<button type="button" data-pvconsent-view="' + Number(s.row) + '" class="px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[10px] font-extrabold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">서명 보기</button>'
+              + '</div>';
+          });
+          listEl.innerHTML = rows.join("");
+        }
+
+        function viewPvConsentSignature(row) {
+          if (!row) return;
+          var box = document.getElementById("pvConsentImageView");
+          var img = document.getElementById("pvConsentImageEl");
+          var ttl = document.getElementById("pvConsentImageTitle");
+          if (ttl) ttl.textContent = "서명을 복호화하는 중...";
+          if (box) box.classList.remove("hidden");
+          pvPostJson({ action: "decryptConsentSignature", pin: getTeacherPin(), row: row }).then(function (res) {
+            if (!res || res.ok !== true || !res.image) {
+              if (ttl) ttl.textContent = "서명을 열지 못했습니다. 잠시 후 다시 시도해 주세요.";
+              if (img) img.removeAttribute("src");
+              return;
+            }
+            if (ttl) ttl.textContent = "✍️ " + res.name + (res.className ? " · " + res.className : "") + " · " + res.at + (res.verified ? " · 검증 OK" : " · 검증 실패");
+            if (img) img.src = res.image;
+          }).catch(function () {
+            if (ttl) ttl.textContent = "서명을 열지 못했습니다.";
+          });
         }
 
         function addPvStudent() {
@@ -8530,6 +9060,22 @@
         if (pvStudentRefreshBtn) pvStudentRefreshBtn.addEventListener("click", function () { loadPvStudents(); showToast("🔄 수강생 명단을 새로 불러옵니다."); });
         var pvStudentListEl = document.getElementById("pvStudentListContainer");
         if (pvStudentListEl) pvStudentListEl.addEventListener("click", onPvStudentRowClick);
+        var pvConsentRefreshBtn = document.getElementById("pvConsentRefreshBtn");
+        if (pvConsentRefreshBtn) pvConsentRefreshBtn.addEventListener("click", loadPvConsentSignatures);
+        var pvConsentListEl = document.getElementById("pvConsentListContainer");
+        if (pvConsentListEl) pvConsentListEl.addEventListener("click", function (e) {
+          var t = e.target;
+          if (!t || !t.getAttribute) return;
+          var row = t.getAttribute("data-pvconsent-view");
+          if (row) viewPvConsentSignature(Number(row));
+        });
+        var pvConsentImageCloseBtn = document.getElementById("pvConsentImageCloseBtn");
+        if (pvConsentImageCloseBtn) pvConsentImageCloseBtn.addEventListener("click", function () {
+          var box = document.getElementById("pvConsentImageView");
+          var img = document.getElementById("pvConsentImageEl");
+          if (box) box.classList.add("hidden");
+          if (img) img.removeAttribute("src");
+        });
 
         var pvToggleRepBtn = document.getElementById("pvToggleReportFormBtn");
         var pvRepFormBox = document.getElementById("pvReportFormBox");
@@ -9285,9 +9831,14 @@
     })();
   </script>
 
-  <!-- 개인정보처리방침 · 이용안내 모달 열기/닫기 + 서명 -->
+  <!-- 개인정보처리방침 · 이용안내 모달 + 동의 서명(이름 입력 + 손글씨) 모달 -->
   <script>
     (function () {
+      // 서명 저장은 Apps Script 웹 앱이 맡는다. 비밀키는 서버(ScriptProperties)에만 있고 이 파일에는 없다.
+      var DEFAULT_CONSENT_API = "https://script.google.com/macros/s/AKfycbxURLbTG7j2ytNWNN_-XJnktsAbtWA5Lw-n0vFmBFvTsTLCV39QLDvNYodwyMuklawI/exec";
+      var CONSENT_VERSION = "v1";
+      var CONSENT_STORE_KEY = "lsh_privacy_consent_v1";
+
       function ready(fn) {
         if (document.readyState === "loading") {
           document.addEventListener("DOMContentLoaded", fn);
@@ -9295,36 +9846,91 @@
           fn();
         }
       }
+
+      function escHtml(str) {
+        return String(str == null ? "" : str).replace(/[&<>"']/g, function (c) {
+          return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+        });
+      }
+
+      function consentApiBase() {
+        try {
+          var raw = localStorage.getItem("lsh_wn_sheets_url_v1");
+          if (raw) {
+            var url = JSON.parse(raw);
+            if (typeof url === "string" && url.indexOf("https://script.google.com/") === 0) return url;
+          }
+        } catch (err) {}
+        return DEFAULT_CONSENT_API;
+      }
+
+      function readPvStudent() {
+        try {
+          var st = JSON.parse(localStorage.getItem("lsh_pv_student_v1") || "null");
+          if (st && typeof st === "object" && !st.teacher && String(st.name || "").trim()) return st;
+        } catch (err) {}
+        return null;
+      }
+
+      function stampNow() {
+        var d = new Date();
+        var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+        return d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate()) + " "
+          + pad(d.getHours()) + ":" + pad(d.getMinutes());
+      }
+
       ready(function () {
         var modal = document.getElementById("privacyModal");
         if (!modal) return;
         var body = modal.querySelector("[data-privacy-body]");
-        var canvas = document.getElementById("privacySignCanvas");
+        var openConsentBtn = document.getElementById("privacyOpenConsentBtn");
+        var statusTextEl = document.getElementById("privacySignStatusText");
+        var confirmBtn = document.getElementById("privacyModalConfirmBtn");
+
+        var consentModal = document.getElementById("consentModal");
+        var canvas = document.getElementById("consentCanvas");
         var ctx = canvas ? canvas.getContext("2d") : null;
-        var hint = document.getElementById("privacySignHint");
-        var stampEl = document.getElementById("privacySignedAt");
-        var clearBtn = document.getElementById("privacySignClearBtn");
-        var SIGN_KEY = "lsh_privacy_sign_v1";
+        var hint = document.getElementById("consentHint");
+        var nameEl = document.getElementById("consentNameInput");
+        var classLineEl = document.getElementById("consentClassLine");
+        var errorEl = document.getElementById("consentFormError");
+        var noticeEl = document.getElementById("consentFormNotice");
+        var submitBtn = document.getElementById("consentSubmitBtn");
+        var clearBtn = document.getElementById("consentClearBtn");
+        var closeBtn = document.getElementById("closeConsentModalBtn");
+
         var drawing = false;
         var hasInk = false;
         var lastPoint = null;
+        var sending = false;
 
-        function showHint() {
-          if (hint) hint.classList.remove("hidden");
+        // ===== 저장된 동의 상태 =====
+        function readConsent() {
+          try {
+            var saved = JSON.parse(localStorage.getItem(CONSENT_STORE_KEY) || "null");
+            return (saved && saved.at) ? saved : null;
+          } catch (err) { return null; }
         }
-        function hideHint() {
-          if (hint) hint.classList.add("hidden");
+        function saveConsent(obj) {
+          try { localStorage.setItem(CONSENT_STORE_KEY, JSON.stringify(obj)); } catch (err) {}
         }
-        function paintStamp(ts) {
-          if (!stampEl) return;
-          if (!ts) {
-            stampEl.textContent = "";
-            stampEl.classList.add("hidden");
-            return;
+        function paintStatus() {
+          var c = readConsent();
+          if (statusTextEl) {
+            statusTextEl.className = "mt-0.5 flex items-center gap-1 text-[11px] font-black " + (c ? "text-emerald-600" : "text-slate-400");
+            statusTextEl.innerHTML = c
+              ? '<span class="text-sm leading-none">✅</span><span>동의 완료 · ' + escHtml(c.name) + ' · ' + escHtml(c.at) + "</span>"
+              : '<span class="text-sm leading-none">🖐</span><span>손가락으로 서명해 주세요</span>';
           }
-          stampEl.textContent = "✍️ 서명 완료 · " + ts;
-          stampEl.classList.remove("hidden");
+          if (openConsentBtn) {
+            if (c) openConsentBtn.classList.add("border-emerald-300", "bg-emerald-50/50");
+            else openConsentBtn.classList.remove("border-emerald-300", "bg-emerald-50/50");
+          }
         }
+
+        // ===== 서명 패드 =====
+        function showHint() { if (hint) hint.classList.remove("hidden"); }
+        function hideHint() { if (hint) hint.classList.add("hidden"); }
         function sizeCanvas() {
           if (!canvas || !ctx) return;
           var rect = canvas.getBoundingClientRect();
@@ -9335,11 +9941,13 @@
           canvas.height = Math.round(h * dpr);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.clearRect(0, 0, w, h);
-          ctx.lineWidth = 2.4;
+          ctx.lineWidth = 2.6;
           ctx.lineCap = "round";
           ctx.lineJoin = "round";
           ctx.strokeStyle = "#0f172a";
           hasInk = false;
+          drawing = false;
+          lastPoint = null;
           showHint();
         }
         function pointFrom(e) {
@@ -9362,45 +9970,121 @@
           ctx.lineTo(p.x, p.y);
           ctx.stroke();
           lastPoint = p;
-          if (!hasInk) {
-            hasInk = true;
-            hideHint();
-          }
+          if (!hasInk) { hasInk = true; hideHint(); }
         }
-        function penUp() {
-          drawing = false;
-          lastPoint = null;
+        function penUp() { drawing = false; lastPoint = null; }
+
+        // 서명 이미지: 흰 배경에 그려 폰·PC 어디서나 같게 보이도록 하고, 폭 520px로 줄여 전송한다.
+        function exportSignature() {
+          var maxW = 520;
+          var sw = canvas ? canvas.width : 0;
+          var sh = canvas ? canvas.height : 0;
+          if (!sw || !sh) return "";
+          var scale = Math.min(1, maxW / sw);
+          var out = document.createElement("canvas");
+          out.width = Math.max(1, Math.round(sw * scale));
+          out.height = Math.max(1, Math.round(sh * scale));
+          var octx = out.getContext("2d");
+          octx.fillStyle = "#ffffff";
+          octx.fillRect(0, 0, out.width, out.height);
+          octx.drawImage(canvas, 0, 0, out.width, out.height);
+          return out.toDataURL("image/png");
         }
-        function readStamp() {
-          try {
-            var saved = JSON.parse(localStorage.getItem(SIGN_KEY) || "null");
-            return (saved && saved.at) ? String(saved.at) : "";
-          } catch (err) {
-            return "";
+
+        // ===== 모달 열고 닫기 =====
+        function setError(msg, tone) {
+          if (!errorEl) return;
+          errorEl.textContent = msg || "";
+          errorEl.className = "text-[11px] font-bold " + (tone === "ok" ? "text-emerald-600" : "text-rose-600") + (msg ? "" : " hidden");
+        }
+        function clearNotice() { if (noticeEl) { noticeEl.textContent = ""; noticeEl.classList.add("hidden"); } }
+
+        function openConsent() {
+          if (!consentModal) return;
+          var student = readPvStudent();
+          var saved = readConsent();
+          if (nameEl) {
+            var nm = (student && student.name) ? String(student.name) : (saved && saved.name ? String(saved.name) : "");
+            nameEl.value = nm;
           }
+          if (classLineEl) {
+            var cls = (student && student.className) ? String(student.className) : "";
+            classLineEl.textContent = cls ? ("반 · " + cls) : "";
+            classLineEl.classList.toggle("hidden", !cls);
+          }
+          setError("");
+          clearNotice();
+          consentModal.classList.remove("hidden");
+          // 모달이 보인 뒤에 캔버스 크기를 잡아야 폭이 0이 되지 않는다.
+          sizeCanvas();
+          setTimeout(function () { if (nameEl) nameEl.focus(); }, 60);
+        }
+        function closeConsent() {
+          if (!consentModal) return;
+          consentModal.classList.add("hidden");
+          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "서명 완료 및 동의"; }
+          sending = false;
         }
         function openPrivacy(e) {
           if (e && e.preventDefault) e.preventDefault();
           modal.classList.remove("hidden");
           if (body) body.scrollTop = 0;
-          sizeCanvas();
-          paintStamp(readStamp());
+          paintStatus();
         }
-        function closePrivacy() {
-          modal.classList.add("hidden");
-        }
-        function stampNow() {
-          var d = new Date();
-          var pad = function (n) { return (n < 10 ? "0" : "") + n; };
-          return d.getFullYear() + "." + pad(d.getMonth() + 1) + "." + pad(d.getDate()) + " "
-            + pad(d.getHours()) + ":" + pad(d.getMinutes());
-        }
-        function saveSignature() {
-          var ts = stampNow();
-          try {
-            localStorage.setItem(SIGN_KEY, JSON.stringify({ at: ts, savedAt: Date.now() }));
-          } catch (err) {}
-          paintStamp(ts);
+        function closePrivacy() { modal.classList.add("hidden"); }
+
+        // ===== 전송 =====
+        function submitConsent() {
+          if (sending) return;
+          var name = (nameEl && nameEl.value ? nameEl.value : "").replace(/\s+/g, " ").trim();
+          if (!name) { setError("이름을 입력해 주세요."); if (nameEl) nameEl.focus(); return; }
+          if (name.length > 20) { setError("이름은 20자 이내로 입력해 주세요."); return; }
+          if (!hasInk) { setError("서명을 먼저 해 주세요. 손가락으로 서명란에 써 주세요."); return; }
+          var image = exportSignature();
+          if (!image) { setError("서명을 다시 해 주세요."); sizeCanvas(); return; }
+          var student = readPvStudent();
+          var className = (student && student.className) ? String(student.className) : "";
+          sending = true;
+          setError("");
+          clearNotice();
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "전송 중..."; }
+          fetch(consentApiBase(), {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              action: "saveConsentSignature",
+              name: name,
+              className: className,
+              version: CONSENT_VERSION,
+              image: image
+            })
+          }).then(function (r) { return r.json(); }).then(function (res) {
+            sending = false;
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "서명 완료 및 동의"; }
+            if (!res || res.ok !== true) {
+              if (res && res.error === "image_too_large") setError("서명 이미지가 너무 큽니다. 다시 서명해 주세요.");
+              else if (res && res.error === "name_required") setError("이름을 입력해 주세요.");
+              else setError("저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+              return;
+            }
+            saveConsent({
+              name: res.name || name,
+              at: res.at || stampNow(),
+              hash: res.hash || "",
+              version: res.version || CONSENT_VERSION,
+              savedAt: Date.now()
+            });
+            paintStatus();
+            closeConsent();
+            if (noticeEl) {
+              noticeEl.textContent = "✅ 동의 서명이 저장되었습니다.";
+              noticeEl.classList.remove("hidden");
+            }
+          }).catch(function () {
+            sending = false;
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "서명 완료 및 동의"; }
+            setError("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.");
+          });
         }
 
         if (canvas && ctx) {
@@ -9414,29 +10098,31 @@
           clearBtn.addEventListener("click", function (e) {
             e.preventDefault();
             e.stopPropagation();
-            try { localStorage.removeItem(SIGN_KEY); } catch (err) {}
             sizeCanvas();
-            paintStamp("");
+            setError("");
           });
+        }
+        if (openConsentBtn) {
+          openConsentBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            openConsent();
+          });
+        }
+        if (submitBtn) submitBtn.addEventListener("click", submitConsent);
+        if (closeBtn) closeBtn.addEventListener("click", function (e) { e.preventDefault(); closeConsent(); });
+        if (consentModal) {
+          consentModal.addEventListener("click", function (e) { if (e.target === consentModal) closeConsent(); });
         }
 
         document.addEventListener("click", function (e) {
           var trigger = (e.target && e.target.closest) ? e.target.closest("[data-open-privacy]") : null;
-          if (trigger) {
-            openPrivacy(e);
-            return;
-          }
+          if (trigger) { openPrivacy(e); return; }
           if (e.target && e.target.id === "privacyModalConfirmBtn") {
-            if (!hasInk) {
-              showHint();
-              if (hint) {
-                hint.classList.remove("hidden");
-                hint.classList.add("text-rose-500");
-                setTimeout(function () { hint.classList.remove("text-rose-500"); }, 1200);
-              }
+            if (!readConsent()) {
+              // 서명을 남기지 않고 닫히면 기록이 없다는 것을 먼저 알린다.
+              openConsent();
               return;
             }
-            saveSignature();
             closePrivacy();
             return;
           }
@@ -9446,8 +10132,12 @@
         });
 
         document.addEventListener("keydown", function (e) {
-          if (e.key === "Escape" && !modal.classList.contains("hidden")) closePrivacy();
+          if (e.key !== "Escape") return;
+          if (consentModal && !consentModal.classList.contains("hidden")) { closeConsent(); return; }
+          if (!modal.classList.contains("hidden")) closePrivacy();
         });
+
+        paintStatus();
       });
     })();
   </script>
