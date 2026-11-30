@@ -2682,7 +2682,7 @@
 
       function loadAdminPhoneMap() {
         var base = (typeof pvApiBaseOk === "function") ? pvApiBaseOk() : "";
-        var pin = getTeacherPin();
+        var pin = readAdminPhonePin();
         if (!base || !pin) return Promise.resolve(false);
         return fetch(base + "?action=getStudents&pin=" + encodeURIComponent(pin) + "&_t=" + Date.now(), { cache: "no-store" })
           .then(function (r) { return r.json(); })
@@ -2692,6 +2692,11 @@
             return true;
           })
           .catch(function () { return false; });
+      }
+
+      // 선생님 코드는 9037 인증 때 sessionStorage에만 남는다(탭을 닫으면 지워짐).
+      function readAdminPhonePin() {
+        try { return sessionStorage.getItem("lsh_teacher_pin_s") || ""; } catch (e) { return ""; }
       }
 
       function findAdminPhone(name) {
