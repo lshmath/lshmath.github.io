@@ -7642,23 +7642,30 @@
           var guideEl = document.getElementById("pvUsageGuide");
           if (guideEl) {
             var guideRows = [];
-            if (videoCount > 0) {
-              guideRows.push(
-                '<div class="flex items-center gap-2 rounded-xl bg-white border border-orange-200 px-3 py-2 shadow-sm">' +
-                  '<span class="text-xs leading-none">▶</span>' +
-                  '<span class="text-[11px] font-black text-orange-900 whitespace-nowrap">짧게 누르기</span>' +
-                  '<span class="text-[11px] font-bold text-slate-300">:</span>' +
-                  '<span class="text-[11px] font-extrabold text-slate-700">풀이 영상 재생</span>' +
-                '</div>'
-              );
-            }
             if (imgSet) {
+              if (videoCount > 0) {
+                guideRows.push(
+                  '<div class="flex items-center gap-2 rounded-xl bg-white border border-orange-200 px-3 py-2 shadow-sm">' +
+                    '<span class="text-xs leading-none">▶</span>' +
+                    '<span class="text-[11px] font-black text-orange-900 whitespace-nowrap">짧게 누르기</span>' +
+                    '<span class="text-[11px] font-bold text-slate-300">:</span>' +
+                    '<span class="text-[11px] font-extrabold text-slate-700">풀이 영상 재생</span>' +
+                  '</div>'
+                );
+              }
               guideRows.push(
                 '<div class="flex items-center gap-2 rounded-xl bg-white border border-amber-200 px-3 py-2 shadow-sm">' +
                   '<span class="text-xs leading-none">📄</span>' +
                   '<span class="text-[11px] font-black text-amber-900 whitespace-nowrap">길게 누르기</span>' +
                   '<span class="text-[11px] font-bold text-slate-300">:</span>' +
                   '<span class="text-[11px] font-extrabold text-slate-700">문제 · 해설 보기</span>' +
+                '</div>'
+              );
+            } else if (videoCount > 0) {
+              guideRows.push(
+                '<div class="flex items-center gap-2 rounded-xl bg-white border border-orange-200 px-3 py-2 shadow-sm">' +
+                  '<span class="text-xs leading-none">▶</span>' +
+                  '<span class="text-[11px] font-black text-orange-900">번호를 누르면 풀이 영상 재생</span>' +
                 '</div>'
               );
             }
