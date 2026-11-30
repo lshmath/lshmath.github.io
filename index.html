@@ -763,7 +763,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.5</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.6</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -2249,10 +2249,11 @@
               <input id="pvStudentNameInput" type="text" maxlength="20" placeholder="이름" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
               <input id="pvStudentLast4Input" type="text" inputmode="numeric" maxlength="4" placeholder="휴대폰 뒷 4자리" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
-            <div class="flex items-center gap-2">
+            <div class="grid grid-cols-2 gap-2">
               <input id="pvStudentClassInput" type="text" maxlength="20" placeholder="반 (예: PH-3(M))" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              <button id="pvStudentAddBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black whitespace-nowrap shadow-sm transition">등록</button>
+              <input id="pvStudentPhoneInput" type="tel" inputmode="tel" maxlength="20" placeholder="전화번호 (선택)" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
+            <button id="pvStudentAddBtn" type="button" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black whitespace-nowrap shadow-sm transition">➕ 등록</button>
             <p id="pvStudentFormError" class="hidden text-[11px] font-bold text-rose-600"></p>
             <p class="text-[10px] text-slate-400 font-bold leading-snug">등록하면 바로 그 이름 + 뒷 4자리로 열 수 있습니다. 퇴원생은 ‘차단’만 누르면 그 기기부터 바로 막힙니다.</p>
           </div>
@@ -2657,6 +2658,125 @@
       }
 
       var isAdminUnlocked = false;
+
+      /* ===== ver.4.6: 상담·보충 원터치 문자 (전화번호는 선생님 잠금 해제 중에만 메모리에 보관) ===== */
+      var adminPhoneMap = {};   // 학생명(정규화) → 전화번호 (localStorage에 남기지 않는다)
+      var adminPhoneList = [];  // getStudents 응답 원본
+
+      function normStudentKey(name) {
+        var s = String(name == null ? "" : name);
+        try { if (s.normalize) s = s.normalize("NFC"); } catch (e) {}
+        return s.replace(/\s+/g, "").replace(/[0-9]+$/, "").trim();
+      }
+
+      function setAdminPhoneStudents(students) {
+        adminPhoneList = Array.isArray(students) ? students : [];
+        adminPhoneMap = {};
+        for (var i = 0; i < adminPhoneList.length; i++) {
+          var s = adminPhoneList[i] || {};
+          var p = String(s.phone || "").trim();
+          var k = normStudentKey(s.name);
+          if (k && p && !adminPhoneMap[k]) adminPhoneMap[k] = p;
+        }
+      }
+
+      function loadAdminPhoneMap() {
+        var base = (typeof pvApiBaseOk === "function") ? pvApiBaseOk() : "";
+        var pin = getTeacherPin();
+        if (!base || !pin) return Promise.resolve(false);
+        return fetch(base + "?action=getStudents&pin=" + encodeURIComponent(pin) + "&_t=" + Date.now(), { cache: "no-store" })
+          .then(function (r) { return r.json(); })
+          .then(function (data) {
+            if (!data || data.ok !== true || !Array.isArray(data.students)) return false;
+            setAdminPhoneStudents(data.students);
+            return true;
+          })
+          .catch(function () { return false; });
+      }
+
+      function findAdminPhone(name) {
+        return adminPhoneMap[normStudentKey(name)] || "";
+      }
+
+      function phoneDigits(phone) {
+        return String(phone || "").replace(/[^0-9]/g, "");
+      }
+
+      function openSmsApp(phone, body) {
+        var digits = phoneDigits(phone);
+        var href = "sms:" + digits + "?body=" + encodeURIComponent(body);
+        var a = document.createElement("a");
+        a.href = href;
+        a.style.display = "none";
+        document.body.appendChild(a);
+        try { a.click(); } catch (e) {
+          try { window.location.href = href; } catch (e2) {}
+        }
+        setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 1200);
+        return digits;
+      }
+
+      // 이름으로 전화번호를 찾아 문자 앱에 문구를 채워 연다. 번호를 못 찾으면 받는사람 없이 문구만 연다.
+      function sendStudentSms(name, body) {
+        var go = function () {
+          var phone = findAdminPhone(name);
+          var digits = openSmsApp(phone, body);
+          if (digits) showToast("📩 " + name + " · " + phone + " 문자 문구를 열었습니다.");
+          else showToast("📱 " + name + " 학생의 전화번호를 찾지 못해 받는 사람 없이 문구만 열었습니다. 보낼 번호를 직접 선택해 주세요.");
+        };
+        if (!adminPhoneList.length) loadAdminPhoneMap().then(go, go);
+        else go();
+      }
+
+      function formatSmsDate(ymd) {
+        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || "").trim());
+        if (!m) return String(ymd || "").trim();
+        var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+        var w = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+        return Number(m[2]) + "/" + Number(m[3]) + "(" + w + ")";
+      }
+
+      function counselNameFromSummary(summary) {
+        var m = /학생:\s*([^\n(]+)/.exec(String(summary || ""));
+        return m ? m[1].trim() : "";
+      }
+
+      function counselBriefFromSummary(summary) {
+        var text = String(summary || "");
+        var dates = /희망 날짜:\s*([^\n]+)/.exec(text);
+        var type = /방식:\s*([^\n]+)/.exec(text);
+        var content = /상담 내용:\s*([^\n]+)/.exec(text);
+        var parts = [];
+        if (dates) {
+          var list = dates[1].split(",").map(function (x) { return x.trim(); }).filter(function (x) { return !!x; });
+          if (list.length) parts.push("희망 " + formatSmsDate(list[0]) + (list.length > 1 ? " 외 " + (list.length - 1) + "건" : ""));
+        }
+        if (type) parts.push(type[1].trim());
+        if (content) {
+          var c = content[1].trim();
+          if (c.length > 24) c = c.slice(0, 24) + "…";
+          parts.push(c);
+        }
+        return parts.join(" · ");
+      }
+
+      function makeupNameFromSummary(summary) {
+        var m = /학생:\s*([^\n]+)/.exec(String(summary || ""));
+        if (!m) return "";
+        return m[1].trim().replace(/^(고\s?[1-3]|중\s?[1-3]|[1-3]\s?학년|N수)\s*/i, "").trim();
+      }
+
+      function makeupWhenFromSummary(summary) {
+        var m = /보충 일시:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})\s*([0-9]{1,2}:[0-9]{2})?/.exec(String(summary || ""));
+        if (!m) return "";
+        return formatSmsDate(m[1]) + (m[2] ? " " + m[2] : "");
+      }
+
+      function isCanceledRequest(item) {
+        var t = String((item && item.title) || "");
+        var s = String((item && item.summary) || "");
+        return t.indexOf("❌") === 0 || s.indexOf("[취소됨]") === 0;
+      }
 
       function escapeHtml(str) {
         return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -3531,6 +3651,7 @@
               if (typeof window.__renderMakeupsHook === "function") window.__renderMakeupsHook();
               syncRemoteMemosFromNtfy();
               if (typeof window.__syncSheetsHook === "function") window.__syncSheetsHook();
+              loadAdminPhoneMap();
               showToast("🔓 관리자 인증 완료! 신청 내역을 불러왔습니다.");
             } else {
               actuallyOpenNoticeEditor();
@@ -3749,7 +3870,8 @@
                 '</div>' +
                 '<p class="text-xs font-bold text-slate-800 whitespace-pre-line break-words ' + (c.done ? 'line-through opacity-50' : '') + '">' + escapeHtml(c.summary || "") + '</p>' +
               '</div>' +
-              '<div class="flex items-center justify-end gap-1.5 pt-1 border-t border-slate-100">' +
+              '<div class="flex items-center justify-end gap-1.5 flex-wrap pt-1 border-t border-slate-100">' +
+                (isCanceledRequest(c) ? '' : '<button type="button" data-counsel-sms="' + escapeHtml(c.id) + '" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-100 hover:bg-blue-100 text-[11px] font-extrabold">📩 확정 문자</button>') +
                 '<button type="button" data-counsel-toggle="' + escapeHtml(c.id) + '" class="px-3 py-1 rounded-lg text-[11px] font-extrabold transition ' + (c.done ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-blue-600 text-white hover:bg-blue-700 shadow-sm') + '">' +
                   (c.done ? '✅ 확인 완료' : '✓ 확인 처리') +
                 '</button>' +
@@ -3774,6 +3896,20 @@
         });
 
         document.getElementById("counselListContainer").addEventListener("click", function (e) {
+          var sBtn = e.target.closest("[data-counsel-sms]");
+          if (sBtn) {
+            var smsId = sBtn.getAttribute("data-counsel-sms");
+            var smsItem = null;
+            for (var ci = 0; ci < state.counselings.length; ci++) {
+              if (state.counselings[ci].id === smsId) { smsItem = state.counselings[ci]; break; }
+            }
+            if (!smsItem) return;
+            var smsName = counselNameFromSummary(smsItem.summary);
+            if (!smsName) { showToast("📱 신청 내용에서 학생 이름을 찾지 못했습니다."); return; }
+            var smsBrief = counselBriefFromSummary(smsItem.summary);
+            sendStudentSms(smsName, "[LSH수능수학연구소] " + smsName + " 학생, 신청하신 상담 일정이 확정되었습니다." + (smsBrief ? " (" + smsBrief + ")" : ""));
+            return;
+          }
           var tbtn = e.target.closest("[data-counsel-toggle]");
           if (tbtn) {
             var tid = tbtn.getAttribute("data-counsel-toggle");
@@ -5435,7 +5571,9 @@
                 '</div>' +
                 '<p class="text-xs font-bold text-slate-800 whitespace-pre-line break-words ' + (mk.done ? 'line-through opacity-50' : '') + '">' + escapeHtml(mk.summary || "") + '</p>' +
               '</div>' +
-              '<div class="flex items-center justify-end gap-1.5 pt-1 border-t border-slate-100">' +
+              '<div class="flex items-center justify-end gap-1.5 flex-wrap pt-1 border-t border-slate-100">' +
+                (isCanceledRequest(mk) ? '' : '<button type="button" data-makeup-sms="' + escapeHtml(mk.id) + '" class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100 hover:bg-emerald-100 text-[11px] font-extrabold">📩 확정 문자</button>' +
+                  '<button type="button" data-makeup-notice="' + escapeHtml(mk.id) + '" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-100 hover:bg-amber-100 text-[11px] font-extrabold">📩 예고 문자</button>') +
                 '<button type="button" data-makeup-toggle="' + escapeHtml(mk.id) + '" class="px-3 py-1 rounded-lg text-[11px] font-extrabold transition ' + (mk.done ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm') + '">' +
                   (mk.done ? '✅ 확인 완료' : '✓ 확인 처리') +
                 '</button>' +
@@ -5596,6 +5734,25 @@
         });
 
         document.getElementById("makeupListContainer").addEventListener("click", function (e) {
+          var smsBtn = e.target.closest("[data-makeup-sms]");
+          var noticeBtn = e.target.closest("[data-makeup-notice]");
+          if (smsBtn || noticeBtn) {
+            var isNotice = !smsBtn;
+            var mid = isNotice ? noticeBtn.getAttribute("data-makeup-notice") : smsBtn.getAttribute("data-makeup-sms");
+            var mkItem = null;
+            for (var mi = 0; mi < state.makeups.length; mi++) {
+              if (state.makeups[mi].id === mid) { mkItem = state.makeups[mi]; break; }
+            }
+            if (!mkItem) return;
+            var mkName = makeupNameFromSummary(mkItem.summary);
+            if (!mkName) { showToast("📱 신청 내용에서 학생 이름을 찾지 못했습니다."); return; }
+            var mkWhen = makeupWhenFromSummary(mkItem.summary);
+            var mkBody = isNotice
+              ? "[LSH수능수학연구소] " + mkName + " 학생, 다가오는 보충 수업" + (mkWhen ? "(" + mkWhen + ")" : "") + " 안내드립니다. 시간 맞춰 등원해 주세요!"
+              : "[LSH수능수학연구소] " + mkName + " 학생, 보충 수업" + (mkWhen ? "(" + mkWhen + ")" : "") + "이 확정되었습니다.";
+            sendStudentSms(mkName, mkBody);
+            return;
+          }
           var tBtn = e.target.closest("[data-makeup-toggle]");
           if (tBtn) {
             var tid = tBtn.getAttribute("data-makeup-toggle");
@@ -8918,6 +9075,7 @@
                 return;
               }
               pvStudentList = data.students;
+              setAdminPhoneStudents(data.students);
               renderPvStudentList(data.students);
             })
             .catch(function () { if (sumEl) sumEl.textContent = "명단을 불러오지 못했습니다."; });
@@ -8944,9 +9102,11 @@
               + '<div class="min-w-0 flex-1">'
               + '<p class="text-xs font-black text-slate-800 truncate">' + pvEscText(s.name) + ' <span class="text-[10px] text-slate-400 font-bold">' + pvEscText(masked) + '</span></p>'
               + '<p class="text-[10px] text-slate-500 font-bold truncate">' + pvEscText(s.className || "반 미지정") + (s.memo ? " · " + pvEscText(s.memo) : "") + '</p>'
+              + '<p class="text-[10px] font-bold truncate ' + (s.phone ? 'text-emerald-700' : 'text-slate-300') + '">📱 ' + (s.phone ? pvEscText(s.phone) : '번호 없음') + '</p>'
               + '</div>'
               + '<span class="px-1.5 py-0.5 rounded-full border text-[10px] font-black whitespace-nowrap ' + badge + '">' + (isActive ? "재원" : "차단") + '</span>'
               + '<button type="button" data-pvstu-toggle="' + idx + '" class="px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[10px] font-extrabold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">' + (isActive ? "차단" : "해제") + '</button>'
+              + '<button type="button" data-pvstu-phone="' + idx + '" class="px-1.5 py-1 rounded-lg border border-emerald-200 bg-white text-[10px] font-extrabold text-emerald-700 hover:bg-emerald-50 transition whitespace-nowrap">번호</button>'
               + '<button type="button" data-pvstu-del="' + idx + '" class="px-1.5 py-1 rounded-lg border border-rose-200 bg-white text-[10px] font-extrabold text-rose-600 hover:bg-rose-50 transition whitespace-nowrap">삭제</button>'
               + '</div>';
           });
@@ -9026,21 +9186,24 @@
           var nameEl = document.getElementById("pvStudentNameInput");
           var codeEl = document.getElementById("pvStudentLast4Input");
           var clsEl = document.getElementById("pvStudentClassInput");
+          var phEl = document.getElementById("pvStudentPhoneInput");
           var btn = document.getElementById("pvStudentAddBtn");
           var name = (nameEl && nameEl.value ? nameEl.value : "").trim();
           var code = (codeEl && codeEl.value ? codeEl.value : "").replace(/[^0-9]/g, "");
           var cls = (clsEl && clsEl.value ? clsEl.value : "").trim();
+          var phone = (phEl && phEl.value ? phEl.value : "").trim();
           if (!name) { pvSetStudentFormError("이름을 입력해 주세요."); if (nameEl) nameEl.focus(); return; }
           if (code.length !== 4) { pvSetStudentFormError("휴대폰 뒷 4자리 숫자를 입력해 주세요."); if (codeEl) codeEl.focus(); return; }
           pvSetStudentFormError("");
           if (btn) { btn.disabled = true; btn.textContent = "등록 중"; }
-          pvPostJson({ action: "addStudent", pin: getTeacherPin(), name: name, last4: code, status: "재원", className: cls }).then(function (res) {
-            if (btn) { btn.disabled = false; btn.textContent = "등록"; }
+          pvPostJson({ action: "addStudent", pin: getTeacherPin(), name: name, last4: code, status: "재원", className: cls, phone: phone }).then(function (res) {
+            if (btn) { btn.disabled = false; btn.textContent = "➕ 등록"; }
             if (!res) { pvSetStudentFormError("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요."); return; }
             if (res.ok === true) {
               if (nameEl) nameEl.value = "";
               if (codeEl) codeEl.value = "";
               if (clsEl) clsEl.value = "";
+              if (phEl) phEl.value = "";
               showToast("✅ " + name + " 학생을 등록했습니다.");
               loadPvStudents();
             } else if (res.error === "duplicate") {
@@ -9060,10 +9223,26 @@
           if (!t || !t.getAttribute) return;
           var tIdx = t.getAttribute("data-pvstu-toggle");
           var dIdx = t.getAttribute("data-pvstu-del");
-          if (tIdx === null && dIdx === null) return;
-          var idx = Number(tIdx !== null ? tIdx : dIdx);
+          var pIdx = t.getAttribute("data-pvstu-phone");
+          if (tIdx === null && dIdx === null && pIdx === null) return;
+          var idx = Number(tIdx !== null ? tIdx : (dIdx !== null ? dIdx : pIdx));
           var s = pvStudentList[idx];
           if (!s) return;
+          if (pIdx !== null) {
+            var curPhone = String(s.phone || "").trim();
+            var inputPhone = window.prompt(s.name + " 학생의 전화번호 (예: 010-1234-5678)", curPhone);
+            if (inputPhone === null) return;
+            var phoneVal = String(inputPhone).trim();
+            pvPostJson({ action: "updateStudent", pin: getTeacherPin(), name: s.name, last4: s.last4, phone: phoneVal }).then(function (res) {
+              if (res && res.ok === true) {
+                showToast("📱 " + s.name + " 학생의 전화번호를 저장했습니다.");
+                loadPvStudents();
+              } else {
+                showToast("전화번호를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+              }
+            });
+            return;
+          }
           if (tIdx !== null) {
             var isActive = s.status === "재원";
             var next = isActive ? "차단" : "재원";
