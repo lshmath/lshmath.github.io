@@ -5388,7 +5388,15 @@
           if (s.normalize) s = s.normalize("NFC");
           s = s.replace(/\s{2,}/g, " ");
           s = s.replace(/^[\s\-_·•–—~/,([\]]+/, "");
-          s = s.replace(/[\s\-_·•–—~/,)\]]+$/, "");
+          // 끝의 닫는 괄호는 짝이 맞을 때만 이름의 일부로 남긴다.
+          // "쎈B 고3(교재)"처럼 괄호로 끝나는 과목명이 "(교재"로 잘리지 않게 한다.
+          var opens = (s.match(/\(/g) || []).length;
+          var closes = (s.match(/\)/g) || []).length;
+          if (opens > 0 && opens === closes) {
+            s = s.replace(/[\s\-_·•–—~/,]+$/, "");
+          } else {
+            s = s.replace(/[\s\-_·•–—~/,)\]]+$/, "");
+          }
           return s.trim();
         }
 
