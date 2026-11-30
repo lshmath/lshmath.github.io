@@ -7265,10 +7265,22 @@
           }
         }
 
+        function pvScrollToSolution() {
+          var body = document.getElementById("pvImageBody");
+          var solBox = document.getElementById("pvImageSolutionBox");
+          if (!body || !solBox) return;
+          var top = Math.max(0, solBox.offsetTop - 8);
+          try { body.scrollTo({ top: top, behavior: "smooth" }); } catch (err) { body.scrollTop = top; }
+        }
+
         function pvLoadImage(imgEl, statusEl, url) {
           if (!imgEl || !url) return;
           pvSetImageState(imgEl, statusEl, "loading");
-          imgEl.onload = function () { pvSetImageState(imgEl, statusEl, "ok"); };
+          imgEl.onload = function () {
+            pvSetImageState(imgEl, statusEl, "ok");
+            // 해설을 연 직후라면 해설 이미지가 다 그려진 뒤 그 위치로 내려 준다.
+            if (imgEl.id === "pvImageSolutionImg" && pvImageSolutionOpen) pvScrollToSolution();
+          };
           imgEl.onerror = function () { pvSetImageState(imgEl, statusEl, "error"); };
           imgEl.src = url;
         }
@@ -7305,12 +7317,10 @@
             if (solBox) solBox.classList.add("hidden");
           }
           if (body) {
-            if (pvImageSolutionOpen && solBox) {
-              setTimeout(function () {
-                try { body.scrollTo({ top: solBox.offsetTop - 8, behavior: "smooth" }); } catch (err) {}
-              }, 30);
+            if (pvImageSolutionOpen) {
+              pvScrollToSolution();
             } else {
-              try { body.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) {}
+              try { body.scrollTo({ top: 0, behavior: "smooth" }); } catch (err) { body.scrollTop = 0; }
             }
           }
         }
