@@ -2659,130 +2659,6 @@
 
       var isAdminUnlocked = false;
 
-      /* ===== ver.4.6: 상담·보충 원터치 문자 (전화번호는 선생님 잠금 해제 중에만 메모리에 보관) ===== */
-      var adminPhoneMap = {};   // 학생명(정규화) → 전화번호 (localStorage에 남기지 않는다)
-      var adminPhoneList = [];  // getStudents 응답 원본
-
-      function normStudentKey(name) {
-        var s = String(name == null ? "" : name);
-        try { if (s.normalize) s = s.normalize("NFC"); } catch (e) {}
-        return s.replace(/\s+/g, "").replace(/[0-9]+$/, "").trim();
-      }
-
-      function setAdminPhoneStudents(students) {
-        adminPhoneList = Array.isArray(students) ? students : [];
-        adminPhoneMap = {};
-        for (var i = 0; i < adminPhoneList.length; i++) {
-          var s = adminPhoneList[i] || {};
-          var p = String(s.phone || "").trim();
-          var k = normStudentKey(s.name);
-          if (k && p && !adminPhoneMap[k]) adminPhoneMap[k] = p;
-        }
-      }
-
-      function loadAdminPhoneMap() {
-        var base = (typeof pvApiBaseOk === "function") ? pvApiBaseOk() : "";
-        var pin = readAdminPhonePin();
-        if (!base || !pin) return Promise.resolve(false);
-        return fetch(base + "?action=getStudents&pin=" + encodeURIComponent(pin) + "&_t=" + Date.now(), { cache: "no-store" })
-          .then(function (r) { return r.json(); })
-          .then(function (data) {
-            if (!data || data.ok !== true || !Array.isArray(data.students)) return false;
-            setAdminPhoneStudents(data.students);
-            return true;
-          })
-          .catch(function () { return false; });
-      }
-
-      // 선생님 코드는 9037 인증 때 sessionStorage에만 남는다(탭을 닫으면 지워짐).
-      function readAdminPhonePin() {
-        try { return sessionStorage.getItem("lsh_teacher_pin_s") || ""; } catch (e) { return ""; }
-      }
-
-      function findAdminPhone(name) {
-        return adminPhoneMap[normStudentKey(name)] || "";
-      }
-
-      function phoneDigits(phone) {
-        return String(phone || "").replace(/[^0-9]/g, "");
-      }
-
-      function openSmsApp(phone, body) {
-        var digits = phoneDigits(phone);
-        var href = "sms:" + digits + "?body=" + encodeURIComponent(body);
-        var a = document.createElement("a");
-        a.href = href;
-        a.style.display = "none";
-        document.body.appendChild(a);
-        try { a.click(); } catch (e) {
-          try { window.location.href = href; } catch (e2) {}
-        }
-        setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 1200);
-        return digits;
-      }
-
-      // 이름으로 전화번호를 찾아 문자 앱에 문구를 채워 연다. 번호를 못 찾으면 받는사람 없이 문구만 연다.
-      function sendStudentSms(name, body) {
-        var go = function () {
-          var phone = findAdminPhone(name);
-          var digits = openSmsApp(phone, body);
-          if (digits) showToast("📩 " + name + " · " + phone + " 문자 문구를 열었습니다.");
-          else showToast("📱 " + name + " 학생의 전화번호를 찾지 못해 받는 사람 없이 문구만 열었습니다. 보낼 번호를 직접 선택해 주세요.");
-        };
-        if (!adminPhoneList.length) loadAdminPhoneMap().then(go, go);
-        else go();
-      }
-
-      function formatSmsDate(ymd) {
-        var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || "").trim());
-        if (!m) return String(ymd || "").trim();
-        var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
-        var w = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
-        return Number(m[2]) + "/" + Number(m[3]) + "(" + w + ")";
-      }
-
-      function counselNameFromSummary(summary) {
-        var m = /학생:\s*([^\n(]+)/.exec(String(summary || ""));
-        return m ? m[1].trim() : "";
-      }
-
-      function counselBriefFromSummary(summary) {
-        var text = String(summary || "");
-        var dates = /희망 날짜:\s*([^\n]+)/.exec(text);
-        var type = /방식:\s*([^\n]+)/.exec(text);
-        var content = /상담 내용:\s*([^\n]+)/.exec(text);
-        var parts = [];
-        if (dates) {
-          var list = dates[1].split(",").map(function (x) { return x.trim(); }).filter(function (x) { return !!x; });
-          if (list.length) parts.push("희망 " + formatSmsDate(list[0]) + (list.length > 1 ? " 외 " + (list.length - 1) + "건" : ""));
-        }
-        if (type) parts.push(type[1].trim());
-        if (content) {
-          var c = content[1].trim();
-          if (c.length > 24) c = c.slice(0, 24) + "…";
-          parts.push(c);
-        }
-        return parts.join(" · ");
-      }
-
-      function makeupNameFromSummary(summary) {
-        var m = /학생:\s*([^\n]+)/.exec(String(summary || ""));
-        if (!m) return "";
-        return m[1].trim().replace(/^(고\s?[1-3]|중\s?[1-3]|[1-3]\s?학년|N수)\s*/i, "").trim();
-      }
-
-      function makeupWhenFromSummary(summary) {
-        var m = /보충 일시:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})\s*([0-9]{1,2}:[0-9]{2})?/.exec(String(summary || ""));
-        if (!m) return "";
-        return formatSmsDate(m[1]) + (m[2] ? " " + m[2] : "");
-      }
-
-      function isCanceledRequest(item) {
-        var t = String((item && item.title) || "");
-        var s = String((item && item.summary) || "");
-        return t.indexOf("❌") === 0 || s.indexOf("[취소됨]") === 0;
-      }
-
       function escapeHtml(str) {
         return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
       }
@@ -3845,6 +3721,130 @@
           state.selectedCounselDates = state.selectedCounselDates.filter(function (x) { return x !== ds; });
           renderSelectedDatesPreview();
         });
+
+        /* ===== ver.4.6: 상담·보충 원터치 문자 (전화번호는 선생님 잠금 해제 중에만 메모리에 보관) ===== */
+        var adminPhoneMap = {};   // 학생명(정규화) → 전화번호 (localStorage에 남기지 않는다)
+        var adminPhoneList = [];  // getStudents 응답 원본
+
+        function normStudentKey(name) {
+          var s = String(name == null ? "" : name);
+          try { if (s.normalize) s = s.normalize("NFC"); } catch (e) {}
+          return s.replace(/\s+/g, "").replace(/[0-9]+$/, "").trim();
+        }
+
+        function setAdminPhoneStudents(students) {
+          adminPhoneList = Array.isArray(students) ? students : [];
+          adminPhoneMap = {};
+          for (var i = 0; i < adminPhoneList.length; i++) {
+            var s = adminPhoneList[i] || {};
+            var p = String(s.phone || "").trim();
+            var k = normStudentKey(s.name);
+            if (k && p && !adminPhoneMap[k]) adminPhoneMap[k] = p;
+          }
+        }
+
+        function loadAdminPhoneMap() {
+          var base = (typeof pvApiBaseOk === "function") ? pvApiBaseOk() : "";
+          var pin = (typeof getTeacherPin === "function") ? (getTeacherPin() || readAdminPhonePin()) : readAdminPhonePin();
+          if (!base || !pin) return Promise.resolve(false);
+          return fetch(base + "?action=getStudents&pin=" + encodeURIComponent(pin) + "&_t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              if (!data || data.ok !== true || !Array.isArray(data.students)) return false;
+              setAdminPhoneStudents(data.students);
+              return true;
+            })
+            .catch(function () { return false; });
+        }
+
+        // 선생님 코드는 9037 인증 때 sessionStorage에만 남는다(탭을 닫으면 지워짐).
+        function readAdminPhonePin() {
+          try { return sessionStorage.getItem("lsh_teacher_pin_s") || ""; } catch (e) { return ""; }
+        }
+
+        function findAdminPhone(name) {
+          return adminPhoneMap[normStudentKey(name)] || "";
+        }
+
+        function phoneDigits(phone) {
+          return String(phone || "").replace(/[^0-9]/g, "");
+        }
+
+        function openSmsApp(phone, body) {
+          var digits = phoneDigits(phone);
+          var href = "sms:" + digits + "?body=" + encodeURIComponent(body);
+          var a = document.createElement("a");
+          a.href = href;
+          a.style.display = "none";
+          document.body.appendChild(a);
+          try { a.click(); } catch (e) {
+            try { window.location.href = href; } catch (e2) {}
+          }
+          setTimeout(function () { if (a.parentNode) a.parentNode.removeChild(a); }, 1200);
+          return digits;
+        }
+
+        // 이름으로 전화번호를 찾아 문자 앱에 문구를 채워 연다. 번호를 못 찾으면 받는사람 없이 문구만 연다.
+        function sendStudentSms(name, body) {
+          var go = function () {
+            var phone = findAdminPhone(name);
+            var digits = openSmsApp(phone, body);
+            if (digits) showToast("📩 " + name + " · " + phone + " 문자 문구를 열었습니다.");
+            else showToast("📱 " + name + " 학생의 전화번호를 찾지 못해 받는 사람 없이 문구만 열었습니다. 보낼 번호를 직접 선택해 주세요.");
+          };
+          if (!adminPhoneList.length) loadAdminPhoneMap().then(go, go);
+          else go();
+        }
+
+        function formatSmsDate(ymd) {
+          var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(ymd || "").trim());
+          if (!m) return String(ymd || "").trim();
+          var d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+          var w = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+          return Number(m[2]) + "/" + Number(m[3]) + "(" + w + ")";
+        }
+
+        function counselNameFromSummary(summary) {
+          var m = /학생:\s*([^\n(]+)/.exec(String(summary || ""));
+          return m ? m[1].trim() : "";
+        }
+
+        function counselBriefFromSummary(summary) {
+          var text = String(summary || "");
+          var dates = /희망 날짜:\s*([^\n]+)/.exec(text);
+          var type = /방식:\s*([^\n]+)/.exec(text);
+          var content = /상담 내용:\s*([^\n]+)/.exec(text);
+          var parts = [];
+          if (dates) {
+            var list = dates[1].split(",").map(function (x) { return x.trim(); }).filter(function (x) { return !!x; });
+            if (list.length) parts.push("희망 " + formatSmsDate(list[0]) + (list.length > 1 ? " 외 " + (list.length - 1) + "건" : ""));
+          }
+          if (type) parts.push(type[1].trim());
+          if (content) {
+            var c = content[1].trim();
+            if (c.length > 24) c = c.slice(0, 24) + "…";
+            parts.push(c);
+          }
+          return parts.join(" · ");
+        }
+
+        function makeupNameFromSummary(summary) {
+          var m = /학생:\s*([^\n]+)/.exec(String(summary || ""));
+          if (!m) return "";
+          return m[1].trim().replace(/^(고\s?[1-3]|중\s?[1-3]|[1-3]\s?학년|N수)\s*/i, "").trim();
+        }
+
+        function makeupWhenFromSummary(summary) {
+          var m = /보충 일시:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})\s*([0-9]{1,2}:[0-9]{2})?/.exec(String(summary || ""));
+          if (!m) return "";
+          return formatSmsDate(m[1]) + (m[2] ? " " + m[2] : "");
+        }
+
+        function isCanceledRequest(item) {
+          var t = String((item && item.title) || "");
+          var s = String((item && item.summary) || "");
+          return t.indexOf("❌") === 0 || s.indexOf("[취소됨]") === 0;
+        }
 
         function renderCounselings() {
           var totalC = state.counselings.length;
