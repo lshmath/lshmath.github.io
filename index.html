@@ -743,7 +743,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.3.8</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.3.9</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -1932,23 +1932,17 @@
           </div>
         </div>
 
-        <!-- Status Bar + Filter Toggle + Refresh -->
-        <div class="rounded-2xl px-3 py-2 bg-orange-50 border border-orange-200 flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span id="pvUnitVideoCountBadge" class="px-2 py-0.5 rounded-full bg-gradient-to-r from-orange-500 to-red-500 text-white text-[10px] font-black whitespace-nowrap">▶ 0문항</span>
-            <span id="pvUnitStatusText" class="text-[11px] font-extrabold text-orange-900 truncate">풀이 영상 있는 번호를 눌러보세요</span>
-          </div>
-          <div class="flex items-center gap-1.5 flex-shrink-0">
-            <button id="pvOnlyVideoToggleBtn" type="button" class="px-2 py-1 rounded-lg bg-white border border-orange-200 text-orange-700 text-[10px] font-extrabold hover:bg-orange-100 transition whitespace-nowrap">▶ 영상만 보기</button>
-            <button id="pvRefreshBtn" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-slate-600 text-[10px] font-extrabold hover:bg-slate-100 transition whitespace-nowrap" title="구글 시트에서 최신 풀이영상 불러오기">🔄</button>
+        <!-- 사용 방법 안내 + 필터(영상만 보기) + 새로고침 -->
+        <div class="rounded-2xl bg-orange-50 border border-orange-200 overflow-hidden">
+          <div id="pvUsageGuide" class="px-3 pt-2.5 pb-1.5 space-y-1.5"></div>
+          <div class="px-3 pt-0.5 pb-2.5 flex items-center justify-end gap-1.5">
+            <button id="pvOnlyVideoToggleBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-orange-200 text-orange-700 text-[10px] font-extrabold hover:bg-orange-100 transition whitespace-nowrap">▶ 영상만 보기</button>
+            <button id="pvRefreshBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 text-slate-600 text-[10px] font-extrabold hover:bg-slate-100 transition whitespace-nowrap" title="구글 시트에서 최신 풀이영상 불러오기">🔄</button>
           </div>
         </div>
 
         <!-- Number Pad Grid -->
         <div id="pvNumberGrid" class="grid grid-cols-5 gap-1.5 max-h-72 overflow-y-auto p-1.5 bg-slate-50 rounded-2xl border border-slate-200"></div>
-
-        <!-- 문제·해설 이미지가 있는 단원에서만 보이는 안내 -->
-        <p id="pvImageHint" class="hidden text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 leading-snug">📄 문항 번호를 길게 누르면 문제·해설 이미지를 볼 수 있어요.</p>
 
         <!-- Legend & Sheet Info -->
         <div class="flex items-center justify-between gap-2 px-1 text-[10px] font-bold text-slate-500">
@@ -7624,8 +7618,6 @@
           var bookSel = document.getElementById("pvBookSelect");
           var unitSel = document.getElementById("pvUnitSelect");
           var grid = document.getElementById("pvNumberGrid");
-          var badge = document.getElementById("pvUnitVideoCountBadge");
-          var statusEl = document.getElementById("pvUnitStatusText");
           if (!bookSel || !unitSel || !grid) return;
 
           var curBook = bookSel.value;
@@ -7647,20 +7639,38 @@
           }
 
           var imgSet = getPvImageSet(curBook, curUnit);
-          var hintEl = document.getElementById("pvImageHint");
-          if (hintEl) hintEl.classList.toggle("hidden", !imgSet);
-
-          if (badge) badge.textContent = "▶ " + videoCount + "문항";
-          if (statusEl) {
+          var guideEl = document.getElementById("pvUsageGuide");
+          if (guideEl) {
+            var guideRows = [];
             if (videoCount > 0) {
-              statusEl.textContent = imgSet
-                ? "▶ 번호를 누르면 재생 · 길게 누르면 문제·해설"
-                : "주황색 ▶ 번호를 누르면 바로 재생됩니다";
-            } else {
-              statusEl.textContent = imgSet
-                ? "영상은 아직 없지만, 번호를 길게 누르면 문제·해설을 볼 수 있어요"
-                : "이 단원에 등록된 풀이 영상이 아직 없어요";
+              guideRows.push(
+                '<div class="flex items-center gap-2 rounded-xl bg-white border border-orange-200 px-3 py-2 shadow-sm">' +
+                  '<span class="text-xs leading-none">▶</span>' +
+                  '<span class="text-[11px] font-black text-orange-900 whitespace-nowrap">짧게 누르기</span>' +
+                  '<span class="text-[11px] font-bold text-slate-300">:</span>' +
+                  '<span class="text-[11px] font-extrabold text-slate-700">풀이 영상 재생</span>' +
+                '</div>'
+              );
             }
+            if (imgSet) {
+              guideRows.push(
+                '<div class="flex items-center gap-2 rounded-xl bg-white border border-amber-200 px-3 py-2 shadow-sm">' +
+                  '<span class="text-xs leading-none">📄</span>' +
+                  '<span class="text-[11px] font-black text-amber-900 whitespace-nowrap">길게 누르기</span>' +
+                  '<span class="text-[11px] font-bold text-slate-300">:</span>' +
+                  '<span class="text-[11px] font-extrabold text-slate-700">문제 · 해설 보기</span>' +
+                '</div>'
+              );
+            }
+            if (!guideRows.length) {
+              guideRows.push(
+                '<div class="flex items-center gap-2 rounded-xl bg-white border border-slate-200 px-3 py-2">' +
+                  '<span class="text-xs leading-none">💬</span>' +
+                  '<span class="text-[11px] font-extrabold text-slate-500">이 단원에는 아직 등록된 풀이 영상이 없어요</span>' +
+                '</div>'
+              );
+            }
+            guideEl.innerHTML = guideRows.join("");
           }
 
           grid.innerHTML = "";
