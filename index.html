@@ -743,7 +743,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.3.9</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.0</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -1887,29 +1887,36 @@
         <button id="closeProblemVideoModalBtn" type="button" class="w-7 h-7 rounded-full bg-black/20 hover:bg-black/35 text-white font-bold text-xs flex-shrink-0">✕</button>
       </div>
 
-      <!-- Mode Switch Tabs (Videos vs Teacher Issue Reports) -->
-      <div class="px-3.5 pt-2.5 pb-2 bg-slate-50 border-b border-slate-200 grid grid-cols-2 gap-1.5 flex-shrink-0">
+      <!-- Mode Switch Tabs (Videos vs Teacher Issue Reports vs Student Roster) -->
+      <div class="px-3.5 pt-2.5 pb-2 bg-slate-50 border-b border-slate-200 grid grid-cols-3 gap-1.5 flex-shrink-0">
         <button id="pvTabVideosBtn" type="button" class="py-2 rounded-xl bg-orange-500 text-white text-xs font-black shadow-sm transition">▶ 풀이 영상 보기</button>
         <button id="pvTabReportsBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition flex items-center justify-center gap-1">
-          <span>🚨 오류 제보 확인</span>
+          <span>🚨 오류 제보</span>
           <span id="pvTabReportCountBadge" class="hidden px-1.5 py-0.2 rounded-full bg-red-600 text-white text-[10px] font-black">0</span>
+        </button>
+        <button id="pvTabStudentsBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition flex items-center justify-center gap-1 whitespace-nowrap">
+          <span>👥 수강생 관리</span>
         </button>
       </div>
 
       <div class="p-4 overflow-y-auto flex-1 space-y-3">
-        <!-- VIEW 0: STUDENT LOCK (비밀번호 한 번 입력 → 이 기기에 저장) -->
+        <!-- VIEW 0: STUDENT LOCK (이름 + 휴대폰 뒷4자리 → 이 기기에 저장, 열 때마다 서버 재확인) -->
         <div id="pvLockView" class="hidden rounded-2xl p-6 bg-gradient-to-b from-amber-50 via-orange-50 to-white border border-orange-200 text-center space-y-3">
           <div class="text-4xl leading-none">🔐</div>
           <div>
             <p class="text-sm font-black text-slate-900">수강생 전용 · 문항별 풀이 영상</p>
-            <p class="text-[11px] text-slate-500 font-bold mt-1.5 leading-snug">수강생 전용입니다. 선생님이 안내한 4자리 비밀번호를 한 번만 입력하면 이 기기에 저장됩니다.</p>
+            <p class="text-[11px] text-slate-500 font-bold mt-1.5 leading-snug">선생님이 등록한 <span class="text-slate-700">이름</span>과 <span class="text-slate-700">휴대폰 뒷 4자리</span>를 입력하세요. 한 번 입력하면 이 기기에 기억됩니다.</p>
           </div>
-          <div class="flex items-center gap-2 max-w-[240px] mx-auto">
-            <input id="pvLockPinInput" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="확인 코드 4자리" class="w-full rounded-xl border border-orange-300 bg-white px-3 py-2.5 text-center text-sm font-bold tracking-[0.3em] placeholder:tracking-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
-            <button id="pvLockUnlockBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-black whitespace-nowrap shadow-sm hover:opacity-95 transition disabled:opacity-60">열기</button>
+          <div class="space-y-2 max-w-[260px] mx-auto">
+            <input id="pvLockNameInput" type="text" autocomplete="off" maxlength="20" placeholder="이름" class="w-full rounded-xl border border-orange-300 bg-white px-3 py-2.5 text-center text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            <div class="flex items-center gap-2">
+              <input id="pvLockLast4Input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="휴대폰 뒷 4자리" class="w-full rounded-xl border border-orange-300 bg-white px-3 py-2.5 text-center text-sm font-bold tracking-[0.3em] placeholder:tracking-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+              <button id="pvLockUnlockBtn" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-500 text-white text-xs font-black whitespace-nowrap shadow-sm hover:opacity-95 transition disabled:opacity-60">열기</button>
+            </div>
           </div>
+          <p id="pvLockNotice" class="hidden text-[11px] font-black text-rose-600 leading-snug"></p>
           <p id="pvLockError" class="hidden text-[11px] font-bold text-rose-600"></p>
-          <p class="text-[10px] text-slate-400 font-bold leading-snug">한 번 열면 이 기기에 기억되어 다음부터는 자동으로 열립니다.</p>
+          <p class="text-[10px] text-slate-400 font-bold leading-snug">한 번 열면 이 기기에 기억되어 다음부터는 자동으로 열립니다.<br />선생님은 이름을 비우고 확인 코드에 선생님 코드를 입력하세요.</p>
         </div>
 
         <!-- VIEW A: VIDEOS & STUDENT REPORT FORM -->
@@ -2010,6 +2017,44 @@
             <button id="pvReportRefreshBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-rose-200 text-rose-700 text-[11px] font-extrabold hover:bg-rose-100 transition">🔄 새로고침</button>
           </div>
           <div id="pvReportListContainer" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <!-- VIEW D: TEACHER STUDENT ROSTER LOCK (9037) -->
+        <div id="pvStudentsLockView" class="hidden rounded-2xl p-5 bg-slate-50 border border-dashed border-slate-300 text-center space-y-3">
+          <div class="text-3xl">👥</div>
+          <div>
+            <p class="text-xs font-black text-slate-800">수강생 관리 (선생님 전용)</p>
+            <p class="text-[11px] text-slate-500 mt-1">선생님 비밀번호를 입력하면 명단을 보고<br />바로 등록·차단·삭제할 수 있습니다.</p>
+          </div>
+          <div class="flex items-center gap-2 max-w-[220px] mx-auto">
+            <input id="pvStudentsPinInput" type="password" inputmode="numeric" maxlength="10" placeholder="" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-center text-xs font-black tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            <button id="pvStudentsPinUnlockBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black whitespace-nowrap transition">열기</button>
+          </div>
+          <p id="pvStudentsPinError" class="hidden text-[11px] font-bold text-rose-600">비밀번호가 일치하지 않습니다.</p>
+        </div>
+
+        <!-- VIEW E: TEACHER STUDENT ROSTER ADMIN -->
+        <div id="pvStudentsAdminView" class="hidden space-y-3">
+          <div class="flex items-center justify-between gap-2 rounded-2xl px-3 py-2 bg-emerald-50 border border-emerald-200">
+            <span id="pvStudentAdminSummary" class="text-xs font-black text-emerald-900">명단을 불러오는 중...</span>
+            <button id="pvStudentRefreshBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-700 text-[11px] font-extrabold hover:bg-emerald-100 transition">🔄 새로고침</button>
+          </div>
+
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-2.5 space-y-2">
+            <p class="text-[11px] font-black text-slate-700">➕ 수강생 등록</p>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="pvStudentNameInput" type="text" maxlength="20" placeholder="이름" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <input id="pvStudentLast4Input" type="text" inputmode="numeric" maxlength="4" placeholder="휴대폰 뒷 4자리" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="pvStudentClassInput" type="text" maxlength="20" placeholder="반 (예: PH-3(M))" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <button id="pvStudentAddBtn" type="button" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black whitespace-nowrap shadow-sm transition">등록</button>
+            </div>
+            <p id="pvStudentFormError" class="hidden text-[11px] font-bold text-rose-600"></p>
+            <p class="text-[10px] text-slate-400 font-bold leading-snug">등록하면 바로 그 이름 + 뒷 4자리로 열 수 있습니다. 퇴원생은 ‘차단’만 누르면 그 기기부터 바로 막힙니다.</p>
+          </div>
+
+          <div id="pvStudentListContainer" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
         </div>
       </div>
     </div>
@@ -6331,7 +6376,7 @@
                 if (typeof data.videoCount === "number") {
                   pvVideoCountRemote = Number(data.videoCount) || 0;
                   updatePvCardBadge();
-                  if (problemVideoModal && !problemVideoModal.classList.contains("hidden") && pvAccessPin) {
+                  if (problemVideoModal && !problemVideoModal.classList.contains("hidden") && pvStudent) {
                     populatePvReportNumSelect();
                   }
                 }
@@ -7020,11 +7065,13 @@
 
 
         // === STEP 3: PROBLEM-BY-PROBLEM VIDEO FINDER (문항별 풀이 영상) ===
-        // 서버(v8)는 PIN 검증(getVideos)을 통과했을 때만 유튜브 링크를 내려준다. 저장된 PIN이 있으면 열 때마다 조용히 다시 검증한다.
-        var pvAccessPin = loadStorage("lsh_pv_pin_v1", "");
-        if (typeof pvAccessPin !== "string") pvAccessPin = "";
+        // 서버(v9)는 수강생 인증(이름 + 휴대폰 뒷4자리)을 통과했을 때만 유튜브 링크를 내려준다.
+        // 저장된 수강생 정보가 있으면 열 때마다·페이지를 열 때마다 조용히 다시 확인해서
+        // 시트에서 '차단'으로 바뀐 학생은 다음 확인부터 바로 잠긴다.
+        var pvStudent = loadStorage("lsh_pv_student_v1", null);
+        if (!pvStudent || typeof pvStudent !== "object" || (!pvStudent.teacher && !String(pvStudent.name || "").trim())) pvStudent = null;
         var pvVideoCountRemote = 0;
-        var pvVideos = pvAccessPin ? loadStorage("lsh_pv_videos_v1", []) : [];
+        var pvVideos = pvStudent ? loadStorage("lsh_pv_videos_v1", []) : [];
         if (!Array.isArray(pvVideos)) pvVideos = [];
         var pvOnlyVideoMode = false;
         var problemVideoModal = document.getElementById("problemVideoModal");
@@ -7327,9 +7374,9 @@
           var set = getPvImageSet(book, unit);
           var pair = getPvImagePair(set, num);
           if (!pair) return;
-          // 수강생 확인 코드(PIN) 게이트: 열려 있지 않으면 팝업 대신 잠금 화면을 보여 준다.
-          if (!pvAccessPin) {
-            showToast("🔐 수강생 전용입니다. 확인 코드를 먼저 입력해 주세요.");
+          // 수강생 인증 게이트: 열려 있지 않으면 팝업 대신 잠금 화면을 보여 준다.
+          if (!pvStudent) {
+            showToast("🔐 수강생 전용입니다. 이름과 뒷 4자리를 먼저 입력해 주세요.");
             renderPvLockState();
             return;
           }
@@ -7397,32 +7444,116 @@
           return wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
         }
 
-        // PIN을 서버(?action=getVideos)에 검증한다. 결과: "ok" | "invalid" | "error"
-        function verifyPvPin(pin) {
-          var val = String(pin || "").trim();
-          if (!/^[0-9]{4}$/.test(val)) return Promise.resolve("invalid");
+        // ==== 수강생 인증 (이름 + 휴대폰 뒷4자리) ====
+        // 서버는 매 요청마다 '수강생' 탭을 다시 읽으므로, 시트에서 상태를 '차단'으로 바꾸면
+        // 다음 확인부터 바로 막힌다. 결과 코드: "ok" | "invalid" | "blocked" | "error"
+        var PV_TEACHER_PIN = "9037";
+        var pvLockedNotice = "";
+        var PV_BLOCKED_MESSAGE = "수강이 종료된 학생입니다. 선생님께 문의해 주세요.";
+
+        function pvApiBaseOk() {
           var base = pvSheetApiBase();
-          if (!base || base.indexOf("https://script.google.com/") !== 0) return Promise.resolve("error");
-          return fetch(base + "?action=getVideos&pin=" + encodeURIComponent(val) + "&_t=" + Date.now(), { cache: "no-store" })
-            .then(function (r) { return r.json(); })
+          return (base && base.indexOf("https://script.google.com/") === 0) ? base : "";
+        }
+
+        // 선생님은 이름을 비우고 확인 코드에 선생님 코드를 넣는다. 학생은 이름 + 뒷4자리.
+        function pvCredentialQuery(name, last4) {
+          var nm = String(name || "").trim();
+          var code = String(last4 || "").trim();
+          if (!nm && code === PV_TEACHER_PIN) return "pin=" + PV_TEACHER_PIN;
+          if (!nm || !/^[0-9]{4}$/.test(code)) return "";
+          return "name=" + encodeURIComponent(nm) + "&last4=" + encodeURIComponent(code);
+        }
+
+        function pvStoredQuery() {
+          if (!pvStudent) return "";
+          if (pvStudent.teacher) return "pin=" + PV_TEACHER_PIN;
+          return "name=" + encodeURIComponent(String(pvStudent.name || "")) + "&last4=" + encodeURIComponent(String(pvStudent.last4 || ""));
+        }
+
+        function pvJson(url) {
+          return fetch(url + "&_t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); });
+        }
+
+        // getVideos 응답을 저장소에 반영하고 결과 코드를 돌려준다.
+        function pvApplyVideos(data) {
+          if (!data || typeof data !== "object") return "error";
+          if (data.ok === true && Array.isArray(data.videos)) {
+            pvVideos = data.videos;
+            saveStorage("lsh_pv_videos_v1", pvVideos);
+            pvVideoCountRemote = pvVideos.length;
+            if (pvStudent && !pvStudent.teacher) {
+              var s = (data.student && typeof data.student === "object") ? data.student : null;
+              if (s && s.name) {
+                pvStudent.name = String(s.name);
+                pvStudent.className = s.className ? String(s.className) : "";
+                saveStorage("lsh_pv_student_v1", pvStudent);
+              }
+            }
+            return "ok";
+          }
+          if (data.error === "blocked") return "blocked";
+          if (data.error === "invalid" || data.error === "invalid_pin" || data.error === "missing") return "invalid";
+          return "error";
+        }
+
+        // 처음 입력받은 이름·뒷4자리를 확인(studentLogin)한 뒤 영상 목록(getVideos)을 받아 저장한다.
+        function pvLogin(name, last4) {
+          var base = pvApiBaseOk();
+          var q = pvCredentialQuery(name, last4);
+          if (!base) return Promise.resolve("error");
+          if (!q) return Promise.resolve("invalid");
+          var isTeacher = (q.indexOf("pin=") === 0);
+          return pvJson(base + "?action=studentLogin&" + q)
             .then(function (data) {
               if (!data || typeof data !== "object") return "error";
-              if (data.ok === true && Array.isArray(data.videos)) {
-                pvAccessPin = val;
-                saveStorage("lsh_pv_pin_v1", val);
-                pvVideos = data.videos;
-                saveStorage("lsh_pv_videos_v1", pvVideos);
-                pvVideoCountRemote = pvVideos.length;
-                return "ok";
+              if (data.ok !== true) {
+                if (data.error === "blocked") return "blocked";
+                if (data.error === "invalid" || data.error === "missing") return "invalid";
+                return "error";
               }
-              if (data.ok === false && data.error === "invalid_pin") return "invalid";
-              return "error";
+              return pvJson(base + "?action=getVideos&" + q).then(function (v) {
+                var res = pvApplyVideos(v);
+                if (res !== "ok") return res;
+                if (isTeacher) {
+                  pvStudent = { teacher: true, name: "선생님", last4: "", className: "" };
+                } else {
+                  var s = (v && v.student && typeof v.student === "object") ? v.student : null;
+                  pvStudent = {
+                    teacher: false,
+                    name: s && s.name ? String(s.name) : String(name || "").trim(),
+                    last4: String(last4 || "").trim(),
+                    className: s && s.className ? String(s.className) : ""
+                  };
+                }
+                saveStorage("lsh_pv_student_v1", pvStudent);
+                saveStorage("lsh_pv_pin_v1", ""); // 옛 공통 비밀번호 키는 더 쓰지 않는다.
+                pvLockedNotice = "";
+                return "ok";
+              });
             })
             .catch(function () { return "error"; });
         }
 
+        // 이 기기에 저장된 수강생 정보를 서버에 다시 확인한다. '차단'이면 즉시 잠근다.
+        function pvRecheck() {
+          var base = pvApiBaseOk();
+          var q = pvStoredQuery();
+          if (!base) return Promise.resolve("error");
+          if (!q) return Promise.resolve("invalid");
+          return pvJson(base + "?action=getVideos&" + q)
+            .then(pvApplyVideos)
+            .catch(function () { return "error"; });
+        }
+
+        function pvHandleBlocked() {
+          pvLockedNotice = PV_BLOCKED_MESSAGE;
+          lockPvVideos();
+        }
+
         function lockPvVideos() {
-          pvAccessPin = "";
+          pvStudent = null;
+          saveStorage("lsh_pv_student_v1", null);
           saveStorage("lsh_pv_pin_v1", "");
           pvVideos = [];
           saveStorage("lsh_pv_videos_v1", []);
@@ -7430,37 +7561,50 @@
         }
 
         function renderPvLockState() {
-          var locked = !pvAccessPin;
+          var locked = !pvStudent;
           var lockEl = document.getElementById("pvLockView");
           var vView = document.getElementById("pvVideosView");
+          var noticeEl = document.getElementById("pvLockNotice");
+          if (noticeEl) {
+            noticeEl.textContent = pvLockedNotice || "";
+            noticeEl.classList.toggle("hidden", !pvLockedNotice);
+          }
           if (lockEl) lockEl.classList.toggle("hidden", !(locked && pvActiveTab === "videos"));
           if (vView) vView.classList.toggle("hidden", pvActiveTab !== "videos" || locked);
           updatePvCardBadge();
         }
 
         function tryUnlockPvVideos() {
-          var pinEl = document.getElementById("pvLockPinInput");
+          var nameEl = document.getElementById("pvLockNameInput");
+          var codeEl = document.getElementById("pvLockLast4Input");
           var errEl = document.getElementById("pvLockError");
           var btn = document.getElementById("pvLockUnlockBtn");
-          var val = (pinEl && pinEl.value ? pinEl.value : "").trim();
-          if (!/^[0-9]{4}$/.test(val)) {
-            if (errEl) { errEl.textContent = "4자리 숫자를 입력해 주세요."; errEl.classList.remove("hidden"); }
-            if (pinEl) pinEl.focus();
+          var nameVal = (nameEl && nameEl.value ? nameEl.value : "").trim();
+          var codeVal = (codeEl && codeEl.value ? codeEl.value : "").trim();
+          if (!pvCredentialQuery(nameVal, codeVal)) {
+            if (errEl) {
+              errEl.textContent = nameVal ? "휴대폰 뒷 4자리 숫자를 입력해 주세요." : "이름을 입력해 주세요. (선생님은 이름 없이 선생님 코드를 입력하세요.)";
+              errEl.classList.remove("hidden");
+            }
+            if (nameVal ? codeEl : nameEl) (nameVal ? codeEl : nameEl).focus();
             return;
           }
           if (errEl) errEl.classList.add("hidden");
           if (btn) { btn.disabled = true; btn.textContent = "확인 중"; }
-          verifyPvPin(val).then(function (res) {
+          pvLogin(nameVal, codeVal).then(function (res) {
             if (btn) { btn.disabled = false; btn.textContent = "열기"; }
             if (res === "ok") {
-              if (pinEl) pinEl.value = "";
+              if (nameEl) nameEl.value = "";
+              if (codeEl) codeEl.value = "";
               renderPvLockState();
               populatePvBookUnitSelects(false);
               populatePvReportNumSelect();
-              showToast("🔓 문항별 풀이 영상이 열렸습니다.");
+              showToast((pvStudent && !pvStudent.teacher && pvStudent.name) ? ("🔓 " + pvStudent.name + " 학생, 문항별 풀이 영상이 열렸습니다.") : "🔓 문항별 풀이 영상이 열렸습니다.");
+            } else if (res === "blocked") {
+              pvHandleBlocked();
             } else if (res === "invalid") {
-              if (errEl) { errEl.textContent = "비밀번호가 일치하지 않습니다. 선생님께 문의해 주세요."; errEl.classList.remove("hidden"); }
-              if (pinEl) { pinEl.value = ""; pinEl.focus(); }
+              if (errEl) { errEl.textContent = "이름 또는 뒷4자리가 맞지 않습니다. 선생님께 문의해 주세요."; errEl.classList.remove("hidden"); }
+              if (codeEl) { codeEl.value = ""; codeEl.focus(); }
             } else {
               if (errEl) { errEl.textContent = "연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요."; errEl.classList.remove("hidden"); }
             }
@@ -7472,7 +7616,7 @@
           if (!badge) return;
           var count = pvVideoCountRemote > 0 ? pvVideoCountRemote : pvVideos.length;
           if (count > 0) {
-            badge.textContent = pvAccessPin ? ("등록 영상 " + count + "개") : ("🔒 수강생 전용 · " + count + "개");
+            badge.textContent = pvStudent ? ("등록 영상 " + count + "개") : ("🔒 수강생 전용 · " + count + "개");
           } else {
             var connected = !!(wnSheetsUrl && wnSheetsUrl.indexOf("https://script.google.com/") === 0);
             badge.textContent = connected ? "구글 시트 연동됨" : "구글 시트 연동";
@@ -7920,22 +8064,194 @@
           pvActiveTab = tab;
           var vBtn = document.getElementById("pvTabVideosBtn");
           var rBtn = document.getElementById("pvTabReportsBtn");
-          if (tab === "videos") {
-            if (vBtn) vBtn.className = "py-2 rounded-xl bg-orange-500 text-white text-xs font-black shadow-sm transition";
-            if (rBtn) rBtn.className = "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition flex items-center justify-center gap-1";
-          } else {
-            if (rBtn) rBtn.className = "py-2 rounded-xl bg-slate-900 text-amber-300 text-xs font-black shadow-sm transition flex items-center justify-center gap-1";
-            if (vBtn) vBtn.className = "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition";
-          }
+          var sBtn = document.getElementById("pvTabStudentsBtn");
+          var vOn = "py-2 rounded-xl bg-orange-500 text-white text-xs font-black shadow-sm transition";
+          var vOff = "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition";
+          var rOn = "py-2 rounded-xl bg-slate-900 text-amber-300 text-xs font-black shadow-sm transition flex items-center justify-center gap-1";
+          var rOff = "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition flex items-center justify-center gap-1";
+          var sOn = "py-2 rounded-xl bg-emerald-600 text-white text-xs font-black shadow-sm transition flex items-center justify-center gap-1 whitespace-nowrap";
+          var sOff = "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition flex items-center justify-center gap-1 whitespace-nowrap";
+          if (vBtn) vBtn.className = (tab === "videos") ? vOn : vOff;
+          if (rBtn) rBtn.className = (tab === "reports") ? rOn : rOff;
+          if (sBtn) sBtn.className = (tab === "students") ? sOn : sOff;
           var lockView = document.getElementById("pvReportLockView");
           var adminView = document.getElementById("pvReportAdminView");
+          var sLockView = document.getElementById("pvStudentsLockView");
+          var sAdminView = document.getElementById("pvStudentsAdminView");
           renderPvLockState();
           if (lockView) lockView.classList.toggle("hidden", tab !== "reports" || wnTeacherUnlocked);
           if (adminView) adminView.classList.toggle("hidden", tab !== "reports" || !wnTeacherUnlocked);
+          if (sLockView) sLockView.classList.toggle("hidden", tab !== "students" || wnTeacherUnlocked);
+          if (sAdminView) sAdminView.classList.toggle("hidden", tab !== "students" || !wnTeacherUnlocked);
           if (tab === "reports") {
             syncPvReportsFromNtfy();
             syncFromGoogleSheetsDirect();
             renderPvReportList();
+          }
+          if (tab === "students") {
+            if (wnTeacherUnlocked) {
+              loadPvStudents();
+            } else {
+              var spErr = document.getElementById("pvStudentsPinError");
+              if (spErr) spErr.classList.add("hidden");
+            }
+          }
+        }
+
+        // ===== 수강생 관리 (선생님 9037) =====
+        var pvStudentList = [];
+
+        function pvPostJson(payload) {
+          var base = pvApiBaseOk();
+          if (!base) return Promise.resolve(null);
+          return fetch(base, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          }).then(function (r) { return r.json(); }).catch(function () { return null; });
+        }
+
+        function pvEscText(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+          });
+        }
+
+        function pvSetStudentFormError(msg) {
+          var el = document.getElementById("pvStudentFormError");
+          if (!el) return;
+          el.textContent = msg || "";
+          el.classList.toggle("hidden", !msg);
+        }
+
+        function loadPvStudents() {
+          var sumEl = document.getElementById("pvStudentAdminSummary");
+          var base = pvApiBaseOk();
+          if (!base) { if (sumEl) sumEl.textContent = "구글 시트 연결이 필요합니다."; return; }
+          if (sumEl) sumEl.textContent = "명단을 불러오는 중...";
+          fetch(base + "?action=getStudents&pin=" + PV_TEACHER_PIN + "&_t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+              if (!data || data.ok !== true || !Array.isArray(data.students)) {
+                if (sumEl) sumEl.textContent = "명단을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
+                return;
+              }
+              pvStudentList = data.students;
+              renderPvStudentList(data.students);
+            })
+            .catch(function () { if (sumEl) sumEl.textContent = "명단을 불러오지 못했습니다."; });
+        }
+
+        function renderPvStudentList(students) {
+          var sumEl = document.getElementById("pvStudentAdminSummary");
+          var listEl = document.getElementById("pvStudentListContainer");
+          if (!listEl) return;
+          var active = students.filter(function (s) { return s.status === "재원"; }).length;
+          if (sumEl) sumEl.textContent = "전체 " + students.length + "명 · 재원 " + active + "명 · 차단 " + (students.length - active) + "명";
+          if (!students.length) {
+            listEl.innerHTML = '<p class="text-[11px] font-bold text-slate-400 text-center py-3">등록된 수강생이 없습니다. 위에서 추가하세요.</p>';
+            return;
+          }
+          var html = students.map(function (s, idx) {
+            var isActive = s.status === "재원";
+            var badge = isActive
+              ? "bg-emerald-100 text-emerald-700 border-emerald-200"
+              : "bg-rose-100 text-rose-700 border-rose-200";
+            var code = String(s.last4 || "");
+            var masked = code.length === 4 ? (code.slice(0, 2) + "-" + code.slice(2)) : code;
+            return '<div class="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-2">'
+              + '<div class="min-w-0 flex-1">'
+              + '<p class="text-xs font-black text-slate-800 truncate">' + pvEscText(s.name) + ' <span class="text-[10px] text-slate-400 font-bold">' + pvEscText(masked) + '</span></p>'
+              + '<p class="text-[10px] text-slate-500 font-bold truncate">' + pvEscText(s.className || "반 미지정") + (s.memo ? " · " + pvEscText(s.memo) : "") + '</p>'
+              + '</div>'
+              + '<span class="px-1.5 py-0.5 rounded-full border text-[10px] font-black whitespace-nowrap ' + badge + '">' + (isActive ? "재원" : "차단") + '</span>'
+              + '<button type="button" data-pvstu-toggle="' + idx + '" class="px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[10px] font-extrabold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">' + (isActive ? "차단" : "해제") + '</button>'
+              + '<button type="button" data-pvstu-del="' + idx + '" class="px-1.5 py-1 rounded-lg border border-rose-200 bg-white text-[10px] font-extrabold text-rose-600 hover:bg-rose-50 transition whitespace-nowrap">삭제</button>'
+              + '</div>';
+          });
+          listEl.innerHTML = html.join("");
+        }
+
+        function addPvStudent() {
+          var nameEl = document.getElementById("pvStudentNameInput");
+          var codeEl = document.getElementById("pvStudentLast4Input");
+          var clsEl = document.getElementById("pvStudentClassInput");
+          var btn = document.getElementById("pvStudentAddBtn");
+          var name = (nameEl && nameEl.value ? nameEl.value : "").trim();
+          var code = (codeEl && codeEl.value ? codeEl.value : "").replace(/[^0-9]/g, "");
+          var cls = (clsEl && clsEl.value ? clsEl.value : "").trim();
+          if (!name) { pvSetStudentFormError("이름을 입력해 주세요."); if (nameEl) nameEl.focus(); return; }
+          if (code.length !== 4) { pvSetStudentFormError("휴대폰 뒷 4자리 숫자를 입력해 주세요."); if (codeEl) codeEl.focus(); return; }
+          pvSetStudentFormError("");
+          if (btn) { btn.disabled = true; btn.textContent = "등록 중"; }
+          pvPostJson({ action: "addStudent", pin: PV_TEACHER_PIN, name: name, last4: code, status: "재원", className: cls }).then(function (res) {
+            if (btn) { btn.disabled = false; btn.textContent = "등록"; }
+            if (!res) { pvSetStudentFormError("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요."); return; }
+            if (res.ok === true) {
+              if (nameEl) nameEl.value = "";
+              if (codeEl) codeEl.value = "";
+              if (clsEl) clsEl.value = "";
+              showToast("✅ " + name + " 학생을 등록했습니다.");
+              loadPvStudents();
+            } else if (res.error === "duplicate") {
+              pvSetStudentFormError("이미 같은 이름·뒷4자리로 등록된 학생이 있습니다.");
+            } else if (res.error === "forbidden") {
+              pvSetStudentFormError("선생님 비밀번호가 확인되지 않았습니다. 다시 열어 주세요.");
+            } else if (res.error === "missing") {
+              pvSetStudentFormError("이름과 뒷 4자리를 확인해 주세요.");
+            } else {
+              pvSetStudentFormError("등록하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+            }
+          });
+        }
+
+        function onPvStudentRowClick(e) {
+          var t = e.target;
+          if (!t || !t.getAttribute) return;
+          var tIdx = t.getAttribute("data-pvstu-toggle");
+          var dIdx = t.getAttribute("data-pvstu-del");
+          if (tIdx === null && dIdx === null) return;
+          var idx = Number(tIdx !== null ? tIdx : dIdx);
+          var s = pvStudentList[idx];
+          if (!s) return;
+          if (tIdx !== null) {
+            var isActive = s.status === "재원";
+            var next = isActive ? "차단" : "재원";
+            if (isActive && !window.confirm(s.name + " 학생을 차단할까요?\n차단하면 그 학생 기기는 바로 잠깁니다.")) return;
+            pvPostJson({ action: "setStudentStatus", pin: PV_TEACHER_PIN, name: s.name, last4: s.last4, status: next }).then(function (res) {
+              if (res && res.ok === true) {
+                showToast(next === "차단" ? ("🔒 " + s.name + " 학생을 차단했습니다.") : ("🔓 " + s.name + " 학생을 다시 열었습니다."));
+                loadPvStudents();
+              } else {
+                showToast("상태를 바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.");
+              }
+            });
+          } else {
+            if (!window.confirm(s.name + " 학생을 명단에서 삭제할까요?\n삭제하면 되돌릴 수 없습니다.")) return;
+            pvPostJson({ action: "delStudent", pin: PV_TEACHER_PIN, name: s.name, last4: s.last4 }).then(function (res) {
+              if (res && res.ok === true) {
+                showToast("🗑 " + s.name + " 학생을 삭제했습니다.");
+                loadPvStudents();
+              } else {
+                showToast("삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+              }
+            });
+          }
+        }
+
+        function tryUnlockPvStudents() {
+          var pinEl = document.getElementById("pvStudentsPinInput");
+          var errEl = document.getElementById("pvStudentsPinError");
+          var val = (pinEl ? pinEl.value : "").trim();
+          if (val === String(state.adminPin || "9037")) {
+            wnTeacherUnlocked = true;
+            if (errEl) errEl.classList.add("hidden");
+            if (pinEl) pinEl.value = "";
+            setPvModalTab("students");
+            showToast("🔓 수강생 관리가 열렸습니다.");
+          } else {
+            if (errEl) errEl.classList.remove("hidden");
+            if (pinEl) { pinEl.value = ""; pinEl.focus(); }
           }
         }
 
@@ -7960,21 +8276,29 @@
           renderPvLockState();
           problemVideoModal.classList.remove("hidden");
           setPvModalTab("videos");
-          var pinEl = document.getElementById("pvLockPinInput");
+          var nameEl = document.getElementById("pvLockNameInput");
+          var codeEl = document.getElementById("pvLockLast4Input");
           var errEl = document.getElementById("pvLockError");
           if (errEl) errEl.classList.add("hidden");
-          if (pinEl && !pvAccessPin) pinEl.value = "";
+          if (!pvStudent) {
+            if (nameEl) nameEl.value = "";
+            if (codeEl) codeEl.value = "";
+          }
           populatePvBookUnitSelects(false);
           populatePvReportNumSelect();
-          if (pvAccessPin) {
-            verifyPvPin(pvAccessPin).then(function (res) {
+          if (pvStudent) {
+            // STEP 3을 열 때마다 서버에 다시 확인: 퇴원(차단) 처리된 학생은 이 순간 잠긴다.
+            pvRecheck().then(function (res) {
               if (res === "ok") {
                 renderPvLockState();
                 populatePvBookUnitSelects(true);
                 populatePvReportNumSelect();
+              } else if (res === "blocked") {
+                pvHandleBlocked();
+                showToast("🔒 " + PV_BLOCKED_MESSAGE);
               } else if (res === "invalid") {
+                pvLockedNotice = "등록된 수강생 정보가 바뀌었습니다. 이름과 뒷 4자리를 다시 입력해 주세요.";
                 lockPvVideos();
-                if (errEl) { errEl.textContent = "저장된 비밀번호가 만료되었습니다. 다시 입력해 주세요."; errEl.classList.remove("hidden"); }
               }
             });
           }
@@ -7986,14 +8310,40 @@
         if (openPvBtn) openPvBtn.addEventListener("click", openProblemVideoModal);
 
         var pvLockUnlockBtn = document.getElementById("pvLockUnlockBtn");
-        var pvLockPinInput = document.getElementById("pvLockPinInput");
+        var pvLockNameInput = document.getElementById("pvLockNameInput");
+        var pvLockLast4Input = document.getElementById("pvLockLast4Input");
         if (pvLockUnlockBtn) pvLockUnlockBtn.addEventListener("click", tryUnlockPvVideos);
-        if (pvLockPinInput) pvLockPinInput.addEventListener("keydown", function (e) { if (e.key === "Enter") tryUnlockPvVideos(); });
+        [pvLockNameInput, pvLockLast4Input].forEach(function (el) {
+          if (el) el.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tryUnlockPvVideos(); } });
+        });
+        if (pvLockLast4Input) {
+          pvLockLast4Input.addEventListener("input", function () {
+            var digits = String(pvLockLast4Input.value || "").replace(/[^0-9]/g, "").slice(0, 4);
+            if (digits !== pvLockLast4Input.value) pvLockLast4Input.value = digits;
+          });
+        }
 
         var pvTabVideosBtn = document.getElementById("pvTabVideosBtn");
         if (pvTabVideosBtn) pvTabVideosBtn.addEventListener("click", function () { setPvModalTab("videos"); });
         var pvTabReportsBtn = document.getElementById("pvTabReportsBtn");
         if (pvTabReportsBtn) pvTabReportsBtn.addEventListener("click", function () { setPvModalTab("reports"); });
+        var pvTabStudentsBtn = document.getElementById("pvTabStudentsBtn");
+        if (pvTabStudentsBtn) pvTabStudentsBtn.addEventListener("click", function () { setPvModalTab("students"); });
+        var pvStudentsPinUnlockBtn = document.getElementById("pvStudentsPinUnlockBtn");
+        if (pvStudentsPinUnlockBtn) pvStudentsPinUnlockBtn.addEventListener("click", tryUnlockPvStudents);
+        var pvStudentsPinInput = document.getElementById("pvStudentsPinInput");
+        if (pvStudentsPinInput) pvStudentsPinInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tryUnlockPvStudents(); } });
+        var pvStudentAddBtn = document.getElementById("pvStudentAddBtn");
+        if (pvStudentAddBtn) pvStudentAddBtn.addEventListener("click", addPvStudent);
+        var pvStudentLast4Input = document.getElementById("pvStudentLast4Input");
+        if (pvStudentLast4Input) pvStudentLast4Input.addEventListener("input", function () {
+          var digits = String(pvStudentLast4Input.value || "").replace(/[^0-9]/g, "").slice(0, 4);
+          if (digits !== pvStudentLast4Input.value) pvStudentLast4Input.value = digits;
+        });
+        var pvStudentRefreshBtn = document.getElementById("pvStudentRefreshBtn");
+        if (pvStudentRefreshBtn) pvStudentRefreshBtn.addEventListener("click", function () { loadPvStudents(); showToast("🔄 수강생 명단을 새로 불러옵니다."); });
+        var pvStudentListEl = document.getElementById("pvStudentListContainer");
+        if (pvStudentListEl) pvStudentListEl.addEventListener("click", onPvStudentRowClick);
 
         var pvToggleRepBtn = document.getElementById("pvToggleReportFormBtn");
         var pvRepFormBox = document.getElementById("pvReportFormBox");
@@ -8177,17 +8527,21 @@
         if (pvRefBtn) {
           pvRefBtn.addEventListener("click", function () {
             syncFromGoogleSheetsDirect();
-            if (!pvAccessPin) {
+            if (!pvStudent) {
               showToast("🔄 최신 정보를 불러오는 중...");
               return;
             }
             showToast("🔄 구글 시트에서 최신 풀이영상을 불러오는 중...");
-            verifyPvPin(pvAccessPin).then(function (res) {
+            pvRecheck().then(function (res) {
               if (res === "ok") {
                 renderPvLockState();
                 populatePvBookUnitSelects(true);
                 populatePvReportNumSelect();
+              } else if (res === "blocked") {
+                pvHandleBlocked();
+                showToast("🔒 " + PV_BLOCKED_MESSAGE);
               } else if (res === "invalid") {
+                pvLockedNotice = "등록된 수강생 정보가 바뀌었습니다. 이름과 뒷 4자리를 다시 입력해 주세요.";
                 lockPvVideos();
               }
             });
@@ -8195,6 +8549,25 @@
         }
 
         updatePvCardBadge();
+
+        // 페이지를 열 때 한 번: 저장된 수강생이 아직 재원인지·영상 목록이 최신인지 조용히 확인한다.
+        if (pvStudent) {
+          pvRecheck().then(function (res) {
+            if (res === "ok") {
+              renderPvLockState();
+              if (problemVideoModal && !problemVideoModal.classList.contains("hidden")) {
+                populatePvBookUnitSelects(true);
+                populatePvReportNumSelect();
+              }
+            } else if (res === "blocked") {
+              pvHandleBlocked();
+              showToast("🔒 " + PV_BLOCKED_MESSAGE);
+            } else if (res === "invalid") {
+              pvLockedNotice = "등록된 수강생 정보가 바뀌었습니다. 이름과 뒷 4자리를 다시 입력해 주세요.";
+              lockPvVideos();
+            }
+          });
+        }
 
 
         // === MATHOLIC LOGIN PIN PROTECTION (0323, 학생 공통 확인코드) ===
