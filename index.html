@@ -277,42 +277,50 @@
   </style>
 
   <style>
-    /* === ver.4.23 학원 캘린더 (네이비·골드 DAY 버튼 + 7열 균등 달력 + 형광펜 6색) === */
+    /* === ver.4.28: 헤더 달력 버튼 — 옆 아이콘(🌈·📲)과 같은 크기·높이 + 달력 아이콘 + 오늘 날짜 숫자 === */
     #calendarOpenBtn {
+      position: relative;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      width: clamp(27px, 8.2vw, 36px);
-      height: clamp(30px, 9.6vw, 42px);
+      width: clamp(26px, 7.8vw, 36px);
+      height: clamp(26px, 7.8vw, 36px);
       padding: 0;
-      border-radius: clamp(8px, 2.4vw, 12px);
-      background: #0f172a;
-      border: 1.5px solid #f59e0b;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+      border-radius: clamp(8px, 2.2vw, 12px);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12);
+      color: #0f172a;
       line-height: 1;
       overflow: hidden;
       flex-shrink: 0;
       -webkit-tap-highlight-color: transparent;
       transition: transform 0.12s ease;
     }
-    #calendarOpenBtn:active { transform: scale(0.94); }
-    #calendarOpenBtn .cal-btn-day {
-      width: 100%;
-      padding: 1px 0;
-      text-align: center;
-      font-size: clamp(5.5px, 1.7vw, 8px);
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      color: #fbbf24;
-      border-bottom: 1px solid rgba(245, 158, 11, 0.55);
+    #calendarOpenBtn:active { transform: scale(0.92); }
+    #calendarOpenBtn .cal-btn-svg {
+      position: absolute;
+      inset: 6%;
+      width: 88%;
+      height: 88%;
+      color: #334155;
+      pointer-events: none;
     }
     #calendarOpenBtn .cal-btn-num {
-      font-size: clamp(11px, 3.6vw, 16px);
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8%;
+      text-align: center;
+      font-size: clamp(8px, 2.4vw, 10.5px);
       font-weight: 900;
-      letter-spacing: -0.05em;
-      color: #fde047;
+      letter-spacing: -0.06em;
+      line-height: 1;
+      color: #b45309;
+      pointer-events: none;
     }
+    /* 달력 모달: 안쪽 스크롤이 뒤 배경으로 넘어가지 않게 */
+    #academyCalScroll { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
     #academyCalTable { table-layout: fixed; width: 100%; border-collapse: collapse; }
     #academyCalTable th {
       padding: 1px 0 2px;
@@ -407,7 +415,11 @@
             <span>📲</span>
           </button>
           <button id="calendarOpenBtn" type="button" aria-label="학원 일정 캘린더 열기" title="학원 일정 캘린더">
-            <span class="cal-btn-day">DAY</span>
+            <svg class="cal-btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7.6 2.9v3.4M16.4 2.9v3.4"></path>
+              <rect x="3.3" y="4.7" width="17.4" height="16.4" rx="3.4"></rect>
+              <path d="M3.3 9.4h17.4"></path>
+            </svg>
             <span id="calendarBtnDayNum" class="cal-btn-num">1</span>
           </button>
         </div>
@@ -947,7 +959,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.27</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.28</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -1379,7 +1391,6 @@
         <div>
           <label for="consentNameInput" class="block text-[11px] font-extrabold text-slate-700 mb-1">이름 <span class="text-rose-500">*</span></label>
           <input id="consentNameInput" type="text" maxlength="20" autocomplete="name" placeholder="이름을 입력해 주세요" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-black text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-          <p id="consentClassLine" class="hidden text-[10px] font-bold text-slate-400 mt-1"></p>
         </div>
 
         <div>
@@ -1743,14 +1754,14 @@
         <div class="flex items-center gap-2 min-w-0">
           <span class="text-base flex-shrink-0">📅</span>
           <div class="min-w-0">
-            <h3 id="academyCalTitle" class="text-sm font-black leading-tight truncate">학사 · 학원 일정</h3>
+            <h3 id="academyCalTitle" class="text-sm font-black leading-tight truncate">월간 일정표</h3>
             <p class="text-[10px] font-bold text-amber-200 leading-snug">시험기간 · 모의고사 · 특별 행사 <span class="text-amber-400/90">(학생 열람 / 선생님 편집)</span></p>
           </div>
         </div>
         <button id="closeAcademyCalendarBtn" type="button" aria-label="닫기" class="mx-btn flex-shrink-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
 
-      <div class="flex-1 overflow-y-auto bg-slate-50">
+      <div id="academyCalScroll" class="flex-1 overflow-y-auto bg-slate-50">
         <div class="flex items-center justify-between px-3 py-2 bg-white border-b border-slate-200 sticky top-0 z-10">
           <button id="academyCalPrevBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-black">◀ 이전</button>
           <span id="academyCalMonthLabel" class="text-sm font-black text-slate-900">-</span>
@@ -1799,7 +1810,7 @@
               <input id="academyCalTitleInput" type="text" maxlength="40" placeholder="일정 제목 (예: 2학기 기말고사)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-[11px] font-bold text-slate-800 bg-white" />
               <div>
                 <span class="block text-[10px] font-extrabold text-slate-600 mb-1">형광펜 색</span>
-                <div id="academyCalColorPicker" class="flex items-center gap-1.5"></div>
+                <div id="academyCalColorPicker" class="flex items-center flex-wrap gap-1.5"></div>
               </div>
               <button id="academyCalSaveBtn" type="button" class="w-full py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-amber-300 text-xs font-black shadow-md transition">일정 저장 (모든 학생 폰 반영)</button>
             </div>
@@ -1808,14 +1819,9 @@
       </div>
 
       <div class="px-3 py-2 bg-white border-t border-slate-200 flex items-center justify-between gap-2 flex-shrink-0">
-        <div class="flex items-center gap-1">
-          <span class="text-[10px] font-bold text-slate-500">형광펜</span>
-          <span class="w-2.5 h-2.5 rounded-sm border border-slate-200" style="background:#fef08a"></span>
-          <span class="w-2.5 h-2.5 rounded-sm border border-slate-200" style="background:#fbcfe8"></span>
-          <span class="w-2.5 h-2.5 rounded-sm border border-slate-200" style="background:#bae6fd"></span>
-          <span class="w-2.5 h-2.5 rounded-sm border border-slate-200" style="background:#bbf7d0"></span>
-          <span class="w-2.5 h-2.5 rounded-sm border border-slate-200" style="background:#e9d5ff"></span>
-          <span class="w-2.5 h-2.5 rounded-sm border border-slate-200" style="background:#fed7aa"></span>
+        <div class="flex items-center gap-1 min-w-0">
+          <span class="text-[10px] font-bold text-slate-500 whitespace-nowrap">형광펜 <span id="academyCalLegendCount">15</span>색</span>
+          <div id="academyCalLegend" class="flex items-center flex-wrap gap-[3px] max-w-[150px]"></div>
         </div>
         <button id="academyCalTeacherToggleBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0f172a] text-amber-300 text-[11px] font-black">🔐 선생님 편집</button>
       </div>
@@ -13017,15 +13023,25 @@
         });
 
 
-        /* ===== ver.4.23: 학원 캘린더 (구글 시트 `일정` 탭 연동 · 형광펜 6색) ===== */
+        /* ===== ver.4.23: 학원 캘린더 (구글 시트 `일정` 탭 연동 · 형광펜 15색 · ver.4.28 갱신) ===== */
         var ACL_KEY = "lsh_academy_calendar_v1";
+        // ver.4.28: 형광펜 6색 → 15색 (서로 구분 잘 되는 파스텔 계열, 기존 6색 키는 그대로 유지)
         var ACL_COLORS = [
           { key: "yellow", hex: "#fef08a", label: "노랑" },
-          { key: "pink", hex: "#fbcfe8", label: "분홍" },
+          { key: "amber", hex: "#fcd34d", label: "금색" },
+          { key: "orange", hex: "#fdba74", label: "주황" },
+          { key: "red", hex: "#fca5a5", label: "빨강" },
+          { key: "pink", hex: "#f9a8d4", label: "분홍" },
+          { key: "purple", hex: "#d8b4fe", label: "보라" },
+          { key: "indigo", hex: "#a5b4fc", label: "남색" },
+          { key: "blue", hex: "#93c5fd", label: "파랑" },
           { key: "sky", hex: "#bae6fd", label: "하늘" },
+          { key: "cyan", hex: "#a5f3fc", label: "청록" },
+          { key: "teal", hex: "#99f6e4", label: "물색" },
           { key: "green", hex: "#bbf7d0", label: "연두" },
-          { key: "purple", hex: "#e9d5ff", label: "보라" },
-          { key: "orange", hex: "#fed7aa", label: "주황" }
+          { key: "lime", hex: "#d9f99d", label: "라임" },
+          { key: "brown", hex: "#e7d3b3", label: "모래" },
+          { key: "gray", hex: "#e2e8f0", label: "회색" }
         ];
         var aclEvents = loadStorage(ACL_KEY, []);
         if (!Array.isArray(aclEvents)) aclEvents = [];
@@ -13147,6 +13163,43 @@
           }
         }
 
+        // ver.4.28: 모달이 열려 있는 동안 뒤 배경(메인 화면)은 스크롤되지 않게 잠근다 (iOS Safari 포함)
+        var aclBodyLockY = 0;
+        function aclLockScroll() {
+          if (!document.body || document.body.getAttribute("data-acl-lock") === "1") return;
+          aclBodyLockY = window.pageYOffset || window.scrollY || 0;
+          document.body.setAttribute("data-acl-lock", "1");
+          document.body.style.position = "fixed";
+          document.body.style.top = (-aclBodyLockY) + "px";
+          document.body.style.left = "0";
+          document.body.style.right = "0";
+          document.body.style.width = "100%";
+          document.body.style.overflow = "hidden";
+        }
+        function aclUnlockScroll() {
+          if (!document.body || document.body.getAttribute("data-acl-lock") !== "1") return;
+          document.body.removeAttribute("data-acl-lock");
+          document.body.style.position = "";
+          document.body.style.top = "";
+          document.body.style.left = "";
+          document.body.style.right = "";
+          document.body.style.width = "";
+          document.body.style.overflow = "";
+          window.scrollTo(0, aclBodyLockY);
+        }
+
+        function aclRenderLegend() {
+          var box = document.getElementById("academyCalLegend");
+          if (!box) return;
+          var html = "";
+          for (var i = 0; i < ACL_COLORS.length; i++) {
+            html += '<span class="w-2.5 h-2.5 rounded-sm border border-slate-300/80" style="background:' + ACL_COLORS[i].hex + '"></span>';
+          }
+          box.innerHTML = html;
+          var cnt = document.getElementById("academyCalLegendCount");
+          if (cnt) cnt.textContent = String(ACL_COLORS.length);
+        }
+
         function aclRenderColorPicker() {
           var box = document.getElementById("academyCalColorPicker");
           if (!box) return;
@@ -13167,15 +13220,21 @@
           var m = aclViewM;
           var daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
           var firstDow = new Date(Date.UTC(y, m, 1)).getUTCDay();
-          var weeks = Math.ceil((firstDow + daysInMonth) / 7);
-          var cells = weeks * 7;
-          if (cells - (firstDow + daysInMonth) < 7) cells += 7; // 다음 달 초 최소 1주는 함께 보이게
+          // ver.4.28: 이번 달 앞뒤로 전 달·다음 달의 '완전한 한 주(일~토)'를 최소 한 줄씩 더 보여 준다.
+          //   앞: 1일이 속한 주의 일요일 → 그 일요일에서 7일 전(전 달 완전한 한 주)
+          //   뒤: 말일이 속한 주의 토요일 → 그 토요일에서 7일 뒤(다음 달 완전한 한 주)
+          var gridStartDay = 1 - firstDow - 7;
+          var lastDow = new Date(Date.UTC(y, m, daysInMonth)).getUTCDay();
+          var gridEndDay = daysInMonth + (6 - lastDow) + 7;
+          var startMs = Date.UTC(y, m, gridStartDay);
+          var endMs = Date.UTC(y, m, gridEndDay);
+          var cells = Math.round((endMs - startMs) / 86400000) + 1;
           var html = "";
           for (var w = 0; w < cells / 7; w++) {
             html += "<tr>";
             for (var dcol = 0; dcol < 7; dcol++) {
               var idx = w * 7 + dcol;
-              var dt = new Date(Date.UTC(y, m, 1 - firstDow + idx));
+              var dt = new Date(startMs + idx * 86400000);
               var cy = dt.getUTCFullYear();
               var cm = dt.getUTCMonth();
               var cd = dt.getUTCDate();
@@ -13229,7 +13288,7 @@
           var labelEl = document.getElementById("academyCalMonthLabel");
           if (labelEl) labelEl.textContent = y + "년 " + (m + 1) + "월";
           var titleEl = document.getElementById("academyCalTitle");
-          if (titleEl) titleEl.textContent = y + "년 " + (m + 1) + "월 학사 · 학원 일정";
+          if (titleEl) titleEl.textContent = y + "년 " + (m + 1) + "월 월간 일정표";
           aclRenderGrid();
           var teacher = isTeacherAuthed();
           var cur = aclMonthEvents(y, m);
@@ -13249,6 +13308,7 @@
           var tBtn = document.getElementById("academyCalTeacherToggleBtn");
           if (tBtn) tBtn.classList.toggle("hidden", teacher);
           if (teacher) aclRenderColorPicker();
+          aclRenderLegend();
         }
         window.__renderAcademyCalendarHook = function () {
           if (!aclViewY) {
@@ -13443,10 +13503,17 @@
           aclViewY = t.y;
           aclViewM = t.m;
           aclResetForm();
+          aclLockScroll();
           if (aclModalEl) aclModalEl.classList.remove("hidden");
           aclRender();
           if (typeof syncFromGoogleSheetsDirect === "function") syncFromGoogleSheetsDirect();
         }
+        function aclClose() {
+          if (!aclModalEl) aclModalEl = document.getElementById("academyCalendarModal");
+          if (aclModalEl) aclModalEl.classList.add("hidden");
+          aclUnlockScroll();
+        }
+        window.__closeAcademyCalendar = aclClose;
         function aclShiftMonth(delta) {
           var m = aclViewM + delta;
           var y = aclViewY;
@@ -13461,13 +13528,41 @@
           var openBtn = document.getElementById("calendarOpenBtn");
           if (openBtn) openBtn.addEventListener("click", aclOpen);
           var closeBtn = document.getElementById("closeAcademyCalendarBtn");
-          if (closeBtn) closeBtn.addEventListener("click", function () {
-            if (aclModalEl) aclModalEl.classList.add("hidden");
-          });
+          if (closeBtn) closeBtn.addEventListener("click", aclClose);
           var prevBtn = document.getElementById("academyCalPrevBtn");
           if (prevBtn) prevBtn.addEventListener("click", function () { aclShiftMonth(-1); });
           var nextBtn = document.getElementById("academyCalNextBtn");
           if (nextBtn) nextBtn.addEventListener("click", function () { aclShiftMonth(1); });
+
+          // ver.4.28: 좌우 스와이프 — 오른쪽으로 밀면 다음 달, 왼쪽으로 밀면 전 달 (사용자가 정한 방향 그대로)
+          var swipeArea = document.getElementById("academyCalScroll");
+          if (swipeArea) {
+            var calSwipeX = 0, calSwipeY = 0, calSwipeOn = false;
+            swipeArea.addEventListener("touchstart", function (e) {
+              if (!e.touches || e.touches.length !== 1) { calSwipeOn = false; return; }
+              var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
+              if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") { calSwipeOn = false; return; }
+              calSwipeX = e.touches[0].clientX;
+              calSwipeY = e.touches[0].clientY;
+              calSwipeOn = true;
+            }, { passive: true });
+            swipeArea.addEventListener("touchend", function (e) {
+              if (!calSwipeOn || !e.changedTouches || !e.changedTouches[0]) return;
+              calSwipeOn = false;
+              var dx = e.changedTouches[0].clientX - calSwipeX;
+              var dy = e.changedTouches[0].clientY - calSwipeY;
+              if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+              aclShiftMonth(dx > 0 ? 1 : -1);
+            }, { passive: true });
+          }
+          // 모달 바깥(어두운 배경)을 만졌을 때 뒤 화면이 따라 움직이지 않게 막는다.
+          if (aclModalEl) {
+            aclModalEl.addEventListener("touchmove", function (e) {
+              var sc = document.getElementById("academyCalScroll");
+              if (sc && e.target && sc.contains(e.target)) return;
+              if (e.cancelable) e.preventDefault();
+            }, { passive: false });
+          }
           var toggleBtn = document.getElementById("academyCalTeacherToggleBtn");
           if (toggleBtn) toggleBtn.addEventListener("click", function () {
             if (isTeacherAuthed()) { aclRender(); return; }
@@ -13568,7 +13663,6 @@
         var ctx = canvas ? canvas.getContext("2d") : null;
         var hint = document.getElementById("consentHint");
         var nameEl = document.getElementById("consentNameInput");
-        var classLineEl = document.getElementById("consentClassLine");
         var errorEl = document.getElementById("consentFormError");
         var noticeEl = document.getElementById("consentFormNotice");
         var submitBtn = document.getElementById("consentSubmitBtn");
@@ -13682,11 +13776,6 @@
           if (nameEl) {
             var nm = (student && student.name) ? String(student.name) : (saved && saved.name ? String(saved.name) : "");
             nameEl.value = nm;
-          }
-          if (classLineEl) {
-            var cls = (student && student.className) ? String(student.className) : "";
-            classLineEl.textContent = cls ? ("반 · " + cls) : "";
-            classLineEl.classList.toggle("hidden", !cls);
           }
           setError("");
           clearNotice();
