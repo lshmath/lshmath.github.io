@@ -994,7 +994,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.31</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.32</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -14044,6 +14044,40 @@
           + pad(d.getHours()) + ":" + pad(d.getMinutes());
       }
 
+      // ===== ver.4.32: 동의 서명 완료 시 선생님 ntfy 실시간 푸시 =====
+      // 이름·반·서명 일시·동의서 버전만 보낸다. 서명 이미지·해시 등 학생 서명 데이터는 ntfy로 보내지 않는다.
+      function consentNtfyTopic() {
+        try {
+          if (typeof state !== "undefined" && state && state.ntfyTopic) return state.ntfyTopic;
+        } catch (err) {}
+        try {
+          var raw = localStorage.getItem("lsh_ntfy_topic");
+          var v = raw ? JSON.parse(raw) : "";
+          if (typeof v === "string" && v) return v;
+        } catch (err) {}
+        return "lsh_math_memo_9037";
+      }
+      function notifyConsentPush(studentName, studentClass, signedAt) {
+        try {
+          var nm = String(studentName || "").replace(/\s+/g, " ").trim() || "학생";
+          var cls = String(studentClass || "").replace(/\s+/g, " ").trim();
+          var at = String(signedAt || "").trim() || stampNow();
+          var message = "학생: " + nm + (cls ? "\n반: " + cls : "") + "\n서명 일시: " + at + "\n동의서: " + CONSENT_VERSION;
+          // 저장 흐름을 막지 않도록 결과를 기다리지 않고 실패는 조용히 넘긴다.
+          fetch("https://ntfy.sh", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              topic: consentNtfyTopic(),
+              title: "✍️ 개인정보 동의 서명 (" + nm + (cls ? " · " + cls : "") + ")",
+              message: message,
+              priority: 4,
+              tags: ["writing_hand", "lock"]
+            })
+          }).catch(function () {});
+        } catch (err) {}
+      }
+
       ready(function () {
         var modal = document.getElementById("privacyModal");
         if (!modal) return;
@@ -14226,14 +14260,17 @@
               else setError("저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
               return;
             }
+            var savedName = res.name || name;
+            var savedAt = res.at || stampNow();
             saveConsent({
-              name: res.name || name,
-              at: res.at || stampNow(),
+              name: savedName,
+              at: savedAt,
               hash: res.hash || "",
               version: res.version || CONSENT_VERSION,
               savedAt: Date.now()
             });
             paintStatus();
+            notifyConsentPush(savedName, className, savedAt);
             closeConsent();
             if (noticeEl) {
               noticeEl.textContent = "✅ 동의 서명이 저장되었습니다.";
