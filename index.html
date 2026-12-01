@@ -8233,10 +8233,11 @@
             ".wnp-date { font-weight: 400; color: #64748b; font-size: 11px; }\n" +
             "@media print { .wnp-date { font-size: 6.8pt; } }\n" +
             ".wnp-break { page-break-before: always; break-before: page; }\n" +
-            ".wnp-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #0f172a; }\n" +
-            ".wnp-btn { appearance: none; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); color: #e2e8f0; font-family: inherit; font-size: 13px; font-weight: 800; padding: 9px 14px; border-radius: 10px; cursor: pointer; }\n" +
+            ".wnp-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; background: #0f172a; }\n" +
+            ".wnp-btn { appearance: none; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); color: #e2e8f0; font-family: inherit; font-size: 13px; font-weight: 800; padding: 9px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap; }\n" +
             ".wnp-btn-main { background: #f59e0b; border-color: #f59e0b; color: #1c1917; }\n" +
             ".wnp-hint { color: #94a3b8; font-size: 11px; font-weight: 600; margin-left: auto; text-align: right; }\n" +
+            "@media screen and (max-width: 480px) { .wnp-hint { flex: 1 0 100%; margin-left: 0; text-align: left; } }\n" +
             "@media screen { body { background: #e2e8f0; } .wnp-body { width: 100%; max-width: 210mm; margin: 0 auto; padding: 14px 12px 28px; background: #ffffff; box-shadow: 0 2px 12px rgba(15,23,42,.18); } .wnp-title { font-size: 17px; } .wnp-meta { font-size: 11px; } .wnp-table { font-size: 10px; } .wnp-date { font-size: 9px; } }\n" +
             "@media print { html, body { background: #ffffff !important; } .wnp-bar, .no-print { display: none !important; } .wnp-body { margin: 0 !important; max-width: none !important; min-height: 0 !important; box-shadow: none !important; } }\n";
         }
