@@ -270,6 +270,101 @@
       white-space: nowrap;
     }
   </style>
+
+  <style>
+    /* === ver.4.23 학원 캘린더 (네이비·골드 DAY 버튼 + 7열 균등 달력 + 형광펜 6색) === */
+    #calendarOpenBtn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: clamp(27px, 8.2vw, 36px);
+      height: clamp(30px, 9.6vw, 42px);
+      padding: 0;
+      border-radius: clamp(8px, 2.4vw, 12px);
+      background: #0f172a;
+      border: 1.5px solid #f59e0b;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.28);
+      line-height: 1;
+      overflow: hidden;
+      flex-shrink: 0;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.12s ease;
+    }
+    #calendarOpenBtn:active { transform: scale(0.94); }
+    #calendarOpenBtn .cal-btn-day {
+      width: 100%;
+      padding: 1px 0;
+      text-align: center;
+      font-size: clamp(5.5px, 1.7vw, 8px);
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: #fbbf24;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.55);
+    }
+    #calendarOpenBtn .cal-btn-num {
+      font-size: clamp(11px, 3.6vw, 16px);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      color: #fde047;
+    }
+    #academyCalTable { table-layout: fixed; width: 100%; border-collapse: collapse; }
+    #academyCalTable th {
+      padding: 1px 0 2px;
+      font-size: clamp(9px, 2.6vw, 11px);
+      font-weight: 900;
+      color: #64748b;
+      text-align: center;
+    }
+    #academyCalTable th.is-sun { color: #e11d48; }
+    #academyCalTable th.is-sat { color: #2563eb; }
+    #academyCalTable td.academy-cal-day {
+      width: 14.2857%;
+      height: clamp(26px, 7.8vw, 36px);
+      vertical-align: top;
+      border: 1px solid #e2e8f0;
+      padding: 1px 2px 2px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    #academyCalTable td.academy-cal-day.is-out { background: #f1f5f9; }
+    #academyCalTable td.academy-cal-day.is-today { background: #fffbeb; box-shadow: inset 0 0 0 1.5px #f59e0b; }
+    #academyCalTable .cal-daynum {
+      font-size: clamp(9px, 2.5vw, 11px);
+      font-weight: 800;
+      color: #334155;
+      line-height: 1.1;
+      text-align: right;
+      padding-right: 1px;
+    }
+    #academyCalTable td.is-sun .cal-daynum { color: #e11d48; }
+    #academyCalTable td.is-sat .cal-daynum { color: #2563eb; }
+    #academyCalTable td.is-out .cal-daynum { color: #cbd5e1; font-weight: 700; }
+    #academyCalTable td.is-today .cal-daynum { color: #b45309; font-weight: 900; }
+    #academyCalTable .cal-evwrap { display: flex; flex-direction: column; gap: 1px; margin-top: 1px; }
+    #academyCalTable .cal-ev {
+      display: block;
+      font-size: clamp(7px, 2.05vw, 9px);
+      font-weight: 800;
+      color: #1f2937;
+      line-height: 1.25;
+      padding: 0 2px;
+      border-radius: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #academyCalTable td.is-out .cal-ev { opacity: 0.72; }
+    #academyCalTable .cal-ev-more { font-size: 7px; font-weight: 900; color: #64748b; text-align: right; }
+    .cal-color-chip {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid #e2e8f0;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
+    }
+    .cal-color-chip.is-on { border-color: #0f172a; box-shadow: 0 0 0 2px #f59e0b; }
+  </style>
 </head>
 <body id="appBody" class="bg-mesh-colorful text-slate-900 min-h-screen pb-24 transition-colors duration-300">
 
@@ -306,6 +401,10 @@
           </button>
           <button id="openInstallGuideBtn" type="button" aria-label="바탕화면 아이콘 만들기" class="w-9 h-9 rounded-xl bg-amber-100 text-amber-900 hover:bg-amber-200 text-base font-extrabold transition flex items-center justify-center flex-shrink-0" title="바탕화면 아이콘 만들기 팝업 열기">
             <span>📲</span>
+          </button>
+          <button id="calendarOpenBtn" type="button" aria-label="학원 일정 캘린더 열기" title="학원 일정 캘린더">
+            <span class="cal-btn-day">DAY</span>
+            <span id="calendarBtnDayNum" class="cal-btn-num">1</span>
           </button>
         </div>
       </div>
@@ -843,7 +942,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.22</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.23</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -1628,6 +1727,92 @@
       <div class="grid grid-cols-2 gap-2">
         <button id="abortCancelCounselBtn" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">유지하기</button>
         <button id="confirmCancelCounselBtn" type="button" class="py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-black shadow-md transition">네, 취소할게요</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ACADEMY CALENDAR (구글 시트 `일정` 탭 연동 / 학생 열람 · 선생님 편집) -->
+  <div id="academyCalendarModal" class="fixed inset-0 z-[60] hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl border border-amber-300 flex flex-col max-h-[94vh]">
+      <div class="bg-[#0f172a] px-4 py-3 text-white flex items-start justify-between gap-2 flex-shrink-0 border-b-2 border-amber-400">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-base flex-shrink-0">📅</span>
+          <div class="min-w-0">
+            <h3 id="academyCalTitle" class="text-sm font-black leading-tight truncate">학사 · 학원 일정</h3>
+            <p class="text-[10px] font-bold text-amber-200 leading-snug">시험기간 · 모의고사 · 특별 행사 <span class="text-amber-400/90">(학생 열람 / 선생님 편집)</span></p>
+          </div>
+        </div>
+        <button id="closeAcademyCalendarBtn" type="button" aria-label="닫기" class="mx-btn flex-shrink-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto bg-slate-50">
+        <div class="flex items-center justify-between px-3 py-2 bg-white border-b border-slate-200 sticky top-0 z-10">
+          <button id="academyCalPrevBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-black">◀ 이전</button>
+          <span id="academyCalMonthLabel" class="text-sm font-black text-slate-900">-</span>
+          <button id="academyCalNextBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-black">다음 ▶</button>
+        </div>
+
+        <div class="bg-white px-2 pt-1.5 pb-2">
+          <table id="academyCalTable">
+            <thead>
+              <tr>
+                <th class="is-sun">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th class="is-sat">토</th>
+              </tr>
+            </thead>
+            <tbody id="academyCalTbody"></tbody>
+          </table>
+        </div>
+
+        <div class="px-3 pt-2.5 pb-3 space-y-2.5">
+          <section>
+            <div class="flex items-center justify-between mb-1.5">
+              <h4 class="text-[11.5px] font-black text-slate-900">📌 이번 달 일정 <span id="academyCalThisCount" class="text-amber-600">0건</span></h4>
+            </div>
+            <div id="academyCalThisMonthList" class="space-y-1.5"></div>
+          </section>
+
+          <section class="rounded-2xl border-2 border-dashed border-slate-300 bg-white/70 p-2.5">
+            <div class="flex items-center justify-between mb-1.5">
+              <h4 class="text-[11.5px] font-black text-slate-700">👀 <span id="academyCalNextMonthLabel">다음 달 미리 보기</span></h4>
+            </div>
+            <div id="academyCalNextMonthList" class="space-y-1.5"></div>
+          </section>
+
+          <div id="academyCalTeacherBox" class="hidden">
+            <div class="rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50/80 p-2.5 space-y-2">
+              <p class="text-[11px] font-black text-amber-900">🔐 선생님 일정 추가 <span class="font-bold text-amber-700">(학생 화면에는 보이지 않습니다)</span></p>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="block">
+                  <span class="block text-[10px] font-extrabold text-slate-600 mb-0.5">시작일</span>
+                  <input id="academyCalStartInput" type="date" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-[11px] font-bold text-slate-800 bg-white" />
+                </label>
+                <label class="block">
+                  <span class="block text-[10px] font-extrabold text-slate-600 mb-0.5">종료일 (하루면 같게)</span>
+                  <input id="academyCalEndInput" type="date" class="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-[11px] font-bold text-slate-800 bg-white" />
+                </label>
+              </div>
+              <input id="academyCalTitleInput" type="text" maxlength="40" placeholder="일정 제목 (예: 2학기 기말고사)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-[11px] font-bold text-slate-800 bg-white" />
+              <div>
+                <span class="block text-[10px] font-extrabold text-slate-600 mb-1">형광펜 색</span>
+                <div id="academyCalColorPicker" class="flex items-center gap-1.5"></div>
+              </div>
+              <button id="academyCalSaveBtn" type="button" class="w-full py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-amber-300 text-xs font-black shadow-md transition">일정 저장 (모든 학생 폰 반영)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-3 py-2 bg-white border-t border-slate-200 flex items-center justify-between gap-2 flex-shrink-0">
+        <div class="flex items-center gap-1">
+          <span class="text-[10px] font-bold text-slate-500">형광펜</span>
+          <span class="w-2.5 h-2.5 rounded-sm border border-slate-200" style="background:#fef08a"></span>
+          <span class="w-2.5 h-2.5 rounded-sm border border-slate-200" style="background:#fbcfe8"></span>
+          <span class="w-2.5 h-2.5 rounded-sm border border-slate-200" style="background:#bae6fd"></span>
+          <span class="w-2.5 h-2.5 rounded-sm border border-slate-200" style="background:#bbf7d0"></span>
+          <span class="w-2.5 h-2.5 rounded-sm border border-slate-200" style="background:#e9d5ff"></span>
+          <span class="w-2.5 h-2.5 rounded-sm border border-slate-200" style="background:#fed7aa"></span>
+        </div>
+        <button id="academyCalTeacherToggleBtn" type="button" class="px-3 py-1.5 rounded-xl bg-[#0f172a] text-amber-300 text-[11px] font-black">🔐 선생님 편집</button>
       </div>
     </div>
   </div>
@@ -3730,6 +3915,9 @@
               if (typeof window.__syncSheetsHook === "function") window.__syncSheetsHook();
               loadAdminPhoneMap();
               showToast("🔓 관리자 인증 완료! 신청 내역을 불러왔습니다.");
+            } else if (pendingAdminAction === "calendar") {
+              if (typeof window.__renderAcademyCalendarHook === "function") window.__renderAcademyCalendarHook();
+              showToast("🔓 선생님 인증 완료! 일정을 추가할 수 있습니다.");
             } else {
               actuallyOpenNoticeEditor();
             }
@@ -7880,6 +8068,8 @@
                 }
                 // ver.4.16: 시트(공지 탭)에 저장된 공지 — 로컬/ntfy 값보다 최신일 때만 반영(비움 포함)
                 if (data.notice) applySheetNotice(data.notice);
+                // ver.4.23: 시트(일정 탭)에 저장된 학원 캘린더 — 학생·선생님 공통 열람
+                if (Array.isArray(data.calendarEvents)) applySheetCalendarEvents(data.calendarEvents);
               }
             })
             .catch(function () {});
@@ -12434,6 +12624,486 @@
           scoreTeacherExam = this.value;
           scoreRenderTeacher();
         });
+
+
+        /* ===== ver.4.23: 학원 캘린더 (구글 시트 `일정` 탭 연동 · 형광펜 6색) ===== */
+        var ACL_KEY = "lsh_academy_calendar_v1";
+        var ACL_COLORS = [
+          { key: "yellow", hex: "#fef08a", label: "노랑" },
+          { key: "pink", hex: "#fbcfe8", label: "분홍" },
+          { key: "sky", hex: "#bae6fd", label: "하늘" },
+          { key: "green", hex: "#bbf7d0", label: "연두" },
+          { key: "purple", hex: "#e9d5ff", label: "보라" },
+          { key: "orange", hex: "#fed7aa", label: "주황" }
+        ];
+        var aclEvents = loadStorage(ACL_KEY, []);
+        if (!Array.isArray(aclEvents)) aclEvents = [];
+        var aclViewY = 0;
+        var aclViewM = 0;
+        var aclFormColor = "yellow";
+        var aclSaveInFlight = 0;
+        var aclModalEl = null;
+
+        function isTeacherAuthed() { return !!getTeacherPin(); }
+
+        function aclSheetsUrl() {
+          return wnSheetsUrl || DEFAULT_WN_SHEETS_URL || "";
+        }
+        function aclHex(key) {
+          for (var i = 0; i < ACL_COLORS.length; i++) {
+            if (ACL_COLORS[i].key === key) return ACL_COLORS[i].hex;
+          }
+          return ACL_COLORS[0].hex;
+        }
+        function aclColorKey(v) {
+          var s = String(v == null ? "" : v).trim().toLowerCase();
+          for (var i = 0; i < ACL_COLORS.length; i++) {
+            if (ACL_COLORS[i].key === s || ACL_COLORS[i].hex === s) return ACL_COLORS[i].key;
+          }
+          return "yellow";
+        }
+        function aclPad2(n) { return (n < 10 ? "0" : "") + n; }
+        function aclKst(ts) {
+          var d = new Date((typeof ts === "number" ? ts : Date.now()) + 9 * 3600 * 1000);
+          return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), dow: d.getUTCDay(), hh: d.getUTCHours(), mm: d.getUTCMinutes() };
+        }
+        function aclYmd(y, m, d) { return y + "-" + aclPad2(m + 1) + "-" + aclPad2(d); }
+        function aclParse(s) {
+          var m = String(s || "").match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+          if (!m) return null;
+          return { y: Number(m[1]), m: Number(m[2]) - 1, d: Number(m[3]) };
+        }
+        function aclNormalizeOne(ev) {
+          if (!ev) return null;
+          var id = String(ev.id == null ? "" : ev.id).trim();
+          var title = String(ev.title == null ? "" : ev.title).trim();
+          var sp = aclParse(ev.startDate);
+          if (!id || !title || !sp) return null;
+          var ep = aclParse(ev.endDate) || sp;
+          var ss = aclYmd(sp.y, sp.m, sp.d);
+          var ee = aclYmd(ep.y, ep.m, ep.d);
+          if (ee < ss) ee = ss;
+          return {
+            id: id,
+            title: title,
+            startDate: ss,
+            endDate: ee,
+            color: aclColorKey(ev.color),
+            createdAt: Number(ev.createdAt) || 0
+          };
+        }
+        function aclNormalizeList(arr) {
+          var out = [];
+          if (!Array.isArray(arr)) return out;
+          for (var i = 0; i < arr.length; i++) {
+            var n = aclNormalizeOne(arr[i]);
+            if (n) out.push(n);
+          }
+          return aclSortList(out);
+        }
+        function aclSortList(list) {
+          return list.slice().sort(function (a, b) {
+            if (a.startDate !== b.startDate) return a.startDate < b.startDate ? -1 : 1;
+            return (a.createdAt || 0) - (b.createdAt || 0);
+          });
+        }
+        function aclSaveLocal() { saveStorage(ACL_KEY, aclEvents); }
+        function aclEventById(id) {
+          for (var i = 0; i < aclEvents.length; i++) if (aclEvents[i].id === id) return aclEvents[i];
+          return null;
+        }
+        function aclEventsOn(dateStr) {
+          var out = [];
+          for (var i = 0; i < aclEvents.length; i++) {
+            var ev = aclEvents[i];
+            if (ev.startDate <= dateStr && dateStr <= ev.endDate) out.push(ev);
+          }
+          return out;
+        }
+        function aclMonthEvents(y, m) {
+          var start = aclYmd(y, m, 1);
+          var last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+          var end = aclYmd(y, m, last);
+          var out = [];
+          for (var i = 0; i < aclEvents.length; i++) {
+            var ev = aclEvents[i];
+            if (ev.startDate <= end && ev.endDate >= start) out.push(ev);
+          }
+          return aclSortList(out);
+        }
+        function aclFmtRange(ev) {
+          var s = aclParse(ev.startDate);
+          var e = aclParse(ev.endDate);
+          if (!s || !e) return String(ev.startDate || "");
+          var dows = ["일", "월", "화", "수", "목", "금", "토"];
+          if (ev.startDate === ev.endDate) {
+            return (s.m + 1) + "/" + s.d + "(" + dows[new Date(Date.UTC(s.y, s.m, s.d)).getUTCDay()] + ")";
+          }
+          if (s.m === e.m) return (s.m + 1) + "/" + s.d + "~" + e.d;
+          return (s.m + 1) + "/" + s.d + "~" + (e.m + 1) + "/" + e.d;
+        }
+
+        function aclUpdateHeaderDay() {
+          var numEl = document.getElementById("calendarBtnDayNum");
+          if (!numEl) return;
+          var t = aclKst();
+          numEl.textContent = String(t.d);
+          var btn = document.getElementById("calendarOpenBtn");
+          if (btn) {
+            var label = "학원 일정 캘린더 열기 (오늘 " + (t.m + 1) + "월 " + t.d + "일)";
+            btn.setAttribute("aria-label", label);
+            btn.title = (t.m + 1) + "월 " + t.d + "일 · 학원 일정";
+          }
+        }
+
+        function aclRenderColorPicker() {
+          var box = document.getElementById("academyCalColorPicker");
+          if (!box) return;
+          var html = "";
+          for (var i = 0; i < ACL_COLORS.length; i++) {
+            var c = ACL_COLORS[i];
+            html += '<button type="button" data-cal-color="' + c.key + '" aria-label="형광펜 ' + c.label + '" class="cal-color-chip' + (aclFormColor === c.key ? " is-on" : "") + '" style="background:' + c.hex + '"></button>';
+          }
+          box.innerHTML = html;
+        }
+
+        function aclRenderGrid() {
+          var tbody = document.getElementById("academyCalTbody");
+          if (!tbody) return;
+          var today = aclKst();
+          var todayStr = aclYmd(today.y, today.m, today.d);
+          var y = aclViewY;
+          var m = aclViewM;
+          var daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+          var firstDow = new Date(Date.UTC(y, m, 1)).getUTCDay();
+          var weeks = Math.ceil((firstDow + daysInMonth) / 7);
+          var cells = weeks * 7;
+          if (cells - (firstDow + daysInMonth) < 7) cells += 7; // 다음 달 초 최소 1주는 함께 보이게
+          var html = "";
+          for (var w = 0; w < cells / 7; w++) {
+            html += "<tr>";
+            for (var dcol = 0; dcol < 7; dcol++) {
+              var idx = w * 7 + dcol;
+              var dt = new Date(Date.UTC(y, m, 1 - firstDow + idx));
+              var cy = dt.getUTCFullYear();
+              var cm = dt.getUTCMonth();
+              var cd = dt.getUTCDate();
+              var cdow = dt.getUTCDay();
+              var ds = aclYmd(cy, cm, cd);
+              var cls = "academy-cal-day";
+              if (cm !== m) cls += " is-out";
+              if (ds === todayStr) cls += " is-today";
+              if (cdow === 0) cls += " is-sun";
+              else if (cdow === 6) cls += " is-sat";
+              var evs = aclEventsOn(ds);
+              var bars = "";
+              var maxBars = Math.min(evs.length, 2);
+              for (var k = 0; k < maxBars; k++) {
+                bars += '<span class="cal-ev" style="background:' + aclHex(evs[k].color) + '">' + escapeHtml(evs[k].title) + '</span>';
+              }
+              if (evs.length > maxBars) bars += '<span class="cal-ev-more">+' + (evs.length - maxBars) + '</span>';
+              html += '<td class="' + cls + '" data-cal-date="' + ds + '">' +
+                '<div class="cal-daynum">' + cd + '</div>' +
+                (bars ? '<div class="cal-evwrap">' + bars + '</div>' : '') +
+                '</td>';
+            }
+            html += "</tr>";
+          }
+          tbody.innerHTML = html;
+        }
+
+        function aclListHtml(list, teacher) {
+          if (!list.length) {
+            return '<div class="rounded-xl bg-white border border-dashed border-slate-300 px-3 py-2.5 text-center text-[11px] font-bold text-slate-400">등록된 일정이 없습니다.</div>';
+          }
+          var html = "";
+          for (var i = 0; i < list.length; i++) {
+            var ev = list[i];
+            html += '<div class="flex items-stretch gap-2 rounded-xl bg-white border border-slate-200 overflow-hidden">' +
+              '<span class="w-1.5 flex-shrink-0" style="background:' + aclHex(ev.color) + '"></span>' +
+              '<div class="min-w-0 flex-1 py-1.5 pr-1">' +
+                '<p class="text-[10px] font-black text-slate-500">' + escapeHtml(aclFmtRange(ev)) + '</p>' +
+                '<p class="text-[11.5px] font-bold text-slate-900 leading-snug break-words">' + escapeHtml(ev.title) + '</p>' +
+              '</div>' +
+              (teacher ? '<button type="button" data-cal-delete="' + escapeHtml(ev.id) + '" aria-label="일정 삭제" class="px-2 text-sm text-rose-500 hover:bg-rose-50 flex-shrink-0">🗑</button>' : '') +
+              '</div>';
+          }
+          return html;
+        }
+
+        function aclRender() {
+          if (!aclModalEl) aclModalEl = document.getElementById("academyCalendarModal");
+          var y = aclViewY;
+          var m = aclViewM;
+          var labelEl = document.getElementById("academyCalMonthLabel");
+          if (labelEl) labelEl.textContent = y + "년 " + (m + 1) + "월";
+          var titleEl = document.getElementById("academyCalTitle");
+          if (titleEl) titleEl.textContent = y + "년 " + (m + 1) + "월 학사 · 학원 일정";
+          aclRenderGrid();
+          var teacher = isTeacherAuthed();
+          var cur = aclMonthEvents(y, m);
+          var ny = m === 11 ? y + 1 : y;
+          var nm = m === 11 ? 0 : m + 1;
+          var nxt = aclMonthEvents(ny, nm);
+          var thisBox = document.getElementById("academyCalThisMonthList");
+          if (thisBox) thisBox.innerHTML = aclListHtml(cur, teacher);
+          var nextBox = document.getElementById("academyCalNextMonthList");
+          if (nextBox) nextBox.innerHTML = aclListHtml(nxt, teacher);
+          var nLabel = document.getElementById("academyCalNextMonthLabel");
+          if (nLabel) nLabel.textContent = (nm + 1) + "월 미리 보기 (월초 일정 놓치지 않기)";
+          var cnt = document.getElementById("academyCalThisCount");
+          if (cnt) cnt.textContent = cur.length + "건";
+          var tBox = document.getElementById("academyCalTeacherBox");
+          if (tBox) tBox.classList.toggle("hidden", !teacher);
+          var tBtn = document.getElementById("academyCalTeacherToggleBtn");
+          if (tBtn) tBtn.classList.toggle("hidden", teacher);
+          if (teacher) aclRenderColorPicker();
+        }
+        window.__renderAcademyCalendarHook = function () {
+          if (!aclViewY) {
+            var t = aclKst();
+            aclViewY = t.y;
+            aclViewM = t.m;
+          }
+          aclRender();
+        };
+
+        function aclResetForm() {
+          var t = aclKst();
+          var def = aclYmd(t.y, t.m, t.d);
+          var sEl = document.getElementById("academyCalStartInput");
+          var eEl = document.getElementById("academyCalEndInput");
+          var titleEl = document.getElementById("academyCalTitleInput");
+          if (sEl) sEl.value = def;
+          if (eEl) eEl.value = def;
+          if (titleEl) titleEl.value = "";
+          aclFormColor = "yellow";
+          aclRenderColorPicker();
+        }
+
+        function aclPost(payload) {
+          var url = aclSheetsUrl();
+          if (!url || url.indexOf("https://script.google.com/") !== 0) return Promise.resolve(null);
+          return fetch(url, {
+            method: "POST",
+            keepalive: true,
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(payload)
+          }).then(function (r) { return r.text(); }).then(function (txt) {
+            var d = null;
+            try { d = JSON.parse(txt); } catch (e) { d = null; }
+            return d;
+          }).catch(function () { return null; });
+        }
+        function aclFetchAll() {
+          var url = aclSheetsUrl();
+          if (!url || url.indexOf("https://script.google.com/") !== 0) return Promise.resolve(null);
+          return fetch(url + "?action=getAll&_t=" + Date.now(), { cache: "no-store" })
+            .then(function (r) { return r.json(); })
+            .catch(function () { return null; });
+        }
+        function applySheetCalendarEvents(arr) {
+          if (!Array.isArray(arr)) return;
+          if (aclSaveInFlight > 0) return; // 저장 중에는 시트 응답으로 덮어쓰지 않는다
+          aclEvents = aclNormalizeList(arr);
+          aclSaveLocal();
+          aclRender();
+        }
+        window.__applySheetCalendarEvents = applySheetCalendarEvents;
+
+        function aclVerifySaved(expectedId, before) {
+          aclFetchAll().then(function (d) {
+            if (!d || !Array.isArray(d.calendarEvents)) return;
+            var list = aclNormalizeList(d.calendarEvents);
+            var found = false;
+            for (var i = 0; i < list.length; i++) {
+              if (list[i].id === expectedId) found = true;
+            }
+            if (found) {
+              aclEvents = list;
+              aclSaveLocal();
+              aclRender();
+              aclResetForm();
+              showToast("✅ 일정을 구글 시트에 저장했습니다.");
+            } else {
+              aclEvents = before;
+              aclSaveLocal();
+              aclRender();
+              showToast("⚠️ 구글 시트에 저장되지 않았습니다. 선생님 인증을 확인해 주세요.");
+            }
+          });
+        }
+
+        function aclSaveEvent() {
+          var titleEl = document.getElementById("academyCalTitleInput");
+          var sEl = document.getElementById("academyCalStartInput");
+          var eEl = document.getElementById("academyCalEndInput");
+          var title = String((titleEl && titleEl.value) || "").trim();
+          var start = String((sEl && sEl.value) || "").trim();
+          var end = String((eEl && eEl.value) || "").trim() || start;
+          if (!title) { showToast("✏️ 일정 제목을 입력해 주세요."); if (titleEl) titleEl.focus(); return; }
+          if (!aclParse(start)) { showToast("📅 시작일을 선택해 주세요."); return; }
+          if (!aclParse(end)) end = start;
+          if (end < start) { showToast("📅 종료일이 시작일보다 빠릅니다."); return; }
+          var pin = getTeacherPin();
+          if (!pin) { showToast("🔒 선생님 인증 후 저장할 수 있습니다."); return; }
+          if (!aclSheetsUrl()) { showToast("⚠️ 구글 시트 주소가 없어 저장할 수 없습니다."); return; }
+
+          var before = aclEvents.slice();
+          var temp = {
+            id: "tmp_" + Date.now().toString(36),
+            startDate: start,
+            endDate: end,
+            title: title,
+            color: aclFormColor,
+            createdAt: Date.now()
+          };
+          aclEvents = aclSortList(aclEvents.concat([temp]));
+          aclSaveLocal();
+          aclRender();
+          aclSaveInFlight++;
+          aclPost({
+            action: "saveCalendarEvent",
+            startDate: start,
+            endDate: end,
+            title: title,
+            color: aclFormColor,
+            pin: pin
+          }).then(function (res) {
+            aclSaveInFlight--;
+            if (res && res.ok === true && res.event) {
+              var saved = aclNormalizeOne(res.event);
+              aclEvents = aclEvents.filter(function (e) { return e.id !== temp.id; });
+              if (saved) aclEvents = aclSortList(aclEvents.concat([saved]));
+              aclSaveLocal();
+              aclRender();
+              aclResetForm();
+              showToast("✅ 일정을 저장했습니다. 학생 폰에도 반영됩니다.");
+              return;
+            }
+            if (res && res.ok === false) {
+              aclEvents = before;
+              aclSaveLocal();
+              aclRender();
+              if (res.error === "forbidden") {
+                setTeacherPin("");
+                aclRender();
+                showToast("🔒 선생님 인증이 만료되어 저장이 거부되었습니다. 다시 인증해 주세요.");
+              } else {
+                showToast("⚠️ 저장하지 못했습니다. (" + (res.error || "error") + ")");
+              }
+              return;
+            }
+            aclVerifySaved(temp.id, before);
+          });
+        }
+
+        function aclDeleteEvent(id) {
+          var ev = aclEventById(id);
+          if (!ev) return;
+          var pin = getTeacherPin();
+          if (!pin) { showToast("🔒 선생님 인증 후 삭제할 수 있습니다."); return; }
+          var before = aclEvents.slice();
+          aclEvents = aclEvents.filter(function (e) { return e.id !== id; });
+          aclSaveLocal();
+          aclRender();
+          aclSaveInFlight++;
+          aclPost({ action: "deleteCalendarEvent", id: id, pin: pin }).then(function (res) {
+            aclSaveInFlight--;
+            if (res && res.ok === true) {
+              showToast("🗑️ 일정을 삭제했습니다.");
+              return;
+            }
+            if (res && res.ok === false) {
+              aclEvents = before;
+              aclSaveLocal();
+              aclRender();
+              if (res.error === "forbidden") {
+                setTeacherPin("");
+                aclRender();
+                showToast("🔒 인증이 만료되어 삭제가 거부되었습니다.");
+              } else {
+                showToast("⚠️ 삭제하지 못했습니다. (" + (res.error || "error") + ")");
+              }
+              return;
+            }
+            setTimeout(function () {
+              aclFetchAll().then(function (d) {
+                if (!d || !Array.isArray(d.calendarEvents)) return;
+                var list = aclNormalizeList(d.calendarEvents);
+                var still = false;
+                for (var i = 0; i < list.length; i++) if (list[i].id === id) still = true;
+                aclEvents = still ? before : list;
+                aclSaveLocal();
+                aclRender();
+                showToast(still ? "⚠️ 시트에서 삭제되지 않았습니다." : "🗑️ 일정을 삭제했습니다.");
+              });
+            }, 1500);
+          });
+        }
+
+        function aclOpen() {
+          if (!aclModalEl) aclModalEl = document.getElementById("academyCalendarModal");
+          var t = aclKst();
+          aclViewY = t.y;
+          aclViewM = t.m;
+          aclResetForm();
+          if (aclModalEl) aclModalEl.classList.remove("hidden");
+          aclRender();
+          if (typeof syncFromGoogleSheetsDirect === "function") syncFromGoogleSheetsDirect();
+        }
+        function aclShiftMonth(delta) {
+          var m = aclViewM + delta;
+          var y = aclViewY;
+          while (m < 0) { m += 12; y -= 1; }
+          while (m > 11) { m -= 12; y += 1; }
+          aclViewM = m;
+          aclViewY = y;
+          aclRender();
+        }
+
+        (function aclBind() {
+          var openBtn = document.getElementById("calendarOpenBtn");
+          if (openBtn) openBtn.addEventListener("click", aclOpen);
+          var closeBtn = document.getElementById("closeAcademyCalendarBtn");
+          if (closeBtn) closeBtn.addEventListener("click", function () {
+            if (aclModalEl) aclModalEl.classList.add("hidden");
+          });
+          var prevBtn = document.getElementById("academyCalPrevBtn");
+          if (prevBtn) prevBtn.addEventListener("click", function () { aclShiftMonth(-1); });
+          var nextBtn = document.getElementById("academyCalNextBtn");
+          if (nextBtn) nextBtn.addEventListener("click", function () { aclShiftMonth(1); });
+          var toggleBtn = document.getElementById("academyCalTeacherToggleBtn");
+          if (toggleBtn) toggleBtn.addEventListener("click", function () {
+            if (isTeacherAuthed()) { aclRender(); return; }
+            requestAdminPin("calendar");
+          });
+          var picker = document.getElementById("academyCalColorPicker");
+          if (picker) picker.addEventListener("click", function (e) {
+            var chip = e.target && e.target.closest ? e.target.closest("[data-cal-color]") : null;
+            if (!chip) return;
+            aclFormColor = aclColorKey(chip.getAttribute("data-cal-color"));
+            aclRenderColorPicker();
+          });
+          var saveBtn = document.getElementById("academyCalSaveBtn");
+          if (saveBtn) saveBtn.addEventListener("click", aclSaveEvent);
+          var titleInput = document.getElementById("academyCalTitleInput");
+          if (titleInput) titleInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") { e.preventDefault(); aclSaveEvent(); }
+          });
+          var thisList = document.getElementById("academyCalThisMonthList");
+          var nextList = document.getElementById("academyCalNextMonthList");
+          function onListClick(e) {
+            var btn = e.target && e.target.closest ? e.target.closest("[data-cal-delete]") : null;
+            if (!btn) return;
+            aclDeleteEvent(btn.getAttribute("data-cal-delete"));
+          }
+          if (thisList) thisList.addEventListener("click", onListClick);
+          if (nextList) nextList.addEventListener("click", onListClick);
+          aclUpdateHeaderDay();
+          setInterval(aclUpdateHeaderDay, 60000);
+          aclRender();
+        })();
 
         renderGameLauncherSummary();
         syncRemoteRankingsFromNtfy();
