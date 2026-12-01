@@ -372,9 +372,15 @@
     }
     #academyCalTable td.is-out .cal-ev { opacity: 0.72; }
     #academyCalTable .cal-ev-more { font-size: 7px; font-weight: 900; color: #64748b; text-align: right; }
+    #academyCalColorPicker {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      justify-items: center;
+    }
     .cal-color-chip {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 6px;
       border: 2px solid #e2e8f0;
       box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
@@ -1814,7 +1820,7 @@
               <input id="academyCalTitleInput" type="text" maxlength="40" placeholder="일정 제목 (예: 2학기 기말고사)" class="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-[11px] font-bold text-slate-800 bg-white" />
               <div>
                 <span class="block text-[10px] font-extrabold text-slate-600 mb-1">형광펜 색</span>
-                <div id="academyCalColorPicker" class="flex items-center flex-wrap gap-1.5"></div>
+                <div id="academyCalColorPicker"></div>
               </div>
               <button id="academyCalSaveBtn" type="button" class="w-full py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-amber-300 text-xs font-black shadow-md transition">일정 저장 (모든 학생 폰 반영)</button>
             </div>
