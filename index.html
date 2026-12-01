@@ -268,6 +268,11 @@
       font-size: clamp(9px, 2.65vw, 11px);
       letter-spacing: -0.02em;
       white-space: nowrap;
+      /* 달력 버튼이 늘어난 만큼 부제는 헤더 전체 폭을 쓰게 해 320~430px 1줄 유지 */
+      margin-top: 0;
+      margin-left: clamp(35px, 11.6vw, 54px);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
   </style>
 
@@ -390,7 +395,6 @@
                 <span id="todayVisitorCountText">-</span>
               </button>
             </div>
-            <p id="headerSubText" class="text-[11px] font-bold text-slate-600 mt-0.5 leading-tight">이승환T 스마트 학습 런처 · 터치 한 번으로 바로 이동</p>
           </div>
         </div>
 
@@ -408,6 +412,7 @@
           </button>
         </div>
       </div>
+      <p id="headerSubText" class="text-[11px] font-bold text-slate-600 leading-tight">이승환T 스마트 학습 런처 · 터치 한 번으로 바로 이동</p>
 
       <!-- Segmented Top Navigation Bar (5 Tabs: 학습 / 질문 신청 / 상담 신청 / 보충 신청 / 연락처) -->
       <nav id="bottomNav" aria-label="주요 메뉴 탭" class="grid grid-cols-5 gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/70">
