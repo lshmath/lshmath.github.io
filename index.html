@@ -36,6 +36,7 @@
     /* 인쇄: A4, 여백 0 — 브라우저 기본 머리말/꼬리말(날짜·사이트명·URL·쪽번호) 제거 */
     @page { size: A4; margin: 0; }
     @media print {
+      html, body { background: #ffffff !important; }
       body > *:not(#wrongNotePrintArea) { display: none !important; }
       #wrongNotePrintArea {
         display: block !important;
@@ -54,6 +55,7 @@
       #wrongNotePrintArea .wnp-table { width: 100%; border-collapse: collapse; border: 1.2px solid #1e293b; table-layout: fixed; font-size: 7.6pt; line-height: 1.22; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       #wrongNotePrintArea .wnp-table th,
       #wrongNotePrintArea .wnp-table td { border: 0.75px solid #475569; padding: 2px 4px; vertical-align: middle; word-break: break-word; }
+      #wrongNotePrintArea .wnp-table th { padding: 1px 2px; white-space: nowrap; font-weight: 800; }
       #wrongNotePrintArea .wnp-table thead { display: table-header-group; }
       #wrongNotePrintArea .wnp-table thead tr { background: #e2e8f0; border-bottom: 1.2px solid #1e293b; }
       #wrongNotePrintArea .wnp-table tbody tr { break-inside: avoid; page-break-inside: avoid; }
@@ -8219,6 +8221,7 @@
             ".wnp-h2 { font-size: 15px; font-weight: 800; margin: 0 0 8px; }\n" +
             ".wnp-table { width: 100%; border-collapse: collapse; border: 1.2px solid #1e293b; table-layout: fixed; font-size: 7.6pt; line-height: 1.22; -webkit-print-color-adjust: exact; print-color-adjust: exact; margin: 0 0 14px; }\n" +
             ".wnp-table th, .wnp-table td { border: 0.75px solid #475569; padding: 2px 4px; vertical-align: middle; word-break: break-word; }\n" +
+            ".wnp-table th { padding: 1px 2px; white-space: nowrap; font-weight: 800; }\n" +
             ".wnp-table thead { display: table-header-group; }\n" +
             ".wnp-table thead tr { background: #e2e8f0; border-bottom: 1.2px solid #1e293b; }\n" +
             ".wnp-table tbody tr { break-inside: avoid; page-break-inside: avoid; }\n" +
@@ -8234,7 +8237,7 @@
             ".wnp-btn-main { background: #f59e0b; border-color: #f59e0b; color: #1c1917; }\n" +
             ".wnp-hint { color: #94a3b8; font-size: 11px; font-weight: 600; margin-left: auto; text-align: right; }\n" +
             "@media screen { body { background: #e2e8f0; } .wnp-body { max-width: 210mm; min-height: 297mm; margin: 14px auto; background: #ffffff; box-shadow: 0 2px 12px rgba(15,23,42,.18); } }\n" +
-            "@media print { .wnp-bar, .no-print { display: none !important; } .wnp-body { margin: 0 !important; max-width: none !important; min-height: 0 !important; box-shadow: none !important; } }\n";
+            "@media print { html, body { background: #ffffff !important; } .wnp-bar, .no-print { display: none !important; } .wnp-body { margin: 0 !important; max-width: none !important; min-height: 0 !important; box-shadow: none !important; } }\n";
         }
 
         // 인쇄 본문(표 2개) — 팝업 인쇄 페이지와 #wrongNotePrintArea 폴백이 공유한다.
@@ -8270,7 +8273,7 @@
               '<thead><tr><th class="wnp-c">순위</th><th class="wnp-c">문항 번호</th><th class="wnp-c">질문 수</th><th style="text-align:left;">질문 학생</th></tr></thead>' +
               '<tbody>' + rowsHtml + '</tbody>' +
             '</table>' +
-            '<h2 class="wnp-h2 wnp-break" style="page-break-before: always; break-before: page; margin: 0 0 8px;">2. 학생별 제출 문항</h2>' +
+            '<h2 class="wnp-h2 wnp-break" style="page-break-before: always; break-before: page; margin: 0 0 8px; padding-top: 10mm;">2. 학생별 제출 문항</h2>' +
             '<table class="wnp-table">' +
               '<colgroup><col style="width:145px;"><col></colgroup>' +
               '<thead><tr><th style="text-align:left;">학생 이름</th><th style="text-align:left;">제출 문항 번호</th></tr></thead>' +
