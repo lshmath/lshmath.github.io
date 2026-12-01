@@ -763,7 +763,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.14</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.15</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -925,7 +925,7 @@
     <section id="viewMakeup" class="hidden space-y-4">
       <div class="rounded-3xl p-4 bg-gradient-to-r from-violet-600 via-indigo-600 to-blue-600 text-white shadow-lg">
         <span class="px-2 py-0.5 rounded-full bg-white/20 text-[10px] font-extrabold">결석 보강 · 개별 보충</span>
-        <h3 class="text-lg font-black mt-1">📚 보충 일정 신청하기</h3>
+        <h3 class="text-lg font-black mt-1">📚 보충 신청하기</h3>
         <p class="text-xs text-indigo-100 mt-0.5 leading-snug">학년·이름과 희망 날짜·시간을 선택해 신청해 주세요. 신청 내역은 선생님만 확인할 수 있어요.</p>
       </div>
 
@@ -964,7 +964,7 @@
           <button type="button" data-open-privacy class="underline decoration-slate-300 underline-offset-2 text-slate-700 font-extrabold hover:text-slate-900">[내용 보기]</button>
         </p>
         <button id="submitMakeupBtn" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:opacity-95 text-white text-xs sm:text-sm font-black shadow-md transition">
-          📚 보충 일정 신청하기
+          📚 보충 신청하기
         </button>
       </div>
 
@@ -991,32 +991,20 @@
           </div>
 
           <div class="rounded-2xl bg-white border border-slate-200 p-2.5 space-y-2">
-            <p class="text-[10px] font-extrabold text-slate-500">기존 수업 일정</p>
+            <p class="text-[10px] font-extrabold text-slate-500">결석일 선택</p>
             <div class="grid grid-cols-2 gap-2.5">
               <div class="min-w-0 overflow-hidden">
-                <input id="schPrevDateInput" type="date" aria-label="기존 수업 날짜" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="schPrevDateInput" type="date" aria-label="결석일" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div class="min-w-0 overflow-hidden">
-                <input id="schPrevTimeInput" type="time" value="17:00" aria-label="기존 수업 시간" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              </div>
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-white border border-indigo-200 p-2.5 space-y-2">
-            <p class="text-[10px] font-extrabold text-indigo-600">변경 희망 일정</p>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div class="min-w-0 overflow-hidden">
-                <input id="schNextDateInput" type="date" aria-label="변경 희망 날짜" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              </div>
-              <div class="min-w-0 overflow-hidden">
-                <input id="schNextTimeInput" type="time" value="17:00" aria-label="변경 희망 시간" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="schPrevTimeInput" type="time" value="17:00" aria-label="결석일 수업 시간" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
             </div>
           </div>
 
           <div>
-            <label for="schReasonInput" class="block text-[11px] font-bold text-slate-600 mb-1">사유 (선택)</label>
-            <input id="schReasonInput" type="text" placeholder="예: 학교 일정, 학원 시험" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <label for="schReasonInput" class="block text-[11px] font-bold text-slate-600 mb-1">사유 (필수)</label>
+            <input id="schReasonInput" type="text" placeholder="예: 학교 일정, 학원 시험 (필수)" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
 
           <button id="submitScheduleChangeBtn" type="button" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-[11px] sm:text-xs font-black shadow-sm transition">
@@ -3899,7 +3887,9 @@
         }
 
         function makeupWhenFromSummary(summary) {
-          var m = /보충 일시:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})\s*([0-9]{1,2}:[0-9]{2})?/.exec(String(summary || ""));
+          var text = String(summary || "");
+          var m = /보충 일시:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})\s*([0-9]{1,2}:[0-9]{2})?/.exec(text);
+          if (!m) m = /결석일:\s*([0-9]{4}-[0-9]{2}-[0-9]{2})\s*([0-9]{1,2}:[0-9]{2})?/.exec(text);
           if (!m) return "";
           return formatSmsDate(m[1]) + (m[2] ? " " + m[2] : "");
         }
@@ -6332,10 +6322,12 @@
           var html = "";
           for (var i = 0; i < state.myMakeups.length; i++) {
             var mm = state.myMakeups[i];
-            // ver.4.14: 수업 일정 변경 신청은 접수 내역에서도 기존/희망 일정을 함께 보여 준다.
+            // ver.4.15: 일정 변경 신청은 '결석일 + 사유'만 보여 준다(변경 희망 일정 삭제).
             var mmIsChange = mm.kind === "change";
+            var mmAbsentDate = mmIsChange ? (mm.absentDate || mm.prevDate || mm.date || "") : "";
+            var mmAbsentTime = mmIsChange ? (mm.absentTime || mm.prevTime || mm.timeSlot || "") : "";
             var mmWhen = mmIsChange
-              ? '기존: ' + escapeHtml(mm.prevDate || "-") + ' ' + escapeHtml(mm.prevTime || "") + ' → 희망: ' + escapeHtml(mm.date || "-") + ' ' + escapeHtml(mm.timeSlot || "")
+              ? '결석일: ' + escapeHtml(mmAbsentDate || "-") + (mmAbsentTime ? ' ' + escapeHtml(mmAbsentTime) : "")
               : '일시: ' + escapeHtml(mm.date) + ' ' + escapeHtml(mm.timeSlot);
             html += '<div class="rounded-2xl p-3 ' + (mmIsChange ? 'bg-sky-50/70 border border-sky-200' : 'bg-indigo-50/70 border border-indigo-200') + ' flex items-start justify-between gap-2">' +
               '<div class="min-w-0 flex-1 space-y-0.5">' +
@@ -6422,9 +6414,10 @@
           showToast("✅ 보충 신청이 완료되었습니다!");
         });
 
-        // === ver.4.14: 수업 일정 변경 신청 (보충 신청 탭 안쪽 보조·접힘) ===
-        // 화면에는 '결석' 표현을 내보내지 않고, 접수는 기존 보충신청 시트 경로(__postSheetHook)로
-        // title/summary 앞에 [일정변경] 구분만 붙여 남긴다. (Apps Script 수정 불필요)
+        // === ver.4.15: 수업 일정 변경 신청 (보충 신청 탭 안쪽 보조·접힘) ===
+        // 결석일 + 사유(필수)만 받는다. 변경 희망 일정은 받지 않는다(보강 일정은 선생님이 조정).
+        // 접수는 기존 보충신청 시트 경로(__postSheetHook)로 title/summary 앞에 [일정변경] 구분만 붙여 남긴다.
+        // (Apps Script 수정 불필요)
         var schToggleBtn = document.getElementById("scheduleChangeToggleBtn");
         var schPanel = document.getElementById("scheduleChangePanel");
         var schToggleLabel = document.getElementById("scheduleChangeToggleLabel");
@@ -6459,35 +6452,29 @@
           schSubmitBtn.addEventListener("click", function () {
             var gradeEl = document.getElementById("schGradeInput");
             var nameEl = document.getElementById("schNameInput");
-            var prevDateEl = document.getElementById("schPrevDateInput");
-            var prevTimeEl = document.getElementById("schPrevTimeInput");
-            var nextDateEl = document.getElementById("schNextDateInput");
-            var nextTimeEl = document.getElementById("schNextTimeInput");
+            var absentDateEl = document.getElementById("schPrevDateInput");
+            var absentTimeEl = document.getElementById("schPrevTimeInput");
             var reasonEl = document.getElementById("schReasonInput");
 
             var grade = gradeEl.value.trim();
             var name = nameEl.value.trim();
-            var prevDate = prevDateEl.value.trim();
-            var prevTime = prevTimeEl.value.trim();
-            var nextDate = nextDateEl.value.trim();
-            var nextTime = nextTimeEl.value.trim();
+            var absentDate = absentDateEl.value.trim();
+            var absentTime = absentTimeEl.value.trim();
             var reason = reasonEl.value.trim();
 
             if (!grade) { showToast("🎓 학년을 입력해 주세요!"); gradeEl.focus(); return; }
             if (!name) { showToast("✏️ 이름을 입력해 주세요!"); nameEl.focus(); return; }
-            if (!prevDate) { showToast("📅 기존 수업 날짜를 선택해 주세요!"); prevDateEl.focus(); return; }
-            if (!prevTime) { showToast("🕒 기존 수업 시간을 선택해 주세요!"); prevTimeEl.focus(); return; }
-            if (!nextDate) { showToast("📅 변경 희망 날짜를 선택해 주세요!"); nextDateEl.focus(); return; }
-            if (!nextTime) { showToast("🕒 변경 희망 시간을 선택해 주세요!"); nextTimeEl.focus(); return; }
+            if (!absentDate) { showToast("📅 결석일을 선택해 주세요!"); absentDateEl.focus(); return; }
+            if (!absentTime) { showToast("🕒 결석일 수업 시간을 선택해 주세요!"); absentTimeEl.focus(); return; }
+            if (!reason) { showToast("✏️ 사유를 입력해 주세요! (필수)"); reasonEl.focus(); return; }
 
             var now = new Date();
             var createdStr = (now.getMonth() + 1) + "/" + now.getDate() + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
             var newId = "sch_" + Date.now();
             var schTitle = "[일정변경] 수업 일정 변경 신청 (" + grade + " · " + name + ")";
             var summary = "[일정변경] 학생: " + grade + " " + name +
-              "\n기존 수업 일정: " + prevDate + " " + prevTime +
-              "\n변경 희망 일정: " + nextDate + " " + nextTime +
-              (reason ? ("\n사유: " + reason) : "");
+              "\n결석일: " + absentDate + " " + absentTime +
+              "\n사유: " + reason;
 
             state.makeups.unshift({
               id: newId,
@@ -6506,10 +6493,8 @@
               kind: "change",
               grade: grade,
               name: name,
-              prevDate: prevDate,
-              prevTime: prevTime,
-              date: nextDate,
-              timeSlot: nextTime,
+              absentDate: absentDate,
+              absentTime: absentTime,
               note: reason,
               time: createdStr
             });
@@ -6530,7 +6515,6 @@
 
             gradeEl.value = "";
             nameEl.value = "";
-            nextDateEl.value = "";
             reasonEl.value = "";
             setScheduleChangeOpen(false);
             renderMakeups();
@@ -6554,7 +6538,7 @@
             // ver.4.14: 일정 변경 신청을 취소한 경우에도 구분([일정변경])을 유지한다.
             var isChangeTarget = target.kind === "change";
             var cancelSummary = isChangeTarget
-              ? "[일정변경][취소됨] " + target.grade + " " + target.name + "\n기존 수업 일정: " + (target.prevDate || "-") + " " + (target.prevTime || "") + "\n취소한 변경 희망 일정: " + target.date + " " + target.timeSlot
+              ? "[일정변경][취소됨] " + target.grade + " " + target.name + "\n결석일: " + (target.absentDate || target.prevDate || target.date || "-") + " " + (target.absentTime || target.prevTime || target.timeSlot || "") + "\n사유: " + (target.note || "-")
               : "[취소됨] " + target.grade + " " + target.name + "\n기존 보충 일시: " + target.date + " " + target.timeSlot;
             var cancelTitle = (isChangeTarget ? "❌ 일정 변경 신청 취소 (" : "❌ 보충 신청 취소 (") + target.grade + " · " + target.name + ")";
             state.makeups.unshift({
