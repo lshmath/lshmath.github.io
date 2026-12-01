@@ -3877,6 +3877,8 @@
           var isCalAction = (pendingAdminAction === "calendar");
           if (pinDescEl) pinDescEl.textContent = isCalAction ? "학원 일정은 선생님만 추가·삭제할 수 있습니다." : "공지사항은 관리자만 수정할 수 있습니다.";
           if (pinOkEl) pinOkEl.textContent = isCalAction ? "확인하고 일정 편집하기" : "확인하고 공지 수정하기";
+          // 달력 모달(z-60) 위로 관리자 PIN 창이 떠야 입력할 수 있다.
+          if (adminPinModal) adminPinModal.style.zIndex = isCalAction ? "80" : "";
           if (isAdminUnlocked && (pendingAdminAction === "memo" || pendingAdminAction === "counsel" || pendingAdminAction === "makeup")) {
             renderMemos();
             renderCounselings();
