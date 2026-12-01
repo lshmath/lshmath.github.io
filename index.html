@@ -763,7 +763,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.9</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.10</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3423,6 +3423,8 @@
           }
           var delBtn = e.target.closest("[data-memo-del]");
           if (delBtn) {
+            // ver.4.10: 실수로 한 번 눌러 바로 지워지지 않도록 확인창을 먼저 띄운다.
+            if (!window.confirm("정말 삭제하시겠습니까?\n삭제하면 목록과 시트에서 제거됩니다.")) return;
             var did = delBtn.getAttribute("data-memo-del");
             state.deletedMemoIds[did] = true;
             saveStorage("lsh_deleted_memos", state.deletedMemoIds);
@@ -3936,6 +3938,8 @@
           }
           var dbtn = e.target.closest("[data-counsel-del]");
           if (!dbtn) return;
+          // ver.4.10: 실수로 한 번 눌러 바로 지워지지 않도록 확인창을 먼저 띄운다.
+          if (!window.confirm("정말 삭제하시겠습니까?\n삭제하면 목록과 시트에서 제거됩니다.")) return;
           var did = dbtn.getAttribute("data-counsel-del");
           state.deletedCounselIds[did] = true;
           saveStorage("lsh_deleted_counsels", state.deletedCounselIds);
@@ -6443,6 +6447,8 @@
           }
           var dBtn = e.target.closest("[data-makeup-del]");
           if (dBtn) {
+            // ver.4.10: 실수로 한 번 눌러 바로 지워지지 않도록 확인창을 먼저 띄운다.
+            if (!window.confirm("정말 삭제하시겠습니까?\n삭제하면 목록과 시트에서 제거됩니다.")) return;
             var did = dBtn.getAttribute("data-makeup-del");
             state.deletedMakeupIds[did] = true;
             saveStorage("lsh_deleted_makeups", state.deletedMakeupIds);
@@ -7157,15 +7163,98 @@
           }
         }
 
+        /* ===== ver.4.10: 시트 전송 누락 방지 (keepalive + 실패 대기열 재전송) =====
+           - 요청 형식(POST, text/plain;charset=utf-8, 본문 = payload JSON)은 그대로 두어 기존 Apps Script doPost와 호환을 유지한다.
+           - keepalive: 창을 닫거나 다른 화면으로 넘어가도 전송이 끊기지 않게 한다.
+           - 응답을 아예 못 받은 경우(오프라인·전송 중 이탈·CORS)에만 localStorage 대기열에 넣었다가 다시 보낸다.
+             (응답이 온 경우는 도달로 본다 — Apps Script는 오류도 200 HTML로 돌려줄 수 있어 본문은 해석하지 않는다.) */
+        var SHEET_QUEUE_KEY = "lsh_sheet_queue_v1";
+        var SHEET_QUEUE_MAX = 120;
+        var SHEET_QUEUE_MAX_TRIES = 30;
+        var sheetQueueFlushing = false;
+
+        function loadSheetQueue() {
+          var arr = loadStorage(SHEET_QUEUE_KEY, []);
+          return Array.isArray(arr) ? arr : [];
+        }
+
+        function saveSheetQueue(arr) {
+          saveStorage(SHEET_QUEUE_KEY, Array.isArray(arr) ? arr : []);
+        }
+
+        function enqueueSheetPayload(payload) {
+          if (!payload) return;
+          var sig = "";
+          try { sig = JSON.stringify(payload); } catch (e) { return; }
+          if (!sig) return;
+          var q = loadSheetQueue();
+          for (var i = 0; i < q.length; i++) {
+            // 같은 전송이 이미 대기 중이면 두 번 쌓지 않는다.
+            if (q[i] && q[i].sig === sig) return;
+          }
+          q.push({ sig: sig, p: payload, at: Date.now(), tries: 0 });
+          if (q.length > SHEET_QUEUE_MAX) q = q.slice(q.length - SHEET_QUEUE_MAX);
+          saveSheetQueue(q);
+        }
+
+        function flushSheetQueue() {
+          if (sheetQueueFlushing) return Promise.resolve();
+          if (!wnSheetsUrl || wnSheetsUrl.indexOf("https://script.google.com/") !== 0) return Promise.resolve();
+          if (typeof navigator !== "undefined" && navigator.onLine === false) return Promise.resolve();
+          if (loadSheetQueue().length === 0) return Promise.resolve();
+          sheetQueueFlushing = true;
+          function step() {
+            var list = loadSheetQueue();
+            if (list.length === 0) { sheetQueueFlushing = false; return; }
+            var item = list[0];
+            if (!item || !item.p) { saveSheetQueue(list.slice(1)); return step(); }
+            fetch(wnSheetsUrl, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify(item.p)
+            }).then(function () {
+              saveSheetQueue(list.slice(1));
+              step();
+            }).catch(function () {
+              item.tries = (Number(item.tries) || 0) + 1;
+              if (item.tries >= SHEET_QUEUE_MAX_TRIES) saveSheetQueue(list.slice(1));
+              else { list[0] = item; saveSheetQueue(list); }
+              sheetQueueFlushing = false;
+            });
+          }
+          step();
+          return Promise.resolve();
+        }
+        window.__flushSheetQueue = flushSheetQueue;
+
         function postToGoogleSheets(payload) {
           if (!wnSheetsUrl || wnSheetsUrl.indexOf("https://script.google.com/") !== 0) return Promise.resolve();
           return fetch(wnSheetsUrl, {
             method: "POST",
+            keepalive: true,
             headers: { "Content-Type": "text/plain;charset=utf-8" },
             body: JSON.stringify(payload)
-          }).catch(function () {});
+          }).then(function (r) {
+            // 방금까지 밀려 있던 전송이 있으면 이어서 다시 보낸다.
+            setTimeout(flushSheetQueue, 0);
+            return r;
+          }).catch(function () {
+            // 응답 자체를 받지 못한 경우 → 대기열에 넣고 나중에 다시 보낸다.
+            enqueueSheetPayload(payload);
+            return null;
+          });
         }
         window.__postSheetHook = postToGoogleSheets;
+
+        // 대기열 재전송: 앱 시작 시 · 인터넷이 돌아올 때 · 30초마다 한 번
+        try { flushSheetQueue(); } catch (eQueue0) {}
+        if (typeof window !== "undefined" && window.addEventListener) {
+          window.addEventListener("online", function () { setTimeout(flushSheetQueue, 0); });
+          window.addEventListener("visibilitychange", function () {
+            if (document && document.visibilityState === "visible") setTimeout(flushSheetQueue, 0);
+          });
+        }
+        setInterval(flushSheetQueue, 30000);
 
         function broadcastWnData(payload) {
           postToGoogleSheets(payload);
