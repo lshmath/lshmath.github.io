@@ -763,7 +763,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.15</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.16</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3040,6 +3040,66 @@
             pSub.classList.toggle("hidden", !state.noticeSub);
           }
         }
+        /* ===== ver.4.16: 공지 구글 시트 영구 저장 연동 =====
+           ntfy 는 12시간이 지나면 기록이 만료되므로, 공지를 시트(공지 탭)에도 남긴다.
+           - 저장/비우기: saveNoticeBtn·clearNoticeBtn → __postSheetHook({action:'saveNotice'|'clearNotice'})
+           - 불러오기: syncFromGoogleSheetsDirect() 의 data.notice 를 updatedAt 비교로 반영(비움 포함) */
+        function applySheetNotice(n) {
+          if (!n || typeof n !== "object") return;
+          var at = Number(n.updatedAt) || 0;
+          if (!at || at <= (Number(state.noticeUpdatedAt) || 0)) return;
+          var text = typeof n.text === "string" ? n.text.trim() : "";
+          state.noticeText = text;
+          state.noticeHighlight = text ? (n.highlight || "") : "";
+          state.noticeSub = text ? (n.sub || "") : "";
+          state.noticePopupEnabled = text ? !!n.popupEnabled : false;
+          state.noticeUpdatedAt = at;
+          saveStorage("lsh_notice_enabled_v4", state.noticePopupEnabled);
+          saveStorage("lsh_notice_title_v4", state.noticeText);
+          saveStorage("lsh_notice_highlight_v4", state.noticeHighlight);
+          saveStorage("lsh_notice_sub_v4", state.noticeSub);
+          saveStorage("lsh_notice_updated_at_v4", state.noticeUpdatedAt);
+          if (text) {
+            var known = false;
+            for (var i = 0; i < state.noticeHistory.length; i++) {
+              if (state.noticeHistory[i] && Number(state.noticeHistory[i].updatedAt) === at) { known = true; break; }
+            }
+            if (!known) {
+              state.noticeHistory.unshift({ text: text, highlight: state.noticeHighlight, sub: state.noticeSub, updatedAt: at });
+              if (state.noticeHistory.length > 50) state.noticeHistory = state.noticeHistory.slice(0, 50);
+              saveStorage("lsh_notice_history_v2", state.noticeHistory);
+            }
+          }
+          renderNoticeAll();
+        }
+
+        function saveNoticeToSheet(isClear) {
+          if (typeof window.__postSheetHook !== "function") return;
+          var pin = (typeof getTeacherPin === "function") ? getTeacherPin() : "";
+          var at = state.noticeUpdatedAt || Date.now();
+          var payload = isClear
+            ? { action: "clearNotice", updatedAt: at, pin: pin }
+            : {
+              action: "saveNotice",
+              text: state.noticeText || "",
+              highlight: state.noticeHighlight || "",
+              sub: state.noticeSub || "",
+              popupEnabled: !!state.noticePopupEnabled,
+              updatedAt: at,
+              pin: pin
+            };
+          var sent = window.__postSheetHook(payload);
+          if (!sent || typeof sent.then !== "function") return;
+          sent.then(function (res) {
+            if (!res || typeof res.json !== "function") return null;
+            return res.json().then(function (j) {
+              if (j && j.ok === false) {
+                showToast("⚠️ 구글 시트 저장이 거부되었습니다(" + (j.error || "error") + ") — 관리자 인증 후 다시 저장해 주세요.");
+              }
+            });
+          }).catch(function () {});
+        }
+
         function broadcastNoticeToNtfy() {
           var topic = state.noticeTopic || "lsh_math_notice_9037";
           var dataObj = {
@@ -3111,6 +3171,10 @@
                 if (mergedArr.length > 0) {
                   state.noticeHistory = mergedArr;
                   saveStorage("lsh_notice_history_v2", state.noticeHistory);
+                }
+                if (latestData && (Number(latestData.updatedAt) || 0) < (Number(state.noticeUpdatedAt) || 0)) {
+                  // ver.4.16: 이미 더 최신 공지(구글 시트 등)가 반영되어 있으면 옛 ntfy 값으로 덮어쓰지 않는다.
+                  latestData = null;
                 }
                 if (latestData) {
                   state.noticeText = typeof latestData.text === "string" ? latestData.text.trim() : "";
@@ -4252,9 +4316,10 @@
           if (state.noticePopupEnabled && hasActiveNotice()) {
             openUrgentNoticePopup();
           }
+          saveNoticeToSheet(false);
           broadcastNoticeToNtfy().then(function () {
             if (hasActiveNotice()) {
-              showToast("📢 새 공지가 서버에 반영되었습니다! (12시간 이상 영구 유지하려면 index.html 백업도 덮어쓰세요)");
+              showToast("📢 새 공지가 서버에 반영되었습니다! (구글 시트에도 함께 저장)");
             } else {
               showToast("🗑️ 공지가 비워졌습니다! 모든 학생 화면에서 공지 없음으로 반영됩니다.");
             }
@@ -4268,6 +4333,7 @@
           noticeEnableCheckbox.checked = false;
           applyNoticeFormValues();
           noticeModal.classList.add("hidden");
+          saveNoticeToSheet(true);
           broadcastNoticeToNtfy().then(function () {
             showToast("🗑️ 공지가 비워졌습니다! 새 공지를 언제든 작성하실 수 있습니다.");
           });
@@ -7732,6 +7798,8 @@
                 if (Array.isArray(data.videoReports)) {
                   mergePvReports(data.videoReports);
                 }
+                // ver.4.16: 시트(공지 탭)에 저장된 공지 — 로컬/ntfy 값보다 최신일 때만 반영(비움 포함)
+                if (data.notice) applySheetNotice(data.notice);
               }
             })
             .catch(function () {});
