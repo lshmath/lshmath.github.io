@@ -55,7 +55,7 @@
       #wrongNotePrintArea .wnp-table { width: 100%; border-collapse: collapse; border: 1.2px solid #1e293b; table-layout: fixed; font-size: 7.6pt; line-height: 1.22; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       #wrongNotePrintArea .wnp-table th,
       #wrongNotePrintArea .wnp-table td { border: 0.75px solid #475569; padding: 2px 4px; vertical-align: middle; word-break: break-word; }
-      #wrongNotePrintArea .wnp-table th { padding: 1px 2px; white-space: nowrap; font-weight: 800; }
+      #wrongNotePrintArea .wnp-table th { padding: 1px 1px; white-space: nowrap; font-weight: 800; font-size: 7pt; }
       #wrongNotePrintArea .wnp-table thead { display: table-header-group; }
       #wrongNotePrintArea .wnp-table thead tr { background: #e2e8f0; border-bottom: 1.2px solid #1e293b; }
       #wrongNotePrintArea .wnp-table tbody tr { break-inside: avoid; page-break-inside: avoid; }
@@ -64,7 +64,7 @@
       #wrongNotePrintArea .wnp-c { text-align: center; }
       #wrongNotePrintArea .wnp-num { font-weight: 900; }
       #wrongNotePrintArea .wnp-name { white-space: nowrap; }
-      #wrongNotePrintArea .wnp-date { font-weight: 400; color: #64748b; font-size: 11px; }
+      #wrongNotePrintArea .wnp-date { font-weight: 400; color: #64748b; font-size: 6.8pt; }
       #wrongNotePrintArea .wnp-break { page-break-before: always; break-before: page; }
       #wrongNotePrintArea .wnp-bar { display: none !important; }
     }
@@ -8221,7 +8221,7 @@
             ".wnp-h2 { font-size: 15px; font-weight: 800; margin: 0 0 8px; }\n" +
             ".wnp-table { width: 100%; border-collapse: collapse; border: 1.2px solid #1e293b; table-layout: fixed; font-size: 7.6pt; line-height: 1.22; -webkit-print-color-adjust: exact; print-color-adjust: exact; margin: 0 0 14px; }\n" +
             ".wnp-table th, .wnp-table td { border: 0.75px solid #475569; padding: 2px 4px; vertical-align: middle; word-break: break-word; }\n" +
-            ".wnp-table th { padding: 1px 2px; white-space: nowrap; font-weight: 800; }\n" +
+            ".wnp-table th { padding: 1px 1px; white-space: nowrap; font-weight: 800; font-size: 7pt; }\n" +
             ".wnp-table thead { display: table-header-group; }\n" +
             ".wnp-table thead tr { background: #e2e8f0; border-bottom: 1.2px solid #1e293b; }\n" +
             ".wnp-table tbody tr { break-inside: avoid; page-break-inside: avoid; }\n" +
@@ -8231,6 +8231,7 @@
             ".wnp-num { font-weight: 900; }\n" +
             ".wnp-name { white-space: nowrap; }\n" +
             ".wnp-date { font-weight: 400; color: #64748b; font-size: 11px; }\n" +
+            "@media print { .wnp-date { font-size: 6.8pt; } }\n" +
             ".wnp-break { page-break-before: always; break-before: page; }\n" +
             ".wnp-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #0f172a; }\n" +
             ".wnp-btn { appearance: none; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); color: #e2e8f0; font-family: inherit; font-size: 13px; font-weight: 800; padding: 9px 14px; border-radius: 10px; cursor: pointer; }\n" +
@@ -8270,7 +8271,7 @@
             '<h2 class="wnp-h2">1. 질문 우선순위 (많이 질문한 문항순)</h2>' +
             '<table class="wnp-table">' +
               '<colgroup><col style="width:26px;"><col style="width:44px;"><col style="width:34px;"><col></colgroup>' +
-              '<thead><tr><th class="wnp-c">순위</th><th class="wnp-c">문항 번호</th><th class="wnp-c">질문 수</th><th style="text-align:left;">질문 학생</th></tr></thead>' +
+              '<thead><tr><th class="wnp-c">순위</th><th class="wnp-c">문항번호</th><th class="wnp-c">질문수</th><th style="text-align:left;">질문 학생</th></tr></thead>' +
               '<tbody>' + rowsHtml + '</tbody>' +
             '</table>' +
             '<h2 class="wnp-h2 wnp-break" style="page-break-before: always; break-before: page; margin: 0 0 8px; padding-top: 10mm;">2. 학생별 제출 문항</h2>' +
