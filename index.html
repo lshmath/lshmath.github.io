@@ -763,7 +763,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.13</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.14</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -966,6 +966,67 @@
         <button id="submitMakeupBtn" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:opacity-95 text-white text-xs sm:text-sm font-black shadow-md transition">
           📚 보충 일정 신청하기
         </button>
+      </div>
+
+      <!-- 수업 일정 변경 신청 (보조 · 접힘) : 보충 신청 탭 안쪽에만 조용히 둔다 -->
+      <div class="rounded-3xl bg-white/95 border border-slate-200 shadow-sm overflow-hidden">
+        <button id="scheduleChangeToggleBtn" type="button" aria-expanded="false" aria-controls="scheduleChangePanel" class="w-full flex items-center justify-between gap-2 px-4 py-3 text-left hover:bg-slate-50 transition">
+          <span class="flex items-center gap-1.5 min-w-0">
+            <span class="text-[13px]">🔁</span>
+            <span class="text-[11px] font-extrabold text-slate-600 whitespace-nowrap">수업 일정 변경 신청</span>
+          </span>
+          <span id="scheduleChangeToggleLabel" class="text-[10px] font-extrabold text-slate-400 whitespace-nowrap">신청하기 ▾</span>
+        </button>
+
+        <div id="scheduleChangePanel" class="hidden px-4 pb-4 pt-3 space-y-3 border-t border-slate-100 bg-slate-50/60">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="schGradeInput" class="block text-[11px] font-bold text-slate-600 mb-1">학년</label>
+              <input id="schGradeInput" type="text" placeholder="예: 고3" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label for="schNameInput" class="block text-[11px] font-bold text-slate-600 mb-1">이름</label>
+              <input id="schNameInput" type="text" placeholder="예: 홍길동" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-slate-200 p-2.5 space-y-2">
+            <p class="text-[10px] font-extrabold text-slate-500">기존 수업 일정</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="min-w-0 overflow-hidden">
+                <input id="schPrevDateInput" type="date" aria-label="기존 수업 날짜" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div class="min-w-0 overflow-hidden">
+                <input id="schPrevTimeInput" type="time" value="17:00" aria-label="기존 수업 시간" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-white border border-indigo-200 p-2.5 space-y-2">
+            <p class="text-[10px] font-extrabold text-indigo-600">변경 희망 일정</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="min-w-0 overflow-hidden">
+                <input id="schNextDateInput" type="date" aria-label="변경 희망 날짜" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+              <div class="min-w-0 overflow-hidden">
+                <input id="schNextTimeInput" type="time" value="17:00" aria-label="변경 희망 시간" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label for="schReasonInput" class="block text-[11px] font-bold text-slate-600 mb-1">사유 (선택)</label>
+            <input id="schReasonInput" type="text" placeholder="예: 학교 일정, 학원 시험" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <button id="submitScheduleChangeBtn" type="button" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-[11px] sm:text-xs font-black shadow-sm transition">
+            🔁 수업 일정 변경 신청 보내기
+          </button>
+          <p class="text-[10px] leading-snug text-slate-500 font-bold text-center">
+            입력하신 내용은 <span class="text-slate-700">수업 일정 조정·학습 관리</span> 목적으로만 사용됩니다.
+            <button type="button" data-open-privacy class="underline decoration-slate-300 underline-offset-2 text-slate-700 font-extrabold hover:text-slate-900">[내용 보기]</button>
+          </p>
+        </div>
       </div>
 
       <!-- My Submitted Makeup Requests -->
@@ -6271,13 +6332,18 @@
           var html = "";
           for (var i = 0; i < state.myMakeups.length; i++) {
             var mm = state.myMakeups[i];
-            html += '<div class="rounded-2xl p-3 bg-indigo-50/70 border border-indigo-200 flex items-start justify-between gap-2">' +
+            // ver.4.14: 수업 일정 변경 신청은 접수 내역에서도 기존/희망 일정을 함께 보여 준다.
+            var mmIsChange = mm.kind === "change";
+            var mmWhen = mmIsChange
+              ? '기존: ' + escapeHtml(mm.prevDate || "-") + ' ' + escapeHtml(mm.prevTime || "") + ' → 희망: ' + escapeHtml(mm.date || "-") + ' ' + escapeHtml(mm.timeSlot || "")
+              : '일시: ' + escapeHtml(mm.date) + ' ' + escapeHtml(mm.timeSlot);
+            html += '<div class="rounded-2xl p-3 ' + (mmIsChange ? 'bg-sky-50/70 border border-sky-200' : 'bg-indigo-50/70 border border-indigo-200') + ' flex items-start justify-between gap-2">' +
               '<div class="min-w-0 flex-1 space-y-0.5">' +
                 '<div class="flex items-center gap-1.5 flex-wrap">' +
-                  '<span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-extrabold">보충 신청</span>' +
+                  '<span class="px-2 py-0.5 rounded-md ' + (mmIsChange ? 'bg-sky-600' : 'bg-indigo-600') + ' text-white text-[10px] font-extrabold">' + (mmIsChange ? '일정 변경' : '보충 신청') + '</span>' +
                   '<span class="text-xs font-black text-slate-900">' + escapeHtml(mm.grade) + ' · ' + escapeHtml(mm.name) + '</span>' +
                 '</div>' +
-                '<p class="text-[11px] font-extrabold text-indigo-800">일시: ' + escapeHtml(mm.date) + ' ' + escapeHtml(mm.timeSlot) + '</p>' +
+                '<p class="text-[11px] font-extrabold ' + (mmIsChange ? 'text-sky-800' : 'text-indigo-800') + '">' + mmWhen + '</p>' +
                 (mm.note ? '<p class="text-[11px] text-slate-600 break-words">' + escapeHtml(mm.note) + '</p>' : '') +
               '</div>' +
               '<button type="button" data-my-makeup-cancel="' + escapeHtml(mm.id) + '" class="px-2.5 py-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-[11px] font-extrabold flex-shrink-0 transition whitespace-nowrap">신청 취소</button>' +
@@ -6356,6 +6422,123 @@
           showToast("✅ 보충 신청이 완료되었습니다!");
         });
 
+        // === ver.4.14: 수업 일정 변경 신청 (보충 신청 탭 안쪽 보조·접힘) ===
+        // 화면에는 '결석' 표현을 내보내지 않고, 접수는 기존 보충신청 시트 경로(__postSheetHook)로
+        // title/summary 앞에 [일정변경] 구분만 붙여 남긴다. (Apps Script 수정 불필요)
+        var schToggleBtn = document.getElementById("scheduleChangeToggleBtn");
+        var schPanel = document.getElementById("scheduleChangePanel");
+        var schToggleLabel = document.getElementById("scheduleChangeToggleLabel");
+
+        function setScheduleChangeOpen(open) {
+          if (!schPanel || !schToggleBtn) return;
+          schPanel.classList.toggle("hidden", !open);
+          schToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+          if (schToggleLabel) schToggleLabel.textContent = open ? "접기 ▴" : "신청하기 ▾";
+        }
+
+        if (schToggleBtn) {
+          schToggleBtn.addEventListener("click", function () {
+            var willOpen = schPanel ? schPanel.classList.contains("hidden") : false;
+            if (willOpen) {
+              // 위쪽 보충 신청 폼에 이미 적은 학년·이름이 있으면 그대로 가져와 두 번 쓰지 않게 한다.
+              var gv = document.getElementById("makeupGradeInput");
+              var nv = document.getElementById("makeupNameInput");
+              var sg = document.getElementById("schGradeInput");
+              var sn = document.getElementById("schNameInput");
+              if (sg && !sg.value && gv && gv.value) sg.value = gv.value.trim();
+              if (sn && !sn.value && nv && nv.value) sn.value = nv.value.trim();
+              var pd = document.getElementById("schPrevDateInput");
+              if (pd && !pd.value) pd.value = getKstDateKey();
+            }
+            setScheduleChangeOpen(willOpen);
+          });
+        }
+
+        var schSubmitBtn = document.getElementById("submitScheduleChangeBtn");
+        if (schSubmitBtn) {
+          schSubmitBtn.addEventListener("click", function () {
+            var gradeEl = document.getElementById("schGradeInput");
+            var nameEl = document.getElementById("schNameInput");
+            var prevDateEl = document.getElementById("schPrevDateInput");
+            var prevTimeEl = document.getElementById("schPrevTimeInput");
+            var nextDateEl = document.getElementById("schNextDateInput");
+            var nextTimeEl = document.getElementById("schNextTimeInput");
+            var reasonEl = document.getElementById("schReasonInput");
+
+            var grade = gradeEl.value.trim();
+            var name = nameEl.value.trim();
+            var prevDate = prevDateEl.value.trim();
+            var prevTime = prevTimeEl.value.trim();
+            var nextDate = nextDateEl.value.trim();
+            var nextTime = nextTimeEl.value.trim();
+            var reason = reasonEl.value.trim();
+
+            if (!grade) { showToast("🎓 학년을 입력해 주세요!"); gradeEl.focus(); return; }
+            if (!name) { showToast("✏️ 이름을 입력해 주세요!"); nameEl.focus(); return; }
+            if (!prevDate) { showToast("📅 기존 수업 날짜를 선택해 주세요!"); prevDateEl.focus(); return; }
+            if (!prevTime) { showToast("🕒 기존 수업 시간을 선택해 주세요!"); prevTimeEl.focus(); return; }
+            if (!nextDate) { showToast("📅 변경 희망 날짜를 선택해 주세요!"); nextDateEl.focus(); return; }
+            if (!nextTime) { showToast("🕒 변경 희망 시간을 선택해 주세요!"); nextTimeEl.focus(); return; }
+
+            var now = new Date();
+            var createdStr = (now.getMonth() + 1) + "/" + now.getDate() + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+            var newId = "sch_" + Date.now();
+            var schTitle = "[일정변경] 수업 일정 변경 신청 (" + grade + " · " + name + ")";
+            var summary = "[일정변경] 학생: " + grade + " " + name +
+              "\n기존 수업 일정: " + prevDate + " " + prevTime +
+              "\n변경 희망 일정: " + nextDate + " " + nextTime +
+              (reason ? ("\n사유: " + reason) : "");
+
+            state.makeups.unshift({
+              id: newId,
+              title: schTitle,
+              summary: summary,
+              time: createdStr,
+              done: false
+            });
+            saveStorage("lsh_makeups_v1", state.makeups);
+            if (typeof window.__postSheetHook === "function") {
+              window.__postSheetHook({ action: "addMakeup", id: newId, date: getKstDateKey(), time: createdStr, title: schTitle, summary: summary });
+            }
+
+            state.myMakeups.unshift({
+              id: newId,
+              kind: "change",
+              grade: grade,
+              name: name,
+              prevDate: prevDate,
+              prevTime: prevTime,
+              date: nextDate,
+              timeSlot: nextTime,
+              note: reason,
+              time: createdStr
+            });
+            saveStorage("lsh_my_makeups_v1", state.myMakeups);
+
+            var topic = state.ntfyTopic || "lsh_math_memo_9037";
+            fetch("https://ntfy.sh", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                topic: topic,
+                title: "🔁 수업 일정 변경 신청 (" + grade + " · " + name + ")",
+                message: summary,
+                priority: 4,
+                tags: ["repeat", "calendar"]
+              })
+            }).catch(function () {});
+
+            gradeEl.value = "";
+            nameEl.value = "";
+            nextDateEl.value = "";
+            reasonEl.value = "";
+            setScheduleChangeOpen(false);
+            renderMakeups();
+            renderMyMakeups();
+            showToast("✅ 수업 일정 변경 신청이 접수되었습니다!");
+          });
+        }
+
         document.getElementById("myMakeupListContainer").addEventListener("click", function (e) {
           var btn = e.target.closest("[data-my-makeup-cancel]");
           if (!btn) return;
@@ -6368,10 +6551,15 @@
           if (target) {
             var now = new Date();
             var createdStr = (now.getMonth() + 1) + "/" + now.getDate() + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-            var cancelSummary = "[취소됨] " + target.grade + " " + target.name + "\n기존 보충 일시: " + target.date + " " + target.timeSlot;
+            // ver.4.14: 일정 변경 신청을 취소한 경우에도 구분([일정변경])을 유지한다.
+            var isChangeTarget = target.kind === "change";
+            var cancelSummary = isChangeTarget
+              ? "[일정변경][취소됨] " + target.grade + " " + target.name + "\n기존 수업 일정: " + (target.prevDate || "-") + " " + (target.prevTime || "") + "\n취소한 변경 희망 일정: " + target.date + " " + target.timeSlot
+              : "[취소됨] " + target.grade + " " + target.name + "\n기존 보충 일시: " + target.date + " " + target.timeSlot;
+            var cancelTitle = (isChangeTarget ? "❌ 일정 변경 신청 취소 (" : "❌ 보충 신청 취소 (") + target.grade + " · " + target.name + ")";
             state.makeups.unshift({
               id: "mkc_" + Date.now(),
-              title: "❌ 보충 신청 취소 (" + target.grade + " · " + target.name + ")",
+              title: cancelTitle,
               summary: cancelSummary,
               time: createdStr,
               done: false
@@ -6385,14 +6573,14 @@
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
                 topic: topic,
-                title: "❌ 보충 신청 취소 (" + target.grade + " · " + target.name + ")",
+                title: cancelTitle,
                 message: cancelSummary,
                 priority: 4,
                 tags: ["x", "books"]
               })
             }).catch(function () {});
           }
-          showToast("보충 신청이 취소되었습니다.");
+          showToast(isChangeTarget ? "수업 일정 변경 신청이 취소되었습니다." : "보충 신청이 취소되었습니다.");
         });
 
         document.getElementById("makeupLockToggleBtn").addEventListener("click", function () {
@@ -8284,6 +8472,7 @@
         //  - 쎈B 공통수학1 · 03.복소수 1~58번 (원본: work/ssb1_03/map_ssb1_03.json)
         //  - 쎈B 미적분1 · 04.도함수의 활용(1) 1~82번 (원본: work/ssbm1_04/map_ssbm1_04.json)
         //  - 쎈B 공통수학1 · 05.이차방정식과 이차함수 1~57번 (원본: work/ssb1_05/map_ssb1_05.json)
+        //  - 쎈B 공통수학2 · 01.평면좌표 1~54번 (원본: work/ssb2_01_mapping.json)
         // 모든 원본은 Google Drive 업로드본(1600px PNG) 기준이다.
         var PV_IMG_URL_TEMPLATE = "https://lh3.googleusercontent.com/d/{id}=w1600";
         var PV_IMAGE_SETS = [
@@ -9503,6 +9692,68 @@
         "55":["1WYYtmVIucUruHEXsfDeXtROtBpX1odAe","1VsBH3ia-yzFwLUkldekr_ItycN8OVLDw"],
         "56":["14IAv7IiTuT-Q0PRVx21AGOJeObK2Y76R","1t9jp-JIUL8ZS_bQAWMiOFStw3Z66b5e0"],
         "57":["1n-rO6snEujakeUf8gAWEGQpN_j76fUe3","1VlG2ME8tInbuvgKhMToC5CGBZ7XtwUGV"]
+            }
+          },
+          {
+            book: "쎈B 공통수학2",
+            unit: "01.평면좌표",
+            start: 1,
+            end: 54,
+            items: {
+        "1":["1ncyCbPU2HJCLvI2H38l9dxKGhGGCXcHU","1BtG5HCMxPj7EXu_nC0PzyVpaWCN--AAL"],
+        "2":["1olL498kvSwSmMg22iFImqL6gb-HkgbOA","1vQoHkvynk5isr8aXVHdxp-Lq_bKHwye_"],
+        "3":["1C4IAkBIWpSe4EukbGp0eVRQu_KoOZrLY","1yS1HBS1wTaB-vMeu5JCeVQjwxMiuVS5f"],
+        "4":["1Eg9dpUFFKUyR3Vmxt0yp_pzz2F-kJqd0","1YllWTUVTBjcm1Et5DnyF4eR4ghvzq5ZI"],
+        "5":["1_PsAyDXNCa6diE6a_piUowPJb9PyScjz","1pJU_1YzEhTzcRICfLLVuHrnXe979383S"],
+        "6":["1nLTv7QjNoaC24kjITZs1IADbeea6mcHQ","1YXNQ3iRvHTaObyaBnFLbQH1xJY-B7mDs"],
+        "7":["1PxS7ISWg6gfevutpIa1PgB5hvda7CExo","1hn3F8ys-FClfAvUL5XPkuklN3oPbc2yy"],
+        "8":["1DeBzjKwJSBlpEJPg_2ToE0Tz7EpHFo2Y","1ihl2362FqrnGALr7MjfERkwqSYqaxqtS"],
+        "9":["1qdYLXyjXPbjlaA2aVLA7epOPyeWPxZvQ","1Ju3tW6eyig1hgbStxgyU3YGJWQ3xKywE"],
+        "10":["1T2rZZDBEoqCbMI_hbwv-xKAxOFRGSz2j","1e4fX3GIbKNcFN48Zu3o2VwJ0-TnspBM8"],
+        "11":["1DywDw0ZZBDhivoPxlnqjmbc5SDJS9_gP","1ZX8pEwTFmd-jnjlgyjiVC6Lgw_SuzDX-"],
+        "12":["15DX6Ww9DREx3QkOfgkGG97tlZBzWrvrF","1ysrHHlUjf4EToujVlWOlW-ef5Qa5wKL7"],
+        "13":["1nmgxQoMnY8-kgyuyGVoS2TFRhyBE2GMl","19C3ktNtpT_7W34Y1MTFTC16TK3N8O-yH"],
+        "14":["11eCJn4tErFgJtwMlBaWftR75NAIuH4bZ","1cdIq2JvrKlln5gsU1aVtDkM82rno365H"],
+        "15":["1PhAe4AShwux5Sv4D3W7DGT73mLaC1diD","1lbi1wXPjRoBqWguiM6pxlpMyckImz_qx"],
+        "16":["1f5yB_hat1d-r6sDexc2SWDMTi5c1t_-j","1Lpqfp5Tyd_xg2QKSmF8kS3XkciVxgEa0"],
+        "17":["1CIg7k_spzV6sV0FUQJgkNPwqtmq4VXL-","1Wo_qqKOz7B2479kB-pPtqJLIUK47m92_"],
+        "18":["1gZipzIvHYZPb7zlCKj-sTW2SxYHyPf1L","1BRos8ih8XSh5qgLPIVfo3aUoqolK1_Nw"],
+        "19":["1ZZGQmB2JQ-aSpjWsJT-3gfQr9RNdlT31","18Wx-m2wALdweoi8IRNTHPOXNk3hZYnT9"],
+        "20":["17twbgzmppvR7aP5K_CRHYRlXW_3Ke_bX","1DV_6ozNMm1INUFv5fSpbDKlqrNn--oBS"],
+        "21":["10WEwEEAunrClxWSxy8hfzlalahVsgkVO","1FIjpobGdpkP122RoSKwC2zGZTrAzNlBE"],
+        "22":["1BuGFItxLaycT26J6RZc6tlxzmLBB3IG2","1TOdxkEOk-6WM1TwUcTZ6sRvl89NnPe9i"],
+        "23":["1BLimaQzjs80tH5rmQTJkFzwkr3riPsCo","1vNDdI1mEluplnowQNUr9AAYvuc5FA9cQ"],
+        "24":["1H8SUwXcz5NrCo2CYEERmWCUdHVWNJtVh","1wgheOVkntNnNTsvivxd4P10DLD8sx_HQ"],
+        "25":["15aSPoVnHLmnqazXP9Rkm9mDGZKXcUbLN","1tdpPoXHGFfHnM_BZXFm4MK6F0OQR5CVx"],
+        "26":["1mYmkuv0mK3JQYUxQ8FSCrSX3RmHMV64B","1EGos69eyzR57lfg5U-lSqJpkufAMbPZH"],
+        "27":["1jnbhOBle8wd4lf81hIpX7-_QJiuAjDZD","1wNPOffm7RHUHX30_j7XR2YT9N-3C3pBr"],
+        "28":["1Lo-OWyB2OU1dyJDNi_S4zhUA0S50D8-c","1jd9T-Tejp7_bykjU0M5iWCHvSKdhq37q"],
+        "29":["1b31P3MZlG81igxbymL7p7ynj224SDSfN","1jV8_6rPRgS_FB_4SierCT-xvyIrZVA-y"],
+        "30":["1hW6g1bML3ahWOxFL-NQqN2q3VIA7mJ5M","12hYRKS2X3bxFVWi2WyJDEYIhqxrF5DAd"],
+        "31":["1d9j-zWcND-WiuLcK0-eMWzWmL4nYyevk","18Hrn1s6RfOsCCM4gafFHez0-9w9kejv5"],
+        "32":["1NmNxpXiD7fjN9BkRUEn8_rRwQUpbz28x","1tmwOT1btdISTCHWRWmhXNuEstOP9AetQ"],
+        "33":["1bsoEJzj8yiLiupDNrTUfvc37z0X2qO0I","1DPRIu7Rnn5adprLEvLbbTceCpqVpHqfA"],
+        "34":["19sFJW3KV8mrzrJyv5-IAK8mXmpHbTa9U","1JHAjyN2wkbTpk_58B8KaBqbyqQKPGO4m"],
+        "35":["1__3c-lW6g3njoH4yMLLz52flMlimgCC7","1eRcqs4us97RJEyHMPUx0Lfc-SBMo0AiR"],
+        "36":["1NUEcwuMCsw1UGM3YKO2EcLwzxDlIczVz","1hZjcjgUzrQNGceN2aEVPmTaHV0tSfgut"],
+        "37":["1HudMvVgcHq0h9ONb-cfGqgY-ZYEjSeTX","1s8ZDi4_wiGaPHfeVgSWthnzd4rZUa_Wg"],
+        "38":["1oMjxQlXJ57qZj7SyQhbdIa6Jozyd2cHB","1W_WzaHlDSCurK5hiiOHxnP7XMzQRlqpM"],
+        "39":["1f36LwBtMWUaf5wj3UJJRqrJzD404YVaX","1KWcDM9eTa-5b9unR8CbVdXpOVlXar8Tb"],
+        "40":["1cCEKNHe_zOIAlDExu1rm1ZbG6ZRBXI_y","1Ak4wFJd9m4wajjTFSO6wNDvS8gacKC5y"],
+        "41":["1L452MsK1Hh-dmukW5Pbz0fMOPLMujuiX","18OYBqcMNqwOHnCWuU_41Rlgj4QvF_KBk"],
+        "42":["17aEFadO_EEjky1HP5oDKDolJ6d51VL1w","1XlV0rwqi0MEP9HsIvIFe532d5BX59gm5"],
+        "43":["1yaMRdotYyz8WQTDmSwd1LQp-IIqCDMwm","1ETj84KXFb36jtI5A64t6u93zqpukWxf_"],
+        "44":["1Ho3uqsoY1DV7V2X6SD3D1cMKt8ptW_-c","1RFjj8fPijH76aR-J0MCsDImNqMQSwRls"],
+        "45":["1goLXNOFAKWHF9mUcmWJJj6hBV7quL_F-","1rX4RxSeH9uiC6Rp8mzMEmis69bEMW7rn"],
+        "46":["1udX91Ye1bX9NHIJ472T6NM6rfbaOuW6B","1VpYEXP3cZPAp1WjAy_yUCFxoJ-C8FxhK"],
+        "47":["1mCl2z7aL-As3lGx7V62VDGMOCjXVjbqG","1X5X4a4keyvEMN0hNfu_EKPoignuQeRWg"],
+        "48":["10TmIB5phAiDvzfi0BIjQqCIa94OcmnRz","1dGHxxWj9TAw8VW5eoZlGWw71E8BMJ6Yk"],
+        "49":["163jVE9ElQWYSB4Phs0oTonS70OeRIuoQ","1S43k736GxTzoTaKh9L6NTEjgNs-NcNYF"],
+        "50":["19anO5tpEQbSXZilaEw6tT4Pms6gHJ_fc","16WhCXKjJmj1YcxungqR4oCQXnut6hE9F"],
+        "51":["1RDIORt_B1VFhfnEH5-Wa2yxwBy4kv0r3","1qOgRNvLBYUKPvfZCAtEPQnac9tyRizcP"],
+        "52":["1ehp9yk1u9CCJs93_dWjeQ5LSFa1aMG2H","1raLPjkdBkC3XEtz-XRD0lM4WJ9CxJ4nL"],
+        "53":["1iQS8DdGRa3U672EZYPG7KNJzAZ0_-L72","1SRzJnu0LdYM9eQp9N0nX-FruPJjfLPvl"],
+        "54":["1WrFwAhwzudH0jq_coMY64koXsh-2ihwl","1lUw_lGp9dE-gJS-ygq4NBwBD99ZQuMGF"]
             }
           }
         ];
