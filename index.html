@@ -33,6 +33,8 @@
       box-sizing: border-box;
       display: block;
     }
+    /* 인쇄: A4, 여백 0 — 브라우저 기본 머리말/꼬리말(날짜·사이트명·URL·쪽번호) 제거 */
+    @page { size: A4; margin: 0; }
     @media print {
       body > *:not(#wrongNotePrintArea) { display: none !important; }
       #wrongNotePrintArea {
@@ -43,6 +45,26 @@
         background: #ffffff !important;
         color: #000000 !important;
       }
+      /* 인쇄 본문 여백 */
+      #wrongNotePrintArea .wnp-body { padding: 10mm 11mm; box-sizing: border-box; }
+      #wrongNotePrintArea .wnp-title { font-size: 20px; font-weight: 900; margin: 0 0 6px; }
+      #wrongNotePrintArea .wnp-meta { font-size: 13px; margin: 0 0 14px; color: #334155; }
+      #wrongNotePrintArea .wnp-h2 { font-size: 15px; font-weight: 800; margin: 0 0 8px; }
+      /* 표 공통 */
+      #wrongNotePrintArea .wnp-table { width: 100%; border-collapse: collapse; border: 1.2px solid #1e293b; table-layout: fixed; font-size: 7.6pt; line-height: 1.22; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #wrongNotePrintArea .wnp-table th,
+      #wrongNotePrintArea .wnp-table td { border: 0.75px solid #475569; padding: 2px 4px; vertical-align: middle; word-break: break-word; }
+      #wrongNotePrintArea .wnp-table thead { display: table-header-group; }
+      #wrongNotePrintArea .wnp-table thead tr { background: #e2e8f0; border-bottom: 1.2px solid #1e293b; }
+      #wrongNotePrintArea .wnp-table tbody tr { break-inside: avoid; page-break-inside: avoid; }
+      #wrongNotePrintArea .wnp-table tbody tr:nth-child(odd) { background: #ffffff; }
+      #wrongNotePrintArea .wnp-table tbody tr:nth-child(even) { background: #f8fafc; }
+      #wrongNotePrintArea .wnp-c { text-align: center; }
+      #wrongNotePrintArea .wnp-num { font-weight: 900; }
+      #wrongNotePrintArea .wnp-name { white-space: nowrap; }
+      #wrongNotePrintArea .wnp-date { font-weight: 400; color: #64748b; font-size: 11px; }
+      #wrongNotePrintArea .wnp-break { page-break-before: always; break-before: page; }
+      #wrongNotePrintArea .wnp-bar { display: none !important; }
     }
   </style>
   <style>
@@ -819,7 +841,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.21</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.22</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -8185,22 +8207,49 @@
           showToast("🗑️ 이 단원의 질문 통계를 초기화했습니다.");
         });
 
-        document.getElementById("wnPrintStatsBtn").addEventListener("click", function () {
-          var res = getFilteredWnStats();
-          var printArea = document.getElementById("wrongNotePrintArea");
-          if (!printArea) return;
-          var todayStr = getKstDateKey();
+        // ── 질문 문항 통계표 인쇄 (데스크톱·아이폰/PWA/인앱 브라우저 공통) ──
+        // 인쇄용 HTML(독립 페이지)과 #wrongNotePrintArea 폴백이 같은 모양이 되도록 스타일을 한곳에 모은다.
+        function wnStatsPrintCss() {
+          return "@page { size: A4; margin: 0; }\n" +
+            "html, body { margin: 0; padding: 0; background: #ffffff; color: #0f172a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }\n" +
+            "body { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }\n" +
+            ".wnp-body { padding: 10mm 11mm; box-sizing: border-box; }\n" +
+            ".wnp-title { font-size: 20px; font-weight: 900; margin: 0 0 6px; }\n" +
+            ".wnp-meta { font-size: 13px; margin: 0 0 14px; color: #334155; }\n" +
+            ".wnp-h2 { font-size: 15px; font-weight: 800; margin: 0 0 8px; }\n" +
+            ".wnp-table { width: 100%; border-collapse: collapse; border: 1.2px solid #1e293b; table-layout: fixed; font-size: 7.6pt; line-height: 1.22; -webkit-print-color-adjust: exact; print-color-adjust: exact; margin: 0 0 14px; }\n" +
+            ".wnp-table th, .wnp-table td { border: 0.75px solid #475569; padding: 2px 4px; vertical-align: middle; word-break: break-word; }\n" +
+            ".wnp-table thead { display: table-header-group; }\n" +
+            ".wnp-table thead tr { background: #e2e8f0; border-bottom: 1.2px solid #1e293b; }\n" +
+            ".wnp-table tbody tr { break-inside: avoid; page-break-inside: avoid; }\n" +
+            ".wnp-table tbody tr:nth-child(odd) { background: #ffffff; }\n" +
+            ".wnp-table tbody tr:nth-child(even) { background: #f8fafc; }\n" +
+            ".wnp-c { text-align: center; }\n" +
+            ".wnp-num { font-weight: 900; }\n" +
+            ".wnp-name { white-space: nowrap; }\n" +
+            ".wnp-date { font-weight: 400; color: #64748b; font-size: 11px; }\n" +
+            ".wnp-break { page-break-before: always; break-before: page; }\n" +
+            ".wnp-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #0f172a; }\n" +
+            ".wnp-btn { appearance: none; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); color: #e2e8f0; font-family: inherit; font-size: 13px; font-weight: 800; padding: 9px 14px; border-radius: 10px; cursor: pointer; }\n" +
+            ".wnp-btn-main { background: #f59e0b; border-color: #f59e0b; color: #1c1917; }\n" +
+            ".wnp-hint { color: #94a3b8; font-size: 11px; font-weight: 600; margin-left: auto; text-align: right; }\n" +
+            "@media screen { body { background: #e2e8f0; } .wnp-body { max-width: 210mm; min-height: 297mm; margin: 14px auto; background: #ffffff; box-shadow: 0 2px 12px rgba(15,23,42,.18); } }\n" +
+            "@media print { .wnp-bar, .no-print { display: none !important; } .wnp-body { margin: 0 !important; max-width: none !important; min-height: 0 !important; box-shadow: none !important; } }\n";
+        }
+
+        // 인쇄 본문(표 2개) — 팝업 인쇄 페이지와 #wrongNotePrintArea 폴백이 공유한다.
+        function buildWnStatsPrintBodyHtml(res) {
           var rowsHtml = "";
           if (res.ranked.length === 0) {
-            rowsHtml = '<tr><td colspan="4" style="padding:12px;text-align:center;border:1px solid #cbd5e1;">제출된 질문 문항이 없습니다.</td></tr>';
+            rowsHtml = '<tr><td class="wnp-c" colspan="4">제출된 질문 문항이 없습니다.</td></tr>';
           } else {
             for (var i = 0; i < res.ranked.length; i++) {
               var it = res.ranked[i];
               rowsHtml += '<tr>' +
-                '<td style="padding:8px;border:1px solid #cbd5e1;text-align:center;font-weight:700;">' + (i + 1) + '</td>' +
-                '<td style="padding:8px;border:1px solid #cbd5e1;text-align:center;font-weight:900;font-size:15px;">' + it.num + '번</td>' +
-                '<td style="padding:8px;border:1px solid #cbd5e1;text-align:center;font-weight:800;">' + it.count + '명</td>' +
-                '<td style="padding:8px;border:1px solid #cbd5e1;">' + escapeHtml(it.students.join(", ")) + '</td>' +
+                '<td class="wnp-c">' + (i + 1) + '</td>' +
+                '<td class="wnp-c wnp-num">' + escapeHtml(String(it.num)) + '번</td>' +
+                '<td class="wnp-c">' + escapeHtml(String(it.count)) + '명</td>' +
+                '<td>' + escapeHtml(it.students.join(", ")) + '</td>' +
               '</tr>';
             }
           }
@@ -8208,25 +8257,64 @@
           for (var j = 0; j < res.subs.length; j++) {
             var sb = res.subs[j];
             stuRows += '<tr>' +
-              '<td style="padding:6px 8px;border:1px solid #cbd5e1;font-weight:700;">' + escapeHtml((sb.className ? "[" + sb.className + "] " : "") + sb.student) + ' <span style="font-weight:400;color:#64748b;font-size:11px;">(' + escapeHtml(getSubDateStr(sb)) + ')</span></td>' +
-              '<td style="padding:6px 8px;border:1px solid #cbd5e1;">' + ((sb.nums && sb.nums.length > 0) ? ((sb.nums || []).join(", ") + '번') : '질문 없음') + '</td>' +
+              '<td class="wnp-name"><strong>' + escapeHtml((sb.className ? "[" + sb.className + "] " : "") + sb.student) + '</strong> <span class="wnp-date">(' + escapeHtml(getSubDateStr(sb)) + ')</span></td>' +
+              '<td>' + ((sb.nums && sb.nums.length > 0) ? (escapeHtml((sb.nums || []).join(", ")) + '번') : '질문 없음') + '</td>' +
             '</tr>';
           }
-          printArea.innerHTML =
-            '<div style="font-family:Noto Sans KR,sans-serif;padding:24px;color:#0f172a;">' +
-              '<h1 style="font-size:20px;font-weight:900;margin:0 0 6px;">LSH수능수학연구소 · 질문 문항 통계표</h1>' +
-              '<p style="font-size:13px;margin:0 0 16px;color:#334155;"><strong>교재:</strong> ' + escapeHtml(formatBookShortName(res.bookName)) + ' &nbsp;|&nbsp; <strong>단원:</strong> ' + escapeHtml(res.unitName) + ' &nbsp;|&nbsp; <strong>반:</strong> ' + escapeHtml(res.classNameFilter || "전체 반") + ' &nbsp;|&nbsp; <strong>조회일:</strong> ' + escapeHtml(res.dateFilter || "전체 날짜") + ' &nbsp;|&nbsp; <strong>제출:</strong> ' + res.subs.length + '건</p>' +
-              '<h2 style="font-size:15px;font-weight:800;margin:14px 0 8px;">1. 질문 우선순위 (많이 질문한 문항순)</h2>' +
-              '<table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:20px;">' +
-                '<thead><tr style="background:#f1f5f9;"><th style="padding:8px;border:1px solid #cbd5e1;width:55px;">순위</th><th style="padding:8px;border:1px solid #cbd5e1;width:85px;">문항 번호</th><th style="padding:8px;border:1px solid #cbd5e1;width:75px;">질문 수</th><th style="padding:8px;border:1px solid #cbd5e1;text-align:left;">질문 학생</th></tr></thead>' +
-                '<tbody>' + rowsHtml + '</tbody>' +
-              '</table>' +
-              '<h2 style="font-size:15px;font-weight:800;margin:14px 0 8px;">2. 학생별 제출 문항</h2>' +
-              '<table style="width:100%;border-collapse:collapse;font-size:12px;">' +
-                '<thead><tr style="background:#f1f5f9;"><th style="padding:6px 8px;border:1px solid #cbd5e1;width:130px;text-align:left;">학생 이름</th><th style="padding:6px 8px;border:1px solid #cbd5e1;text-align:left;">제출 문항 번호</th></tr></thead>' +
-                '<tbody>' + (stuRows || '<tr><td colspan="2" style="padding:10px;text-align:center;border:1px solid #cbd5e1;">제출 내역 없음</td></tr>') + '</tbody>' +
-              '</table>' +
-            '</div>';
+          return '<div class="wnp-body">' +
+            '<h1 class="wnp-title">LSH수능수학연구소 · 질문 문항 통계표</h1>' +
+            '<p class="wnp-meta"><strong>교재:</strong> ' + escapeHtml(formatBookShortName(res.bookName)) + ' &nbsp;|&nbsp; <strong>단원:</strong> ' + escapeHtml(res.unitName) + ' &nbsp;|&nbsp; <strong>반:</strong> ' + escapeHtml(res.classNameFilter || "전체 반") + ' &nbsp;|&nbsp; <strong>조회일:</strong> ' + escapeHtml(res.dateFilter || "전체 날짜") + ' &nbsp;|&nbsp; <strong>제출:</strong> ' + res.subs.length + '건</p>' +
+            '<h2 class="wnp-h2">1. 질문 우선순위 (많이 질문한 문항순)</h2>' +
+            '<table class="wnp-table">' +
+              '<colgroup><col style="width:26px;"><col style="width:44px;"><col style="width:34px;"><col></colgroup>' +
+              '<thead><tr><th class="wnp-c">순위</th><th class="wnp-c">문항 번호</th><th class="wnp-c">질문 수</th><th style="text-align:left;">질문 학생</th></tr></thead>' +
+              '<tbody>' + rowsHtml + '</tbody>' +
+            '</table>' +
+            '<h2 class="wnp-h2 wnp-break" style="page-break-before: always; break-before: page; margin: 0 0 8px;">2. 학생별 제출 문항</h2>' +
+            '<table class="wnp-table">' +
+              '<colgroup><col style="width:145px;"><col></colgroup>' +
+              '<thead><tr><th style="text-align:left;">학생 이름</th><th style="text-align:left;">제출 문항 번호</th></tr></thead>' +
+              '<tbody>' + (stuRows || '<tr><td class="wnp-c" colspan="2">제출 내역 없음</td></tr>') + '</tbody>' +
+            '</table>' +
+          '</div>';
+        }
+
+        // 독립 A4 인쇄 페이지 — 아이폰/PWA/인앱 브라우저에서 window.print()가 먹통일 때 사용
+        function buildWnStatsPrintDocumentHtml(bodyHtml) {
+          return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">' +
+            '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+            '<title>질문 문항 통계표</title>' +
+            '<style>' + wnStatsPrintCss() + '</style></head><body>' +
+            '<div class="wnp-bar no-print">' +
+              '<button type="button" class="wnp-btn wnp-btn-main" onclick="try{window.print();}catch(e){}">🖨️ 인쇄 / PDF 저장</button>' +
+              '<button type="button" class="wnp-btn" onclick="try{window.close();}catch(e){}">닫기</button>' +
+              '<span class="wnp-hint">아이폰은 공유 → 인쇄 → PDF 저장</span>' +
+            '</div>' +
+            bodyHtml +
+          '</body></html>';
+        }
+
+        document.getElementById("wnPrintStatsBtn").addEventListener("click", function () {
+          var res = getFilteredWnStats();
+          var bodyHtml = buildWnStatsPrintBodyHtml(res);
+          var printWin = null;
+          try { printWin = window.open("", "_blank"); } catch (eOpen) { printWin = null; }
+          if (printWin && !printWin.closed) {
+            try {
+              printWin.document.open();
+              printWin.document.write(buildWnStatsPrintDocumentHtml(bodyHtml));
+              printWin.document.close();
+              try { printWin.focus(); } catch (eFocus) {}
+              setTimeout(function () { try { printWin.print(); } catch (ePrint) {} }, 250);
+              return;
+            } catch (eWrite) {
+              try { printWin.close(); } catch (eClose) {}
+            }
+          }
+          // 팝업 차단·인쇄 페이지 생성 실패 → 기존 방식(숨김 인쇄 영역)으로 폴백
+          var printArea = document.getElementById("wrongNotePrintArea");
+          if (!printArea) return;
+          printArea.innerHTML = bodyHtml;
           window.print();
         });
 
@@ -8585,6 +8673,7 @@
         //  - 쎈B 공통수학2 · 03.원의 방정식 1~97번 (원본: work/ssb2_03_mapping.json)
         //  - 쎈B 공통수학2 · 04.도형의 이동 1~68번 (원본: work/ssb2_04_mapping.json)
         //  - 쎈B 공통수학2 · 05.집합의 뜻과 표현 1~61번 (원본: work/ssb2_05_mapping.json)
+        //  - 쎈B 공통수학2 · 06.집합의 연산 1~73번 (원본: work/ssb2_06_mapping.json)
         // 모든 원본은 Google Drive 업로드본(1600px PNG) 기준이다.
         var PV_IMG_URL_TEMPLATE = "https://lh3.googleusercontent.com/d/{id}=w1600";
         var PV_IMAGE_SETS = [
@@ -10205,6 +10294,87 @@
         "59":["1EG-A5pbco3kVy3A1y6xNNww61bm21nXR","1rEcfbtp5bwDQ7Bp_0EWOnh0KGfZJgAC6"],
         "60":["1Rlstf1V9BZ8sPYOUAKCjH25SpVSo2XZO","1a8cajpsKpZHUlRXtaUX6OFZtDWWGwlda"],
         "61":["1E1rQiQJ5AOpe28K2IL7P5lGIVzZHCMcV","1yGIBnw4_TeOkKj4Nyd4jnZdoIgq3PSVe"]
+            }
+          },
+          {
+            book: "쎈B 공통수학2",
+            unit: "06.집합의 연산",
+            start: 1,
+            end: 73,
+            items: {
+        "1":["1_m6mjGtgY9kKEXHF3hh-COgDcQVOJVax","1LopoHE8KperxphCyC9-ek9Fvb_eJtnvv"],
+        "2":["1pOwbtCMy7Bwz6giy-5BABUKEO13hNApe","1PDWyeP7vGbyS6pJCBlbWiFJctwvUr8Az"],
+        "3":["1hlqe5gRHNUSSRLI_8hypGgbgKqDiRpYw","1XoDhxDlT1Dkibm8fUjsupF2sauIauVxw"],
+        "4":["1D0CG7E9uwhmG8XCUW8fGaGl_EIQjHrfY","1rNIQ8EaKSxGrecV-YO78uIzZhOH_77Io"],
+        "5":["1sXmeCKDu-xZzUybJNkgkTlDDZ8kS7kVR","1I0d1Fz9myy2mdtiAYc6SjVtdfRy42U52"],
+        "6":["1uv1I0pguJ2y0trDX6NxLzUtaGJ5tg9_d","1lLISTgFhqhyWGohEtZdSx56qMktkX1c4"],
+        "7":["1yk4hI9k1WO31WREU1vrpf1rdAxUOSNqo","1Rna-3sSzhfHbur4zD7f7xwJxzCLp6Col"],
+        "8":["1gSqlSL5kDN5NxkxqZX7deNWS9N8U5y4j","1JLsooM4k7kqtufESmB9GD5pblNBvVvvD"],
+        "9":["1wTT6NLyM1x4T-pVsRyJEWwNQA1Nrpb_J","1RDjmzq6Ak0YxWOgSVPdowL0bRYCpltPz"],
+        "10":["1x0kdCwK30zp9oGDNb_CMJPItwpsqc1EP","11eLRsGFi8hYmP_yk2ccVWTIs-uS0e8Ih"],
+        "11":["1z7W_9EMuu0ykdDXYpTptddlrqNeNdKVo","1WZ5bqmPCdGJxRHIg_rR6KTzqmsykOE_F"],
+        "12":["1xEYeN8jTDXra3CIbnxwRsBItk3FOtCup","1rLYs1rUlbb8Lv1ngYnaYct_n673PG0aQ"],
+        "13":["140tdeLaETJNldrOdmtNjZNzAWkpxip5Y","1Cd1ywAkHW6fIEllEIYgFCjTdQ0mc0zYy"],
+        "14":["1c6nN7L3ML74UOFCQfaTiOXLjcRXehs_e","1rSyAn8-V_fowPwjopqza-Rw5sWOQpaTG"],
+        "15":["15PXj2QskasgzrVlQdA8ZCjNe5FFaplZR","17hsbsBSyYldeNeTzXZ89xBPeQvXHUuZZ"],
+        "16":["10rIHhQ2FDR0Be6XHmE4vHkl0GZY52te2","1wP5YpB8y0l6Gi_ATY-ciWzxeZOVzB9im"],
+        "17":["1V-AAdluvehoMrY52Gmx5TodSMM1mr-g-","1hWJDeNXtkOqJ7woVXdtPcE2lSGV-yD5b"],
+        "18":["1Lr5Uc0iBUKmwlhWEh2sPQklxvyBNRKww","1F0W813QYD4ego29Au2MJ8gFNGyi34GED"],
+        "19":["1PLYE68FnQLWeR8yO6bJ7ciyRFlyVx_En","1pIc_IUc3E6AI98gN0lQWFn7zdPmbR9Dm"],
+        "20":["15BLu6wXve7MWJu9i8tkSni1k10xYodb3","14pKXC0LpLyPLhvWjfUajgR0Xao2VOTSp"],
+        "21":["1muguW8MCqtiGYfDr_A8AryR4SW8hehvV","1T8aHbLMZFQhALzO9s7GGTaCkQxffa9FD"],
+        "22":["1-EPVer-6WTrltjy4A8a3GPje1xKkvwht","1TI0_3_DpFzXiJ4Yj_XDdF-65kL7xiQo8"],
+        "23":["1m5mCDJM12FMWoLk2WyWIiIz78HVyPI_t","1BXJ_bFQ6tvA4SqTqxFKnWQnJaJtVn00s"],
+        "24":["1K55zmGc-ZIyGmFEBWvMLOaYn6tWVlyvr","1e0o3JEqVfyh5n4O8lVpfTT_6hQ0rSx71"],
+        "25":["19pHFIirwa4ryAeg-rapfjCV_2HtJK-cg","1EjHiJBgWunChaL-gjuVPx88FwUcoSna7"],
+        "26":["1lKQFpxpL81kuDwoL2HXiVRLG0R7Zg15J","1pT7UZVYwzBxnql2MWuPU6QbTTpvts3Dv"],
+        "27":["1fGByqpINe5VjxGj8SR_8BqH3zuUJBPcq","1X05HqCt2rQgDf8SVR0Wo8oVbhrUb2cqN"],
+        "28":["1uiuhOF3wGEyWm_8qa7yaST0MlkdCqOIG","1ACoq85-GYO0IY2dtV9ZvhtZyPdlKpxO-"],
+        "29":["1eY-9arT3Tdlj5_YpTn8Fw6vVr9JUdT6a","1OwcPJUW9jLdkMN08eWYoytVkYoyL9VTn"],
+        "30":["17tv32qAFVMYZCBj1EhOYCS7fNogHsVVh","17-8fmcJTop94rffwH2LkQlUEV_QiXPX7"],
+        "31":["1u0psAeUlrWOvIr9GUqpCUlh2SGlh-I9L","1QmdV3hqn7UNo1imSkDNP_459iXNdJxI7"],
+        "32":["1s-Nbhu_c5NDHua6PC85KX_BapVBei4ER","1ILtviAiWgbHBQhZfuW8Va0okJX9zgVJL"],
+        "33":["1yiO-kTvZg3Jl0anpJRCvoeNzgmOaB9Jt","1-F0eUBhREcZj3z0f-pH-vLho7EyRqM9P"],
+        "34":["1tyJBojLZWKfvZ_Qx5murwZtYmLO5KIfT","1WZ8Ce6Bv9g8h76LNnYHqVUbQGzIt1xZu"],
+        "35":["17SyTbi3WzZgL7RhD97V8AHkf23R-xHey","1bf21_qeNL0b5T4kASzvD8Aqw9WFFGcbd"],
+        "36":["1p6BqzeCwU5OgXMUcS_ONTj6sTl2UHE1p","1F7TJnOjuJrO3zKi2zB2E_VPVjYKhFbZB"],
+        "37":["1VSPO1XMjm4yfCUw1k5Nld8_z6HnV3QC4","13BMC3bwo91ntO3zQ4Nol5fIlL4iPwqlG"],
+        "38":["1s6NfN4WaKwC_eL5oIK8iV8gnIHEJ5k6X","1iTDc0Dn7eVISIXOJK8t2N844Jrqhvc2J"],
+        "39":["1uDEVAiaEMnRt-NqlKdICSmMbjZvjGd0_","1bvAMIhAptox1JIPQR1ivwDMmP-p6kHoM"],
+        "40":["13sSQOlcUcrCNMINmoBhCVlRVpaNeYbed","1-6oz2ARhA7XxaiThsm-e_QmSnoiXzeNs"],
+        "41":["1QGI0NFanTBPgrZC2G2FXQYQEd3flYfWs","1oneUw_Gp8s23VodENNIP9W3-LMAzh6FT"],
+        "42":["1-Cl4hDejnFmolp1tTIY-ioFCsL9WiNca","1xCITe_GOVWKSteaKNF9YK_cydfUmv_M4"],
+        "43":["1LYj5I64ykL7zvmkbQbGrtENoTk8RwwwU","1dZnTh6ayCvuY9JFLZ-zjdD2stkMgAAZH"],
+        "44":["14ntR0gKv2VfBAayWqcXrx2gheOz8GgGB","1XHsEcghwEIqBb4H5OBQGihK3LuuV8G5v"],
+        "45":["1BjBlMhiXo1_5PWx67qFd4VOwL6sO76t8","1xLgDBvbgq8XGVNiHCJEDdNfLfmLu4OR8"],
+        "46":["1EwOlPNG9Dz5N9cmyOI8Zs1ULvcUReknN","12gyyICWxFz8zubtD6PPJJq5reVQN7rRR"],
+        "47":["1z7tA0vr8SS9C-iV7-p32iFevlYRmcHE9","10apEhSQmDCR5neWb_ZxeTs1dVRthqb13"],
+        "48":["1X2URaEtKNP-eDyG2rXsDBrY22ta0ek7s","1ATrTgGuqfrkbeDaPYbofybluFvc7twmA"],
+        "49":["1C7t90etlTc0U5RfT6NTf4OKUQ6sqePiF","1U2DpdL78kYT40qdK6G9F43FaNiYwoI2R"],
+        "50":["1-KtF3gqeV6ABbTSKaVR9fPB3kJF66N5i","1atd69DiNLOX6b2UeNAx24kJcxJ2rD2CR"],
+        "51":["1LZn8XXBejPoVbpxxbB9BNbxS1Uo10Nmp","1bQ4OKYxNhXrI1BDKn2LhB6DP_4h_VL1R"],
+        "52":["1p6enBhlb3nZkENIJR8I47qFT4fTkl_Xx","1jsvsrQ8JlvRUwNrDsHnB8sIV6z3A7-MN"],
+        "53":["1G1Tu9MAgOG0W1V-tujS8Oi9WTKbPVnpW","1jnTIWNFNZ0DXTig1QaRIN1TJqn0cc0ja"],
+        "54":["1rKfCibCK88zOuoQiZtUFYK2zLmjy0qWi","1hP1bAdtqI5hGepkHFjIgfciYJ5SyL2BU"],
+        "55":["1UAk8PQ6D-cUF9I4SPnJF8BtUhhR8DS1j","1AT_zTtyj-I-QiKe8kN1iaPRY46S6IjvO"],
+        "56":["1WmeuEnmLN21kPbxjepfWg6RxWpLaHorx","1VGo7ynuOl-4E0BJ3CvNG-LKwNZbRtOxh"],
+        "57":["1mc-t6DLu2SxffmUKXgP-l8mRufnXXn9I","15X8JYyAwWqpU4rl9WWcfS2wwmQ8hLwwL"],
+        "58":["10V_s1YX5QcZ35x2Dm3Q3NMxDDGa7LthK","1dd6RNXnKYFK5XZSy-SfgPL4HT-o1DkJV"],
+        "59":["1p9545sa8wZzCL3WWxuwsgUDhAf1u6_s3","1uDQgHEhP-yXO93p66aP4-NvEHgpmnuyd"],
+        "60":["1BRcKeIo0s1jB6iYvnXq5-kWNTKNv86-Q","1dhh-ZKwVUZnFGdDOcNXhbYKuP5AinQpI"],
+        "61":["1TvuoV7y0k_sGfnF_datTOdtdqUlxV_rh","1De9eidPcZZqxzA75pAk9BG6qxuwUdgyC"],
+        "62":["1PsiFEact5muzm2cvrJnidaFR8Wfvhquz","1arFF8tP0bgTU3El0EOFNf6pq6ptIDsQk"],
+        "63":["1oST_BpnI3l_pRPqrEdEyeGQ12qfdwbDR","1Wv9gP6Sm_rx2FS58xvbNdGp8SrR30XWz"],
+        "64":["1c0CZQ6oHjoF7-ocQmcykMrj7bTwE4FPL","1Up58uihfVef5iQeCvXV9wpbak6s-a6PP"],
+        "65":["1zAVtk4TtZtbpINrhgDVsvokCXgPd64JI","1F-qd_NpLsz8xkhMoRlP9lLzWkmi0y5cS"],
+        "66":["1qfVz4OdIzZXQPbEI9St45ZD2PmGfumzr","1lAZaAEUAVRd1v9ZFxrTANTgw1g4UgahT"],
+        "67":["1z69GzZ8Cn4YSeXl9NzbBaqg15-3iZ3ig","1ro3sboOLxgSc2c4G5oZ4O9z-DwnDg1Ou"],
+        "68":["1eHPo2-8hUjwh9EbufKs1I5deYrfOnjBh","1IQGpwi9fWMIM8BFdCIx1xhokY_QnMAQ5"],
+        "69":["1ejKemPGnI4--JBMTYlmd209OU9X0dRiA","1t8S_bDv_RudHIYjUOZr4zl4UGNczKVsE"],
+        "70":["1aukFh8TyQM3L2W4Z0jP-Hk3Mc_LkiNWR","1bch2Wr_7WdFolnI_PSRYWtD8TVzx6wvN"],
+        "71":["1jDd7oSKpvWVtGsROFT6dBy-83YZ-RG34","1ylDXTiw6wr6PfFCDroHJxIiXBk03LciY"],
+        "72":["1Qf1o4uWiJbKvW-eKMHzKjK8p6eyVukGR","1LK7WfDPhcXHuKVOEfUs2Ied7eQJVpWHD"],
+        "73":["1RFoEqJdIoKWYLeUF4WsYDSlYo9qqRRoF","1FYYQSRJlM4wnymRuM6dUm2X8nbxbisLQ"]
             }
           }
 
