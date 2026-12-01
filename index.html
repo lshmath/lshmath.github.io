@@ -1640,7 +1640,7 @@
       <div>
         <div class="text-2xl mb-1">🔐</div>
         <h3 class="text-base font-black text-slate-900">관리자 비밀번호 입력</h3>
-        <p class="text-[11px] text-slate-500 mt-0.5">공지사항은 관리자만 수정할 수 있습니다.</p>
+        <p id="adminPinDescText" class="text-[11px] text-slate-500 mt-0.5">공지사항은 관리자만 수정할 수 있습니다.</p>
       </div>
       <input id="adminPinInput" type="password" inputmode="numeric" maxlength="8" placeholder="관리자 비밀번호 입력" class="w-full text-center tracking-widest placeholder:tracking-normal rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900" />
       <p id="adminPinErrorText" class="hidden text-[11px] font-bold text-rose-600">비밀번호가 일치하지 않습니다.</p>
@@ -3872,6 +3872,11 @@
 
         function requestAdminPin(actionType) {
           pendingAdminAction = actionType || "notice";
+          var pinDescEl = document.getElementById("adminPinDescText");
+          var pinOkEl = document.getElementById("verifyAdminPinBtn");
+          var isCalAction = (pendingAdminAction === "calendar");
+          if (pinDescEl) pinDescEl.textContent = isCalAction ? "학원 일정은 선생님만 추가·삭제할 수 있습니다." : "공지사항은 관리자만 수정할 수 있습니다.";
+          if (pinOkEl) pinOkEl.textContent = isCalAction ? "확인하고 일정 편집하기" : "확인하고 공지 수정하기";
           if (isAdminUnlocked && (pendingAdminAction === "memo" || pendingAdminAction === "counsel" || pendingAdminAction === "makeup")) {
             renderMemos();
             renderCounselings();
@@ -12871,6 +12876,10 @@
             aclViewM = t.m;
           }
           aclRender();
+          var tBox = document.getElementById("academyCalTeacherBox");
+          if (tBox && tBox.scrollIntoView) {
+            try { tBox.scrollIntoView({ block: "nearest" }); } catch (eScroll) {}
+          }
         };
 
         function aclResetForm() {
