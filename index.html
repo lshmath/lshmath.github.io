@@ -995,7 +995,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.34</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.35</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3769,13 +3769,29 @@
         }
         // ver.4.34: 다른 영역에서도 같은 비밀번호를 읽을 수 있도록 창 객체에 연결한다(값은 메모리에만 있다).
         try { window.__getTeacherPin = getTeacherPin; window.__setTeacherPin = setTeacherPin; } catch (ePinExpose) {}
+        // ver.4.35: 비밀번호·뒷4자리·학생 코드는 URL(GET)이 아니라 POST 본문(JSON)으로만 보낸다.
+        // (브라우저 기록·프록시·서버 로그 어디에도 인증 값이 남지 않는다.)
+        function wnApiPost(base, payload) {
+          var body = payload || {};
+          body._t = Date.now();
+          return fetch(base, {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(body),
+            cache: "no-store"
+          }).then(function (r) { return r.json(); });
+        }
+
         function verifyTeacherPin(pin) {
           var val = String(pin || "").trim();
           var base = wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
           if (!val || !base || base !== DEFAULT_WN_SHEETS_URL) return Promise.resolve(false);
-          return fetch(base + "?action=verifyTeacherPin&pin=" + encodeURIComponent(val) + "&_t=" + Date.now(), { cache: "no-store" })
-            .then(function (r) { return r.json(); })
+          return wnApiPost(base, { action: "verifyTeacherPin", pin: val })
             .then(function (d) {
+              if (d && (d.error === "locked" || d.error === "rate_limited")) {
+                showToast(d.message || "잠시 후 다시 시도해 주세요.");
+                return false;
+              }
               var ok = !!(d && d.ok === true);
               if (ok) setTeacherPin(val);
               return ok;
@@ -4071,8 +4087,7 @@
           var base = (typeof pvApiBaseOk === "function") ? pvApiBaseOk() : "";
           var pin = (typeof getTeacherPin === "function") ? (getTeacherPin() || readAdminPhonePin()) : readAdminPhonePin();
           if (!base || !pin) return Promise.resolve(false);
-          return fetch(base + "?action=getStudents&pin=" + encodeURIComponent(pin) + "&_t=" + Date.now(), { cache: "no-store" })
-            .then(function (r) { return r.json(); })
+          return wnApiPost(base, { action: "getStudents", pin: pin })
             .then(function (data) {
               if (!data || data.ok !== true || !Array.isArray(data.students)) return false;
               setAdminPhoneStudents(data.students);
@@ -6374,8 +6389,7 @@
         function fetchProtectedGuide(kind, pin) {
           var base = wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
           if (!base || base !== DEFAULT_WN_SHEETS_URL) return Promise.resolve(null);
-          return fetch(base + "?action=getProtectedGuide&kind=" + encodeURIComponent(kind) + "&pin=" + encodeURIComponent(String(pin || "")) + "&_t=" + Date.now(), { cache: "no-store" })
-            .then(function (r) { return r.json(); })
+          return wnApiPost(base, { action: "getProtectedGuide", kind: kind, pin: String(pin || "") })
             .catch(function () { return null; });
         }
 
@@ -11305,6 +11319,7 @@
         // 다음 확인부터 바로 막힌다. 결과 코드: "ok" | "invalid" | "blocked" | "error"
         // 선생님 코드는 서버에서 확인하고(getTeacherPin / verifyTeacherPin), 코드 값은 index.html에 두지 않는다.
         var pvLockedNotice = "";
+        var pvGateMessage = "";   // ver.4.35: 서버가 잠금(locked)·요청 제한(rate_limited)으로 답했을 때 안내 문구
         var PV_BLOCKED_MESSAGE = "수강이 종료된 학생입니다. 선생님께 문의해 주세요.";
 
         function pvApiBaseOk() {
@@ -11313,27 +11328,24 @@
         }
 
         // 선생님은 이름을 비우고 확인 코드에 선생님 코드를 넣는다. 학생은 이름 + 뒷4자리.
-        function pvCredentialQuery(name, last4) {
+        function pvCredentialOk(name, last4) {
           var nm = String(name || "").trim();
           var code = String(last4 || "").trim();
-          if (!nm || !/^[0-9]{4}$/.test(code)) return "";
-          return "name=" + encodeURIComponent(nm) + "&last4=" + encodeURIComponent(code);
+          return !!(nm && /^[0-9]{4}$/.test(code));
         }
 
-        // 선생님으로 확인된 이 탭의 코드로만 서버를 부른다.
-        function pvTeacherQuery() {
-          var tp = getTeacherPin();
-          return tp ? "pin=" + encodeURIComponent(tp) : "";
+        // 기기에 저장된 수강생 정보를 서버에 보낼 본문(POST)으로 만든다. 인증 값은 URL에 두지 않는다.
+        function pvStoredPayload() {
+          if (!pvStudent) return null;
+          if (pvStudent.teacher) {
+            var tp = getTeacherPin();
+            return tp ? { pin: tp } : null;
+          }
+          return { name: String(pvStudent.name || ""), last4: String(pvStudent.last4 || "") };
         }
 
-        function pvStoredQuery() {
-          if (!pvStudent) return "";
-          if (pvStudent.teacher) return pvTeacherQuery();
-          return "name=" + encodeURIComponent(String(pvStudent.name || "")) + "&last4=" + encodeURIComponent(String(pvStudent.last4 || ""));
-        }
-
-        function pvJson(url) {
-          return fetch(url + "&_t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.json(); });
+        function pvJson(base, payload) {
+          return wnApiPost(base, payload);
         }
 
         // getVideos 응답을 저장소에 반영하고 결과 코드를 돌려준다.
@@ -11354,6 +11366,7 @@
             return "ok";
           }
           if (data.error === "blocked") return "blocked";
+          if (data.error === "locked" || data.error === "rate_limited") { pvGateMessage = String(data.message || ""); return data.error; }
           if (data.error === "invalid" || data.error === "invalid_pin" || data.error === "missing") return "invalid";
           return "error";
         }
@@ -11369,7 +11382,7 @@
             if (!code) return Promise.resolve("invalid");
             return verifyTeacherPin(code).then(function (ok) {
               if (!ok) return "invalid";
-              return pvJson(base + "?action=getVideos&pin=" + encodeURIComponent(code)).then(function (v) {
+              return pvJson(base, { action: "getVideos", pin: code }).then(function (v) {
                 var res = pvApplyVideos(v);
                 if (res !== "ok") return res;
                 pvStudent = { teacher: true, name: "선생님", last4: "", className: "" };
@@ -11380,17 +11393,17 @@
               });
             }).catch(function () { return "error"; });
           }
-          var q = pvCredentialQuery(nm, code);
-          if (!q) return Promise.resolve("invalid");
-          return pvJson(base + "?action=studentLogin&" + q)
+          if (!pvCredentialOk(nm, code)) return Promise.resolve("invalid");
+          return pvJson(base, { action: "studentLogin", name: nm, last4: code })
             .then(function (data) {
               if (!data || typeof data !== "object") return "error";
               if (data.ok !== true) {
+                if (data.error === "locked" || data.error === "rate_limited") { pvGateMessage = String(data.message || ""); return data.error; }
                 if (data.error === "blocked") return "blocked";
                 if (data.error === "invalid" || data.error === "missing") return "invalid";
                 return "error";
               }
-              return pvJson(base + "?action=getVideos&" + q).then(function (v) {
+              return pvJson(base, { action: "getVideos", name: nm, last4: code }).then(function (v) {
                 var res = pvApplyVideos(v);
                 if (res !== "ok") return res;
                 var s = (v && v.student && typeof v.student === "object") ? v.student : null;
@@ -11412,10 +11425,11 @@
         // 이 기기에 저장된 수강생 정보를 서버에 다시 확인한다. '차단'이면 즉시 잠근다.
         function pvRecheck() {
           var base = pvApiBaseOk();
-          var q = pvStoredQuery();
+          var q = pvStoredPayload();
           if (!base) return Promise.resolve("error");
           if (!q) return Promise.resolve("invalid");
-          return pvJson(base + "?action=getVideos&" + q)
+          q.action = "getVideos";
+          return pvJson(base, q)
             .then(pvApplyVideos)
             .catch(function () { return "error"; });
         }
@@ -11456,7 +11470,7 @@
           var nameVal = (nameEl && nameEl.value ? nameEl.value : "").trim();
           var codeVal = (codeEl && codeEl.value ? codeEl.value : "").trim();
           var isTeacherEntry = !nameVal && /^[0-9]{4,8}$/.test(codeVal);
-          if (!isTeacherEntry && !pvCredentialQuery(nameVal, codeVal)) {
+          if (!isTeacherEntry && !pvCredentialOk(nameVal, codeVal)) {
             if (errEl) {
               errEl.textContent = nameVal ? "휴대폰 뒷 4자리 숫자를 입력해 주세요." : "이름을 입력해 주세요. (선생님은 이름 없이 선생님 코드를 입력하세요.)";
               errEl.classList.remove("hidden");
@@ -11478,8 +11492,12 @@
             } else if (res === "blocked") {
               pvHandleBlocked();
             } else if (res === "invalid") {
-              if (errEl) { errEl.textContent = "이름 또는 뒷4자리가 맞지 않습니다. 선생님께 문의해 주세요."; errEl.classList.remove("hidden"); }
+              // ver.4.35: 이름이 틀렸는지 코드가 틀렸는지 알려주지 않는다(무차별 대입 힌트 방지).
+              if (errEl) { errEl.textContent = "이름 또는 코드가 맞지 않아요. 선생님께 문의해 주세요."; errEl.classList.remove("hidden"); }
               if (codeEl) { codeEl.value = ""; codeEl.focus(); }
+            } else if (res === "locked" || res === "rate_limited") {
+              if (errEl) { errEl.textContent = pvGateMessage || "잠시 후 다시 시도해 주세요."; errEl.classList.remove("hidden"); }
+              if (codeEl) codeEl.value = "";
             } else {
               if (errEl) { errEl.textContent = "연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요."; errEl.classList.remove("hidden"); }
             }
@@ -11973,8 +11991,7 @@
           var base = pvApiBaseOk();
           if (!base) { if (sumEl) sumEl.textContent = "구글 시트 연결이 필요합니다."; return; }
           if (sumEl) sumEl.textContent = "명단을 불러오는 중...";
-          fetch(base + "?action=getStudents&pin=" + encodeURIComponent(getTeacherPin()) + "&_t=" + Date.now(), { cache: "no-store" })
-            .then(function (r) { return r.json(); })
+          pvPostJson({ action: "getStudents", pin: getTeacherPin() })
             .then(function (data) {
               if (!data || data.ok !== true || !Array.isArray(data.students)) {
                 if (sumEl) sumEl.textContent = "명단을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.";
@@ -12027,8 +12044,7 @@
           var base = pvApiBaseOk();
           if (!base) { if (sumEl) sumEl.textContent = "구글 시트 연결이 필요합니다."; return; }
           if (sumEl) sumEl.textContent = "서명 명단을 불러오는 중...";
-          fetch(base + "?action=listConsentSignatures&pin=" + encodeURIComponent(getTeacherPin()) + "&_t=" + Date.now(), { cache: "no-store" })
-            .then(function (r) { return r.json(); })
+          pvPostJson({ action: "listConsentSignatures", pin: getTeacherPin() })
             .then(function (data) {
               if (!data || data.ok !== true || !Array.isArray(data.signatures)) {
                 if (sumEl) sumEl.textContent = (data && data.error === "forbidden")
@@ -12727,14 +12743,13 @@
           var pinValue = String(pin || "").trim();
           if (!pinValue) return Promise.reject(new Error("need_pin"));
           if (scoreAllCache && scoreAllCachePin === pinValue) return Promise.resolve(scoreAllCache);
-          var url = scoreApiUrl() + "?action=scoreAll&pin=" + encodeURIComponent(pinValue) + "&_t=" + Date.now();
-          return fetch(url, { cache: "no-store" })
-            .then(function (r) { return r.json(); })
+          return wnApiPost(scoreApiUrl(), { action: "scoreAll", pin: pinValue })
             .then(function (data) {
               if (!data || data.ok !== true || !Array.isArray(data.scores)) {
                 scoreAllCache = null;
                 scoreAllCachePin = "";
-                throw new Error((data && data.error) || "unauthorized");
+                if (data && (data.error === "locked" || data.error === "rate_limited")) showToast(data.message || "잠시 후 다시 시도해 주세요.");
+                throw new Error((data && data.message) || (data && data.error) || "unauthorized");
               }
               scoreAllCache = data.scores;
               scoreAllCachePin = pinValue;
@@ -12743,8 +12758,7 @@
         }
 
         function scoreLoginRequest(name, code) {
-          var url = scoreApiUrl() + "?action=scoreLogin&name=" + encodeURIComponent(name) + "&code=" + encodeURIComponent(code);
-          return fetch(url).then(function (r) { return r.json(); });
+          return wnApiPost(scoreApiUrl(), { action: "scoreLogin", name: name, code: code });
         }
 
         function scoreRankOf(score, rows) {
@@ -12855,6 +12869,10 @@
           if (btn && !silent) { btn.disabled = true; btn.textContent = "조회 중…"; }
           return scoreLoginRequest(name, code)
             .then(function (data) {
+              if (data && (data.error === "locked" || data.error === "rate_limited")) {
+                scoreMsg("scoreLoginError", data.message || "잠시 후 다시 시도해 주세요.");
+                return;
+              }
               if (data && data.ok && Array.isArray(data.scores) && data.scores.length) {
                 scoreLoginInfo = { name: name, code: code };
                 saveStorage("lsh_score_login_v1", scoreLoginInfo);
@@ -12870,7 +12888,7 @@
                 }
                 scoreMsg("scoreLoginError", "저장된 계정으로 조회되지 않았어요. 이름과 비밀번호를 다시 입력해 주세요.");
               } else {
-                scoreMsg("scoreLoginError", "일치하는 성적이 없어요. 이름과 비밀번호를 확인해 주세요.");
+                scoreMsg("scoreLoginError", "이름 또는 코드가 맞지 않아요.");
               }
             })
             .catch(function () {
