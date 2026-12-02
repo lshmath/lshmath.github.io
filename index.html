@@ -13638,6 +13638,8 @@
           aclRenderColorPicker();
           aclEditingId = null;
           aclSetEditMode(false);
+          // ver.4.38: 수정 모드를 빠져나오면 목록의 '✏️ 수정 중' 표시도 바로 지운다.
+          if (aclModalEl && !aclModalEl.classList.contains("hidden")) aclRender();
         }
 
         function aclPost(payload) {
