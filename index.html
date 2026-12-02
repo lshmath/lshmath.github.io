@@ -603,29 +603,23 @@
         </div>
       </div>
 
-      <!-- Compact Study Check Card (Moved above "어디로 바로 들어갈까?", 2 items, 1-line compact height) -->
+      <!-- 설문조사 카드 (ver.4.42: 기존 '수학 공부 체크' 카드 자리·크기·디자인 그대로 교체) -->
       <div id="routineCard" class="rounded-3xl px-4 py-3 bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm space-y-2">
         <div class="flex items-center justify-between gap-2">
           <h4 id="routineTitle" class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
-            <span>🔥 수학 공부 체크</span>
+            <span>📋 설문조사</span>
           </h4>
-          <span id="routinePercentBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-700 whitespace-nowrap">0% 달성</span>
+          <span id="surveyCardBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-700 whitespace-nowrap">참여하기</span>
         </div>
 
         <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-          <div id="routineProgressBar" class="h-full bg-gradient-to-r from-emerald-400 via-purple-500 to-rose-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div class="h-full w-full bg-gradient-to-r from-indigo-400 via-violet-500 to-fuchsia-500 rounded-full"></div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 pt-0.5">
-          <button type="button" data-routine="homework" class="routine-check-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-center gap-1.5 text-center transition">
-            <span class="text-sm leading-none" id="routineIcon_homework">⬜</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">1. 밴드 숙제인증</span>
-          </button>
-          <button type="button" data-routine="nattona" class="routine-check-btn py-2 px-2.5 rounded-xl border border-slate-200 bg-slate-50/70 flex items-center justify-center gap-1.5 text-center transition">
-            <span class="text-sm leading-none" id="routineIcon_nattona">⬜</span>
-            <span class="text-xs font-bold text-slate-700 whitespace-nowrap">2. 오답노트 입력</span>
-          </button>
-        </div>
+        <button id="surveyOpenBtn" type="button" class="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-black shadow-sm flex items-center justify-center gap-1.5 active:scale-[0.99] transition">
+          <span>📝</span>
+          <span>설문 참여하기</span>
+        </button>
       </div>
 
       <!-- Section Header for the 4 Colorful Launcher Cards -->
@@ -1036,7 +1030,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.42</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.43</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -15922,6 +15916,594 @@
 
       });
     })();
+  </script>
+
+<!-- ===== 설문조사 게시판 모달 (ver.4.43) ===== -->
+<div id="surveyModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+  <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-indigo-200 flex flex-col max-h-[88vh]">
+    <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 px-5 py-4 text-white flex items-center justify-between flex-shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="text-base">📋</span>
+        <h3 id="surveyModalTitle" class="text-sm font-black truncate">설문조사</h3>
+        <span id="surveyCountBadge" class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-black whitespace-nowrap">0건</span>
+      </div>
+      <button id="closeSurveyBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div id="surveyBody" class="p-4 overflow-y-auto flex-1 bg-slate-50/70"></div>
+    <div class="p-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2 flex-shrink-0">
+      <button id="surveyTeacherBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-[11px] font-extrabold hover:bg-slate-100 transition">🔐 선생님</button>
+      <button id="surveyCloseFootBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-extrabold hover:bg-slate-800 transition">닫기</button>
+    </div>
+  </div>
+</div>
+
+  <!-- 설문조사 스크립트 (ver.4.43) -->
+  <script>
+// ===== 설문조사 게시판 (ver.4.43) =====
+// - 서버: Apps Script(같은 오답노트 시트) — GET ?action=listSurveys, POST surveySubmit / surveyAdmin*
+// - 인증 값은 POST 본문으로만 보낸다. 선생님 비밀번호는 메모리 변수에만 둔다(localStorage/sessionStorage 저장 없음).
+// - 인라인 onclick 없이 data-sv-act + 이벤트 위임으로만 동작한다(CSP unsafe-inline 호환).
+(function () {
+  "use strict";
+
+  var API = "https://script.google.com/macros/s/AKfycbwZET2yb5RePq-NmYlV9PATvysB313wLq5K86GbDEIPd2ijpW3uYl3-aztG9IABO2TK/exec";
+  var modal, body, badge, titleEl;
+  var state = {
+    view: "list",
+    surveys: [],
+    current: null,
+    pin: "",
+    adminSurveys: [],
+    responses: [],
+    adminSurvey: null,
+    form: null,
+    result: null,
+    last: { name: "", className: "" },
+    busy: false
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function toast(msg) {
+    var box = $("toastBox");
+    if (!box) return;
+    box.textContent = msg;
+    box.classList.remove("hidden");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { box.classList.add("hidden"); }, 2800);
+  }
+
+  function apiGet(params) {
+    var q = Object.keys(params || {}).map(function (k) {
+      return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]);
+    }).join("&");
+    return fetch(API + (q ? ("?" + q) : ""), { cache: "no-store" }).then(function (r) { return r.json(); });
+  }
+  function apiPost(payload) {
+    var p = payload || {};
+    p._t = Date.now();
+    return fetch(API, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(p),
+      cache: "no-store"
+    }).then(function (r) { return r.json(); });
+  }
+  function fail(res, fallback) {
+    toast((res && res.message) ? res.message : (fallback || "잠시 후 다시 시도해 주세요."));
+  }
+
+  // ---------- 열기 / 닫기 ----------
+  function openModal() {
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    state.pin = "";
+    goList();
+  }
+  function closeModal() {
+    modal.classList.add("hidden");
+    document.body.style.overflow = "";
+  }
+  function header(title, countText) {
+    titleEl.textContent = title;
+    badge.textContent = countText || "";
+    badge.classList.toggle("hidden", !countText);
+  }
+
+  // ---------- 목록 ----------
+  function goList() {
+    state.view = "list";
+    header("설문조사", "");
+    body.innerHTML = '<div class="py-10 text-center text-[12px] font-bold text-slate-400">설문 목록을 불러오는 중…</div>';
+    apiGet({ action: "listSurveys" }).then(function (res) {
+      if (!res || !res.ok) {
+        body.innerHTML = '<div class="py-10 text-center text-[12px] font-bold text-rose-500">설문 목록을 불러오지 못했어요.<br>잠시 뒤 다시 열어 주세요.</div>';
+        return;
+      }
+      state.surveys = res.surveys || [];
+      renderList();
+    }).catch(function () {
+      body.innerHTML = '<div class="py-10 text-center text-[12px] font-bold text-rose-500">인터넷 연결을 확인해 주세요.</div>';
+    });
+  }
+
+  function renderList() {
+    var open = state.surveys.filter(function (s) { return s.status !== "마감"; });
+    header("설문조사", open.length + "건 진행 중");
+    if (!state.surveys.length) {
+      body.innerHTML = '<div class="py-10 text-center text-[12px] font-bold text-slate-400">아직 등록된 설문이 없어요.</div>';
+      return;
+    }
+    var sorted = state.surveys.slice().sort(function (a, b) {
+      var ao = a.status === "마감" ? 1 : 0, bo = b.status === "마감" ? 1 : 0;
+      return ao - bo;
+    });
+    var html = '<p class="text-[11px] font-bold text-slate-500 mb-2.5 px-0.5">참여할 설문을 눌러 주세요. 마감된 설문은 새 응답을 받지 않아요.</p><div class="space-y-2.5">';
+    sorted.forEach(function (s) {
+      var closed = s.status === "마감";
+      var qCount = (s.fields || []).length;
+      html += '<button type="button" data-sv-act="open" data-sv-id="' + esc(s.id) + '" class="w-full text-left rounded-2xl border ' +
+        (closed ? "border-slate-200 bg-slate-100/80" : "border-indigo-200 bg-white hover:bg-indigo-50/60") +
+        ' p-3.5 shadow-sm transition">' +
+        '<div class="flex items-start justify-between gap-2">' +
+        '<span class="text-[13px] font-black ' + (closed ? "text-slate-500" : "text-slate-900") + ' leading-snug">' + esc(s.title) + "</span>" +
+        '<span class="px-2 py-0.5 rounded-full text-[10px] font-black whitespace-nowrap ' +
+        (closed ? "bg-slate-200 text-slate-500" : "bg-emerald-100 text-emerald-700") + '">' + (closed ? "마감" : "진행중") + "</span></div>" +
+        (s.desc ? '<p class="text-[11px] text-slate-500 mt-1 leading-snug">' + esc(s.desc) + "</p>" : "") +
+        '<div class="flex items-center justify-between mt-2.5">' +
+        '<span class="text-[10px] font-bold text-slate-400">질문 ' + qCount + "개</span>" +
+        '<span class="text-[11px] font-extrabold ' + (closed ? "text-slate-400" : "text-indigo-600") + '">' + (closed ? "마감됨" : "참여하기 →") + "</span>" +
+        "</div></button>";
+    });
+    html += "</div>";
+    body.innerHTML = html;
+  }
+
+  // ---------- 응답 화면 ----------
+  function findSurvey(id) {
+    for (var i = 0; i < state.surveys.length; i++) if (state.surveys[i].id === id) return state.surveys[i];
+    return null;
+  }
+
+  function openSurvey(id) {
+    var s = findSurvey(id);
+    if (!s) return;
+    state.current = s;
+    state.form = { fields: s.fields || [] };
+    state.result = null;
+    state.view = "form";
+    renderForm();
+  }
+
+  function fieldInput(f, idx) {
+    var v = state.last[f.key] || "";
+    var req = f.required ? ' <span class="text-rose-500">*</span>' : "";
+    var inputCls = "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-[13px] font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+    var html = '<div class="space-y-1.5"><label class="block text-[12px] font-black text-slate-700">' + esc(f.label) + req + "</label>";
+    if (f.type === "select") {
+      html += '<select data-sv-field="' + esc(f.key) + '" class="' + inputCls + '">';
+      html += '<option value="">선택해 주세요</option>';
+      (f.options || []).forEach(function (o) {
+        html += '<option value="' + esc(o) + '"' + (v === o ? " selected" : "") + ">" + esc(o) + "</option>";
+      });
+      html += "</select>";
+    } else if (f.type === "radio") {
+      html += '<div class="flex flex-wrap gap-1.5">';
+      (f.options || []).forEach(function (o) {
+        var cid = "svradio_" + idx + "_" + Math.random().toString(36).slice(2, 7);
+        html += '<label for="' + cid + '" class="cursor-pointer"><input id="' + cid + '" type="radio" name="' + esc(f.key) + '" value="' + esc(o) + '" class="peer sr-only">' +
+          '<span class="inline-block px-3 py-2 rounded-xl border border-slate-300 bg-white text-[12px] font-extrabold text-slate-600 peer-checked:bg-indigo-600 peer-checked:text-white peer-checked:border-indigo-600 transition">' + esc(o) + "</span></label>";
+      });
+      html += "</div>";
+    } else if (f.type === "textarea") {
+      html += '<textarea data-sv-field="' + esc(f.key) + '" rows="3" maxlength="' + (f.max || 300) + '" placeholder="' + esc(f.placeholder || "") + '" class="' + inputCls + ' resize-none">' + esc(v) + "</textarea>";
+    } else if (f.type === "number") {
+      html += '<input type="number" inputmode="numeric" data-sv-field="' + esc(f.key) + '" value="' + esc(v) + '" min="' + (f.min != null ? esc(f.min) : 0) + '" max="' + (f.max != null ? esc(f.max) : 99) + '" class="' + inputCls + '">' +
+        (f.hint ? '<p class="text-[10px] text-slate-400 font-bold">' + esc(f.hint) + "</p>" : "");
+    } else {
+      html += '<input type="text" data-sv-field="' + esc(f.key) + '" value="' + esc(v) + '" maxlength="' + (f.max || 60) + '" placeholder="' + esc(f.placeholder || "") + '" class="' + inputCls + '">';
+    }
+    html += "</div>";
+    return html;
+  }
+
+  function renderForm() {
+    var s = state.current;
+    if (!s) return goList();
+    header("설문 참여", "");
+    if (state.result) {
+      body.innerHTML = '<div class="py-8 text-center space-y-3">' +
+        '<div class="text-4xl">✅</div>' +
+        '<h4 class="text-base font-black text-slate-900">제출 완료!</h4>' +
+        '<p class="text-[12px] text-slate-500 font-bold leading-snug">' + esc(state.result) + "</p>" +
+        '<button type="button" data-sv-act="back" class="mt-2 px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold">목록으로</button>' +
+        "</div>";
+      return;
+    }
+    var closed = s.status === "마감";
+    var html = '<button type="button" data-sv-act="back" class="text-[11px] font-extrabold text-slate-500 hover:text-slate-800 mb-2">← 설문 목록</button>' +
+      '<div class="rounded-2xl bg-white border border-indigo-200 p-4 shadow-sm">' +
+      '<div class="flex items-start justify-between gap-2">' +
+      '<h4 class="text-[15px] font-black text-slate-900 leading-snug">' + esc(s.title) + "</h4>" +
+      '<span class="px-2 py-0.5 rounded-full text-[10px] font-black whitespace-nowrap ' + (closed ? "bg-slate-200 text-slate-500" : "bg-emerald-100 text-emerald-700") + '">' + (closed ? "마감" : "진행중") + "</span></div>" +
+      (s.desc ? '<p class="text-[11px] text-slate-500 mt-1.5 leading-snug">' + esc(s.desc) + "</p>" : "") + "</div>";
+    if (closed) {
+      html += '<div class="mt-4 rounded-2xl bg-slate-100 border border-slate-200 p-4 text-center text-[12px] font-bold text-slate-500">마감된 설문이에요.<br>새 응답은 받지 않습니다.</div>';
+      body.innerHTML = html;
+      return;
+    }
+    html += '<form id="surveyForm" data-sv-id="' + esc(s.id) + '" class="mt-3 space-y-3.5">';
+    (state.form.fields || []).forEach(function (f, i) { html += fieldInput(f, i); });
+    html += '<button type="submit" id="surveySubmitBtn" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-[13px] font-black shadow-md active:scale-[0.99] transition">제출하기</button>' +
+      '<p class="text-[10px] text-slate-400 font-bold text-center leading-snug">이름·반은 선생님 확인용으로만 저장됩니다.</p>' +
+      "</form>";
+    body.innerHTML = html;
+    var form = $("surveyForm");
+    if (form) form.addEventListener("submit", onSubmit);
+  }
+
+  function readAnswer(f) {
+    if (f.type === "radio") {
+      var picked = body.querySelector('input[type="radio"][name="' + f.key.replace(/"/g, "") + '"]:checked');
+      return picked ? picked.value : "";
+    }
+    var el = body.querySelector('[data-sv-field="' + f.key.replace(/"/g, "") + '"]');
+    return el ? String(el.value || "").trim() : "";
+  }
+
+  function onSubmit(e) {
+    e.preventDefault();
+    if (state.busy) return;
+    var s = state.current;
+    if (!s) return;
+    var answers = {};
+    var fields = state.form.fields || [];
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      var v = readAnswer(f);
+      if (f.required && !v) {
+        toast(f.label + " 항목을 입력해 주세요.");
+        return;
+      }
+      if (v && (f.type === "select" || f.type === "radio") && f.options && f.options.indexOf(v) === -1) {
+        toast(f.label + " 값을 다시 선택해 주세요.");
+        return;
+      }
+      answers[f.key] = v;
+      if (f.key === "name" || f.key === "className") state.last[f.key] = v;
+    }
+    state.busy = true;
+    var btn = $("surveySubmitBtn");
+    if (btn) { btn.disabled = true; btn.textContent = "제출 중…"; }
+    apiPost({ action: "surveySubmit", surveyId: s.id, answers: answers }).then(function (res) {
+      state.busy = false;
+      if (btn) { btn.disabled = false; btn.textContent = "제출하기"; }
+      if (res && res.ok) {
+        state.result = "응답이 저장됐어요. 참여해 주셔서 고마워요!";
+        renderForm();
+      } else {
+        fail(res, "제출하지 못했어요. 잠시 뒤 다시 시도해 주세요.");
+      }
+    }).catch(function () {
+      state.busy = false;
+      if (btn) { btn.disabled = false; btn.textContent = "제출하기"; }
+      toast("인터넷 연결을 확인해 주세요.");
+    });
+  }
+
+  // ---------- 선생님 ----------
+  function goPin() {
+    state.view = "pin";
+    header("선생님 인증", "");
+    body.innerHTML = '<div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm space-y-3">' +
+      '<div class="text-center"><div class="text-2xl">🔐</div><h4 class="text-[14px] font-black text-slate-900 mt-1">선생님 비밀번호</h4>' +
+      '<p class="text-[11px] text-slate-500 font-bold mt-0.5">설문 추가·마감·응답 확인에 필요합니다.</p></div>' +
+      '<input id="surveyPinInput" type="password" autocomplete="off" maxlength="24" placeholder="비밀번호" class="w-full text-center tracking-widest rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">' +
+      '<button type="button" data-sv-act="pin-check" class="w-full py-2.5 rounded-xl bg-slate-900 text-amber-300 text-xs font-extrabold">인증하고 관리 화면 열기</button>' +
+      '<p id="surveyPinError" class="hidden text-center text-[11px] font-bold text-rose-600">비밀번호가 맞지 않아요.</p>' +
+      "</div>";
+    var inp = $("surveyPinInput");
+    if (inp) {
+      inp.focus();
+      inp.addEventListener("keydown", function (ev) { if (ev.key === "Enter") { ev.preventDefault(); checkPin(); } });
+    }
+  }
+
+  function checkPin() {
+    var inp = $("surveyPinInput");
+    var pin = inp ? String(inp.value || "").trim() : "";
+    if (!pin) { toast("비밀번호를 입력해 주세요."); return; }
+    state.busy = true;
+    apiPost({ action: "surveyAdminList", pin: pin }).then(function (res) {
+      state.busy = false;
+      if (res && res.ok) {
+        state.pin = pin;
+        state.adminSurveys = res.surveys || [];
+        state.view = "admin";
+        renderAdmin();
+      } else {
+        var err = $("surveyPinError");
+        if (err) err.classList.remove("hidden");
+        fail(res, "비밀번호가 맞지 않아요.");
+      }
+    }).catch(function () { state.busy = false; toast("인터넷 연결을 확인해 주세요."); });
+  }
+
+  function renderAdmin() {
+    header("설문 관리", state.adminSurveys.length + "건");
+    var html = '<button type="button" data-sv-act="new-survey" class="w-full py-2.5 rounded-xl bg-indigo-600 text-white text-xs font-extrabold shadow-sm mb-3">＋ 새 설문 만들기</button>' +
+      '<div class="space-y-2.5">';
+    if (!state.adminSurveys.length) {
+      html += '<div class="py-8 text-center text-[12px] font-bold text-slate-400">등록된 설문이 없어요.</div>';
+    }
+    state.adminSurveys.forEach(function (s) {
+      var closed = s.status === "마감";
+      html += '<div class="rounded-2xl bg-white border border-slate-200 p-3.5 shadow-sm">' +
+        '<div class="flex items-start justify-between gap-2">' +
+        '<span class="text-[13px] font-black text-slate-900 leading-snug">' + esc(s.title) + "</span>" +
+        '<span class="px-2 py-0.5 rounded-full text-[10px] font-black whitespace-nowrap ' + (closed ? "bg-slate-200 text-slate-500" : "bg-emerald-100 text-emerald-700") + '">' + (closed ? "마감" : "진행중") + "</span></div>" +
+        '<p class="text-[10px] font-bold text-slate-400 mt-1">질문 ' + (s.fields || []).length + "개 · 응답 " + (s.responses || 0) + "건</p>" +
+        '<div class="flex flex-wrap gap-1.5 mt-2.5">' +
+        '<button type="button" data-sv-act="responses" data-sv-id="' + esc(s.id) + '" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-[10px] font-extrabold">응답 보기</button>' +
+        '<button type="button" data-sv-act="toggle" data-sv-id="' + esc(s.id) + '" data-sv-status="' + (closed ? "진행중" : "마감") + '" class="px-2.5 py-1.5 rounded-lg bg-amber-100 text-amber-800 text-[10px] font-extrabold">' + (closed ? "재개" : "마감") + "</button>" +
+        '<button type="button" data-sv-act="edit" data-sv-id="' + esc(s.id) + '" class="px-2.5 py-1.5 rounded-lg bg-indigo-100 text-indigo-700 text-[10px] font-extrabold">수정</button>' +
+        '<button type="button" data-sv-act="delete" data-sv-id="' + esc(s.id) + '" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 text-[10px] font-extrabold">삭제</button>' +
+        "</div></div>";
+    });
+    html += "</div>";
+    body.innerHTML = html;
+  }
+
+  // ---------- 응답 현황 ----------
+  function goResponses(id) {
+    var s = null;
+    for (var i = 0; i < state.adminSurveys.length; i++) if (state.adminSurveys[i].id === id) s = state.adminSurveys[i];
+    state.adminSurvey = s;
+    state.view = "responses";
+    header("응답 현황", "");
+    body.innerHTML = '<div class="py-8 text-center text-[12px] font-bold text-slate-400">불러오는 중…</div>';
+    apiPost({ action: "surveyAdminResponses", pin: state.pin, surveyId: id }).then(function (res) {
+      if (!res || !res.ok) { fail(res, "응답을 불러오지 못했어요."); renderAdmin(); return; }
+      state.responses = res.responses || [];
+      renderResponses();
+    }).catch(function () { toast("인터넷 연결을 확인해 주세요."); renderAdmin(); });
+  }
+
+  function renderResponses() {
+    var s = state.adminSurvey || { title: "" };
+    header("응답 현황", state.responses.length + "건");
+    var fields = (s.fields || []).map(function (f) { return f; });
+    var html = '<button type="button" data-sv-act="admin-back" class="text-[11px] font-extrabold text-slate-500 hover:text-slate-800 mb-2">← 설문 관리</button>' +
+      '<div class="rounded-2xl bg-white border border-slate-200 p-3.5 shadow-sm mb-2.5">' +
+      '<h4 class="text-[13px] font-black text-slate-900">' + esc(s.title) + "</h4>" +
+      '<p class="text-[11px] font-bold text-slate-500 mt-0.5">응답 ' + state.responses.length + "건</p></div>";
+    if (!state.responses.length) {
+      html += '<div class="py-8 text-center text-[12px] font-bold text-slate-400">아직 응답이 없어요.</div>';
+      body.innerHTML = html;
+      return;
+    }
+    html += '<div class="space-y-2">';
+    state.responses.forEach(function (r) {
+      html += '<div class="rounded-xl bg-white border border-slate-200 p-3 shadow-sm">' +
+        '<div class="flex items-center justify-between gap-2">' +
+        '<span class="text-[12px] font-black text-slate-900">' + esc(r.name || "-") + ' <span class="text-[10px] font-bold text-slate-400">' + esc(r.className || "") + "</span></span>" +
+        '<button type="button" data-sv-act="del-response" data-sv-id="' + esc(r.id) + '" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-extrabold">삭제</button></div>' +
+        '<p class="text-[10px] font-bold text-slate-400 mt-0.5">' + esc(r.date) + " " + esc(String(r.time || "").slice(11)) + "</p>" +
+        '<p class="text-[11px] text-slate-600 mt-1 leading-relaxed break-words">' + esc(r.summary || fields.map(function (f) { return f.label + ": " + (r.answers && r.answers[f.key] || ""); }).join(" · ")) + "</p>" +
+        "</div>";
+    });
+    html += "</div>";
+    body.innerHTML = html;
+  }
+
+  // ---------- 설문 편집 ----------
+  function goEditor(survey) {
+    state.view = "editor";
+    state.adminSurvey = survey || null;
+    header(survey ? "설문 수정" : "새 설문", "");
+    var fields = (survey && survey.fields) ? survey.fields.slice() : [];
+    if (!fields.length) fields = [{ key: "name", label: "이름", type: "text", required: true, max: 20 }];
+    var inputCls = "w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-[12px] font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+    var html = '<button type="button" data-sv-act="admin-back" class="text-[11px] font-extrabold text-slate-500 hover:text-slate-800 mb-2">← 설문 관리</button>' +
+      '<div class="rounded-2xl bg-white border border-slate-200 p-3.5 shadow-sm space-y-3">' +
+      '<div class="space-y-1"><label class="text-[11px] font-black text-slate-700">설문 제목</label>' +
+      '<input id="svEditTitle" type="text" maxlength="80" value="' + esc(survey ? survey.title : "") + '" class="' + inputCls + '" placeholder="예: 예비고1 고등학교 지원 조사"></div>' +
+      '<div class="space-y-1"><label class="text-[11px] font-black text-slate-700">안내 문구</label>' +
+      '<textarea id="svEditDesc" rows="2" maxlength="500" class="' + inputCls + ' resize-none" placeholder="학생에게 보여 줄 설명">' + esc(survey ? survey.desc : "") + "</textarea></div>" +
+      '<div class="space-y-1"><label class="text-[11px] font-black text-slate-700">상태  <span class="text-[10px] font-bold text-slate-400">(설문 목록의 ‘진행중/마감’)</span></label>' +
+      '<select id="svEditStatus" class="' + inputCls + '">' +
+      '<option value="진행중"' + (!survey || survey.status !== "마감" ? " selected" : "") + ">진행중</option>" +
+      '<option value="마감"' + (survey && survey.status === "마감" ? " selected" : "") + ">마감</option></select></div>" +
+      '<div class="pt-1"><div class="flex items-center justify-between mb-1.5"><span class="text-[11px] font-black text-slate-700">질문</span>' +
+      '<button type="button" data-sv-act="add-q" class="px-2 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-[10px] font-extrabold">＋ 질문 추가</button></div>' +
+      '<div id="svEditFields" class="space-y-2"></div></div>' +
+      '<button type="button" data-sv-act="save-survey" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-xs font-extrabold">저장하기</button>' +
+      "</div>";
+    body.innerHTML = html;
+    var box = $("svEditFields");
+    fields.forEach(function (f) { box.appendChild(fieldEditorRow(f)); });
+  }
+
+  function fieldEditorRow(f) {
+    var wrap = document.createElement("div");
+    wrap.className = "sv-q-row rounded-xl border border-slate-200 bg-slate-50/80 p-2.5 space-y-1.5";
+    var cls = "w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+    var types = [["text", "짧은 글"], ["textarea", "긴 글"], ["number", "숫자"], ["select", "선택(드롭다운)"], ["radio", "선택(버튼)"]];
+    var opts = types.map(function (t) {
+      return '<option value="' + t[0] + '"' + (String(f.type || "text") === t[0] ? " selected" : "") + ">" + t[1] + "</option>";
+    }).join("");
+    wrap.innerHTML =
+      '<div class="flex items-center gap-1.5">' +
+      '<input data-q="label" type="text" maxlength="60" value="' + esc(f.label || "") + '" placeholder="질문 이름 (예: 1지망 학교)" class="' + cls + '">' +
+      '<button type="button" data-sv-act="del-q" class="px-2 py-1.5 rounded-lg bg-rose-100 text-rose-600 text-[10px] font-extrabold whitespace-nowrap">✕</button></div>' +
+      '<div class="flex items-center gap-1.5">' +
+      '<select data-q="type" class="' + cls + '">' + opts + "</select>" +
+      '<label class="flex items-center gap-1 text-[10px] font-bold text-slate-600 whitespace-nowrap"><input data-q="required" type="checkbox"' + (f.required ? " checked" : "") + ' class="w-3.5 h-3.5 rounded"> 필수</label></div>' +
+      '<input data-q="options" type="text" value="' + esc((f.options || []).join(",")) + '" placeholder="선택지 (쉼표로 구분: 예, 아니오)" class="' + cls + (f.type === "select" || f.type === "radio" ? "" : " hidden") + '">' +
+      '<input data-q="max" type="number" min="5" max="1000" value="' + esc(f.max || "") + '" placeholder="글자 수 제한(선택)" class="' + cls + '">';
+    var sel = wrap.querySelector('[data-q="type"]');
+    var optInput = wrap.querySelector('[data-q="options"]');
+    if (sel && optInput) {
+      sel.addEventListener("change", function () {
+        var isOpt = sel.value === "select" || sel.value === "radio";
+        optInput.classList.toggle("hidden", !isOpt);
+      });
+    }
+    return wrap;
+  }
+
+  function readEditorFields() {
+    var rows = body.querySelectorAll(".sv-q-row");
+    var out = [];
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var label = String((r.querySelector('[data-q="label"]') || {}).value || "").trim();
+      var type = (r.querySelector('[data-q="type"]') || {}).value || "text";
+      var required = !!(r.querySelector('[data-q="required"]') || {}).checked;
+      var optRaw = String((r.querySelector('[data-q="options"]') || {}).value || "");
+      var maxRaw = String((r.querySelector('[data-q="max"]') || {}).value || "");
+      if (!label) continue;
+      var item = { key: "q" + (out.length + 1), label: label, type: type, required: required };
+      if (type === "select" || type === "radio") {
+        item.options = optRaw.split(",").map(function (x) { return String(x || "").trim(); }).filter(Boolean);
+        if (!item.options.length) item.options = ["예", "아니오"];
+      }
+      if (type === "text" || type === "textarea") item.max = Math.max(5, Math.min(Number(maxRaw) || (type === "textarea" ? 300 : 60), 1000));
+      if (type === "number") { item.min = 0; item.max = 99; }
+      out.push(item);
+    }
+    return out;
+  }
+
+  function saveSurvey() {
+    if (state.busy) return;
+    var title = String(($("svEditTitle") || {}).value || "").trim();
+    var desc = String(($("svEditDesc") || {}).value || "").trim();
+    var status = ($("svEditStatus") || {}).value || "진행중";
+    var fields = readEditorFields();
+    if (!title) { toast("설문 제목을 입력해 주세요."); return; }
+    if (!fields.length) { toast("질문을 1개 이상 만들어 주세요."); return; }
+    state.busy = true;
+    apiPost({
+      action: "surveySave",
+      pin: state.pin,
+      id: state.adminSurvey ? state.adminSurvey.id : "",
+      title: title,
+      desc: desc,
+      status: status,
+      fields: fields
+    }).then(function (res) {
+      state.busy = false;
+      if (res && res.ok) {
+        toast("저장했어요.");
+        refreshAdmin();
+      } else {
+        fail(res, "저장하지 못했어요.");
+      }
+    }).catch(function () { state.busy = false; toast("인터넷 연결을 확인해 주세요."); });
+  }
+
+  function refreshAdmin() {
+    apiPost({ action: "surveyAdminList", pin: state.pin }).then(function (res) {
+      if (res && res.ok) {
+        state.adminSurveys = res.surveys || [];
+        state.view = "admin";
+        renderAdmin();
+      } else {
+        goPin();
+      }
+    }).catch(function () { toast("인터넷 연결을 확인해 주세요."); });
+  }
+
+  function toggleSurvey(id, nextStatus) {
+    apiPost({ action: "surveyToggle", pin: state.pin, id: id, status: nextStatus }).then(function (res) {
+      if (res && res.ok) { toast(nextStatus === "마감" ? "설문을 마감했어요." : "설문을 다시 열었어요."); refreshAdmin(); }
+      else fail(res, "변경하지 못했어요.");
+    }).catch(function () { toast("인터넷 연결을 확인해 주세요."); });
+  }
+
+  function deleteSurvey(id) {
+    if (!window.confirm("이 설문을 목록에서 삭제할까요?\n(이미 받은 응답 기록은 지워지지 않습니다.)")) return;
+    apiPost({ action: "surveyDelete", pin: state.pin, id: id }).then(function (res) {
+      if (res && res.ok) { toast("설문을 삭제했어요."); refreshAdmin(); }
+      else fail(res, "삭제하지 못했어요.");
+    }).catch(function () { toast("인터넷 연결을 확인해 주세요."); });
+  }
+
+  function deleteResponse(id) {
+    if (!window.confirm("이 응답을 삭제할까요?")) return;
+    apiPost({ action: "surveyDeleteResponse", pin: state.pin, id: id }).then(function (res) {
+      if (res && res.ok) {
+        state.responses = state.responses.filter(function (r) { return r.id !== id; });
+        renderResponses();
+        toast("응답을 삭제했어요.");
+      } else fail(res, "삭제하지 못했어요.");
+    }).catch(function () { toast("인터넷 연결을 확인해 주세요."); });
+  }
+
+  // ---------- 이벤트 위임 ----------
+  function onClick(e) {
+    var t = e.target;
+    var el = (t && t.closest) ? t.closest("[data-sv-act]") : null;
+    if (el && modal.contains(el)) {
+      var act = el.getAttribute("data-sv-act");
+      var id = el.getAttribute("data-sv-id");
+      e.preventDefault();
+      if (act === "open") return openSurvey(id);
+      if (act === "back") return goList();
+      if (act === "pin-check") return checkPin();
+      if (act === "admin-back") { state.view = "admin"; return renderAdmin(); }
+      if (act === "new-survey") return goEditor(null);
+      if (act === "edit") {
+        for (var i = 0; i < state.adminSurveys.length; i++) if (state.adminSurveys[i].id === id) return goEditor(state.adminSurveys[i]);
+        return;
+      }
+      if (act === "responses") return goResponses(id);
+      if (act === "toggle") return toggleSurvey(id, el.getAttribute("data-sv-status") || "마감");
+      if (act === "delete") return deleteSurvey(id);
+      if (act === "del-response") return deleteResponse(id);
+      if (act === "add-q") {
+        var box = $("svEditFields");
+        if (box) box.appendChild(fieldEditorRow({ key: "", label: "", type: "text", required: false }));
+        return;
+      }
+      if (act === "del-q") {
+        var row = el.closest ? el.closest(".sv-q-row") : null;
+        if (row && row.parentNode) row.parentNode.removeChild(row);
+        return;
+      }
+      if (act === "save-survey") return saveSurvey();
+      return;
+    }
+    if (t === modal) closeModal();
+  }
+
+  function init() {
+    modal = $("surveyModal");
+    body = $("surveyBody");
+    badge = $("surveyCountBadge");
+    titleEl = $("surveyModalTitle");
+    if (!modal || !body) return;
+    var openBtn = $("surveyOpenBtn");
+    if (openBtn) openBtn.addEventListener("click", function (e) { e.preventDefault(); openModal(); });
+    modal.addEventListener("click", onClick);
+    var cb = $("closeSurveyBtn"), fb = $("surveyCloseFootBtn"), tb = $("surveyTeacherBtn");
+    if (cb) cb.addEventListener("click", closeModal);
+    if (fb) fb.addEventListener("click", closeModal);
+    if (tb) tb.addEventListener("click", function () { if (state.pin) { refreshAdmin(); } else { goPin(); } });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  try { window.LSHSurvey = { open: function () { openModal(); } }; } catch (e) {}
+})();
   </script>
 
   <!-- 개인정보처리방침 · 이용안내 모달 + 동의 서명(이름 입력 + 손글씨) 모달 -->
