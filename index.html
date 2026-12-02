@@ -1003,7 +1003,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.39</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.40</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -8408,39 +8408,11 @@
         });
 
         // ── 질문 문항 통계표 인쇄 (데스크톱·아이폰/PWA/인앱 브라우저 공통) ──
-        // 인쇄용 HTML(독립 페이지)과 #wrongNotePrintArea 폴백이 같은 모양이 되도록 스타일을 한곳에 모은다.
-        function wnStatsPrintCss() {
-          return "@page { size: A4; margin: 0; }\n" +
-            "html, body { margin: 0; padding: 0; background: #ffffff; color: #0f172a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }\n" +
-            "body { font-family: 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }\n" +
-            ".wnp-body { padding: 10mm 11mm; box-sizing: border-box; }\n" +
-            ".wnp-title { font-size: 20px; font-weight: 900; margin: 0 0 6px; }\n" +
-            ".wnp-meta { font-size: 13px; margin: 0 0 14px; color: #334155; }\n" +
-            ".wnp-h2 { font-size: 15px; font-weight: 800; margin: 0 0 8px; }\n" +
-            ".wnp-table { width: 100%; border-collapse: collapse; border: 1.2px solid #1e293b; table-layout: fixed; font-size: 7.6pt; line-height: 1.22; -webkit-print-color-adjust: exact; print-color-adjust: exact; margin: 0 0 14px; }\n" +
-            ".wnp-table th, .wnp-table td { border: 0.75px solid #475569; padding: 2px 4px; vertical-align: middle; word-break: break-word; }\n" +
-            ".wnp-table th { padding: 1px 1px; white-space: nowrap; font-weight: 800; font-size: 7pt; }\n" +
-            ".wnp-table thead { display: table-header-group; }\n" +
-            ".wnp-table thead tr { background: #e2e8f0; border-bottom: 1.2px solid #1e293b; }\n" +
-            ".wnp-table tbody tr { break-inside: avoid; page-break-inside: avoid; }\n" +
-            ".wnp-table tbody tr:nth-child(odd) { background: #ffffff; }\n" +
-            ".wnp-table tbody tr:nth-child(even) { background: #f8fafc; }\n" +
-            ".wnp-c { text-align: center; }\n" +
-            ".wnp-num { font-weight: 900; }\n" +
-            ".wnp-name { white-space: nowrap; }\n" +
-            ".wnp-date { font-weight: 400; color: #64748b; font-size: 11px; }\n" +
-            "@media print { .wnp-date { font-size: 6.8pt; } }\n" +
-            ".wnp-break { page-break-before: always; break-before: page; }\n" +
-            ".wnp-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 10px 12px; background: #0f172a; }\n" +
-            ".wnp-btn { appearance: none; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.12); color: #e2e8f0; font-family: inherit; font-size: 13px; font-weight: 800; padding: 9px 14px; border-radius: 10px; cursor: pointer; white-space: nowrap; }\n" +
-            ".wnp-btn-main { background: #f59e0b; border-color: #f59e0b; color: #1c1917; }\n" +
-            ".wnp-hint { color: #94a3b8; font-size: 11px; font-weight: 600; margin-left: auto; text-align: right; }\n" +
-            "@media screen and (max-width: 480px) { .wnp-hint { flex: 1 0 100%; margin-left: 0; text-align: left; } }\n" +
-            "@media screen { body { background: #e2e8f0; } .wnp-body { width: 100%; max-width: 210mm; margin: 0 auto; padding: 14px 12px 28px; background: #ffffff; box-shadow: 0 2px 12px rgba(15,23,42,.18); } .wnp-title { font-size: 17px; } .wnp-meta { font-size: 11px; } .wnp-table { font-size: 10px; } .wnp-date { font-size: 9px; } }\n" +
-            "@media print { html, body { background: #ffffff !important; } .wnp-bar, .no-print { display: none !important; } .wnp-body { margin: 0 !important; max-width: none !important; min-height: 0 !important; box-shadow: none !important; } }\n";
-        }
-
-        // 인쇄 본문(표 2개) — 팝업 인쇄 페이지와 #wrongNotePrintArea 폴백이 공유한다.
+        // ver.4.40: 새 창(window.open)을 열지 않고 지금 보고 있는 창에서 바로 인쇄한다.
+        //   iOS Safari·홈 화면 PWA는 빈 새 창에 써 넣은 문서의 print()를 막아서 '인쇄'가 먹통이 됐다.
+        //   화면에는 보이지 않는 #wrongNotePrintArea 에 내용을 채우고 window.print() 를 부르면
+        //   @media print 규칙이 그 영역만 A4로 그린다.
+        // 인쇄 본문(표 2개) — #wrongNotePrintArea 에 그대로 넣는다.
         function buildWnStatsPrintBodyHtml(res) {
           var rowsHtml = "";
           if (res.ranked.length === 0) {
@@ -8482,43 +8454,28 @@
           '</div>';
         }
 
-        // 독립 A4 인쇄 페이지 — 아이폰/PWA/인앱 브라우저에서 window.print()가 먹통일 때 사용
-        function buildWnStatsPrintDocumentHtml(bodyHtml) {
-          return '<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8">' +
-            '<meta name="viewport" content="width=device-width, initial-scale=1">' +
-            '<title>질문 문항 통계표</title>' +
-            '<style>' + wnStatsPrintCss() + '</style></head><body>' +
-            '<div class="wnp-bar no-print">' +
-              '<button type="button" class="wnp-btn wnp-btn-main" onclick="try{window.print();}catch(e){}">🖨️ 인쇄 / PDF 저장</button>' +
-              '<button type="button" class="wnp-btn" onclick="try{window.close();}catch(e){}">닫기</button>' +
-              '<span class="wnp-hint">아이폰은 공유 → 인쇄 → PDF 저장</span>' +
-            '</div>' +
-            bodyHtml +
-          '</body></html>';
-        }
-
+        var wnPrintSeq = 0;
         document.getElementById("wnPrintStatsBtn").addEventListener("click", function () {
           var res = getFilteredWnStats();
           var bodyHtml = buildWnStatsPrintBodyHtml(res);
-          var printWin = null;
-          try { printWin = window.open("", "_blank"); } catch (eOpen) { printWin = null; }
-          if (printWin && !printWin.closed) {
-            try {
-              printWin.document.open();
-              printWin.document.write(buildWnStatsPrintDocumentHtml(bodyHtml));
-              printWin.document.close();
-              try { printWin.focus(); } catch (eFocus) {}
-              setTimeout(function () { try { printWin.print(); } catch (ePrint) {} }, 250);
-              return;
-            } catch (eWrite) {
-              try { printWin.close(); } catch (eClose) {}
-            }
-          }
-          // 팝업 차단·인쇄 페이지 생성 실패 → 기존 방식(숨김 인쇄 영역)으로 폴백
           var printArea = document.getElementById("wrongNotePrintArea");
-          if (!printArea) return;
+          if (!printArea) { showToast("⚠️ 인쇄 영역을 찾지 못했어요."); return; }
           printArea.innerHTML = bodyHtml;
-          window.print();
+          var seq = ++wnPrintSeq;
+          var cleanup = function () {
+            if (seq !== wnPrintSeq) return; // 그사이 새 인쇄가 시작됐으면 건드리지 않는다
+            window.removeEventListener("afterprint", cleanup);
+            try { printArea.innerHTML = ""; } catch (eClear) {}
+          };
+          window.addEventListener("afterprint", cleanup);
+          // afterprint 를 보내지 않는 브라우저(iOS Safari 등) 대비 — 인쇄 시트를 닫은 뒤 정리
+          setTimeout(cleanup, 120000);
+          try {
+            window.print(); // 클릭(사용자 동작) 안에서 바로 불러야 iOS에서도 인쇄 시트가 열린다
+          } catch (ePrint) {
+            cleanup();
+            showToast("⚠️ 인쇄를 열 수 없어요. 공유 → 인쇄로 저장해 주세요.");
+          }
         });
 
         // === 교재·단원 수정 저장 ===
