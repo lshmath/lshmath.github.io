@@ -3054,14 +3054,36 @@
 
       /* ===== ver.4.34: 선생님 전용 요청 공통 전송 =====
          이번 화면(tab)에서 확인한 선생님 비밀번호를 항상 함께 보낸다. 서버는 비밀번호가 맞을 때만 처리한다. */
+      function readTeacherPinSafe() {
+        var pin = "";
+        try {
+          if (typeof getTeacherPin === "function") pin = String(getTeacherPin() || "");
+          else if (typeof window.__getTeacherPin === "function") pin = String(window.__getTeacherPin() || "");
+        } catch (ePinRead) { pin = ""; }
+        return pin.trim();
+      }
+
       function postTeacherAction(payload) {
         if (!payload) return null;
         var out = {};
         for (var pk in payload) { if (Object.prototype.hasOwnProperty.call(payload, pk)) out[pk] = payload[pk]; }
-        var pin = (typeof getTeacherPin === "function") ? getTeacherPin() : "";
+        var pin = readTeacherPinSafe();
         if (pin) out.pin = pin;
         if (typeof window.__postSheetHook !== "function") return null;
-        return window.__postSheetHook(out);
+        var sent = window.__postSheetHook(out);
+        // ver.4.34: 서버가 비밀번호를 거부하면 조용히 넘어가지 않고 알린다(다시 인증하면 바로 반영된다).
+        if (sent && typeof sent.then === "function") {
+          sent.then(function (res) {
+            if (!res || typeof res.json !== "function") return null;
+            return res.json().then(function (j) {
+              if (j && j.ok === false && (j.error === "unauthorized" || j.error === "forbidden")) {
+                try { if (typeof setTeacherPin === "function") setTeacherPin(""); } catch (ePinClear) {}
+                try { showToast("🔒 선생님 인증이 만료되어 반영되지 않았습니다. 다시 비밀번호를 입력해 주세요."); } catch (eToast) {}
+              }
+            }).catch(function () {});
+          }).catch(function () {});
+        }
+        return sent;
       }
 
       function sendNtfyPush(studentName, memoText, isTest) {
@@ -3335,7 +3357,7 @@
 
         function saveNoticeToSheet(isClear) {
           if (typeof window.__postSheetHook !== "function") return;
-          var pin = (typeof getTeacherPin === "function") ? getTeacherPin() : "";
+          var pin = readTeacherPinSafe();
           var at = state.noticeUpdatedAt || Date.now();
           var payload = isClear
             ? { action: "clearNotice", updatedAt: at, pin: pin }
@@ -3745,6 +3767,8 @@
             else sessionStorage.removeItem(TEACHER_PIN_KEY);
           } catch (ePin) {}
         }
+        // ver.4.34: 다른 영역에서도 같은 비밀번호를 읽을 수 있도록 창 객체에 연결한다(값은 메모리에만 있다).
+        try { window.__getTeacherPin = getTeacherPin; window.__setTeacherPin = setTeacherPin; } catch (ePinExpose) {}
         function verifyTeacherPin(pin) {
           var val = String(pin || "").trim();
           var base = wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
