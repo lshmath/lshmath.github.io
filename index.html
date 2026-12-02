@@ -2478,12 +2478,12 @@
       </div>
 
       <div class="p-3 overflow-y-auto flex-1 space-y-2.5">
-        <!-- VIEW 0: STUDENT LOCK (이름 + 휴대폰 뒷4자리 → 이 기기에 저장, 열 때마다 서버 재확인) -->
+        <!-- VIEW 0: STUDENT LOCK (이름 + 휴대폰 뒷4자리 → 이 탭에만 보관, 열 때마다 서버 재확인) -->
         <div id="pvLockView" class="hidden rounded-2xl p-6 bg-gradient-to-b from-amber-50 via-orange-50 to-white border border-orange-200 text-center space-y-3">
           <div class="text-4xl leading-none">🔐</div>
           <div>
             <p class="text-sm font-black text-slate-900">수강생 전용 · 문항별 풀이 영상</p>
-            <p class="text-[11px] text-slate-500 font-bold mt-1.5 leading-snug">선생님이 등록한 <span class="text-slate-700">이름</span>과 <span class="text-slate-700">휴대폰 뒷 4자리</span>를 입력하세요. 한 번 입력하면 이 기기에 기억됩니다.</p>
+            <p class="text-[11px] text-slate-500 font-bold mt-1.5 leading-snug">선생님이 등록한 <span class="text-slate-700">이름</span>과 <span class="text-slate-700">휴대폰 뒷 4자리</span>를 입력하세요. 입력한 정보는 이 탭에서만 기억되고, 탭을 닫으면 다시 입력해야 합니다.</p>
           </div>
           <div class="space-y-2 max-w-[260px] mx-auto">
             <input id="pvLockNameInput" type="text" autocomplete="off" maxlength="20" placeholder="이름" class="w-full rounded-xl border border-orange-300 bg-white px-3 py-2.5 text-center text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
@@ -2499,7 +2499,7 @@
           </p>
           <p id="pvLockNotice" class="hidden text-[11px] font-black text-rose-600 leading-snug"></p>
           <p id="pvLockError" class="hidden text-[11px] font-bold text-rose-600"></p>
-          <p class="text-[10px] text-slate-400 font-bold leading-snug">한 번 열면 이 기기에 기억되어 다음부터는 자동으로 열립니다.<br />선생님은 이름을 비우고 확인 코드에 선생님 코드를 입력하세요.</p>
+          <p class="text-[10px] text-slate-400 font-bold leading-snug">이 탭을 닫기 전까지 자동으로 열립니다(닫으면 다시 입력).<br />선생님은 이름을 비우고 확인 코드에 선생님 코드를 입력하세요.</p>
         </div>
 
         <!-- VIEW A: VIDEOS & STUDENT REPORT FORM -->
@@ -2748,7 +2748,7 @@
             </div>
             <button id="scoreLoginBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-black shadow-md hover:from-indigo-700 hover:to-violet-700 transition">📊 성적 조회하기</button>
             <div id="scoreLoginError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-[11px] font-extrabold text-rose-600"></div>
-            <p class="text-[10px] text-slate-400 font-bold leading-snug">선생님이 안내한 이름과 4자리 비밀번호를 입력하면 시험지별 성적·등수·문항별 정오표를 볼 수 있어요. 성공하면 이 기기에 기억해 두었다가 다음에 자동으로 조회합니다.</p>
+            <p class="text-[10px] text-slate-400 font-bold leading-snug">선생님이 안내한 이름과 4자리 비밀번호를 입력하면 시험지별 성적·등수·문항별 정오표를 볼 수 있어요. 성공한 기록은 이 탭에서만 유지되고, 탭을 닫으면 다시 입력해야 합니다.</p>
           </div>
 
           <!-- result -->
@@ -12437,7 +12437,7 @@
                 pvHandleBlocked();
                 showToast("🔒 " + PV_BLOCKED_MESSAGE);
               } else if (res === "invalid") {
-                pvLockedNotice = "이 기기의 인증 정보가 만료되었습니다. 이름·뒷 4자리(선생님은 코드)를 다시 입력해 주세요.";
+                pvLockedNotice = "이 탭의 인증 정보가 만료되었습니다. 이름·뒷 4자리(선생님은 코드)를 다시 입력해 주세요.";
                 lockPvVideos();
               }
             });
@@ -12691,7 +12691,7 @@
                 pvHandleBlocked();
                 showToast("🔒 " + PV_BLOCKED_MESSAGE);
               } else if (res === "invalid") {
-                pvLockedNotice = "이 기기의 인증 정보가 만료되었습니다. 이름·뒷 4자리(선생님은 코드)를 다시 입력해 주세요.";
+                pvLockedNotice = "이 탭의 인증 정보가 만료되었습니다. 이름·뒷 4자리(선생님은 코드)를 다시 입력해 주세요.";
                 lockPvVideos();
               }
             });
@@ -12713,7 +12713,7 @@
               pvHandleBlocked();
               showToast("🔒 " + PV_BLOCKED_MESSAGE);
             } else if (res === "invalid") {
-              pvLockedNotice = "이 기기의 인증 정보가 만료되었습니다. 이름·뒷 4자리(선생님은 코드)를 다시 입력해 주세요.";
+              pvLockedNotice = "이 탭의 인증 정보가 만료되었습니다. 이름·뒷 4자리(선생님은 코드)를 다시 입력해 주세요.";
               lockPvVideos();
             }
           });
