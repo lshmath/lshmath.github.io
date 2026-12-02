@@ -1003,7 +1003,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.36</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.37</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -6957,8 +6957,9 @@
         var wnDeletedSubIds = loadStorage("lsh_wn_del_subs_v1", {});
         var wnDeletedBookIds = loadStorage("lsh_wn_del_books_v1", {});
         var wnDeletedClassIds = loadStorage("lsh_wn_del_classes_v1", {});
+        // ver.4.37: 보안 마무리 — Apps Script 새 배포(/exec)로 주소를 교체했다. 옛 배포는 보관 처리.
         // ver.4.33: 서버 주소는 이 상수 하나로 고정한다. localStorage·네트워크 응답으로 바뀌지 않는다.
-        var DEFAULT_WN_SHEETS_URL = "https://script.google.com/macros/s/AKfycbxURLbTG7j2ytNWNN_-XJnktsAbtWA5Lw-n0vFmBFvTsTLCV39QLDvNYodwyMuklawI/exec";
+        var DEFAULT_WN_SHEETS_URL = "https://script.google.com/macros/s/AKfycbwZET2yb5RePq-NmYlV9PATvysB313wLq5K86GbDEIPd2ijpW3uYl3-aztG9IABO2TK/exec";
         try { localStorage.removeItem("lsh_wn_sheets_url_v1"); } catch (eWnUrlPurge) {}
         try { localStorage.removeItem("lsh_score_teacher_v2"); } catch (eScoreTeacherPurge) {}
         var wnSheetsUrl = DEFAULT_WN_SHEETS_URL;
@@ -13880,7 +13881,7 @@
   <script>
     (function () {
       // 서명 저장은 Apps Script 웹 앱이 맡는다. 비밀키는 서버(ScriptProperties)에만 있고 이 파일에는 없다.
-      var DEFAULT_CONSENT_API = "https://script.google.com/macros/s/AKfycbxURLbTG7j2ytNWNN_-XJnktsAbtWA5Lw-n0vFmBFvTsTLCV39QLDvNYodwyMuklawI/exec";
+      var DEFAULT_CONSENT_API = "https://script.google.com/macros/s/AKfycbwZET2yb5RePq-NmYlV9PATvysB313wLq5K86GbDEIPd2ijpW3uYl3-aztG9IABO2TK/exec";
       var CONSENT_VERSION = "v1";
       var CONSENT_STORE_KEY = "lsh_privacy_consent_v1";
 
