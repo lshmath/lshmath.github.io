@@ -43,8 +43,9 @@
       box-sizing: border-box;
       display: block;
     }
-    /* 인쇄: A4, 여백 0 — 브라우저 기본 머리말/꼬리말(날짜·사이트명·URL·쪽번호) 제거 */
-    @page { size: A4; margin: 0; }
+    /* 인쇄: A4, 여백 0 — 브라우저 기본 머리말/꼬리말(날짜·사이트명·URL·쪽번호) 제거
+       ver.4.42+: 세로/가로 선택은 동적 <style id="wnPrintPageOrientation"> 가 이 규칙을 덮어쓴다 */
+    @page { size: A4 portrait; margin: 0; }
     @media print {
       html, body { background: #ffffff !important; }
       body > *:not(#wrongNotePrintArea) { display: none !important; }
@@ -63,21 +64,53 @@
       #wrongNotePrintArea .wnp-h2 { font-size: 15px; font-weight: 800; margin: 0 0 8px; }
       /* 표 공통 */
       #wrongNotePrintArea .wnp-table { width: 100%; border-collapse: collapse; border: 1.2px solid #1e293b; table-layout: fixed; font-size: 7.6pt; line-height: 1.22; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      /* ver.4.42: 칸 위아래 여백을 같게 — 상하 padding·line-height 를 동일하게 준다 */
       #wrongNotePrintArea .wnp-table th,
-      #wrongNotePrintArea .wnp-table td { border: 0.75px solid #475569; padding: 2px 4px; vertical-align: middle; word-break: break-word; }
-      #wrongNotePrintArea .wnp-table th { padding: 1px 1px; white-space: nowrap; font-weight: 800; font-size: 7pt; }
+      #wrongNotePrintArea .wnp-table td { border: 0.75px solid #475569; padding: 3px 4px; vertical-align: middle; word-break: break-word; line-height: 1.25; }
+      #wrongNotePrintArea .wnp-table th { padding: 3px 3px; white-space: nowrap; font-weight: 800; font-size: 7pt; line-height: 1.25; }
+      /* ver.4.42: 순위·문항번호·질문수 열은 글자 폭에 딱 맞춰 좁히고 남는 폭은 질문 학생 열로 넘긴다 */
+      #wrongNotePrintArea .wnp-table .wnp-tight { white-space: nowrap; padding-left: 2px; padding-right: 2px; }
       #wrongNotePrintArea .wnp-table thead { display: table-header-group; }
       #wrongNotePrintArea .wnp-table thead tr { background: #e2e8f0; border-bottom: 1.2px solid #1e293b; }
       #wrongNotePrintArea .wnp-table tbody tr { break-inside: avoid; page-break-inside: avoid; }
       #wrongNotePrintArea .wnp-table tbody tr:nth-child(odd) { background: #ffffff; }
       #wrongNotePrintArea .wnp-table tbody tr:nth-child(even) { background: #f8fafc; }
       #wrongNotePrintArea .wnp-c { text-align: center; }
+      /* ver.4.42: 1번 표 '질문 학생' 열은 머리글만 가운데, 표 안의 이름은 왼쪽 정렬 */
+      #wrongNotePrintArea .wnp-left { text-align: left; }
+      /* [반] 이름 한 사람 항목은 줄 중간에서 끊기지 않게 — 쉼표 뒤에서만 줄바꿈 */
+      #wrongNotePrintArea .wnp-stu { white-space: nowrap; }
       #wrongNotePrintArea .wnp-num { font-weight: 900; }
-      #wrongNotePrintArea .wnp-name { white-space: nowrap; }
+      /* 학생 이름은 통째로, 날짜만 다음 줄로 넘어가게 */
+      #wrongNotePrintArea .wnp-name strong { white-space: nowrap; }
       #wrongNotePrintArea .wnp-date { font-weight: 400; color: #64748b; font-size: 6.8pt; }
       #wrongNotePrintArea .wnp-break { page-break-before: always; break-before: page; }
       #wrongNotePrintArea .wnp-bar { display: none !important; }
     }
+    /* ver.4.42: 인쇄 미리보기 모달(화면) — 인쇄용 .wnp-* 표를 화면에서도 읽기 좋게 보여 준다 */
+    #wnPrintPreviewBody .wnp-body { background: #ffffff; border-radius: 14px; padding: 14px 13px 16px; }
+    #wnPrintPreviewBody .wnp-title { font-size: 15px; font-weight: 900; color: #0f172a; margin: 0 0 6px; line-height: 1.3; }
+    #wnPrintPreviewBody .wnp-meta { font-size: 10.5px; color: #334155; margin: 0 0 12px; line-height: 1.55; }
+    #wnPrintPreviewBody .wnp-h2 { font-size: 12px; font-weight: 800; color: #1e293b; margin: 12px 0 6px; }
+    #wnPrintPreviewBody .wnp-table { width: 100%; border-collapse: collapse; table-layout: auto; font-size: 10px; line-height: 1.35; }
+    #wnPrintPreviewBody .wnp-table th,
+    #wnPrintPreviewBody .wnp-table td { border: 1px solid #94a3b8; padding: 3px 5px; vertical-align: middle; word-break: break-word; }
+    #wnPrintPreviewBody .wnp-table th { background: #1e293b; color: #ffffff; font-weight: 800; font-size: 9.5px; white-space: nowrap; }
+    #wnPrintPreviewBody .wnp-table tbody tr:nth-child(even) { background: #f1f5f9; }
+    #wnPrintPreviewBody .wnp-c { text-align: center; }
+    #wnPrintPreviewBody .wnp-left { text-align: left; }
+    #wnPrintPreviewBody .wnp-stu { white-space: nowrap; }
+    #wnPrintPreviewBody .wnp-num { font-weight: 900; }
+    #wnPrintPreviewBody .wnp-name strong { white-space: nowrap; }
+    #wnPrintPreviewBody .wnp-table col { width: auto !important; }
+    #wnPrintPreviewBody .wnp-table .wnp-tight { white-space: nowrap; padding-left: 3px; padding-right: 3px; }
+    #wnPrintPreviewBody .wnp-date { color: #64748b; font-size: 9px; }
+    /* 가로 A4 미리보기는 화면에서도 넓게 보여 준다 */
+    #wnPrintPreviewModal.wn-orient-landscape > div { max-width: 62rem; }
+    @media (min-width: 768px) {
+      #wnPrintPreviewBody.wn-orient-landscape .wnp-body { padding: 16px 18px 18px; }
+    }
+    #wnPrintPreviewBody .wnp-break { padding-top: 14px !important; margin-top: 16px !important; border-top: 1px dashed #cbd5e1; }
   </style>
   <style>
     body {
@@ -1003,7 +1036,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.41</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.42</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -2708,6 +2741,47 @@
       <div class="px-3 py-2.5 bg-white border-t border-slate-200 flex items-center gap-2 flex-shrink-0">
         <button id="pvImageSolutionToggleBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-black shadow-sm hover:opacity-95 transition">해설 보기</button>
         <button id="pvImageCloseBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ver.4.42: 질문 문항 통계표 인쇄 미리보기 — 아이폰(PWA·Chrome·인앱 브라우저)에서 window.print()가 무시되는 문제를 피해
+       [📄 프린트 / PDF 저장]이 canvas → JPEG → A4 PDF를 동기로 만들어 아이폰 공유 시트(프린트·파일에 저장)를 바로 띄운다. -->
+  <div id="wnPrintPreviewModal" class="fixed inset-0 z-[80] hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="wnPrintPreviewTitle">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-300 flex flex-col max-h-[94vh]">
+      <div class="bg-gradient-to-r from-slate-800 via-slate-900 to-slate-800 px-4 py-3 text-white flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-lg">🖨️</span>
+          <div class="min-w-0">
+            <h3 id="wnPrintPreviewTitle" class="text-sm font-black leading-tight truncate">인쇄 미리보기 · 질문 문항 통계표</h3>
+            <p id="wnPrintPreviewSummary" class="text-[10px] text-slate-300 font-bold truncate">제출 0건 · 질문 문항 0개</p>
+          </div>
+        </div>
+        <button id="wnPrintPreviewCloseBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+
+      <!-- ver.4.42+: 세로/가로 A4 선택 — PDF·브라우저 인쇄·미리보기가 같이 바뀐다 -->
+      <div class="px-3.5 py-2 bg-slate-50 border-b border-slate-200 flex items-center gap-2 flex-shrink-0">
+        <span class="text-[10px] font-extrabold text-slate-500">용지 방향</span>
+        <div class="ml-auto inline-flex rounded-xl bg-slate-200/70 p-0.5" role="group" aria-label="용지 방향">
+          <button id="wnPrintOrientPortrait" type="button" aria-pressed="true" class="px-3 py-1.5 rounded-lg text-[11px] font-black transition text-slate-500">세로 A4</button>
+          <button id="wnPrintOrientLandscape" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-lg text-[11px] font-black transition text-slate-500">가로 A4</button>
+        </div>
+      </div>
+
+      <div class="px-3.5 py-2 bg-amber-50 border-b border-amber-200 flex-shrink-0">
+        <p class="text-[10.5px] font-extrabold text-amber-900 leading-snug">📱 아이폰은 <span class="text-rose-600">[📄 프린트 / PDF 저장]</span> → 공유 시트에서 <strong>프린트</strong>(AirPrint) 또는 <strong>파일에 저장</strong>을 고르세요.</p>
+      </div>
+
+      <div id="wnPrintPreviewBody" class="p-3 overflow-y-auto flex-1 bg-slate-100"></div>
+
+      <div class="p-3 border-t border-slate-200 bg-white flex flex-col gap-2 flex-shrink-0">
+        <button id="wnPrintPdfShareBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 text-white text-[13px] font-black shadow-md transition">📄 프린트 / PDF 저장 (아이폰·모바일)</button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="wnPrintBrowserBtn" type="button" class="py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black transition">🖨️ 브라우저 인쇄</button>
+          <button id="wnPrintPreviewCloseBtn2" type="button" class="py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">닫기</button>
+        </div>
+        <p id="wnPrintPreviewStatus" class="text-[10px] font-bold text-slate-500 leading-snug text-center"></p>
       </div>
     </div>
   </div>
@@ -8423,33 +8497,41 @@
             for (var i = 0; i < res.ranked.length; i++) {
               var it = res.ranked[i];
               rowsHtml += '<tr>' +
-                '<td class="wnp-c">' + (i + 1) + '</td>' +
-                '<td class="wnp-c wnp-num">' + escapeHtml(String(it.num)) + '번</td>' +
-                '<td class="wnp-c">' + escapeHtml(String(it.count)) + '명</td>' +
-                '<td>' + escapeHtml(it.students.join(", ")) + '</td>' +
+                '<td class="wnp-c wnp-tight">' + (i + 1) + '</td>' +
+                '<td class="wnp-c wnp-num wnp-tight">' + escapeHtml(String(it.num)) + '번</td>' +
+                '<td class="wnp-c wnp-tight">' + escapeHtml(String(it.count)) + '명</td>' +
+                '<td class="wnp-left">' + it.students.map(function (nm) {
+                  return '<span class="wnp-stu">' + escapeHtml(nm) + '</span>';
+                }).join(', ') + '</td>' +
               '</tr>';
             }
           }
           var stuRows = "";
           for (var j = 0; j < res.subs.length; j++) {
             var sb = res.subs[j];
+            var numList = (sb.nums || []).slice();
+            var numsHtml = numList.length > 0
+              ? numList.map(function (n, ni) {
+                  return '<span class="wnp-stu">' + escapeHtml(String(n)) + (ni === numList.length - 1 ? '번' : '') + '</span>';
+                }).join(', ')
+              : '질문 없음';
             stuRows += '<tr>' +
               '<td class="wnp-name"><strong>' + escapeHtml((sb.className ? "[" + sb.className + "] " : "") + sb.student) + '</strong> <span class="wnp-date">(' + escapeHtml(getSubDateStr(sb)) + ')</span></td>' +
-              '<td>' + ((sb.nums && sb.nums.length > 0) ? (escapeHtml((sb.nums || []).join(", ")) + '번') : '질문 없음') + '</td>' +
+              '<td class="wnp-left">' + numsHtml + '</td>' +
             '</tr>';
           }
           return '<div class="wnp-body">' +
             '<h1 class="wnp-title">LSH수능수학연구소 · 질문 문항 통계표</h1>' +
             '<p class="wnp-meta"><strong>교재:</strong> ' + escapeHtml(formatBookShortName(res.bookName)) + ' &nbsp;|&nbsp; <strong>단원:</strong> ' + escapeHtml(res.unitName) + ' &nbsp;|&nbsp; <strong>반:</strong> ' + escapeHtml(res.classNameFilter || "전체 반") + ' &nbsp;|&nbsp; <strong>조회일:</strong> ' + escapeHtml(res.dateFilter || "전체 날짜") + ' &nbsp;|&nbsp; <strong>제출:</strong> ' + res.subs.length + '건</p>' +
             '<h2 class="wnp-h2">1. 질문 우선순위 (많이 질문한 문항순)</h2>' +
-            '<table class="wnp-table">' +
-              '<colgroup><col style="width:26px;"><col style="width:44px;"><col style="width:34px;"><col></colgroup>' +
-              '<thead><tr><th class="wnp-c">순위</th><th class="wnp-c">문항번호</th><th class="wnp-c">질문수</th><th style="text-align:left;">질문 학생</th></tr></thead>' +
+            '<table class="wnp-table wnp-table-1">' +
+              '<colgroup><col style="width:8mm;"><col style="width:15mm;"><col style="width:12mm;"><col></colgroup>' +
+              '<thead><tr><th class="wnp-c wnp-tight">순위</th><th class="wnp-c wnp-tight">문항번호</th><th class="wnp-c wnp-tight">질문수</th><th class="wnp-c">질문 학생</th></tr></thead>' +
               '<tbody>' + rowsHtml + '</tbody>' +
             '</table>' +
             '<h2 class="wnp-h2 wnp-break" style="page-break-before: always; break-before: page; margin: 0 0 8px; padding-top: 10mm;">2. 학생별 제출 문항</h2>' +
-            '<table class="wnp-table">' +
-              '<colgroup><col style="width:145px;"><col></colgroup>' +
+            '<table class="wnp-table wnp-table-2">' +
+              '<colgroup><col style="width:55mm;"><col></colgroup>' +
               '<thead><tr><th style="text-align:left;">학생 이름</th><th style="text-align:left;">제출 문항 번호</th></tr></thead>' +
               '<tbody>' + (stuRows || '<tr><td class="wnp-c" colspan="2">제출 내역 없음</td></tr>') + '</tbody>' +
             '</table>' +
@@ -8457,8 +8539,11 @@
         }
 
         var wnPrintSeq = 0;
-        document.getElementById("wnPrintStatsBtn").addEventListener("click", function () {
-          var res = getFilteredWnStats();
+
+        // 인쇄 본문을 #wrongNotePrintArea 에 넣고 브라우저 인쇄를 연다 (PC·iOS Safari 탭용)
+        function printWnStatsNow() {
+          var res = wnPrintPreviewRes || getFilteredWnStats();
+          applyWnPrintOrientation(wnPrintOrientation, { persist: false }); // @page 방향을 먼저 맞춘다
           var bodyHtml = buildWnStatsPrintBodyHtml(res);
           var printArea = document.getElementById("wrongNotePrintArea");
           if (!printArea) { showToast("⚠️ 인쇄 영역을 찾지 못했어요."); return; }
@@ -8480,9 +8565,641 @@
             window.print(); // 클릭(사용자 동작) 안에서 바로 불러야 iOS에서도 인쇄 시트가 열린다
           } catch (ePrint) {
             cleanup();
-            showToast("⚠️ 인쇄를 열 수 없어요. 공유 → 인쇄로 저장해 주세요.");
+            showToast("⚠️ 인쇄를 열 수 없어요. [📄 프린트 / PDF 저장]을 써 주세요.");
           }
+        }
+
+        // ── A4 PDF 만들기 (canvas → JPEG → PDF, 외부 라이브러리 없이 순수 JS·동기) ──
+        var wnPrintPreviewRes = null;
+        // A4 150dpi 픽셀 크기와 PDF 포인트 크기 (세로/가로)
+        var WN_PAGE_SIZES = {
+          portrait: { w: 1240, h: 1754, ptW: 595.28, ptH: 841.89 },
+          landscape: { w: 1754, h: 1240, ptW: 841.89, ptH: 595.28 }
+        };
+        var WN_PRINT_ORIENT_KEY = "lsh_wn_print_orientation_v1";
+        var wnPrintOrientation = "portrait";   // 인쇄 미리보기에서 고른 용지 방향 (기본 세로 A4)
+
+        // 세로/가로 선택을 화면·인쇄에 동시에 적용한다.
+        // 브라우저 인쇄 방향은 동적 <style id="wnPrintPageOrientation"> 의 @page 규칙이 담당한다.
+        function applyWnPrintOrientation(orient, opts) {
+          opts = opts || {};
+          var o = orient === "landscape" ? "landscape" : "portrait";
+          wnPrintOrientation = o;
+          var styleEl = document.getElementById("wnPrintPageOrientation");
+          if (!styleEl) {
+            styleEl = document.createElement("style");
+            styleEl.id = "wnPrintPageOrientation";
+            document.head.appendChild(styleEl);
+          }
+          styleEl.textContent = (o === "landscape")
+            ? "@page { size: A4 landscape; margin: 0; }"
+            : "@page { size: A4 portrait; margin: 0; }";
+          var modal = document.getElementById("wnPrintPreviewModal");
+          if (modal) modal.classList.toggle("wn-orient-landscape", o === "landscape");
+          var previewBody = document.getElementById("wnPrintPreviewBody");
+          if (previewBody) previewBody.classList.toggle("wn-orient-landscape", o === "landscape");
+          var pairs = [
+            [document.getElementById("wnPrintOrientPortrait"), o === "portrait"],
+            [document.getElementById("wnPrintOrientLandscape"), o === "landscape"]
+          ];
+          for (var i = 0; i < pairs.length; i++) {
+            var btn = pairs[i][0];
+            if (!btn) continue;
+            var on = pairs[i][1];
+            btn.setAttribute("aria-pressed", on ? "true" : "false");
+            btn.classList.toggle("bg-slate-900", on);
+            btn.classList.toggle("text-white", on);
+            btn.classList.toggle("shadow-sm", on);
+            btn.classList.toggle("text-slate-500", !on);
+          }
+          if (opts.persist !== false) saveStorage(WN_PRINT_ORIENT_KEY, o);
+          return o;
+        }
+        window.applyWnPrintOrientation = applyWnPrintOrientation;
+
+        function wnPdfFont(weight, size) {
+          return weight + " " + size + "px 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif";
+        }
+
+        // canvas 글자 폭에 맞춰 줄바꿈 (한글은 글자 단위, 영문은 공백 우선)
+        function wnWrapCanvasText(g, text, maxW) {
+          var s = String(text == null ? "" : text);
+          var out = [];
+          var cur = "";
+          for (var i = 0; i < s.length; i++) {
+            var ch = s.charAt(i);
+            if (ch === "\n") { out.push(cur); cur = ""; continue; }
+            var test = cur + ch;
+            if (cur !== "" && g.measureText(test).width > maxW) {
+              var sp = cur.lastIndexOf(" ");
+              if (sp > 0 && ch !== " ") {
+                out.push(cur.substring(0, sp));
+                cur = cur.substring(sp + 1) + ch;
+              } else {
+                // 줄 끝 공백은 버리고, 다음 줄이 공백으로 시작하지 않게 한다
+                // (가운데 정렬에서 줄 첫 공백만큼 글자가 밀려 보이는 것을 막는다)
+                out.push(cur.replace(/ +$/, ""));
+                cur = ch === " " ? "" : ch;
+              }
+            } else {
+              cur = test;
+            }
+          }
+          out.push(cur);
+          return out;
+        }
+
+        // 학생 항목 묶음 줄바꿈 — ", " 로 이어 붙인 학생 목록을 항목 단위로 넘긴다.
+        // "[PH-10] 정하윤," 처럼 쉼표가 붙은 한 항목은 통째로 다음 줄로 가고,
+        // 항목 하나가 칸 폭보다 긴 예외적인 경우만 글자 단위로 나뉜다.
+        function wnWrapCanvasTokens(g, text, maxW) {
+          var s = String(text == null ? "" : text);
+          if (s === "") return [""];
+          var tokens = s.split(", ");
+          var lines = [];
+          var cur = "";
+          for (var i = 0; i < tokens.length; i++) {
+            var tk = tokens[i];
+            var piece = tk + (i < tokens.length - 1 ? "," : "");
+            var test = cur === "" ? piece : cur + " " + piece;
+            if (cur !== "" && g.measureText(test).width > maxW) {
+              lines.push(cur);
+              cur = piece;
+              // 항목 하나가 칸 폭보다 길면 어쩔 수 없이 글자 단위로 나 둔다
+              if (g.measureText(cur).width > maxW) {
+                var parts = wnWrapCanvasText(g, cur, maxW);
+                for (var p = 0; p < parts.length - 1; p++) lines.push(parts[p]);
+                cur = parts[parts.length - 1];
+              }
+            } else if (cur === "" && g.measureText(piece).width > maxW) {
+              // 칸 폭보다 긴 첫 항목도 같은 규칙으로 나 둔다
+              var first = wnWrapCanvasText(g, piece, maxW);
+              for (var f = 0; f < first.length - 1; f++) lines.push(first[f]);
+              cur = first[first.length - 1];
+            } else {
+              cur = test;
+            }
+          }
+          lines.push(cur);
+          return lines;
+        }
+
+        // "[고1 정규반] 임하은  (2026-12-01)" — 이름은 한 덩어리로 두고 꼬리표(날짜)만 다음 줄로
+        function wnWrapCanvasName(g, text, maxW) {
+          var s = String(text == null ? "" : text);
+          var cut = s.indexOf("  (");
+          if (cut < 0) return wnWrapCanvasText(g, s, maxW);
+          var name = s.substring(0, cut);
+          var tail = s.substring(cut + 2);
+          if (g.measureText(name + "  " + tail).width <= maxW) return [name + "  " + tail];
+          var out = (g.measureText(name).width <= maxW) ? [name] : wnWrapCanvasText(g, name, maxW);
+          var tw = wnWrapCanvasText(g, tail, maxW);
+          for (var i = 0; i < tw.length; i++) out.push(tw[i]);
+          return out;
+        }
+
+        // 칸 종류별 줄바꿈 방식 — 기본은 글자/공백 단위
+        function wnWrapCanvasCell(g, text, maxW, mode) {
+          if (mode === "tokens") return wnWrapCanvasTokens(g, text, maxW);
+          if (mode === "name") return wnWrapCanvasName(g, text, maxW);
+          return wnWrapCanvasText(g, text, maxW);
+        }
+
+        // 글자 실제 획(잉크)의 기준선 위·아래 높이 — 칸 위아래 여백을 똑같이 맞추는 데 쓴다.
+        // canvas 의 textBaseline="middle" 은 글꼴 em 상자 기준이라 한글·숫자에서는 아래로 치우치므로,
+        // 실제 잉크 경계(actualBoundingBox)로 계산해 칸 정중앙에 놓는다.
+        function wnTextInk(g, fontStr, text) {
+          var s = (text == null ? "" : String(text)) || "가";
+          var mm = /(\d+(?:\.\d+)?)px/.exec(String(fontStr));
+          var fsize = mm ? parseFloat(mm[1]) : 22;
+          g.font = fontStr;
+          var m = g.measureText(s);
+          var asc = m.actualBoundingBoxAscent;
+          var desc = m.actualBoundingBoxDescent;
+          if (typeof asc !== "number" || !isFinite(asc) || asc <= 0) asc = fsize * 0.80;
+          if (typeof desc !== "number" || !isFinite(desc) || desc < 0) desc = 0;
+          // measureText 의 아래 높이는 글꼴 여백까지 섞여 실제 획보다 1~2px 크게 나온다
+          // (그대로 쓰면 글자가 칸 가운데보다 위로 올라간다) → 그만큼 빼서 실제 잉크에 맞춘다
+          desc = Math.max(0, desc - 1.5);
+          return { asc: asc, desc: desc };
+        }
+
+        // 두 표(1. 질문 우선순위 / 2. 학생별 제출 문항)를 A4 canvas 여러 장에 그린다
+        // orientation: "portrait"(세로 A4) | "landscape"(가로 A4)
+        function wnBuildWnStatsPdfCanvasPages(res, orientation) {
+          var orient = orientation === "landscape" ? "landscape" : "portrait";
+          var SZ = WN_PAGE_SIZES[orient];
+          var W = SZ.w, H = SZ.h;
+          var MX = 78;              // 좌우 여백
+          var CW = W - MX * 2;      // 표 전체 폭
+          var BOTTOM = H - 104;     // 본문이 이 선을 넘으면 새 페이지
+          var pages = [];
+          var g = null;
+          var y = 0;
+
+          function newPage(first) {
+            var canvas = document.createElement("canvas");
+            canvas.width = W;
+            canvas.height = H;
+            var ctx = canvas.getContext("2d");
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, W, H);
+            ctx.textBaseline = "alphabetic";
+            pages.push(canvas);
+            g = ctx;
+            y = 62;
+            if (!first) {
+              ctx.fillStyle = "#64748b";
+              ctx.font = wnPdfFont("700", 21);
+              ctx.textAlign = "left";
+              ctx.fillText("LSH수능수학연구소 · 질문 문항 통계표 (이어서)", MX, y + 18);
+              ctx.strokeStyle = "#cbd5e1";
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(MX, y + 32);
+              ctx.lineTo(MX + CW, y + 32);
+              ctx.stroke();
+              y += 58;
+            }
+          }
+
+          // 표 머리글 (페이지가 넘어가면 다시 그린다)
+          function tableHead(cols) {
+            var hh = 54;
+            g.fillStyle = "#1e293b";
+            g.fillRect(MX, y, CW, hh);
+            g.strokeStyle = "#1e293b";
+            g.lineWidth = 2;
+            g.strokeRect(MX, y, CW, hh);
+            g.fillStyle = "#ffffff";
+            var headFont = wnPdfFont("800", 22);
+            g.font = headFont;
+            var x = MX;
+            for (var i = 0; i < cols.length; i++) {
+              var c = cols[i];
+              // 머리글도 칸 한가운데 — 글자마다 실제 잉크 위·아래 높이로 계산해 여백이 같아진다
+              var headInk = wnTextInk(g, headFont, c.label);
+              var headBase = y + (hh - (headInk.asc + headInk.desc)) / 2 + headInk.asc;
+              // 머리글 정렬은 headAlign 이 우선 — 본문(align)과 따로 줄 수 있다
+              var headAlign = c.headAlign || c.align || "left";
+              g.textAlign = headAlign === "center" ? "center" : "left";
+              g.fillText(c.label, headAlign === "center" ? x + c.w / 2 : x + (c.padX || 12), headBase);
+              if (i > 0) {
+                g.strokeStyle = "#64748b";
+                g.lineWidth = 1.5;
+                g.beginPath();
+                g.moveTo(x, y + 6);
+                g.lineTo(x, y + hh - 6);
+                g.stroke();
+              }
+              x += c.w;
+            }
+            y += hh;
+          }
+
+          function tableRow(cols, values, opts) {
+            opts = opts || {};
+            var padY = 10;
+            var fsize = opts.size || 22;
+            var lineH = Math.round(fsize * 1.42);
+            var fontStr = wnPdfFont(opts.weight || "500", fsize);
+            g.font = fontStr;
+            var wrapped = [], maxLines = 1, i, l; var inks = [];
+            for (i = 0; i < cols.length; i++) {
+              var lines = wnWrapCanvasCell(g, values[i], cols[i].w - (cols[i].padX || 12) * 2, cols[i].wrap);
+              wrapped.push(lines);
+              if (lines.length > maxLines) maxLines = lines.length;
+            }
+            // 각 칸의 잉크(글자 실제 획) 높이 — 줄 상자 높이 = (줄수-1)*줄간격 + 잉크 높이
+            var blockH = 0;
+            for (i = 0; i < cols.length; i++) {
+              var cellInk = wnTextInk(g, fontStr, wrapped[i].join(""));
+              inks.push(cellInk);
+              var cb = (wrapped[i].length - 1) * lineH + cellInk.asc + cellInk.desc;
+              if (cb > blockH) blockH = cb;
+            }
+            var rowH = Math.max(opts.minH || 46, Math.round(blockH + padY * 2));
+            if (y + rowH > BOTTOM) {
+              newPage(false);
+              tableHead(cols);
+            }
+            if (opts.zebra) {
+              g.fillStyle = "#f1f5f9";
+              g.fillRect(MX, y, CW, rowH);
+            }
+            g.fillStyle = "#111827";
+            var x = MX;
+            for (i = 0; i < cols.length; i++) {
+              var c = cols[i];
+              var bodyAlign = c.bodyAlign || c.align || "left";
+              g.textAlign = bodyAlign === "center" ? "center" : "left";
+              var tx = bodyAlign === "center" ? x + c.w / 2 : x + (c.padX || 12);
+              // 이 칸의 줄 묶음도 칸 안 정중앙에 → 상단·하단 여백 동일
+              var n = wrapped[i].length || 1;
+              var myInk = inks[i] || { asc: fsize * 0.8, desc: 0 };
+              var cellBlockH = (n - 1) * lineH + myInk.asc + myInk.desc;
+              var base0 = y + (rowH - cellBlockH) / 2 + myInk.asc;
+              for (l = 0; l < wrapped[i].length; l++) {
+                g.fillText(wrapped[i][l], tx, base0 + l * lineH);
+              }
+              x += c.w;
+            }
+            g.strokeStyle = "#94a3b8";
+            g.lineWidth = 1.2;
+            g.strokeRect(MX, y, CW, rowH);
+            x = MX;
+            for (i = 1; i < cols.length; i++) {
+              x += cols[i - 1].w;
+              g.beginPath();
+              g.moveTo(x, y);
+              g.lineTo(x, y + rowH);
+              g.stroke();
+            }
+            y += rowH;
+          }
+
+          function sectionTitle(title) {
+            if (y + 76 > BOTTOM) newPage(false);
+            g.fillStyle = "#7c3aed";
+            g.fillRect(MX, y + 4, 8, 30);
+            g.fillStyle = "#0f172a";
+            g.font = wnPdfFont("900", 28);
+            g.textAlign = "left";
+            g.fillText(title, MX + 20, y + 31);
+            y += 54;
+          }
+
+          // ── 1쪽: 머리 제목 + 조회 조건 ──
+          newPage(true);
+          g.fillStyle = "#1e293b";
+          g.fillRect(MX, y, CW, 10);
+          y += 44;
+          g.fillStyle = "#0f172a";
+          g.font = wnPdfFont("900", 44);
+          g.textAlign = "left";
+          g.fillText("질문 문항 통계표", MX, y + 40);
+          g.fillStyle = "#475569";
+          g.font = wnPdfFont("800", 22);
+          g.textAlign = "right";
+          g.fillText("LSH수능수학연구소", MX + CW, y + 38);
+          y += 40 + 26;
+
+          var metaText = "교재: " + (res.bookName ? formatBookShortName(res.bookName) : "전체") +
+            "   ·   단원: " + (res.unitName || "전체") +
+            "   ·   반: " + (res.classNameFilter || "전체 반") +
+            "   ·   날짜: " + (res.dateFilter || "전체 날짜") +
+            "   ·   제출: " + res.subs.length + "건 / 질문 문항 " + res.ranked.length + "개";
+          g.font = wnPdfFont("600", 21);
+          g.textAlign = "left";
+          var metaLines = wnWrapCanvasText(g, metaText, CW - 32);
+          var metaH = metaLines.length * 32 + 26;
+          g.fillStyle = "#f1f5f9";
+          g.fillRect(MX, y, CW, metaH);
+          g.fillStyle = "#334155";
+          for (var mi = 0; mi < metaLines.length; mi++) {
+            g.fillText(metaLines[mi], MX + 16, y + 35 + mi * 32);
+          }
+          y += metaH + 34;
+
+          // ── 표 1: 질문 우선순위 ──
+          // 순위·문항번호·질문수는 머리글/값 글자 폭에 딱 맞춰 최소로 줄이고, 남는 폭은 질문 학생 열로
+          function tightColWidth(label, values, padX) {
+            g.font = wnPdfFont("800", 22);
+            var w = g.measureText(label).width;
+            for (var vi = 0; vi < values.length; vi++) {
+              var tw = g.measureText(String(values[vi])).width;
+              if (tw > w) w = tw;
+            }
+            return Math.ceil(w) + padX * 2 + 2;
+          }
+          var rankVals = [], numVals = [], cntVals = [];
+          for (var vr = 0; vr < res.ranked.length; vr++) {
+            rankVals.push(String(vr + 1));
+            numVals.push(String(res.ranked[vr].num) + "번");
+            cntVals.push(String(res.ranked[vr].count) + "명");
+          }
+          var wRank = tightColWidth("순위", rankVals, 8);
+          var wNum = tightColWidth("문항번호", numVals, 8);
+          var wCnt = tightColWidth("질문수", cntVals, 8);
+          var cols1 = [
+            { label: "순위", w: wRank, align: "center", padX: 8 },
+            { label: "문항번호", w: wNum, align: "center", padX: 8 },
+            { label: "질문수", w: wCnt, align: "center", padX: 8 },
+            { label: "질문 학생", w: CW - (wRank + wNum + wCnt), align: "left", headAlign: "center", wrap: "tokens", padX: 12 }
+          ];
+          sectionTitle("1. 질문 우선순위 (많이 질문한 문항순)");
+          tableHead(cols1);
+          var ri, it;
+          if (res.ranked.length === 0) {
+            tableRow(cols1, ["-", "-", "-", "제출된 질문 문항이 없습니다."], { minH: 56 });
+          } else {
+            for (ri = 0; ri < res.ranked.length; ri++) {
+              it = res.ranked[ri];
+              tableRow(cols1, [String(ri + 1), String(it.num) + "번", String(it.count) + "명", it.students.join(", ")], {
+                zebra: ri % 2 === 1,
+                weight: ri < 3 ? "800" : "500"
+              });
+            }
+          }
+          y += 8;
+
+          // ── 표 2: 학생별 제출 문항 (새 쪽에서 시작) ──
+          newPage(false);
+          var wName2 = Math.round(CW * 0.36);   // "[반] 이름  (날짜)"가 한 줄에 들어가는 폭
+          var cols2 = [
+            { label: "학생 이름", w: wName2, align: "left", wrap: "name", padX: 12 },
+            { label: "제출 문항 번호", w: CW - wName2, align: "left", wrap: "tokens", padX: 12 }
+          ];
+          sectionTitle("2. 학생별 제출 문항");
+          tableHead(cols2);
+          if (res.subs.length === 0) {
+            tableRow(cols2, ["-", "제출 내역 없음"], { minH: 56 });
+          } else {
+            for (var si = 0; si < res.subs.length; si++) {
+              var sb = res.subs[si];
+              var nameTxt = (sb.className ? "[" + sb.className + "] " : "") + sb.student + "  (" + getSubDateStr(sb) + ")";
+              var numsTxt = (sb.nums && sb.nums.length > 0) ? (sb.nums.join(", ") + "번") : "질문 없음";
+              tableRow(cols2, [nameTxt, numsTxt], { zebra: si % 2 === 1 });
+            }
+          }
+
+          // 바닥글 (쪽번호 포함)은 모든 쪽을 만든 뒤 한 번에
+          for (var pi = 0; pi < pages.length; pi++) {
+            var fg = pages[pi].getContext("2d");
+            fg.strokeStyle = "#e2e8f0";
+            fg.lineWidth = 1.5;
+            fg.beginPath();
+            fg.moveTo(MX, H - 66);
+            fg.lineTo(MX + CW, H - 66);
+            fg.stroke();
+            fg.fillStyle = "#94a3b8";
+            fg.font = wnPdfFont("600", 18);
+            fg.textAlign = "left";
+            fg.fillText("LSH수능수학연구소 · 질문 문항 통계표", MX, H - 40);
+            fg.textAlign = "right";
+            fg.fillText((pi + 1) + " / " + pages.length, MX + CW, H - 40);
+          }
+          return pages;
+        }
+
+        function wnBase64ToBytes(b64) {
+          var bin = atob(b64);
+          var bytes = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+          return bytes;
+        }
+
+        function wnPad10(n) {
+          var s = String(n);
+          while (s.length < 10) s = "0" + s;
+          return s;
+        }
+
+        // JPEG 페이지들을 하나의 유효한 다중 페이지 PDF(Uint8Array → Blob)로 조립한다
+        function wnBuildPdfBlobFromJpegPages(jpegs, imgW, imgH, ptW, ptH) {
+          if (!ptW || !ptH) { ptW = WN_PAGE_SIZES.portrait.ptW; ptH = WN_PAGE_SIZES.portrait.ptH; }
+          var parts = [];
+          var total = 0;
+          function pushBytes(u8) { parts.push(u8); total += u8.length; }
+          function pushAscii(str) {
+            var u8 = new Uint8Array(str.length);
+            for (var i = 0; i < str.length; i++) u8[i] = str.charCodeAt(i) & 0xff;
+            pushBytes(u8);
+          }
+
+          var pageCount = jpegs.length;
+          var objCount = 2 + pageCount * 3;
+          var offsets = [];
+
+          pushAscii("%PDF-1.4\n");
+          pushBytes(new Uint8Array([0x25, 0xE2, 0xE3, 0xCF, 0xD3, 0x0A]));
+
+          offsets[1] = total;
+          pushAscii("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+
+          var kids = [];
+          for (var p = 0; p < pageCount; p++) kids.push((3 + p * 3) + " 0 R");
+          offsets[2] = total;
+          pushAscii("2 0 obj\n<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + pageCount + " >>\nendobj\n");
+
+          var ptWStr = Number(ptW).toFixed(2);
+          var ptHStr = Number(ptH).toFixed(2);
+
+          for (var i = 0; i < pageCount; i++) {
+            var pageId = 3 + i * 3;
+            var contentId = pageId + 1;
+            var imgId = pageId + 2;
+            var content = "q\n" + ptWStr + " 0 0 " + ptHStr + " 0 0 cm\n/Im0 Do\nQ\n";
+
+            offsets[pageId] = total;
+            pushAscii(pageId + " 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + ptWStr + " " + ptHStr +
+              "] /Resources << /XObject << /Im0 " + imgId + " 0 R >> >> /Contents " + contentId + " 0 R >>\nendobj\n");
+
+            offsets[contentId] = total;
+            pushAscii(contentId + " 0 obj\n<< /Length " + content.length + " >>\nstream\n" + content + "endstream\nendobj\n");
+
+            var jpg = jpegs[i];
+            offsets[imgId] = total;
+            pushAscii(imgId + " 0 obj\n<< /Type /XObject /Subtype /Image /Width " + imgW + " /Height " + imgH +
+              " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpg.length + " >>\nstream\n");
+            pushBytes(jpg);
+            pushAscii("\nendstream\nendobj\n");
+          }
+
+          var xrefStart = total;
+          var xref = "xref\n0 " + (objCount + 1) + "\n0000000000 65535 f \n";
+          for (var o = 1; o <= objCount; o++) xref += wnPad10(offsets[o]) + " 00000 n \n";
+          xref += "trailer\n<< /Size " + (objCount + 1) + " /Root 1 0 R >>\nstartxref\n" + xrefStart + "\n%%EOF\n";
+          pushAscii(xref);
+
+          return new Blob(parts, { type: "application/pdf" });
+        }
+
+        // ✅ buildWnStatsPdfFile: 클릭 처리 안에서 100% 동기로 PDF Blob을 만든다 (await/setTimeout 없음)
+        // orientation: "landscape"면 가로 A4(1754×1240 @150dpi, MediaBox 841.89×595.28pt)
+        function buildWnStatsPdfFile(res, orientation) {
+          var orient = (orientation === "landscape" || orientation === "portrait") ? orientation : wnPrintOrientation;
+          var SZ = WN_PAGE_SIZES[orient] || WN_PAGE_SIZES.portrait;
+          var canvases = wnBuildWnStatsPdfCanvasPages(res, orient);
+          var jpegs = [];
+          for (var i = 0; i < canvases.length; i++) {
+            var dataUrl = canvases[i].toDataURL("image/jpeg", 0.92);
+            var comma = dataUrl.indexOf(",");
+            jpegs.push(wnBase64ToBytes(dataUrl.substring(comma + 1)));
+          }
+          return wnBuildPdfBlobFromJpegPages(jpegs, canvases[0].width, canvases[0].height, SZ.ptW, SZ.ptH);
+        }
+        // 검증용(테스트에서 직접 호출할 수 있게 노출)
+        window.buildWnStatsPdfFile = buildWnStatsPdfFile;
+        window.wnBuildWnStatsPdfCanvasPages = wnBuildWnStatsPdfCanvasPages;
+
+        function wnStatsPdfFileName(res) {
+          var bits = [];
+          if (res && res.bookName) bits.push(formatBookShortName(res.bookName));
+          if (res && res.unitName) bits.push(res.unitName);
+          bits.push("질문문항통계표");
+          return bits.join("_").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "") + ".pdf";
+        }
+
+        function wnSavePdfBlob(blob, fileName) {
+          var url = null;
+          try { url = URL.createObjectURL(blob); } catch (eUrl) { url = null; }
+          if (!url) { showToast("⚠️ PDF 파일을 만들지 못했어요."); return; }
+          var a = document.createElement("a");
+          if ("download" in a) {
+            a.href = url;
+            a.download = fileName;
+            a.rel = "noopener";
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function () {
+              try { document.body.removeChild(a); } catch (eRemove) {}
+              try { URL.revokeObjectURL(url); } catch (eRevoke) {}
+            }, 2000);
+            showToast("📄 PDF 저장을 시작했습니다. (다운로드 폴더)");
+          } else {
+            var win = window.open(url, "_blank");
+            if (!win) showToast("⚠️ 팝업이 막혔어요. [🖨️ 브라우저 인쇄]를 써 주세요.");
+          }
+        }
+
+        // 📄 프린트 / PDF 저장 — iOS 공유 시트(AirPrint 프린트 · 파일에 저장 · 카톡)를 바로 띄운다
+        function wnShareStatsPdf() {
+          var res = wnPrintPreviewRes || getFilteredWnStats();
+          var statusEl = document.getElementById("wnPrintPreviewStatus");
+          function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+          var blob;
+          try {
+            // ⚠️ 반드시 동기: 클릭(사용자 동작) 안에서 끝나야 iOS가 공유 시트를 열어 준다
+            blob = buildWnStatsPdfFile(res, wnPrintOrientation);
+          } catch (eBuild) {
+            setStatus("⚠️ PDF 생성에 실패했어요. [🖨️ 브라우저 인쇄]를 써 주세요.");
+            showToast("⚠️ PDF를 만들지 못했어요. 브라우저 인쇄를 써 주세요.");
+            return;
+          }
+          var fileName = wnStatsPdfFileName(res);
+          var file = null;
+          try {
+            file = new File([blob], fileName, { type: "application/pdf" });
+          } catch (eFile) {
+            try { blob.name = fileName; } catch (eName) {}
+            file = blob;
+          }
+          var canShareFiles = false;
+          try {
+            canShareFiles = !!(navigator.canShare && navigator.canShare({ files: [file] }));
+          } catch (eCan) { canShareFiles = false; }
+
+          if (canShareFiles && navigator.share) {
+            try {
+              var p = navigator.share({ files: [file], title: "질문 문항 통계표" });
+              setStatus("📤 공유 시트를 여는 중… ‘프린트’ 또는 ‘파일에 저장’을 고르세요.");
+              if (p && p.catch) {
+                p.catch(function (err) {
+                  if (err && err.name === "AbortError") { setStatus("공유를 취소했습니다."); return; }
+                  wnSavePdfBlob(blob, fileName);
+                  setStatus("📄 공유가 막혀 PDF 파일로 저장했어요. 파일 앱 → 다운로드에서 열 수 있습니다.");
+                });
+              }
+              return;
+            } catch (eShare) {
+              // 공유가 막히면 아래 저장 경로로 넘어간다
+            }
+          }
+          wnSavePdfBlob(blob, fileName);
+          setStatus("📄 PDF 파일로 저장했어요. PC는 다운로드 폴더, 아이폰은 파일 앱 → 다운로드에서 열 수 있습니다.");
+        }
+
+        function openWnPrintPreview() {
+          var res = getFilteredWnStats();
+          wnPrintPreviewRes = res;
+          applyWnPrintOrientation(wnPrintOrientation, { persist: false });
+          var bodyEl = document.getElementById("wnPrintPreviewBody");
+          if (bodyEl) bodyEl.innerHTML = buildWnStatsPrintBodyHtml(res);
+          var sumEl = document.getElementById("wnPrintPreviewSummary");
+          if (sumEl) sumEl.textContent = "제출 " + res.subs.length + "건 · 질문 문항 " + res.ranked.length + "개";
+          var statusEl = document.getElementById("wnPrintPreviewStatus");
+          if (statusEl) statusEl.textContent = "";
+          var modal = document.getElementById("wnPrintPreviewModal");
+          if (modal) modal.classList.remove("hidden");
+          var bodyBox = document.getElementById("wnPrintPreviewBody");
+          if (bodyBox) { try { bodyBox.scrollTop = 0; } catch (eScroll) {} }
+        }
+
+        function closeWnPrintPreview() {
+          var modal = document.getElementById("wnPrintPreviewModal");
+          if (modal) modal.classList.add("hidden");
+        }
+        window.openWnPrintPreview = openWnPrintPreview;
+
+        document.getElementById("wnPrintStatsBtn").addEventListener("click", function () {
+          openWnPrintPreview(); // 바로 인쇄하지 않고 미리보기부터 — iOS PWA·인앱 브라우저에서 print()가 먹통인 문제 회피
         });
+
+        (function bindWnPrintPreviewModal() {
+          var modal = document.getElementById("wnPrintPreviewModal");
+          if (!modal) return;
+          var closeBtn = document.getElementById("wnPrintPreviewCloseBtn");
+          if (closeBtn) closeBtn.addEventListener("click", closeWnPrintPreview);
+          var closeBtn2 = document.getElementById("wnPrintPreviewCloseBtn2");
+          if (closeBtn2) closeBtn2.addEventListener("click", closeWnPrintPreview);
+          var shareBtn = document.getElementById("wnPrintPdfShareBtn");
+          if (shareBtn) shareBtn.addEventListener("click", wnShareStatsPdf);
+          var shareBtnTop = document.getElementById("wnPrintPdfShareBtnTop");
+          if (shareBtnTop) shareBtnTop.addEventListener("click", wnShareStatsPdf);
+          var printBtn = document.getElementById("wnPrintBrowserBtn");
+          if (printBtn) printBtn.addEventListener("click", printWnStatsNow);
+          // 세로 A4 / 가로 A4 전환 — 고른 방향은 기기에 남겨 두고 다음에도 그대로 쓴다
+          var orientPortraitBtn = document.getElementById("wnPrintOrientPortrait");
+          if (orientPortraitBtn) orientPortraitBtn.addEventListener("click", function () { applyWnPrintOrientation("portrait"); });
+          var orientLandscapeBtn = document.getElementById("wnPrintOrientLandscape");
+          if (orientLandscapeBtn) orientLandscapeBtn.addEventListener("click", function () { applyWnPrintOrientation("landscape"); });
+          var savedOrient = loadStorage(WN_PRINT_ORIENT_KEY, "portrait");
+          applyWnPrintOrientation(savedOrient === "landscape" ? "landscape" : "portrait", { persist: false });
+          modal.addEventListener("click", function (e) {
+            if (e.target === modal) closeWnPrintPreview();
+          });
+        })();
 
         // === 교재·단원 수정 저장 ===
         function refreshWnBookViews() {
