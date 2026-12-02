@@ -1003,7 +1003,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.38</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.39</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -6945,15 +6945,51 @@
           { id: "bk_default_1", book: "쎈B 공통수학1", unit: "01. 다항식의 연산", start: 1, end: 95 },
           { id: "bk_default_2", book: "쎈B 공통수학1", unit: "02. 나머지정리와 인수분해", start: 96, end: 190 }
         ];
+        // ver.4.39: 기본값을 실제 반(PH-3 · PH-9 · PH-10)으로 맞춘다. 시트 '반목록'을 받으면 아래에서 통째로 교체된다.
         var DEFAULT_WN_CLASSES = [
-          { id: "cls_default_1", name: "고1반" },
-          { id: "cls_default_2", name: "고2반" },
-          { id: "cls_default_3", name: "고3반" }
+          { id: "cls_default_1", name: "PH-3" },
+          { id: "cls_default_2", name: "PH-9" },
+          { id: "cls_default_3", name: "PH-10" }
         ];
         var wnBooks = loadStorage("lsh_wn_books_v1", DEFAULT_WN_BOOKS);
         if (!Array.isArray(wnBooks) || wnBooks.length === 0) wnBooks = DEFAULT_WN_BOOKS.slice();
+
+        // ver.4.39: 반 이름 중복 제거 도우미 — 같은 이름은 한 번만 남기고, 숫자는 자연 순서(PH-3 < PH-9 < PH-10)로 정렬한다.
+        function wnClassNameKey(name) {
+          return String(name == null ? "" : name).replace(/\s+/g, " ").trim().toLowerCase();
+        }
+        function compareWnClassName(a, b) {
+          var sa = String(a == null ? "" : a);
+          var sb = String(b == null ? "" : b);
+          try {
+            return sa.localeCompare(sb, "ko", { numeric: true, sensitivity: "base" });
+          } catch (eNameSort) {
+            return sa < sb ? -1 : (sa > sb ? 1 : 0);
+          }
+        }
+        function normalizeWnClasses(list) {
+          var arr = Array.isArray(list) ? list : [];
+          var out = [];
+          var seen = {};
+          for (var nci = 0; nci < arr.length; nci++) {
+            var cand = arr[nci];
+            if (!cand) continue;
+            var nm = String(cand.name == null ? "" : cand.name).replace(/\s+/g, " ").trim();
+            if (!nm) continue;
+            var key = wnClassNameKey(nm);
+            if (seen[key]) continue;
+            seen[key] = true;
+            out.push({ id: cand.id ? String(cand.id) : ("cls_" + key), name: nm });
+          }
+          out.sort(function (p, q) { return compareWnClassName(p.name, q.name); });
+          return out;
+        }
+
         var wnClasses = loadStorage("lsh_wn_classes_v1", DEFAULT_WN_CLASSES);
         if (!Array.isArray(wnClasses) || wnClasses.length === 0) wnClasses = DEFAULT_WN_CLASSES.slice();
+        // ver.4.39: 캐시에 남은 같은 이름 반(예: PH-9 중복)을 읽는 즉시 정리한다.
+        wnClasses = normalizeWnClasses(wnClasses);
+        if (wnClasses.length === 0) wnClasses = normalizeWnClasses(DEFAULT_WN_CLASSES);
         var wnSubmissions = loadStorage("lsh_wn_subs_v1", []);
         var wnMySubmissions = loadStorage("lsh_wn_my_subs_v1", []);
         var wnDeletedSubIds = loadStorage("lsh_wn_del_subs_v1", {});
@@ -7824,17 +7860,25 @@
             saveStorage("lsh_wn_subs_v1", wnSubmissions);
           }
           if (Array.isArray(remoteClasses) && remoteClasses.length > 0) {
-            var cSeen = {};
-            for (var ci = 0; ci < wnClasses.length; ci++) cSeen[wnClasses[ci].id] = true;
+            // ver.4.39: 시트 '반목록'을 받으면 그 목록을 그대로 기준으로 삼는다.
+            //   예전에는 id 로만 비교해, 같은 반 이름이 다른 id 로 한 번 더 붙었다
+            //   (PH-9 · PH-10 · PH-3 · PH-9 · PH-10). 이제는 통째로 교체하면서
+            //   같은 이름은 하나만 남기고, 기본값(고1반·고2반·고3반)과 옛 캐시의 유령 항목은 버린다.
+            var sheetClasses = [];
             for (var rc = 0; rc < remoteClasses.length; rc++) {
               var cl = remoteClasses[rc];
-              if (cl && cl.id && !cSeen[cl.id] && !wnDeletedClassIds[cl.id] && cl.name) {
-                wnClasses.push(cl);
-                cSeen[cl.id] = true;
-                changed = true;
-              }
+              if (!cl || !cl.name) continue;
+              if (cl.id && wnDeletedClassIds[cl.id]) continue;
+              sheetClasses.push({ id: cl.id ? String(cl.id) : ("cls_" + wnClassNameKey(cl.name)), name: String(cl.name) });
             }
-            saveStorage("lsh_wn_classes_v1", wnClasses);
+            var nextClasses = normalizeWnClasses(sheetClasses);
+            if (nextClasses.length > 0) {
+              var beforeClasses = JSON.stringify(wnClasses.map(function (c0) { return [c0.id, c0.name]; }));
+              var afterClasses = JSON.stringify(nextClasses.map(function (c1) { return [c1.id, c1.name]; }));
+              wnClasses = nextClasses;
+              saveStorage("lsh_wn_classes_v1", wnClasses);
+              if (beforeClasses !== afterClasses) changed = true;
+            }
           }
           if (changed) {
             populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
@@ -8303,7 +8347,7 @@
           var inp = document.getElementById("wnAddClassInput");
           var name = (inp ? inp.value : "").trim();
           if (!name) { showToast("🏫 반 이름을 입력해 주세요!"); if (inp) inp.focus(); return; }
-          if (wnClasses.some(function (c) { return c.name === name; })) {
+          if (wnClasses.some(function (c) { return wnClassNameKey(c.name) === wnClassNameKey(name); })) {
             showToast("이미 등록된 반 이름입니다!");
             return;
           }
