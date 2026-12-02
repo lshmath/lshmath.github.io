@@ -1003,7 +1003,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.37</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.38</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -1842,7 +1842,7 @@
             <div class="rounded-2xl border-2 border-dashed border-amber-400 bg-amber-50/80 overflow-hidden">
               <button id="academyCalTeacherToggleHeader" type="button" aria-expanded="false" aria-controls="academyCalTeacherPanel" class="w-full flex items-center justify-between gap-2 px-2.5 py-2 text-left bg-amber-100/70 active:bg-amber-200/70 transition">
                 <span class="min-w-0 flex-1">
-                  <span class="block text-[11px] font-black text-amber-900 leading-tight">🔐 선생님 일정 추가</span>
+                  <span id="academyCalPanelTitle" class="block text-[11px] font-black text-amber-900 leading-tight">🔐 선생님 일정 추가</span>
                   <span class="block text-[9.5px] font-bold text-amber-700 leading-tight mt-0.5">학생 화면에는 보이지 않습니다</span>
                 </span>
                 <span class="flex items-center gap-1 flex-shrink-0">
@@ -1851,6 +1851,7 @@
                 </span>
               </button>
               <div id="academyCalTeacherPanel" class="hidden px-2.5 pt-2 pb-2.5 space-y-2">
+              <p id="academyCalEditHint" class="hidden rounded-lg bg-amber-200/70 border border-amber-300 px-2 py-1 text-[10px] font-black text-amber-900 leading-snug">✏️ 수정 중 — 저장하면 이 일정이 바뀝니다 (새 일정이 생기지 않습니다)</p>
               <div class="grid grid-cols-2 gap-2">
                 <label class="block">
                   <span class="block text-[10px] font-extrabold text-slate-600 mb-0.5">시작일</span>
@@ -1867,6 +1868,7 @@
                 <div id="academyCalColorPicker"></div>
               </div>
               <button id="academyCalSaveBtn" type="button" class="w-full py-2 rounded-xl bg-[#0f172a] hover:bg-slate-800 text-amber-300 text-xs font-black shadow-md transition">일정 저장 (모든 학생 폰 반영)</button>
+              <button id="academyCalCancelEditBtn" type="button" class="hidden w-full py-1.5 rounded-xl bg-white border border-amber-300 hover:bg-amber-50 text-amber-800 text-[11px] font-black transition">✏️ 수정 취소</button>
               </div>
             </div>
           </div>
@@ -13300,6 +13302,7 @@
         var aclViewY = 0;
         var aclViewM = 0;
         var aclFormColor = "yellow";
+        var aclEditingId = null; // ver.4.38: 수정 중인 일정 id (null이면 새 일정 추가)
         var aclSaveInFlight = 0;
         var aclModalEl = null;
 
@@ -13514,13 +13517,16 @@
           var html = "";
           for (var i = 0; i < list.length; i++) {
             var ev = list[i];
-            html += '<div class="flex items-stretch gap-2 rounded-xl bg-white border border-slate-200 overflow-hidden">' +
+            var isEditing = !!(teacher && aclEditingId && aclEditingId === ev.id);
+            html += '<div class="flex items-stretch gap-2 rounded-xl bg-white border ' + (isEditing ? 'border-amber-400 ring-1 ring-amber-300' : 'border-slate-200') + ' overflow-hidden">' +
               '<span class="w-1.5 flex-shrink-0" style="background:' + aclHex(ev.color) + '"></span>' +
               '<div class="min-w-0 flex-1 py-1.5 pr-1">' +
                 '<p class="text-[10px] font-black text-slate-500">' + escapeHtml(aclFmtRange(ev)) + '</p>' +
                 '<p class="text-[11.5px] font-bold text-slate-900 leading-snug break-words">' + escapeHtml(ev.title) + '</p>' +
+                (isEditing ? '<p class="text-[9px] font-black text-amber-600 leading-none mt-0.5">✏️ 수정 중</p>' : '') +
               '</div>' +
-              (teacher ? '<button type="button" data-cal-delete="' + escapeHtml(ev.id) + '" aria-label="일정 삭제" class="px-2 text-sm text-rose-500 hover:bg-rose-50 flex-shrink-0">🗑</button>' : '') +
+              (teacher ? '<button type="button" data-cal-edit="' + escapeHtml(ev.id) + '" aria-label="일정 수정" class="px-1.5 text-[10.5px] font-black text-amber-700 hover:bg-amber-50 border-l border-amber-100 flex-shrink-0">✏️ 수정</button>' : '') +
+              (teacher ? '<button type="button" data-cal-delete="' + escapeHtml(ev.id) + '" aria-label="일정 삭제" class="px-2 text-sm text-rose-500 hover:bg-rose-50 border-l border-slate-100 flex-shrink-0">🗑</button>' : '') +
               '</div>';
           }
           return html;
@@ -13581,6 +13587,44 @@
           }
         };
 
+        // ver.4.38: 수정 모드 표시(패널 제목·저장 버튼 문구·안내·취소 버튼)
+        function aclSetEditMode(on) {
+          var tEl = document.getElementById("academyCalPanelTitle");
+          var saveBtn = document.getElementById("academyCalSaveBtn");
+          var cancelBtn = document.getElementById("academyCalCancelEditBtn");
+          var hintEl = document.getElementById("academyCalEditHint");
+          if (tEl) tEl.textContent = on ? "✏️ 일정 수정" : "🔐 선생님 일정 추가";
+          if (saveBtn) saveBtn.textContent = on ? "수정 저장 (모든 학생 폰 반영)" : "일정 저장 (모든 학생 폰 반영)";
+          if (cancelBtn) cancelBtn.classList.toggle("hidden", !on);
+          if (hintEl) hintEl.classList.toggle("hidden", !on);
+        }
+
+        // ver.4.38: 기존 일정의 날짜·제목·색을 폼에 채우고 수정 모드로 들어간다.
+        function aclEditEvent(id) {
+          var ev = aclEventById(id);
+          if (!ev) { showToast("⚠️ 수정할 일정을 찾지 못했습니다. 새로고침 후 다시 시도해 주세요."); return; }
+          var pin = getTeacherPin();
+          if (!pin) { showToast("🔒 선생님 인증 후 수정할 수 있습니다."); return; }
+          var sEl = document.getElementById("academyCalStartInput");
+          var eEl = document.getElementById("academyCalEndInput");
+          var tEl = document.getElementById("academyCalTitleInput");
+          if (sEl) sEl.value = ev.startDate;
+          if (eEl) eEl.value = ev.endDate;
+          if (tEl) tEl.value = ev.title;
+          aclFormColor = aclColorKey(ev.color);
+          aclRenderColorPicker();
+          aclEditingId = ev.id;
+          aclSetEditMode(true);
+          aclTeacherFormOpen = true;
+          aclApplyTeacherToggle();
+          aclRender();
+          var panelEl = document.getElementById("academyCalTeacherPanel");
+          if (panelEl && panelEl.scrollIntoView) {
+            try { panelEl.scrollIntoView({ block: "nearest" }); } catch (eScroll) {}
+          }
+          showToast("✏️ '" + ev.title + "' 일정을 수정합니다. 고친 뒤 저장을 눌러 주세요.");
+        }
+
         function aclResetForm() {
           var t = aclKst();
           var def = aclYmd(t.y, t.m, t.d);
@@ -13592,6 +13636,8 @@
           if (titleEl) titleEl.value = "";
           aclFormColor = "yellow";
           aclRenderColorPicker();
+          aclEditingId = null;
+          aclSetEditMode(false);
         }
 
         function aclPost(payload) {
@@ -13647,6 +13693,32 @@
           });
         }
 
+        // ver.4.38: 수정 응답을 못 받았을 때 시트를 다시 읽어 실제로 바뀌었는지 확인한다.
+        function aclVerifyEdited(id, expected, before) {
+          aclFetchAll().then(function (d) {
+            if (!d || !Array.isArray(d.calendarEvents)) {
+              aclEvents = before;
+              aclSaveLocal();
+              aclRender();
+              showToast("⚠️ 수정 결과를 확인하지 못했습니다. 새로고침 후 확인해 주세요.");
+              return;
+            }
+            var list = aclNormalizeList(d.calendarEvents);
+            var found = null;
+            for (var i = 0; i < list.length; i++) if (list[i].id === id) found = list[i];
+            var same = !!(found && found.title === expected.title && found.startDate === expected.startDate && found.endDate === expected.endDate && found.color === expected.color);
+            aclEvents = list;
+            aclSaveLocal();
+            aclRender();
+            if (same) {
+              aclResetForm();
+              showToast("✅ 일정을 수정했습니다. 학생 폰에도 반영됩니다.");
+            } else {
+              showToast("⚠️ 구글 시트에 수정이 반영되지 않았습니다. 선생님 인증을 확인해 주세요.");
+            }
+          });
+        }
+
         function aclSaveEvent() {
           var titleEl = document.getElementById("academyCalTitleInput");
           var sEl = document.getElementById("academyCalStartInput");
@@ -13662,27 +13734,34 @@
           if (!pin) { showToast("🔒 선생님 인증 후 저장할 수 있습니다."); return; }
           if (!aclSheetsUrl()) { showToast("⚠️ 구글 시트 주소가 없어 저장할 수 없습니다."); return; }
 
+          // ver.4.38: 수정 중이면 같은 id 로 보내 서버(saveCalendarEvent)가 그 행을 고친다.
+          var editingId = aclEditingId;
+          var base = editingId ? aclEventById(editingId) : null;
+          if (editingId && !base) { showToast("⚠️ 수정할 일정을 찾지 못했습니다. 다시 선택해 주세요."); aclEditingId = null; aclSetEditMode(false); return; }
+
           var before = aclEvents.slice();
           var temp = {
-            id: "tmp_" + Date.now().toString(36),
+            id: editingId || ("tmp_" + Date.now().toString(36)),
             startDate: start,
             endDate: end,
             title: title,
             color: aclFormColor,
-            createdAt: Date.now()
+            createdAt: base ? (base.createdAt || 0) : Date.now()
           };
-          aclEvents = aclSortList(aclEvents.concat([temp]));
+          aclEvents = aclSortList(aclEvents.filter(function (e) { return e.id !== temp.id; }).concat([temp]));
           aclSaveLocal();
           aclRender();
           aclSaveInFlight++;
-          aclPost({
+          var payload = {
             action: "saveCalendarEvent",
             startDate: start,
             endDate: end,
             title: title,
             color: aclFormColor,
             pin: pin
-          }).then(function (res) {
+          };
+          if (editingId) payload.id = editingId;
+          aclPost(payload).then(function (res) {
             aclSaveInFlight--;
             if (res && res.ok === true && res.event) {
               var saved = aclNormalizeOne(res.event);
@@ -13691,7 +13770,7 @@
               aclSaveLocal();
               aclRender();
               aclResetForm();
-              showToast("✅ 일정을 저장했습니다. 학생 폰에도 반영됩니다.");
+              showToast(editingId ? "✅ 일정을 수정했습니다. 학생 폰에도 반영됩니다." : "✅ 일정을 저장했습니다. 학생 폰에도 반영됩니다.");
               return;
             }
             if (res && res.ok === false) {
@@ -13701,13 +13780,14 @@
               if (res.error === "forbidden") {
                 setTeacherPin("");
                 aclRender();
-                showToast("🔒 선생님 인증이 만료되어 저장이 거부되었습니다. 다시 인증해 주세요.");
+                showToast(editingId ? "🔒 선생님 인증이 만료되어 수정이 거부되었습니다. 다시 인증해 주세요." : "🔒 선생님 인증이 만료되어 저장이 거부되었습니다. 다시 인증해 주세요.");
               } else {
-                showToast("⚠️ 저장하지 못했습니다. (" + (res.error || "error") + ")");
+                showToast((editingId ? "⚠️ 수정하지 못했습니다. (" : "⚠️ 저장하지 못했습니다. (") + (res.error || "error") + ")");
               }
               return;
             }
-            aclVerifySaved(temp.id, before);
+            if (editingId) aclVerifyEdited(editingId, temp, before);
+            else aclVerifySaved(temp.id, before);
           });
         }
 
@@ -13718,6 +13798,7 @@
           if (!pin) { showToast("🔒 선생님 인증 후 삭제할 수 있습니다."); return; }
           var before = aclEvents.slice();
           aclEvents = aclEvents.filter(function (e) { return e.id !== id; });
+          if (aclEditingId === id) { aclEditingId = null; aclSetEditMode(false); } // ver.4.38: 수정 중이던 일정을 지우면 수정 모드도 해제
           aclSaveLocal();
           aclRender();
           aclSaveInFlight++;
@@ -13851,6 +13932,11 @@
           });
           var saveBtn = document.getElementById("academyCalSaveBtn");
           if (saveBtn) saveBtn.addEventListener("click", aclSaveEvent);
+          var cancelEditBtn = document.getElementById("academyCalCancelEditBtn");
+          if (cancelEditBtn) cancelEditBtn.addEventListener("click", function () {
+            aclResetForm();
+            showToast("✏️ 수정을 취소했습니다. 새 일정을 추가할 수 있습니다.");
+          });
           var titleInput = document.getElementById("academyCalTitleInput");
           if (titleInput) titleInput.addEventListener("keydown", function (e) {
             if (e.key === "Enter") { e.preventDefault(); aclSaveEvent(); }
@@ -13858,7 +13944,10 @@
           var thisList = document.getElementById("academyCalThisMonthList");
           var nextList = document.getElementById("academyCalNextMonthList");
           function onListClick(e) {
-            var btn = e.target && e.target.closest ? e.target.closest("[data-cal-delete]") : null;
+            if (!e.target || !e.target.closest) return;
+            var editBtn = e.target.closest("[data-cal-edit]");
+            if (editBtn) { aclEditEvent(editBtn.getAttribute("data-cal-edit")); return; }
+            var btn = e.target.closest("[data-cal-delete]");
             if (!btn) return;
             aclDeleteEvent(btn.getAttribute("data-cal-delete"));
           }
