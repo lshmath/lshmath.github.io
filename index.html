@@ -8464,8 +8464,12 @@
           if (!printArea) { showToast("⚠️ 인쇄 영역을 찾지 못했어요."); return; }
           printArea.innerHTML = bodyHtml;
           var seq = ++wnPrintSeq;
+          var startedAt = Date.now();
           var cleanup = function () {
             if (seq !== wnPrintSeq) return; // 그사이 새 인쇄가 시작됐으면 건드리지 않는다
+            // afterprint 를 print() 직후에 보내는 브라우저가 있어도 인쇄가 끝날 때까지는 내용을 남긴다
+            var wait = 1500 - (Date.now() - startedAt);
+            if (wait > 0) { setTimeout(cleanup, wait); return; }
             window.removeEventListener("afterprint", cleanup);
             try { printArea.innerHTML = ""; } catch (eClear) {}
           };
