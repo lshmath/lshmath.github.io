@@ -13760,7 +13760,7 @@
             color: aclFormColor,
             pin: pin
           };
-          if (editingId) payload.id = editingId;
+          if (editingId) { payload.id = editingId; payload.createdAt = temp.createdAt; } // 원래 만든 시각(정렬 기준)도 그대로 유지
           aclPost(payload).then(function (res) {
             aclSaveInFlight--;
             if (res && res.ok === true && res.event) {
