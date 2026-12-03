@@ -1033,7 +1033,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.49</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.50</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -7940,16 +7940,36 @@
             saveStorage("lsh_wn_books_v1", wnBooks);
           }
           if (Array.isArray(remoteSubs) && remoteSubs.length > 0) {
-            var sSeen = {};
-            for (var j = 0; j < wnSubmissions.length; j++) sSeen[wnSubmissions[j].id] = true;
+            // ver.4.50: 이미 캐시에 있는 제출도 시트 값과 다르면 덮어쓴다.
+            //  (예전에는 새 id 만 추가해서, 시트를 고쳐도 폰 캐시에 남은 옛 값이 그대로였다.
+            //   예: 이시은 70,103 → 70103 으로 잘못 읽힌 값이 새로고침해도 안 바뀜.)
+            var sIndex = {};
+            var sNew = [];
+            for (var j = 0; j < wnSubmissions.length; j++) {
+              if (wnSubmissions[j] && wnSubmissions[j].id) sIndex[wnSubmissions[j].id] = j;
+            }
+            var numsKey = function (arr) {
+              var out = [];
+              for (var n = 0; n < (Array.isArray(arr) ? arr.length : 0); n++) {
+                var v = Number(arr[n]);
+                if (v > 0) out.push(v);
+              }
+              return out.join(",");
+            };
             for (var rs = 0; rs < remoteSubs.length; rs++) {
               var sub = remoteSubs[rs];
-              if (sub && sub.id && !sSeen[sub.id] && !wnDeletedSubIds[sub.id] && sub.student) {
-                wnSubmissions.unshift(sub);
-                sSeen[sub.id] = true;
+              if (!sub || !sub.id || wnDeletedSubIds[sub.id] || !sub.student) continue;
+              var at_ = sIndex[sub.id];
+              if (at_ === undefined) { sNew.push(sub); sIndex[sub.id] = -1; continue; }
+              var locSub = wnSubmissions[at_];
+              if (!locSub) continue;
+              var numsDiffer = numsKey(locSub.nums) !== numsKey(sub.nums);
+              if (numsDiffer || String(locSub.student || "") !== String(sub.student || "") || String(locSub.className || "") !== String(sub.className || "") || String(locSub.book || "") !== String(sub.book || "") || String(locSub.unit || "") !== String(sub.unit || "") || String(locSub.date || "") !== String(sub.date || "")) {
+                wnSubmissions[at_] = sub;
                 changed = true;
               }
             }
+            for (var sn = sNew.length - 1; sn >= 0; sn--) { wnSubmissions.unshift(sNew[sn]); changed = true; }
             wnSubmissions.sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
             saveStorage("lsh_wn_subs_v1", wnSubmissions);
           }
@@ -17091,9 +17111,10 @@
         }
         function penUp() { drawing = false; lastPoint = null; }
 
-        // 서명 이미지: 흰 배경에 그려 폰·PC 어디서나 같게 보이도록 하고, 폭 520px로 줄여 전송한다.
+        // 서명 이미지: 흰 배경에 그려 폰·PC 어디서나 같게 보이도록 하고, 폭 360px JPEG 로 줄여 전송한다.
+        //  (ver.4.50: iOS 인앱 브라우저에서 전송이 끌릴 때 응답을 잃지 않게 가볍게 — PNG 520px → JPEG 360px)
         function exportSignature() {
-          var maxW = 520;
+          var maxW = 360;
           var sw = canvas ? canvas.width : 0;
           var sh = canvas ? canvas.height : 0;
           if (!sw || !sh) return "";
@@ -17105,7 +17126,7 @@
           octx.fillStyle = "#ffffff";
           octx.fillRect(0, 0, out.width, out.height);
           octx.drawImage(canvas, 0, 0, out.width, out.height);
-          return out.toDataURL("image/png");
+          return out.toDataURL("image/jpeg", 0.85);
         }
 
         // ===== 모달 열고 닫기 =====
@@ -17156,36 +17177,32 @@
           if (!image) { setError("서명을 다시 해 주세요."); sizeCanvas(); return; }
           var student = readPvStudent();
           var className = (student && student.className) ? String(student.className) : "";
+          var startedAt = Date.now();
           sending = true;
           setError("");
           clearNotice();
           if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "전송 중..."; }
-          fetch(consentApiBase(), {
-            method: "POST",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: JSON.stringify({
-              action: "saveConsentSignature",
-              name: name,
-              className: className,
-              version: CONSENT_VERSION,
-              image: image
-            })
-          }).then(function (r) { return r.json(); }).then(function (res) {
+          var body = JSON.stringify({
+            action: "saveConsentSignature",
+            name: name,
+            className: className,
+            version: CONSENT_VERSION,
+            image: image
+          });
+
+          function resetButton() {
             sending = false;
             if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "서명 완료 및 동의"; }
-            if (!res || res.ok !== true) {
-              if (res && res.error === "image_too_large") setError("서명 이미지가 너무 큽니다. 다시 서명해 주세요.");
-              else if (res && res.error === "name_required") setError("이름을 입력해 주세요.");
-              else setError("저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
-              return;
-            }
-            var savedName = res.name || name;
-            var savedAt = res.at || stampNow();
+          }
+          function finishOk(res) {
+            resetButton();
+            var savedName = (res && res.name) || name;
+            var savedAt = (res && res.at) || stampNow();
             saveConsent({
               name: savedName,
               at: savedAt,
-              hash: res.hash || "",
-              version: res.version || CONSENT_VERSION,
+              hash: (res && res.hash) || "",
+              version: (res && res.version) || CONSENT_VERSION,
               savedAt: Date.now()
             });
             paintStatus();
@@ -17195,10 +17212,80 @@
               noticeEl.textContent = "✅ 동의 서명이 저장되었습니다.";
               noticeEl.classList.remove("hidden");
             }
+          }
+          function finishFail(msg) {
+            resetButton();
+            setError(msg || "연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.");
+          }
+          // ver.4.50: 응답을 못 받았다고 바로 실패로 단정하지 않는다.
+          //  Apps Script 는 응답을 302 로 넘기는데, iOS 인앱 브라우저(카톡 등)에서는 실제로는
+          //  시트에 저장이 끝났는데도 응답이 HTML 이나 CORS 오류로 끝나 "연결이 원활하지 않습니다"
+          //  가 반복됐다. 서버에 "이 이름의 방금 서명"이 있는지 몇 번 확인하고, 없을 때만 실패로 본다.
+          function confirmSaved(attempts, gapMs, delayMs) {
+            return new Promise(function (resolve) {
+              setTimeout(function () {
+                var check = function (left) {
+                  var url = consentApiBase() + "?action=checkConsentStatus&name=" + encodeURIComponent(name) + "&_t=" + Date.now();
+                  fetch(url, { method: "GET", cache: "no-store" })
+                    .then(function (r) { return r.json(); })
+                    .then(function (j) {
+                      var at = (j && j.ok === true && j.signed === true) ? (Number(j.atMs) || 0) : 0;
+                      if (at && at >= startedAt - 600000) { resolve(true); return; }
+                      if (left > 1) setTimeout(function () { check(left - 1); }, gapMs);
+                      else resolve(false);
+                    })
+                    .catch(function () {
+                      if (left > 1) setTimeout(function () { check(left - 1); }, gapMs);
+                      else resolve(false);
+                    });
+                };
+                check(attempts);
+              }, delayMs);
+            });
+          }
+          function postNoCors() {
+            try {
+              return fetch(consentApiBase(), {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: body
+              }).then(function () { return true; }).catch(function () { return false; });
+            } catch (err) {
+              return Promise.resolve(false);
+            }
+          }
+          function recover() {
+            // 1) 먼저 저장됐는지 확인 (이미 성공했을 수 있다)
+            confirmSaved(3, 900, 1000).then(function (ok1) {
+              if (ok1) { finishOk(null); return; }
+              // 2) 아니면 리다이렉트·CORS를 피해 no-cors 로 한 번 더 보내고 다시 확인
+              postNoCors().then(function () {
+                confirmSaved(4, 900, 1500).then(function (ok2) {
+                  if (ok2) finishOk(null);
+                  else finishFail("");
+                });
+              });
+            });
+          }
+
+          fetch(consentApiBase(), {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: body
+          }).then(function (r) { return r.text(); }).then(function (text) {
+            var res = null;
+            try { res = JSON.parse(text); } catch (err) { res = null; }
+            if (res && res.ok === true) { finishOk(res); return; }
+            if (res && res.ok === false) {
+              if (res.error === "image_too_large") { finishFail("서명 이미지가 너무 큽니다. 다시 서명해 주세요."); return; }
+              if (res.error === "name_required") { finishFail("이름을 입력해 주세요."); return; }
+              if (res.error === "unauthorized" || res.error === "forbidden" || res.error === "too_many") { finishFail("저장하지 못했습니다. 잠시 후 다시 시도해 주세요."); return; }
+            }
+            // 응답을 해석하지 못했다 = 저장됐는지 알 수 없다 → 서버 기록을 확인한다.
+            recover();
           }).catch(function () {
-            sending = false;
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "서명 완료 및 동의"; }
-            setError("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.");
+            recover();
           });
         }
 
