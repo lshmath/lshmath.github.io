@@ -607,7 +607,7 @@
       </div>
 
       <!-- 설문조사 카드 (ver.4.42: 기존 '수학 공부 체크' 카드 자리·크기·디자인 그대로 교체) -->
-      <div id="routineCard" class="rounded-3xl px-4 py-3 bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm space-y-2">
+      <div id="routineCard" class="rounded-3xl px-4 py-3 bg-amber-100 border border-amber-300 shadow-md shadow-amber-200/60 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <h4 id="routineTitle" class="text-base font-black text-slate-900 flex items-center gap-1.5">
             <span>📋 설문조사</span>
@@ -1033,7 +1033,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.47</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.48</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3108,7 +3108,7 @@
           if (headerSubText) headerSubText.className = "text-[11px] font-bold text-slate-300 mt-0.5 leading-tight";
           if (secTitle) secTitle.className = "text-base font-extrabold text-white flex items-center gap-1.5";
           if (secSub) secSub.className = "text-xs text-slate-300 leading-snug";
-          if (routineCard) routineCard.className = "rounded-3xl p-4 bg-slate-800/90 backdrop-blur-md border border-slate-700 shadow-sm space-y-3";
+          if (routineCard) routineCard.className = "rounded-3xl p-4 bg-amber-400/15 backdrop-blur-md border border-amber-400/40 shadow-sm space-y-3";
           if (routineTitle) routineTitle.className = "text-base font-black text-white flex items-center gap-1.5";
         } else if (state.theme === "clean") {
           body.className = "bg-slate-50 text-slate-900 min-h-screen pb-24 transition-colors duration-300";
@@ -3118,7 +3118,7 @@
           if (headerSubText) headerSubText.className = "text-[11px] font-bold text-slate-600 mt-0.5 leading-tight";
           if (secTitle) secTitle.className = "text-base font-extrabold text-slate-900 flex items-center gap-1.5";
           if (secSub) secSub.className = "text-xs text-slate-500 leading-snug";
-          if (routineCard) routineCard.className = "rounded-3xl p-4 bg-white border border-slate-200 shadow-sm space-y-3";
+          if (routineCard) routineCard.className = "rounded-3xl p-4 bg-amber-100 border border-amber-300 shadow-md shadow-amber-200/60 space-y-3";
           if (routineTitle) routineTitle.className = "text-base font-black text-slate-900 flex items-center gap-1.5";
         } else {
           body.className = "bg-mesh-colorful text-slate-900 min-h-screen pb-24 transition-colors duration-300";
@@ -3128,7 +3128,7 @@
           if (headerSubText) headerSubText.className = "text-[11px] font-bold text-slate-600 mt-0.5 leading-tight";
           if (secTitle) secTitle.className = "text-base font-extrabold text-slate-900 flex items-center gap-1.5";
           if (secSub) secSub.className = "text-xs text-slate-500 leading-snug";
-          if (routineCard) routineCard.className = "rounded-3xl p-4 bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm space-y-3";
+          if (routineCard) routineCard.className = "rounded-3xl p-4 bg-amber-100 border border-amber-300 shadow-md shadow-amber-200/60 space-y-3";
           if (routineTitle) routineTitle.className = "text-base font-black text-slate-900 flex items-center gap-1.5";
         }
         updateNavButtons();
