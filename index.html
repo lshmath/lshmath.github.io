@@ -16397,16 +16397,21 @@
       '<select data-q="type" class="' + cls + '">' + opts + "</select>" +
       '<label class="flex items-center gap-1 text-[10px] font-bold text-slate-600 whitespace-nowrap"><input data-q="required" type="checkbox"' + (f.required ? " checked" : "") + ' class="w-3.5 h-3.5 rounded"> 필수</label></div>' +
       '<input data-q="options" type="text" value="' + esc((f.options || []).join(",")) + '" placeholder="선택지 (쉼표로 구분: 예, 아니오)" class="' + cls + (f.type === "select" || f.type === "radio" ? "" : " hidden") + '">' +
+      '<div class="sv-ph-wrap flex items-center gap-1.5 ' + (f.type === "select" || f.type === "radio" ? "hidden" : "") + '">' +
+      '<span class="text-[10px] font-bold text-slate-600 whitespace-nowrap">입력 예시</span>' +
+      '<input data-q="placeholder" type="text" maxlength="40" value="' + esc(f.placeholder || "") + '" placeholder="안내 문구 (예: OO고등학교)" class="' + cls + '"></div>' +
       '<div class="sv-max-wrap flex items-center gap-1.5 ' + (f.type === "select" || f.type === "radio" ? "hidden" : "") + '">' +
       '<span class="text-[10px] font-bold text-slate-600 whitespace-nowrap">최대 글자 수</span>' +
       '<input data-q="max" type="number" min="5" max="1000" value="' + esc(f.max || "") + '" placeholder="예: 60" class="' + cls + '"></div>';
     var sel = wrap.querySelector('[data-q="type"]');
     var optInput = wrap.querySelector('[data-q="options"]');
+    var phWrap = wrap.querySelector(".sv-ph-wrap");
     var maxWrap = wrap.querySelector(".sv-max-wrap");
     if (sel && optInput) {
       sel.addEventListener("change", function () {
         var isOpt = sel.value === "select" || sel.value === "radio";
         optInput.classList.toggle("hidden", !isOpt);
+        if (phWrap) phWrap.classList.toggle("hidden", isOpt);
         if (maxWrap) maxWrap.classList.toggle("hidden", isOpt);
       });
     }
@@ -16422,9 +16427,11 @@
       var type = (r.querySelector('[data-q="type"]') || {}).value || "text";
       var required = !!(r.querySelector('[data-q="required"]') || {}).checked;
       var optRaw = String((r.querySelector('[data-q="options"]') || {}).value || "");
+      var phRaw = String((r.querySelector('[data-q="placeholder"]') || {}).value || "").trim();
       var maxRaw = String((r.querySelector('[data-q="max"]') || {}).value || "");
       if (!label) continue;
       var item = { key: "q" + (out.length + 1), label: label, type: type, required: required };
+      if (phRaw && type !== "select" && type !== "radio") item.placeholder = phRaw.slice(0, 40);
       if (type === "select" || type === "radio") {
         item.options = optRaw.split(",").map(function (x) { return String(x || "").trim(); }).filter(Boolean);
         if (!item.options.length) item.options = ["예", "아니오"];
