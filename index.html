@@ -43,6 +43,9 @@
       box-sizing: border-box;
       display: block;
     }
+    /* 모달·팝업이 열려 있는 동안 배경 스크롤 잠금 (ver.4.44) */
+    html.modal-lock { overflow: hidden !important; }
+    html.modal-lock body { position: fixed; left: 0; right: 0; width: 100%; overflow: hidden !important; }
     /* 인쇄: A4, 여백 0 — 브라우저 기본 머리말/꼬리말(날짜·사이트명·URL·쪽번호) 제거
        ver.4.42+: 세로/가로 선택은 동적 <style id="wnPrintPageOrientation"> 가 이 규칙을 덮어쓴다 */
     @page { size: A4 portrait; margin: 0; }
@@ -606,7 +609,7 @@
       <!-- 설문조사 카드 (ver.4.42: 기존 '수학 공부 체크' 카드 자리·크기·디자인 그대로 교체) -->
       <div id="routineCard" class="rounded-3xl px-4 py-3 bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <h4 id="routineTitle" class="text-sm font-extrabold text-slate-900 flex items-center gap-1.5">
+          <h4 id="routineTitle" class="text-base font-black text-slate-900 flex items-center gap-1.5">
             <span>📋 설문조사</span>
           </h4>
           <span id="surveyCardBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-indigo-100 text-indigo-700 whitespace-nowrap">참여하기</span>
@@ -967,7 +970,7 @@
         <h4 class="text-xs font-extrabold text-slate-700">➕ 새 질문 올리기</h4>
         <div>
           <label for="memoStudentInput" class="block text-[11px] font-bold text-slate-500 mb-1">학년 / 이름</label>
-          <input id="memoStudentInput" type="text" placeholder="예: 고3 홍길동" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <input id="memoStudentInput" type="text" placeholder="예: 고3 이승환" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
         <div>
           <label for="memoContentInput" class="block text-[11px] font-bold text-slate-500 mb-1">질문 또는 할 말</label>
@@ -1030,7 +1033,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.43</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.44</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -1119,7 +1122,7 @@
         <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label for="counselNameInput" class="block text-[11px] font-bold text-slate-600 mb-1">학생 이름</label>
-            <input id="counselNameInput" type="text" placeholder="예: 홍길동" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="counselNameInput" type="text" placeholder="예: 이승환" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
           </div>
           <div>
             <label for="counselGradeInput" class="block text-[11px] font-bold text-slate-600 mb-1">학년</label>
@@ -1205,7 +1208,7 @@
           </div>
           <div>
             <label for="makeupNameInput" class="block text-[11px] font-bold text-slate-600 mb-1">이름</label>
-            <input id="makeupNameInput" type="text" placeholder="예: 홍길동" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="makeupNameInput" type="text" placeholder="예: 이승환" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
 
@@ -1253,7 +1256,7 @@
             </div>
             <div>
               <label for="schNameInput" class="block text-[11px] font-bold text-slate-600 mb-1">이름</label>
-              <input id="schNameInput" type="text" placeholder="예: 홍길동" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <input id="schNameInput" type="text" placeholder="예: 이승환" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
             </div>
           </div>
 
@@ -2142,7 +2145,7 @@
             <div class="grid grid-cols-2 gap-2">
               <div>
                 <label for="gameNickInput" class="block text-[10px] font-extrabold text-slate-600 mb-1">이름 또는 닉네임</label>
-                <input id="gameNickInput" type="text" maxlength="14" placeholder="예: 고3 홍길동" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <input id="gameNickInput" type="text" maxlength="14" placeholder="예: 고3 이승환" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
               </div>
               <div>
                 <label for="gamePinInput" class="block text-[10px] font-extrabold text-slate-600 mb-1">본인 확인 코드 (4자리)</label>
@@ -2243,7 +2246,7 @@
         <div class="flex items-center gap-2 min-w-0">
           <span class="text-lg">✍️</span>
           <div class="min-w-0">
-            <h3 class="text-sm font-black leading-tight truncate">LSH 오답 · 질문 문항 체크</h3>
+            <h3 class="text-sm font-black leading-tight truncate">오답노트 &amp; 질문 문항 체크</h3>
             <p id="wnHeaderSubText" class="text-[10px] text-purple-100 font-bold truncate">과목·교재·단원 선택 후 질문 번호를 클릭하세요</p>
           </div>
         </div>
@@ -2286,7 +2289,7 @@
             </div>
             <div class="min-w-0">
               <label for="wnStudentNameInput" class="block text-[11px] font-extrabold text-slate-600 mb-1">5. 학생 이름</label>
-              <input id="wnStudentNameInput" type="text" maxlength="20" placeholder="이름 입력 (예: 홍길동)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+              <input id="wnStudentNameInput" type="text" maxlength="20" placeholder="이름 입력 (예: 이승환)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" />
             </div>
           </div>
 
@@ -2333,10 +2336,9 @@
           <div class="text-3xl">🔐</div>
           <div>
             <h4 class="text-sm font-black text-slate-900">선생님 전용 통계 · 교재 관리</h4>
-            <p class="text-[11px] text-slate-500 mt-0.5">관리자 비밀번호 4자리를 입력해 주세요.</p>
           </div>
           <div class="flex items-center gap-2 max-w-xs mx-auto">
-            <input id="wnTeacherPinInput" type="password" autocomplete="off" maxlength="24" placeholder="" class="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-black tracking-widest placeholder:tracking-normal text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-600" />
+            <input id="wnTeacherPinInput" type="password" autocomplete="off" maxlength="24" placeholder="관리자 비밀번호 입력" class="flex-1 min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-black tracking-widest placeholder:tracking-normal text-center text-slate-900 focus:outline-none focus:ring-2 focus:ring-purple-600" />
             <button id="wnTeacherUnlockBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black whitespace-nowrap transition">확인</button>
           </div>
           <p id="wnTeacherPinErr" class="hidden text-[11px] font-bold text-rose-600">비밀번호가 일치하지 않습니다.</p>
@@ -2529,7 +2531,7 @@
           </p>
           <p id="pvLockNotice" class="hidden text-[11px] font-black text-rose-600 leading-snug"></p>
           <p id="pvLockError" class="hidden text-[11px] font-bold text-rose-600"></p>
-          <p class="text-[10px] text-slate-400 font-bold leading-snug">이 탭을 닫기 전까지 자동으로 열립니다(닫으면 다시 입력).<br />선생님은 이름을 비우고 확인 코드에 선생님 코드를 입력하세요.</p>
+          <p class="text-[10px] text-slate-400 font-bold leading-snug">이 탭을 닫기 전까지 자동으로 열립니다(닫으면 다시 입력).</p>
         </div>
 
         <!-- VIEW A: VIDEOS & STUDENT REPORT FORM -->
@@ -2618,7 +2620,7 @@
             <p class="text-[11px] text-slate-500 mt-1">등록된 제보 개수만 표시되며,<br/>내용은 선생님 비밀번호 입력 후 확인할 수 있습니다.</p>
           </div>
           <div class="flex items-center gap-2 max-w-[220px] mx-auto">
-            <input id="pvReportPinInput" type="password" autocomplete="off" maxlength="24" placeholder="" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-center text-xs font-black tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            <input id="pvReportPinInput" type="password" autocomplete="off" maxlength="24" placeholder="관리자 비밀번호 입력" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-center text-xs font-black tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500" />
             <button id="pvReportPinUnlockBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black whitespace-nowrap transition">열기</button>
           </div>
           <p id="pvReportPinError" class="hidden text-[11px] font-bold text-rose-600">비밀번호가 일치하지 않습니다.</p>
@@ -2641,7 +2643,7 @@
             <p class="text-[11px] text-slate-500 mt-1">선생님 비밀번호를 입력하면 명단을 보고<br />바로 등록·차단·삭제할 수 있습니다.</p>
           </div>
           <div class="flex items-center gap-2 max-w-[220px] mx-auto">
-            <input id="pvStudentsPinInput" type="password" autocomplete="off" maxlength="24" placeholder="" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-center text-xs font-black tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500" />
+            <input id="pvStudentsPinInput" type="password" autocomplete="off" maxlength="24" placeholder="관리자 비밀번호 입력" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-center text-xs font-black tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500" />
             <button id="pvStudentsPinUnlockBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-xs font-black whitespace-nowrap transition">열기</button>
           </div>
           <p id="pvStudentsPinError" class="hidden text-[11px] font-bold text-rose-600">비밀번호가 일치하지 않습니다.</p>
@@ -2812,7 +2814,7 @@
           <div id="scoreLoginBox" class="space-y-3">
             <div>
               <label for="scoreNameInput" class="block text-[11px] font-extrabold text-slate-600 mb-1">이름</label>
-              <input id="scoreNameInput" type="text" autocomplete="name" placeholder="예: 홍길동" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <input id="scoreNameInput" type="text" autocomplete="name" placeholder="예: 이승환" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
             </div>
             <div>
               <label for="scorePinInput" class="block text-[11px] font-extrabold text-slate-600 mb-1">비밀번호 (고유번호)</label>
@@ -2868,7 +2870,7 @@
           <div id="scoreTeacherLockBox" class="space-y-3">
             <div>
               <label for="scoreTeacherPinInput" class="block text-[11px] font-extrabold text-slate-600 mb-1">선생님 비밀번호</label>
-              <input id="scoreTeacherPinInput" type="password" autocomplete="off" maxlength="24" placeholder="" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold tracking-[0.3em] placeholder:tracking-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <input id="scoreTeacherPinInput" type="password" autocomplete="off" maxlength="24" placeholder="관리자 비밀번호 입력" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold tracking-[0.3em] placeholder:tracking-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
             </div>
             <button id="scoreTeacherUnlockBtn" type="button" class="w-full py-3 rounded-2xl bg-slate-800 text-white text-sm font-black shadow-md hover:bg-slate-900 transition">🔐 통계 열기</button>
             <div id="scoreTeacherError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-[11px] font-extrabold text-rose-600"></div>
@@ -3099,7 +3101,7 @@
           if (secTitle) secTitle.className = "text-base font-extrabold text-white flex items-center gap-1.5";
           if (secSub) secSub.className = "text-xs text-slate-300 leading-snug";
           if (routineCard) routineCard.className = "rounded-3xl p-4 bg-slate-800/90 backdrop-blur-md border border-slate-700 shadow-sm space-y-3";
-          if (routineTitle) routineTitle.className = "text-sm font-extrabold text-white flex items-center gap-1.5";
+          if (routineTitle) routineTitle.className = "text-base font-black text-white flex items-center gap-1.5";
         } else if (state.theme === "clean") {
           body.className = "bg-slate-50 text-slate-900 min-h-screen pb-24 transition-colors duration-300";
           header.className = "sticky top-0 z-30 backdrop-blur-xl bg-white/95 border-b border-slate-200 transition-colors duration-300 shadow-sm";
@@ -3109,7 +3111,7 @@
           if (secTitle) secTitle.className = "text-base font-extrabold text-slate-900 flex items-center gap-1.5";
           if (secSub) secSub.className = "text-xs text-slate-500 leading-snug";
           if (routineCard) routineCard.className = "rounded-3xl p-4 bg-white border border-slate-200 shadow-sm space-y-3";
-          if (routineTitle) routineTitle.className = "text-sm font-extrabold text-slate-900 flex items-center gap-1.5";
+          if (routineTitle) routineTitle.className = "text-base font-black text-slate-900 flex items-center gap-1.5";
         } else {
           body.className = "bg-mesh-colorful text-slate-900 min-h-screen pb-24 transition-colors duration-300";
           header.className = "sticky top-0 z-30 backdrop-blur-xl bg-white/90 border-b border-slate-200/80 transition-colors duration-300 shadow-sm";
@@ -3119,7 +3121,7 @@
           if (secTitle) secTitle.className = "text-base font-extrabold text-slate-900 flex items-center gap-1.5";
           if (secSub) secSub.className = "text-xs text-slate-500 leading-snug";
           if (routineCard) routineCard.className = "rounded-3xl p-4 bg-white/90 backdrop-blur-md border border-slate-200/80 shadow-sm space-y-3";
-          if (routineTitle) routineTitle.className = "text-sm font-extrabold text-slate-900 flex items-center gap-1.5";
+          if (routineTitle) routineTitle.className = "text-base font-black text-slate-900 flex items-center gap-1.5";
         }
         updateNavButtons();
       }
@@ -4757,6 +4759,20 @@
         // ver.4.36 [보안 7번]: 게임 본인확인 코드의 해시(pinHash)는 이 탭에만 두고 탭을 닫으면 지운다.
         var gameProfile = loadSession("lsh_game_profile_v1", { nick: "", pinHash: "", tag: "" });
         var gameEvents = loadStorage("lsh_game_events_v1", []);
+        /* ver.4.44: 랭킹 보호 — 기기 기록이 비어 있으면 백업본으로 되살린다(실수·초기화로 TOP3가 사라지지 않게) */
+        (function () {
+          try {
+            var gcBackup = loadStorage("lsh_game_events_backup_v1", []);
+            if ((!gameEvents || !gameEvents.length) && Array.isArray(gcBackup) && gcBackup.length) gameEvents = gcBackup;
+          } catch (eGcBk) {}
+        })();
+        function saveGameEvents() {
+          try {
+            if (!gameEvents || !gameEvents.length) return; // 빈 목록으로 저장(덮어쓰기)하지 않는다
+            saveStorage("lsh_game_events_v1", gameEvents);
+            saveStorage("lsh_game_events_backup_v1", gameEvents);
+          } catch (eGcSave) {}
+        }
         var rankSortMode = "total"; // "total" | "best"
         var activeGameMode = "speed"; // "speed" | "ox"
         var gameTimerId = null;
@@ -5959,7 +5975,7 @@
             at: Date.now()
           };
           gameEvents.push(ev);
-          saveStorage("lsh_game_events_v1", gameEvents);
+          saveGameEvents();
           scoreSavedForRun = true;
           var saveBtn = document.getElementById("saveGameScoreBtn");
           if (saveBtn) {
@@ -8135,7 +8151,7 @@
                     rankChanged = true;
                   }
                   if (rankChanged) {
-                    saveStorage("lsh_game_events_v1", gameEvents);
+                    saveGameEvents();
                     renderGameLauncherSummary();
                     renderRankingModalList();
                   }
@@ -15918,13 +15934,13 @@
     })();
   </script>
 
-<!-- ===== 설문조사 게시판 모달 (ver.4.43) ===== -->
+<!-- ===== 설문조사 게시판 모달 (ver.4.44) ===== -->
 <div id="surveyModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
   <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-indigo-200 flex flex-col max-h-[88vh]">
     <div class="bg-gradient-to-r from-indigo-600 via-violet-600 to-purple-600 px-5 py-4 text-white flex items-center justify-between flex-shrink-0">
       <div class="flex items-center gap-2 min-w-0">
         <span class="text-base">📋</span>
-        <h3 id="surveyModalTitle" class="text-sm font-black truncate">설문조사</h3>
+        <h3 id="surveyModalTitle" class="text-base font-black truncate">설문조사</h3>
         <span id="surveyCountBadge" class="px-2 py-0.5 rounded-full bg-white/25 text-[10px] font-black whitespace-nowrap">0건</span>
       </div>
       <button id="closeSurveyBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -15937,9 +15953,9 @@
   </div>
 </div>
 
-  <!-- 설문조사 스크립트 (ver.4.43) -->
+  <!-- 설문조사 스크립트 (ver.4.44) -->
   <script>
-// ===== 설문조사 게시판 (ver.4.43) =====
+// ===== 설문조사 게시판 (ver.4.42) =====
 // - 서버: Apps Script(같은 오답노트 시트) — GET ?action=listSurveys, POST surveySubmit / surveyAdmin*
 // - 인증 값은 POST 본문으로만 보낸다. 선생님 비밀번호는 메모리 변수에만 둔다(localStorage/sessionStorage 저장 없음).
 // - 인라인 onclick 없이 data-sv-act + 이벤트 위임으로만 동작한다(CSP unsafe-inline 호환).
@@ -16050,7 +16066,7 @@
         (closed ? "border-slate-200 bg-slate-100/80" : "border-indigo-200 bg-white hover:bg-indigo-50/60") +
         ' p-3.5 shadow-sm transition">' +
         '<div class="flex items-start justify-between gap-2">' +
-        '<span class="text-[13px] font-black ' + (closed ? "text-slate-500" : "text-slate-900") + ' leading-snug">' + esc(s.title) + "</span>" +
+        '<span class="text-[15px] font-black ' + (closed ? "text-slate-500" : "text-slate-900") + ' leading-snug">' + esc(s.title) + "</span>" +
         '<span class="px-2 py-0.5 rounded-full text-[10px] font-black whitespace-nowrap ' +
         (closed ? "bg-slate-200 text-slate-500" : "bg-emerald-100 text-emerald-700") + '">' + (closed ? "마감" : "진행중") + "</span></div>" +
         (s.desc ? '<p class="text-[11px] text-slate-500 mt-1 leading-snug">' + esc(s.desc) + "</p>" : "") +
@@ -16083,7 +16099,8 @@
     var v = state.last[f.key] || "";
     var req = f.required ? ' <span class="text-rose-500">*</span>' : "";
     var inputCls = "w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-[13px] font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500";
-    var html = '<div class="space-y-1.5"><label class="block text-[12px] font-black text-slate-700">' + esc(f.label) + req + "</label>";
+    var cond = f.showIf ? ' data-sv-cond="1"' : "";
+    var html = '<div class="space-y-1.5 sv-field" data-sv-key="' + esc(f.key) + '"' + cond + '><label class="block text-[12px] font-black text-slate-700">' + esc(f.label) + req + "</label>";
     if (f.type === "select") {
       html += '<select data-sv-field="' + esc(f.key) + '" class="' + inputCls + '">';
       html += '<option value="">선택해 주세요</option>';
@@ -16128,7 +16145,7 @@
     var html = '<button type="button" data-sv-act="back" class="text-[11px] font-extrabold text-slate-500 hover:text-slate-800 mb-2">← 설문 목록</button>' +
       '<div class="rounded-2xl bg-white border border-indigo-200 p-4 shadow-sm">' +
       '<div class="flex items-start justify-between gap-2">' +
-      '<h4 class="text-[15px] font-black text-slate-900 leading-snug">' + esc(s.title) + "</h4>" +
+      '<h4 class="text-[17px] font-black text-slate-900 leading-snug">' + esc(s.title) + "</h4>" +
       '<span class="px-2 py-0.5 rounded-full text-[10px] font-black whitespace-nowrap ' + (closed ? "bg-slate-200 text-slate-500" : "bg-emerald-100 text-emerald-700") + '">' + (closed ? "마감" : "진행중") + "</span></div>" +
       (s.desc ? '<p class="text-[11px] text-slate-500 mt-1.5 leading-snug">' + esc(s.desc) + "</p>" : "") + "</div>";
     if (closed) {
@@ -16143,7 +16160,12 @@
       "</form>";
     body.innerHTML = html;
     var form = $("surveyForm");
-    if (form) form.addEventListener("submit", onSubmit);
+    if (form) {
+      form.addEventListener("submit", onSubmit);
+      form.addEventListener("change", applyConditional);
+      form.addEventListener("input", applyConditional);
+    }
+    applyConditional();
   }
 
   function readAnswer(f) {
@@ -16155,6 +16177,34 @@
     return el ? String(el.value || "").trim() : "";
   }
 
+  function currentValue(key) {
+    var fields = (state.form && state.form.fields) || [];
+    for (var i = 0; i < fields.length; i++) {
+      if (fields[i].key === key) return readAnswer(fields[i]);
+    }
+    return "";
+  }
+
+  // showIf(조건부 질문): 의존 항목 값이 맞을 때만 보이고, 숨겨지면 입력값을 비운다.
+  function applyConditional() {
+    var fields = (state.form && state.form.fields) || [];
+    fields.forEach(function (f) {
+      if (!f.showIf || !f.showIf.key) return;
+      var box = body.querySelector('.sv-field[data-sv-key="' + String(f.key).replace(/"/g, "") + '"]');
+      if (!box) return;
+      var dep = currentValue(f.showIf.key);
+      var show = dep === String(f.showIf.equals == null ? "" : f.showIf.equals);
+      box.classList.toggle("hidden", !show);
+      if (!show) {
+        var ins = box.querySelectorAll("input, select, textarea");
+        for (var i = 0; i < ins.length; i++) {
+          if (ins[i].type === "radio" || ins[i].type === "checkbox") ins[i].checked = false;
+          else ins[i].value = "";
+        }
+      }
+    });
+  }
+
   function onSubmit(e) {
     e.preventDefault();
     if (state.busy) return;
@@ -16164,8 +16214,10 @@
     var fields = state.form.fields || [];
     for (var i = 0; i < fields.length; i++) {
       var f = fields[i];
-      var v = readAnswer(f);
-      if (f.required && !v) {
+      var box = body.querySelector('.sv-field[data-sv-key="' + String(f.key).replace(/"/g, "") + '"]');
+      var visible = !(f.showIf && box && box.classList.contains("hidden"));
+      var v = visible ? readAnswer(f) : "";
+      if (f.required && visible && !v) {
         toast(f.label + " 항목을 입력해 주세요.");
         return;
       }
@@ -16202,7 +16254,7 @@
     body.innerHTML = '<div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm space-y-3">' +
       '<div class="text-center"><div class="text-2xl">🔐</div><h4 class="text-[14px] font-black text-slate-900 mt-1">선생님 비밀번호</h4>' +
       '<p class="text-[11px] text-slate-500 font-bold mt-0.5">설문 추가·마감·응답 확인에 필요합니다.</p></div>' +
-      '<input id="surveyPinInput" type="password" autocomplete="off" maxlength="24" placeholder="비밀번호" class="w-full text-center tracking-widest rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">' +
+      '<input id="surveyPinInput" type="password" autocomplete="off" maxlength="24" placeholder="관리자 비밀번호 입력" class="w-full text-center tracking-widest rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500">' +
       '<button type="button" data-sv-act="pin-check" class="w-full py-2.5 rounded-xl bg-slate-900 text-amber-300 text-xs font-extrabold">인증하고 관리 화면 열기</button>' +
       '<p id="surveyPinError" class="hidden text-center text-[11px] font-bold text-rose-600">비밀번호가 맞지 않아요.</p>' +
       "</div>";
@@ -16330,6 +16382,7 @@
 
   function fieldEditorRow(f) {
     var wrap = document.createElement("div");
+    wrap._svField = f;
     wrap.className = "sv-q-row rounded-xl border border-slate-200 bg-slate-50/80 p-2.5 space-y-1.5";
     var cls = "w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500";
     var types = [["text", "짧은 글"], ["textarea", "긴 글"], ["number", "숫자"], ["select", "선택(드롭다운)"], ["radio", "선택(버튼)"]];
@@ -16344,13 +16397,17 @@
       '<select data-q="type" class="' + cls + '">' + opts + "</select>" +
       '<label class="flex items-center gap-1 text-[10px] font-bold text-slate-600 whitespace-nowrap"><input data-q="required" type="checkbox"' + (f.required ? " checked" : "") + ' class="w-3.5 h-3.5 rounded"> 필수</label></div>' +
       '<input data-q="options" type="text" value="' + esc((f.options || []).join(",")) + '" placeholder="선택지 (쉼표로 구분: 예, 아니오)" class="' + cls + (f.type === "select" || f.type === "radio" ? "" : " hidden") + '">' +
-      '<input data-q="max" type="number" min="5" max="1000" value="' + esc(f.max || "") + '" placeholder="글자 수 제한(선택)" class="' + cls + '">';
+      '<div class="sv-max-wrap flex items-center gap-1.5 ' + (f.type === "select" || f.type === "radio" ? "hidden" : "") + '">' +
+      '<span class="text-[10px] font-bold text-slate-600 whitespace-nowrap">최대 글자 수</span>' +
+      '<input data-q="max" type="number" min="5" max="1000" value="' + esc(f.max || "") + '" placeholder="예: 60" class="' + cls + '"></div>';
     var sel = wrap.querySelector('[data-q="type"]');
     var optInput = wrap.querySelector('[data-q="options"]');
+    var maxWrap = wrap.querySelector(".sv-max-wrap");
     if (sel && optInput) {
       sel.addEventListener("change", function () {
         var isOpt = sel.value === "select" || sel.value === "radio";
         optInput.classList.toggle("hidden", !isOpt);
+        if (maxWrap) maxWrap.classList.toggle("hidden", isOpt);
       });
     }
     return wrap;
@@ -16374,8 +16431,20 @@
       }
       if (type === "text" || type === "textarea") item.max = Math.max(5, Math.min(Number(maxRaw) || (type === "textarea" ? 300 : 60), 1000));
       if (type === "number") { item.min = 0; item.max = 99; }
+      item._origKey = (r._svField && r._svField.key) || "";
+      item._origShowIf = (r._svField && r._svField.showIf) || null;
       out.push(item);
     }
+    // 편집해도 조건부 표시(showIf)가 유지되도록, 원래 키 → 새 키로 참조를 옮긴다
+    var keyMap = {};
+    out.forEach(function (it) { if (it._origKey) keyMap[it._origKey] = it.key; });
+    out.forEach(function (it) {
+      if (it._origShowIf && keyMap[it._origShowIf.key]) {
+        it.showIf = { key: keyMap[it._origShowIf.key], equals: it._origShowIf.equals };
+      }
+      delete it._origKey;
+      delete it._origShowIf;
+    });
     return out;
   }
 
@@ -16456,7 +16525,7 @@
       if (act === "open") return openSurvey(id);
       if (act === "back") return goList();
       if (act === "pin-check") return checkPin();
-      if (act === "admin-back") { state.view = "admin"; return renderAdmin(); }
+      if (act === "admin-back") { state.view = "admin"; return refreshAdmin(); }
       if (act === "new-survey") return goEditor(null);
       if (act === "edit") {
         for (var i = 0; i < state.adminSurveys.length; i++) if (state.adminSurveys[i].id === id) return goEditor(state.adminSurveys[i]);
@@ -16505,6 +16574,81 @@
   try { window.LSHSurvey = { open: function () { openModal(); } }; } catch (e) {}
 })();
   </script>
+
+  <!-- 모달 배경 스크롤 잠금 (ver.4.44) -->
+<script>
+/* ===== 모달 배경 스크롤 잠금 (ver.4.44) =====
+   화면을 덮는 팝업/모달이 하나라도 열려 있으면 html·body 스크롤을 잠그고,
+   모두 닫히면 원래 스크롤 위치로 되돌린다. 모달 안쪽 목록 스크롤은 그대로 된다. */
+(function () {
+  "use strict";
+  var LOCK = "modal-lock";
+  var savedY = 0;
+  var locked = false;
+  var watched = (typeof WeakSet === "function") ? new WeakSet() : null;
+  var SEL = 'div[id$="Modal"], div[id$="Popup"]';
+
+  function isOpen(el) {
+    if (!el || el.classList.contains("hidden") || el.hasAttribute("hidden")) return false;
+    var cs = window.getComputedStyle(el);
+    if (!cs) return false;
+    if (cs.display === "none" || cs.visibility === "hidden" || cs.opacity === "0") return false;
+    return true;
+  }
+
+  function anyOpen() {
+    var nodes = document.querySelectorAll(SEL);
+    for (var i = 0; i < nodes.length; i++) { if (isOpen(nodes[i])) return true; }
+    return false;
+  }
+
+  function sync() {
+    var open = anyOpen();
+    var html = document.documentElement;
+    if (open) {
+      if (!locked) {
+        savedY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        html.classList.add(LOCK);
+        document.body.style.top = (-savedY) + "px";
+        locked = true;
+      }
+    } else if (locked) {
+      html.classList.remove(LOCK);
+      document.body.style.top = "";
+      window.scrollTo(0, savedY);
+      locked = false;
+    }
+  }
+
+  var observer = new MutationObserver(sync);
+
+  function watch(el) {
+    if (!el || !el.id) return;
+    if (watched) {
+      if (watched.has(el)) return;
+      watched.add(el);
+    }
+    observer.observe(el, { attributes: true, attributeFilter: ["class", "style", "hidden"] });
+  }
+
+  function scan() {
+    var nodes = document.querySelectorAll(SEL);
+    for (var i = 0; i < nodes.length; i++) watch(nodes[i]);
+  }
+
+  function boot() {
+    scan();
+    sync();
+    // 나중에 새로 생기는 모달도 감시
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+
+  window.addEventListener("pageshow", function () { if (locked) sync(); });
+})();
+</script>
 
   <!-- 개인정보처리방침 · 이용안내 모달 + 동의 서명(이름 입력 + 손글씨) 모달 -->
   <script>
