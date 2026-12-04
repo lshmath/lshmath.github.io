@@ -546,7 +546,10 @@
       row-gap: 2px;
       padding: 8px 0 6px !important;
     }
-    #headerBrandRow { grid-area: brand; }
+    #headerBrandRow { grid-area: brand; justify-content: flex-start !important; gap: 20px !important; }
+    #headerLeftGroup { flex: 0 1 auto !important; }
+    #headerLogoBox { flex: 0 0 auto !important; }
+    #headerPillRow { flex-wrap: nowrap !important; }
     #headerSubText { grid-area: sub !important; margin-top: 0 !important; font-size: 11.5px !important; }
     #bottomNav { grid-area: nav; width: 660px; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; padding: 5px !important; }
     .nav-tab-btn { flex-direction: row !important; gap: 6px !important; padding: 9px 6px !important; font-size: 12.5px !important; }
@@ -626,7 +629,7 @@
     #wifiGuideCard > div:first-child, #matholicGuideCard > div:first-child { gap: 6px; }
     #wifiGuideCard > div:first-child > div, #matholicGuideCard > div:first-child > div { gap: 9px !important; }
     #wifiGuideCard h4, #matholicGuideCard h4 { font-size: 14px !important; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #wifiGuideCard > div:first-child > div > p, #matholicGuideCard > div:first-child > div > p { display: none !important; }
+    #wifiGuideCard > div:first-child p, #matholicGuideCard > div:first-child p { display: none !important; }
     #wifiGuideCard > div:first-child > div > span, #matholicGuideCard > div:first-child > div > span { width: 31px !important; height: 31px !important; border-radius: 11px !important; }
     #wifiGuideCard > div:first-child svg, #matholicGuideCard > div:first-child svg { width: 17px !important; height: 17px !important; }
     #wifiLockToggleBtn, #matholicLockToggleBtn { font-size: 8.5px !important; padding: 2px 5px !important; }
