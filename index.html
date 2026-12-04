@@ -226,6 +226,22 @@
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
     }
+    /* ver.4.67: 번호를 꾹 눌러 문제·해설 팝업을 열 때 손가락 아래 글자(해설 보기·닫기 등)가
+       파랗게 블록 선택되던 현상 방지 — 번호판과 팝업 전체에 선택 금지를 건다. */
+    #pvNumberGrid,
+    #pvNumberGrid *,
+    #wnNumberGrid,
+    #wnNumberGrid *,
+    #wnEditSubGrid,
+    #wnEditSubGrid *,
+    #pvImageModal,
+    #pvImageModal * {
+      -webkit-user-select: none !important;
+      -moz-user-select: none !important;
+      user-select: none !important;
+      -webkit-touch-callout: none !important;
+      -webkit-tap-highlight-color: transparent;
+    }
     /* 문제·해설 이미지 확대 모드: 원본 크기로 보여 주고 팝업 안에서 스크롤 */
     #pvImageProblemImg.pv-img-zoom,
     #pvImageSolutionImg.pv-img-zoom {
@@ -1867,7 +1883,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.66</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.67</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -2423,6 +2439,9 @@
               ✅ 확인했습니다
             </button>
           </div>
+          <button id="hideNoticeForeverBtn" type="button" class="w-full py-2.5 rounded-2xl bg-white border border-slate-300 text-slate-600 hover:bg-slate-50 text-xs font-extrabold transition">
+            🙈 다시 보지 않기
+          </button>
           <div class="flex items-center justify-between px-1 pt-0.5">
             <button id="hideNoticeTodayBtn" type="button" class="text-[11px] font-bold text-slate-400 hover:text-slate-600 py-1">
               오늘 하루 이 공지 그만 보기
@@ -3810,7 +3829,7 @@
     </div>
   </div>
 
-  <div id="toastBox" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs font-bold shadow-xl border border-white/15 backdrop-blur-md whitespace-nowrap">
+  <div id="toastBox" style="z-index:2147483000" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-2xl bg-slate-900/95 text-white text-xs font-bold shadow-xl border border-white/15 backdrop-blur-md whitespace-nowrap">
     알림 메시지
   </div>
 
@@ -3828,6 +3847,28 @@
         try {
           localStorage.setItem(key, JSON.stringify(val));
         } catch (e) {}
+      }
+
+      /* ===== ver.4.67: 공지사항 '다시 보지 않기' =====
+         같은 공지를 다음 방문부터 자동으로 띄우지 않는다.
+         공지 제목·강조·부연이 바뀌면 새 공지로 보고 다시 띄운다
+         (공지 수정 시각 noticeUpdatedAt + 내용 지문을 함께 본다).
+         공지 배너(📋 공지 목록)를 눌러 언제든 다시 볼 수 있다. */
+      function noticeFingerprint() {
+        var s = String(state.noticeText || "") + "|" + String(state.noticeHighlight || "") + "|" + String(state.noticeSub || "");
+        var h = 0;
+        for (var i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+        return "n" + (h >>> 0).toString(36) + "_" + s.length;
+      }
+      function isNoticeHiddenForever() {
+        var ver = Number(loadStorage("lsh_hide_notice_forever_ver", 0)) || 0;
+        if (ver && ver === (Number(state.noticeUpdatedAt) || 0)) return true;
+        var key = loadStorage("lsh_hide_notice_forever_key", "");
+        return !!(key && key === noticeFingerprint());
+      }
+      function rememberNoticeHiddenForever() {
+        saveStorage("lsh_hide_notice_forever_ver", Number(state.noticeUpdatedAt) || 0);
+        saveStorage("lsh_hide_notice_forever_key", noticeFingerprint());
       }
 
       /* ===== ver.4.36 [보안 7번] 로그인·인증 값은 기기에 남기지 않는다 =====
@@ -4689,6 +4730,8 @@
           entryPopupShown = true;
           var dismissedVer = loadStorage("lsh_hide_notice_ver", 0);
           var isSameVerDismissed = (hiddenNoticeDate === todayKey) && (dismissedVer === (state.noticeUpdatedAt || 0));
+          // ver.4.67: '다시 보지 않기'를 누른 공지는 앱을 다시 열어도 자동으로 띄우지 않는다.
+          if (isNoticeHiddenForever()) return;
           if (state.noticePopupEnabled && hasActiveNotice() && !isSameVerDismissed) {
             openUrgentNoticePopup();
           }
@@ -5572,6 +5615,12 @@
           urgentNoticeModal.classList.add("hidden");
           showToast("오늘 하루 공지 팝업을 띄우지 않습니다.");
         });
+        // ver.4.67: 다시 보지 않기 — 공지가 바뀌기 전까지 자동 팝업을 영구히 닫는다(수동 재확인은 가능).
+        document.getElementById("hideNoticeForeverBtn").addEventListener("click", function () {
+          rememberNoticeHiddenForever();
+          urgentNoticeModal.classList.add("hidden");
+          showToast("🙈 이 공지는 다시 자동으로 뜨지 않습니다. 공지 목록에서 언제든 볼 수 있어요.");
+        });
 
         document.getElementById("closeNoticeModalBtn").addEventListener("click", function () {
           noticeModal.classList.add("hidden");
@@ -5613,6 +5662,9 @@
             saveStorage("lsh_notice_history_v2", state.noticeHistory);
           }
           saveStorage("lsh_hide_notice_date", "");
+          // ver.4.67: 공지를 새로 올리면 '다시 보지 않기'도 같이 풀어 새 공지가 다시 뜨게 한다.
+          saveStorage("lsh_hide_notice_forever_ver", 0);
+          saveStorage("lsh_hide_notice_forever_key", "");
           renderNoticeAll();
         }
 
@@ -20934,6 +20986,8 @@
               timer = null;
               el.__pvLongFired = true;
               try { if (navigator.vibrate) navigator.vibrate(15); } catch (err) {}
+              // ver.4.67: 꾹 누르는 동안 잡힌 텍스트 블록을 팝업을 열기 전에 해제한다.
+              try { if (window.getSelection) window.getSelection().removeAllRanges(); } catch (eSel) {}
               openPvImageModal(num);
             }, 450);
           });
@@ -21056,6 +21110,8 @@
           }
           var modal = document.getElementById("pvImageModal");
           if (!modal) return;
+          // ver.4.67: 롱프레스로 열 때 남아 있는 텍스트 선택(파란 블록)을 즉시 해제한다.
+          try { if (window.getSelection) window.getSelection().removeAllRanges(); } catch (eSel) {}
           pvImageCurrentNum = Number(num) || 0;
           pvImageSolutionOpen = false;
           var titleEl = document.getElementById("pvImageTitle");
@@ -23633,6 +23689,8 @@
       </div>
       <button id="closeSurveyBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
+    <!-- ver.4.67: 설문 저장·수정·삭제·재개가 끝나면 모달 안에서 바로 확인되게 띄우는 완료 배너 -->
+    <div id="surveyFlashBar" class="hidden px-4 py-2.5 bg-emerald-500 text-white text-[12px] font-black text-center flex-shrink-0">✅ 저장 됐습니다.</div>
     <div id="surveyBody" class="p-4 overflow-y-auto flex-1 bg-slate-50/70"></div>
     <div class="p-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2 flex-shrink-0">
       <button id="surveyTeacherBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-[11px] font-extrabold hover:bg-slate-100 transition">🔐 선생님</button>
@@ -23680,6 +23738,19 @@
     clearTimeout(toast._t);
     toast._t = setTimeout(function () { box.classList.add("hidden"); }, 2800);
   }
+  // ver.4.67: 재개·수정·삭제 성공을 모달 안에서도 바로 볼 수 있게 완료 배너를 띄운다.
+  function flashSaved(msg) {
+    var bar = $("surveyFlashBar");
+    if (!bar) return;
+    bar.textContent = msg || "✅ 저장 됐습니다.";
+    bar.classList.remove("hidden");
+    clearTimeout(flashSaved._t);
+    flashSaved._t = setTimeout(function () { bar.classList.add("hidden"); }, 2600);
+  }
+  function hideFlash() {
+    var bar = $("surveyFlashBar");
+    if (bar) bar.classList.add("hidden");
+  }
 
   function apiGet(params) {
     var q = Object.keys(params || {}).map(function (k) {
@@ -23706,6 +23777,7 @@
     modal.classList.remove("hidden");
     document.body.style.overflow = "hidden";
     state.pin = "";
+    hideFlash();
     goList();
   }
   function closeModal() {
@@ -24163,7 +24235,8 @@
     }).then(function (res) {
       state.busy = false;
       if (res && res.ok) {
-        toast("저장했어요.");
+        toast("저장 됐습니다.");
+        flashSaved("✅ 저장 됐습니다.");
         refreshAdmin();
       } else {
         fail(res, "저장하지 못했어요.");
@@ -24185,7 +24258,7 @@
 
   function toggleSurvey(id, nextStatus) {
     apiPost({ action: "surveyToggle", pin: state.pin, id: id, status: nextStatus }).then(function (res) {
-      if (res && res.ok) { toast(nextStatus === "마감" ? "설문을 마감했어요." : "설문을 다시 열었어요."); refreshAdmin(); }
+      if (res && res.ok) { toast("저장 됐습니다."); flashSaved("✅ 저장 됐습니다."); refreshAdmin(); }
       else fail(res, "변경하지 못했어요.");
     }).catch(function () { toast("인터넷 연결을 확인해 주세요."); });
   }
@@ -24193,7 +24266,7 @@
   function deleteSurvey(id) {
     if (!window.confirm("이 설문을 목록에서 삭제할까요?\n(이미 받은 응답 기록은 지워지지 않습니다.)")) return;
     apiPost({ action: "surveyDelete", pin: state.pin, id: id }).then(function (res) {
-      if (res && res.ok) { toast("설문을 삭제했어요."); refreshAdmin(); }
+      if (res && res.ok) { toast("저장 됐습니다."); flashSaved("✅ 저장 됐습니다."); refreshAdmin(); }
       else fail(res, "삭제하지 못했어요.");
     }).catch(function () { toast("인터넷 연결을 확인해 주세요."); });
   }
