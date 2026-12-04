@@ -9280,6 +9280,9 @@
           var res = getFilteredWnStats();
           wnPrintPreviewRes = res;
           applyWnPrintOrientation(wnPrintOrientation, { persist: false });
+          // ver.4.54: 오답노트 미리보기를 쓰고 온 뒤에도 제목이 통계표로 돌아오게
+          var titleEl = document.getElementById("wnPrintPreviewTitle");
+          if (titleEl) titleEl.textContent = "인쇄 미리보기 · 질문 문항 통계표";
           var bodyEl = document.getElementById("wnPrintPreviewBody");
           if (bodyEl) bodyEl.innerHTML = buildWnStatsPrintBodyHtml(res);
           var sumEl = document.getElementById("wnPrintPreviewSummary");
