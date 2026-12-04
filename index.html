@@ -132,12 +132,12 @@
     .odn-col { display: flex; flex-direction: column; gap: 10px; padding: 0 10px; min-width: 0; }
     .odn-col.odn-left { border-right: 1px solid #94a3b8; padding-left: 0; }
     .odn-col.odn-right { padding-right: 0; }
-    .odn-img { width: 100%; max-height: 170px; object-fit: contain; object-position: left top; display: block; }
+    .odn-img { width: 100%; max-height: 330px; object-fit: contain; object-position: left top; display: block; }
     .odn-sol-banner { background: linear-gradient(90deg, #0f766e, #1d4ed8); color: #ffffff; font-size: 11px; font-weight: 900; letter-spacing: 1px; padding: 4px 10px; border-radius: 3px; text-align: center; }
     .odn-sol-item { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
     .odn-sol-label { font-size: 10px; font-weight: 900; color: #0f172a; }
     .odn-sol-badge { background: #1e293b; color: #ffffff; font-size: 8.5px; font-weight: 800; padding: 1px 4px; border-radius: 2px; margin-left: 2px; }
-    .odn-sol-img { width: 100%; max-height: 150px; object-fit: contain; object-position: left top; display: block; }
+    .odn-sol-img { width: 100%; max-height: 260px; object-fit: contain; object-position: left top; display: block; }
     .odn-missing { border: 1px dashed #cbd5e1; border-radius: 4px; padding: 10px 8px; font-size: 10px; font-weight: 700; color: #64748b; line-height: 1.4; }
     .odn-ftr { border-top: 3px solid #6b21a8; margin-top: 9px; padding-top: 4px; text-align: center; font-size: 10px; font-weight: 700; color: #475569; }
 
@@ -145,13 +145,13 @@
       #wrongNotePrintArea .odn-doc { display: block; }
       #wrongNotePrintArea .odn-page {
         width: auto; max-width: none; margin: 0; border: none; border-radius: 0; box-shadow: none;
-        padding: 10mm 11mm; height: 272mm; overflow: hidden;
+        padding: 10mm 11mm; height: 296mm; overflow: hidden;
         display: flex; flex-direction: column; justify-content: space-between;
         page-break-after: always; break-after: page; page-break-inside: avoid;
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
       }
       #wrongNotePrintArea .odn-page:last-child { page-break-after: auto; break-after: auto; }
-      #wrongNotePrintArea .odn-doc.odn-landscape .odn-page { height: 185mm; padding: 8mm 10mm; }
+      #wrongNotePrintArea .odn-doc.odn-landscape .odn-page { height: 209mm; padding: 8mm 10mm; }
       #wrongNotePrintArea .odn-hdr { border-bottom-width: 0.95mm; padding-bottom: 1.6mm; margin-bottom: 3.2mm; gap: 2.5mm; }
       #wrongNotePrintArea .odn-logo { height: 8.5mm; }
       #wrongNotePrintArea .odn-unit { font-size: 11pt; padding: 1.5mm 7mm; min-width: 60mm; border-width: 0.4mm; box-shadow: 0.75mm 0.75mm 0 #475569; letter-spacing: 0.4pt; }
@@ -8659,6 +8659,7 @@
           printArea.innerHTML = bodyHtml;
           var seq = ++wnPrintSeq;
           var startedAt = Date.now();
+          var relock = null;
           var cleanup = function () {
             if (seq !== wnPrintSeq) return; // 그사이 새 인쇄가 시작됐으면 건드리지 않는다
             // afterprint 를 print() 직후에 보내는 브라우저가 있어도 인쇄가 끝날 때까지는 내용을 남긴다
@@ -8666,10 +8667,13 @@
             if (wait > 0) { setTimeout(cleanup, wait); return; }
             window.removeEventListener("afterprint", cleanup);
             try { printArea.innerHTML = ""; } catch (eClear) {}
+            if (relock) { try { relock(); } catch (eLock) {} }
           };
           window.addEventListener("afterprint", cleanup);
           // afterprint 를 보내지 않는 브라우저(iOS Safari 등) 대비 — 인쇄 시트를 닫은 뒤 정리
           setTimeout(cleanup, 120000);
+          // ver.4.54: 팝업이 열린 채 인쇄하면 body position:fixed 때문에 1장으로 뭉개진다
+          relock = wnUnlockBodyForPrint();
           try {
             window.print(); // 클릭(사용자 동작) 안에서 바로 불러야 iOS에서도 인쇄 시트가 열린다
           } catch (ePrint) {
@@ -9583,6 +9587,23 @@
           openWnNotePreview(subs);
         }
 
+        // ver.4.54: 미리보기 팝업이 열려 있으면 html.modal-lock(body position:fixed) 때문에
+        //   인쇄가 1장으로 뭉개지고 아래 내용·이미지가 잘린다 — 인쇄하는 동안만 풀었다가 되돌린다.
+        function wnUnlockBodyForPrint() {
+          var htmlEl = document.documentElement;
+          var had = htmlEl.classList.contains("modal-lock");
+          var prevTop = document.body.style.top;
+          if (had) {
+            htmlEl.classList.remove("modal-lock");
+            document.body.style.top = "";
+          }
+          return function () {
+            if (!had) return;
+            htmlEl.classList.add("modal-lock");
+            document.body.style.top = prevTop;
+          };
+        }
+
         // ── 종이 인쇄 ──
         function printWnNoteNow() {
           if (!wnNoteMode) return;
@@ -9593,15 +9614,18 @@
           printArea.innerHTML = doc.html;
           var seq = ++wnPrintSeq;
           var startedAt = Date.now();
+          var relock = null;
           var cleanup = function () {
             if (seq !== wnPrintSeq) return;
             var wait = 1500 - (Date.now() - startedAt);
             if (wait > 0) { setTimeout(cleanup, wait); return; }
             window.removeEventListener("afterprint", cleanup);
             try { printArea.innerHTML = ""; } catch (eClear) {}
+            if (relock) { try { relock(); } catch (eLock) {} }
           };
           window.addEventListener("afterprint", cleanup);
           setTimeout(cleanup, 120000);
+          relock = wnUnlockBodyForPrint();
           try {
             window.print();
           } catch (ePrint) {
