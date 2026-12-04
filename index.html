@@ -8142,23 +8142,27 @@
         }
 
         // 같은 과목 안에서 표시명이 겹치는 교재는 대표 키 하나만 남겨 옵션이 중복되지 않게 한다.
+        // 단, 서로 다른 교재인데 짧은 이름만 같은 경우(예: "GROW UP 확률과 통계"·"GROW UP 미적분2" → 둘 다 "GROW UP")에는
+        // 한쪽이 목록에서 사라지므로, 그때는 교재명 전체를 표시해 둘 다 고를 수 있게 한다. (ver.4.66)
         function buildBookOptionEntries(names, subject, unitCounter) {
           var entries = [];
-          var indexByLabel = {};
+          var seenKey = {};
           names = names || [];
           for (var i = 0; i < names.length; i++) {
             var name = String(names[i] || "").trim();
             if (!name) continue;
-            var label = formatBookShortName(name, subject);
-            var labelKey = normalizeBookKey(label) || normalizeBookKey(name);
-            if (!labelKey) continue;
-            if (indexByLabel[labelKey] === undefined) {
-              indexByLabel[labelKey] = entries.length;
-              entries.push({ value: name, label: label });
-            } else if (typeof unitCounter === "function") {
-              var cur = entries[indexByLabel[labelKey]];
-              if (unitCounter(name) > unitCounter(cur.value)) cur.value = name;
-            }
+            var nameKey = normalizeBookKey(name);
+            if (!nameKey || seenKey[nameKey]) continue;
+            seenKey[nameKey] = true;
+            entries.push({ value: name, label: formatBookShortName(name, subject) });
+          }
+          var labelCount = {};
+          for (var j = 0; j < entries.length; j++) {
+            var labelKey = normalizeBookKey(entries[j].label);
+            labelCount[labelKey] = (labelCount[labelKey] || 0) + 1;
+          }
+          for (var k = 0; k < entries.length; k++) {
+            if (labelCount[normalizeBookKey(entries[k].label)] > 1) entries[k].label = entries[k].value;
           }
           return entries;
         }
