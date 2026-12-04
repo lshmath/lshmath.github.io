@@ -20,7 +20,7 @@
         root.classList.add("view-" + m);
         if (m === "pc") {
           var w = window.innerWidth || root.clientWidth || 0;
-          if (w > 0 && w < 1152) {
+          if (w > 0 && w < 1024) {
             root.classList.add("lsh-pc-fit");
             root.style.setProperty("--lsh-fit", String(w / 1152));
           }
@@ -20165,7 +20165,9 @@
       }
       function applyFit() {
         var w = window.innerWidth || root.clientWidth || 0;
-        var fit = root.classList.contains("view-pc") && w > 0 && w < PC_LAYOUT_WIDTH;
+        /* 1024px 미만(폰·좁은 화면)에서만 1152px PC 화면을 축소해서 보여준다.
+           1024px 이상은 auto 값 그대로 PC 레이아웃이 나오므로 축소할 필요가 없다. */
+        var fit = root.classList.contains("view-pc") && w > 0 && w < MIN_PC_WIDTH;
         root.classList.toggle("lsh-pc-fit", fit);
         if (fit) root.style.setProperty("--lsh-fit", String(w / PC_LAYOUT_WIDTH));
         else root.style.removeProperty("--lsh-fit");
