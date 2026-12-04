@@ -655,12 +655,17 @@
       font-size: 13.5px !important; line-height: 1.12; letter-spacing: -0.2px;
       white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
     }
-    #wifiLockedBox, #matholicLockedBox { padding: 6px 8px !important; }
+    /* 카드가 켜 보이는 만큼 점선 박스가 늘어나 입력칸·버튼이 가운데로 오게 (카드 안 공백 제거) */
+    #wifiGuideCard, #matholicGuideCard { display: flex; flex-direction: column; }
+    #wifiLockedBox, #matholicLockedBox {
+      padding: 6px 8px !important; display: flex; flex-direction: column; justify-content: center; flex: 1 1 auto;
+    }
     #wifiLockedBox > div:first-child, #matholicLockedBox > div:first-child {
       flex-direction: column !important; align-items: stretch !important; gap: 5px !important;
     }
     #wifiPinInput, #matholicPinInput { width: 100% !important; height: 30px !important; font-size: 11.5px !important; }
     #wifiUnlockBtn, #matholicUnlockBtn { width: 100% !important; height: 30px !important; font-size: 12px !important; }
+    #wifiUnlockedList, #matholicUnlockedBox { flex: 1 1 auto; }
 
     /* 핵심 메뉴 카드: 3열에 맞춰 조금 압축 */
     [data-pc-card] { display: flex !important; flex-direction: column; padding: 13px 15px !important; }
