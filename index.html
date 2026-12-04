@@ -136,6 +136,8 @@
     .odn-logo { height: 26px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; display: block; }
     .odn-unit { background: #e2e8f0; border: 1.5px solid #334155; box-shadow: 2px 2px 0 #475569; padding: 4px 20px; min-width: 170px; text-align: center; font-size: 12px; font-weight: 900; color: #0f172a; letter-spacing: 0.2px; white-space: nowrap; }
     .odn-meta { text-align: right; font-size: 10px; font-weight: 800; color: #0f172a; line-height: 1.32; white-space: nowrap; }
+    /* ver.4.56: 전체 날짜 누적 출력은 `누적 오답 다시보기 (12/02 · 12/04)` 처럼 길어서 두 줄까지 허용 */
+    .odn-meta.odn-meta-wide { white-space: normal; }
     .odn-body { display: grid; grid-template-columns: 1fr 1fr; flex: 1; align-items: stretch; }
     .odn-col { display: flex; flex-direction: column; gap: 10px; padding: 0 10px; min-width: 0; }
     .odn-col.odn-left { border-right: 1px solid #94a3b8; padding-left: 0; }
@@ -2389,6 +2391,11 @@
             개인정보 수집·이용에 동의합니다 (만 14세 미만은 보호자 확인 포함).
             <button type="button" data-open-privacy class="underline decoration-slate-300 underline-offset-2 text-slate-700 font-extrabold hover:text-slate-900">[내용 보기]</button>
           </p>
+          <!-- ver.4.56: 내 제출 자동 수정 모드 안내 -->
+          <div id="wnEditModeBanner" class="hidden rounded-2xl px-3 py-2 bg-amber-50 border border-amber-300 text-[11px] font-extrabold text-amber-900 flex items-center justify-between gap-2">
+            <span id="wnEditModeText" class="leading-snug break-words">✏️ 수정 중</span>
+            <button id="wnEditModeCancelBtn" type="button" class="px-2 py-1 rounded-lg bg-white border border-amber-300 text-amber-800 text-[10px] font-black whitespace-nowrap flex-shrink-0">수정 취소</button>
+          </div>
           <button id="wnSubmitBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:opacity-95 text-white text-xs sm:text-sm font-black shadow-md transition">
             📩 선택한 질문 문항 저장하기
           </button>
@@ -2397,7 +2404,7 @@
           <div id="wnMySubsSection" class="hidden rounded-2xl p-3 bg-purple-50/70 border border-purple-200 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <h5 class="text-[11px] font-black text-purple-950">📋 내가 제출한 질문 문항</h5>
-              <span class="text-[10px] font-bold text-slate-400">잘못 선택 시 취소 가능</span>
+              <span class="text-[10px] font-bold text-slate-400">수정·취소 가능</span>
             </div>
             <div id="wnMySubsListContainer" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
           </div>
@@ -2441,6 +2448,15 @@
               </div>
             </div>
 
+            <!-- ver.4.56: 학생 이름으로 바로 찾기 — 통계·질문 우선순위·학생별 제출 현황에 함께 적용 -->
+            <div class="flex items-center gap-1.5">
+              <div class="relative flex-1 min-w-0">
+                <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] leading-none select-none">👤</span>
+                <input id="wnStatsStudentSearch" type="text" autocomplete="off" maxlength="20" placeholder="학생 검색 (이름 또는 반)" class="w-full rounded-xl border border-slate-300 bg-white pl-7 pr-8 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+                <button id="wnStatsStudentSearchClear" type="button" aria-label="학생 검색 지우기" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] font-black leading-none">✕</button>
+              </div>
+            </div>
+
             <div class="flex items-center justify-between gap-1.5 flex-wrap">
               <div class="flex items-center gap-1">
                 <button id="wnStatsTodayBtn" type="button" class="px-2 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-800 text-[10px] font-extrabold transition">오늘</button>
@@ -2475,7 +2491,8 @@
                   <button id="wnPrintAllBtn" type="button" title="문항을 낸 학생 전원의 오답노트를 이어서 출력" class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 border border-indigo-200 text-[10px] font-extrabold whitespace-nowrap">🖨️ 전원 출력</button>
                 </div>
               </div>
-              <div id="wnStatsStudentsContainer" class="space-y-1.5 max-h-40 overflow-y-auto pr-0.5"></div>
+              <div id="wnStatsStudentsContainer" class="space-y-1.5 max-h-72 overflow-y-auto pr-0.5"></div>
+              <p id="wnStatsRowsNote" class="hidden text-[10px] font-bold text-slate-400 text-center leading-snug pt-0.5"></p>
             </div>
           </div>
 
@@ -2820,6 +2837,33 @@
       <div class="px-3 py-2.5 bg-white border-t border-slate-200 flex items-center gap-2 flex-shrink-0">
         <button id="pvImageSolutionToggleBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white text-xs font-black shadow-sm hover:opacity-95 transition">해설 보기</button>
         <button id="pvImageCloseBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ver.4.56: 제출 문항 수정 팝업 (선생님 통계 · 학생 내 제출 양쪽에서 같은 팝업을 쓴다) -->
+  <div id="wnEditSubModal" class="fixed inset-0 z-[85] hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="wnEditSubTitle">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-purple-200 flex flex-col max-h-[92vh]">
+      <div class="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 px-4 py-3 text-white flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-lg">✏️</span>
+          <div class="min-w-0">
+            <h3 id="wnEditSubTitle" class="text-sm font-black leading-tight truncate">제출 문항 수정</h3>
+            <p id="wnEditSubSubTitle" class="text-[10px] text-purple-100 font-bold truncate"></p>
+          </div>
+        </div>
+        <button id="wnEditSubCloseBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="p-3.5 overflow-y-auto flex-1 space-y-2.5">
+        <div id="wnEditSubDateChips" class="hidden flex-wrap gap-1.5"></div>
+        <div id="wnEditSubInfo" class="text-[11px] font-bold text-slate-600 leading-snug"></div>
+        <p class="rounded-2xl px-3 py-2 bg-fuchsia-50 border border-fuchsia-200 text-[11px] font-extrabold text-fuchsia-900 leading-snug">번호를 추가(+)하거나 해제한 뒤 [💾 저장]을 누르세요. 저장하면 오답노트·통계에 바로 반영됩니다.</p>
+        <div id="wnEditSubGrid" class="grid grid-cols-5 gap-1.5 max-h-72 overflow-y-auto p-1 bg-slate-50 rounded-2xl border border-slate-200"></div>
+        <div id="wnEditSubSummary" class="flex items-center justify-between gap-2 flex-wrap text-[11px] font-extrabold text-slate-600"></div>
+      </div>
+      <div class="px-3.5 py-3 bg-white border-t border-slate-200 flex items-center gap-2 flex-shrink-0">
+        <button id="wnEditSubCancelBtn" type="button" class="px-4 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">취소</button>
+        <button id="wnEditSubSaveBtn" type="button" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:opacity-95 text-white text-xs font-black shadow-md transition">💾 저장</button>
       </div>
     </div>
   </div>
@@ -7744,6 +7788,145 @@
           '</div>';
         }
 
+        /* ===== ver.4.56: 학생 검색 · 전체 날짜 누적 합산 ===== */
+        var wnStatsRows = [];
+
+        function wnSubGroupKey(sub) {
+          return String((sub && sub.student) || "").trim() + "|" + normalizeBookKey((sub && sub.book) || "") + "|" + normalizeBookKey((sub && sub.unit) || "");
+        }
+
+        function wnStatsSearchTerm() {
+          var el = document.getElementById("wnStatsStudentSearch");
+          return el ? String(el.value || "").trim().toLowerCase() : "";
+        }
+
+        function wnNumsSorted(nums) {
+          var seen = {};
+          var out = [];
+          for (var i = 0; i < (nums || []).length; i++) {
+            var n = Number(nums[i]);
+            if (!n || seen[n]) continue;
+            seen[n] = true;
+            out.push(n);
+          }
+          out.sort(function (a, b) { return a - b; });
+          return out;
+        }
+
+        function wnDateShort(d) {
+          var s = String(d || "");
+          if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s.slice(5, 7) + "/" + s.slice(8, 10);
+          return s;
+        }
+
+        // 전체 날짜: 같은 학생·교재·단원의 여러 날 제출을 1줄로 합친다(중복 문항은 1회).
+        function buildWnCumulativeRows(subs) {
+          var map = {};
+          var order = [];
+          for (var i = 0; i < subs.length; i++) {
+            var sub = subs[i];
+            if (!sub) continue;
+            var key = wnSubGroupKey(sub);
+            var g = map[key];
+            if (!g) {
+              g = map[key] = {
+                student: String(sub.student || ""), className: String(sub.className || ""),
+                book: String(sub.book || ""), unit: String(sub.unit || ""),
+                byDate: {}, subs: [], latestAt: 0, cumulative: true
+              };
+              order.push(key);
+            }
+            var d = getSubDateStr(sub) || "";
+            if (!g.byDate[d]) g.byDate[d] = {};
+            var nums = wnNumsSorted(sub.nums);
+            for (var j = 0; j < nums.length; j++) g.byDate[d][nums[j]] = true;
+            g.subs.push(sub);
+            var at = Number(sub.at) || 0;
+            if (at >= g.latestAt) {
+              g.latestAt = at;
+              g.className = String(sub.className || g.className || "");
+              g.book = String(sub.book || g.book);
+              g.unit = String(sub.unit || g.unit);
+            }
+          }
+          var rows = [];
+          for (var k = 0; k < order.length; k++) {
+            var row = map[order[k]];
+            var dates = Object.keys(row.byDate).filter(Boolean).sort();
+            var all = {};
+            for (var di = 0; di < dates.length; di++) {
+              var dk = dates[di];
+              for (var num in row.byDate[dk]) { if (row.byDate[dk][num]) all[num] = true; }
+            }
+            var rowNums = Object.keys(all).map(Number).sort(function (a, b) { return a - b; });
+            var prev = {};
+            for (var pi = 0; pi < dates.length - 1; pi++) {
+              var pd = dates[pi];
+              for (var pn in row.byDate[pd]) { if (row.byDate[pd][pn]) prev[pn] = true; }
+            }
+            var added = dates.length > 1 ? rowNums.filter(function (n) { return !prev[n]; }) : [];
+            row.dates = dates;
+            row.nums = rowNums;
+            row.added = added;
+            row.count = rowNums.length;
+            row.dateSubs = {};
+            for (var si = 0; si < row.subs.length; si++) {
+              var ss = row.subs[si];
+              var sd = getSubDateStr(ss) || "";
+              var cur = row.dateSubs[sd];
+              if (!cur || (Number(ss.at) || 0) >= (Number(cur.at) || 0)) row.dateSubs[sd] = ss;
+            }
+            rows.push(row);
+          }
+          rows.sort(function (a, b) { return (b.count - a.count) || String(a.student).localeCompare(String(b.student), "ko"); });
+          return rows;
+        }
+
+        // 특정 날짜: 그날 제출 1건 = 1줄
+        function buildWnDateRows(subs) {
+          var rows = [];
+          for (var i = 0; i < subs.length; i++) {
+            var sub = subs[i];
+            if (!sub) continue;
+            var d = getSubDateStr(sub) || "";
+            var nums = wnNumsSorted(sub.nums);
+            var byDate = {};
+            byDate[d] = {};
+            for (var j = 0; j < nums.length; j++) byDate[d][nums[j]] = true;
+            var dateSubs = {};
+            dateSubs[d] = sub;
+            rows.push({
+              student: String(sub.student || ""), className: String(sub.className || ""),
+              book: String(sub.book || ""), unit: String(sub.unit || ""),
+              dates: [d], nums: nums, added: [], count: nums.length,
+              byDate: byDate, dateSubs: dateSubs, subs: [sub], latestAt: Number(sub.at) || 0,
+              cumulative: false
+            });
+          }
+          rows.sort(function (a, b) { return (b.latestAt || 0) - (a.latestAt || 0); });
+          return rows;
+        }
+
+        function buildWnStatsRank(rows) {
+          var freqMap = {};
+          for (var i = 0; i < rows.length; i++) {
+            var row = rows[i];
+            var displayName = (row.className ? ("[" + row.className + "] ") : "") + row.student;
+            for (var j = 0; j < row.nums.length; j++) {
+              var num = Number(row.nums[j]);
+              if (!num) continue;
+              if (!freqMap[num]) freqMap[num] = { num: num, count: 0, students: [] };
+              if (freqMap[num].students.indexOf(displayName) === -1) {
+                freqMap[num].count += 1;
+                freqMap[num].students.push(displayName);
+              }
+            }
+          }
+          var ranked = Object.keys(freqMap).map(function (k) { return freqMap[k]; });
+          ranked.sort(function (a, b) { return (b.count - a.count) || (a.num - b.num); });
+          return ranked;
+        }
+
         function getFilteredWnStats() {
           var bookSel = document.getElementById("wnStatsBookSelect");
           var unitSel = document.getElementById("wnStatsUnitSelect");
@@ -7754,6 +7937,7 @@
           var unitName = unitObj ? unitObj.unit : "";
           var classNameFilter = classSel ? classSel.value : "";
           var dateFilter = dateEl ? dateEl.value.trim() : "";
+          var search = wnStatsSearchTerm();
 
           var subs = wnSubmissions.filter(function (s) {
             if (!s || wnDeletedSubIds[s.id]) return false;
@@ -7761,35 +7945,82 @@
             if (unitName && normalizeBookKey(s.unit) !== normalizeBookKey(unitName)) return false;
             if (classNameFilter && (s.className || "") !== classNameFilter) return false;
             if (dateFilter && getSubDateStr(s) !== dateFilter) return false;
+            if (search) {
+              var nm = String(s.student || "").toLowerCase();
+              var cn = String(s.className || "").toLowerCase();
+              if (nm.indexOf(search) === -1 && cn.indexOf(search) === -1) return false;
+            }
             return true;
           });
 
-          var freqMap = {};
-          for (var i = 0; i < subs.length; i++) {
-            var nums = subs[i].nums || [];
-            var displayName = (subs[i].className ? ("[" + subs[i].className + "] ") : "") + subs[i].student;
-            for (var j = 0; j < nums.length; j++) {
-              var num = Number(nums[j]);
-              if (!num) continue;
-              if (!freqMap[num]) freqMap[num] = { num: num, count: 0, students: [] };
-              if (freqMap[num].students.indexOf(displayName) === -1) {
-                freqMap[num].count += 1;
-                freqMap[num].students.push(displayName);
-              }
-            }
+          var rows = dateFilter ? buildWnDateRows(subs) : buildWnCumulativeRows(subs);
+          var ranked = buildWnStatsRank(rows);
+          return {
+            bookName: bookName, unitName: unitName, classNameFilter: classNameFilter,
+            dateFilter: dateFilter, search: search, subs: subs, rows: rows, ranked: ranked,
+            cumulative: !dateFilter
+          };
+        }
+
+        function wnStatsRowDatesLabel(row) {
+          return (row.dates || []).map(wnDateShort).filter(Boolean).join(" · ");
+        }
+
+        function wnStatsRowPerDateHtml(row) {
+          var parts = [];
+          for (var i = 0; i < row.dates.length; i++) {
+            var d = row.dates[i];
+            var nums = Object.keys(row.byDate[d] || {}).map(Number).sort(function (a, b) { return a - b; });
+            parts.push(wnDateShort(d) + " · " + (nums.length ? nums.join(", ") : "질문 없음"));
           }
-          var ranked = Object.keys(freqMap).map(function (k) { return freqMap[k]; });
-          ranked.sort(function (a, b) {
-            if (b.count !== a.count) return b.count - a.count;
-            return a.num - b.num;
-          });
-          return { bookName: bookName, unitName: unitName, classNameFilter: classNameFilter, dateFilter: dateFilter, subs: subs, ranked: ranked };
+          var html = escapeHtml(parts.join("   |   "));
+          if (row.added && row.added.length) {
+            html += ' <b class="text-fuchsia-600">(' + escapeHtml(wnDateShort(row.dates[row.dates.length - 1])) + " 추가: " + escapeHtml(row.added.join(", ")) + ")</b>";
+          }
+          return html;
         }
 
         function renderWnStatsView() {
           var res = getFilteredWnStats();
+          wnStatsRows = res.rows;
           var cntEl = document.getElementById("wnStatsCountsText");
-          if (cntEl) cntEl.textContent = "제출 " + res.subs.length + "건 · 질문 문항 " + res.ranked.length + "개";
+          if (cntEl) {
+            if (res.cumulative) {
+              var totalNums = 0;
+              for (var ci = 0; ci < res.rows.length; ci++) totalNums += res.rows[ci].count;
+              var who = "";
+              if (res.search && res.rows.length > 0) {
+                var names = [];
+                var datesAll = [];
+                for (var ri = 0; ri < res.rows.length; ri++) {
+                  if (names.indexOf(res.rows[ri].student) === -1 && names.length < 3) names.push(res.rows[ri].student);
+                  for (var dxi = 0; dxi < res.rows[ri].dates.length; dxi++) {
+                    var dd = res.rows[ri].dates[dxi];
+                    if (dd && datesAll.indexOf(dd) === -1) datesAll.push(dd);
+                  }
+                }
+                datesAll.sort();
+                who = "👤 " + names.join(", ") + " · 누적 " + totalNums + "문항 · " + datesAll.length + "회 제출" + (datesAll.length ? " (" + datesAll.map(wnDateShort).join(", ") + ")" : "") + " · ";
+              }
+              // 검색 중에는 그 학생 누적만, 아니면 전체 요약을 보여 준다(같은 숫자를 두 번 적지 않는다).
+              cntEl.textContent = who
+                ? who.replace(/ · $/, "")
+                : ("학생 " + res.rows.length + "명 · 누적 " + totalNums + "문항");
+            } else {
+              cntEl.textContent = "제출 " + res.subs.length + "건 · 질문 문항 " + res.ranked.length + "개";
+            }
+          }
+
+          var noteEl = document.getElementById("wnStatsRowsNote");
+          if (noteEl) {
+            if (res.cumulative) {
+              noteEl.textContent = "전체 날짜에서는 같은 학생의 여러 날 제출이 1줄로 합쳐집니다. (같은 문항은 1회로 계산)";
+              noteEl.classList.remove("hidden");
+            } else {
+              noteEl.textContent = "";
+              noteEl.classList.add("hidden");
+            }
+          }
 
           var rankBox = document.getElementById("wnStatsRankContainer");
           if (rankBox) {
@@ -7820,25 +8051,42 @@
 
           var stuBox = document.getElementById("wnStatsStudentsContainer");
           if (stuBox) {
-            if (res.subs.length === 0) {
-              stuBox.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-2 font-bold">제출 학생이 없습니다.</p>';
+            if (res.rows.length === 0) {
+              stuBox.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-2 font-bold">' + (res.search ? "검색어에 맞는 제출이 없습니다." : "제출 학생이 없습니다.") + '</p>';
             } else {
               var sHtml = "";
-              for (var s = 0; s < res.subs.length; s++) {
-                var sub = res.subs[s];
-                var dStr = getSubDateStr(sub);
-                sHtml += '<div class="rounded-xl px-3 py-2 bg-slate-50 border border-slate-200 flex items-start justify-between gap-2">' +
-                  '<div class="min-w-0 flex-1">' +
-                    '<div class="flex items-center gap-1.5 flex-wrap">' +
-                      (sub.className ? '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9px] font-black">' + escapeHtml(sub.className) + '</span>' : '') +
-                      '<span class="text-xs font-black text-slate-900">' + escapeHtml(sub.student) + '</span>' +
-                      '<span class="text-[10px] text-slate-400 font-bold">' + escapeHtml(dStr) + '</span>' +
+              for (var s = 0; s < res.rows.length; s++) {
+                var row = res.rows[s];
+                var dLabel = wnStatsRowDatesLabel(row);
+                var numsHtml = "";
+                if (row.nums.length > 0) {
+                  var parts = [];
+                  for (var n2 = 0; n2 < row.nums.length; n2++) {
+                    var nv = row.nums[n2];
+                    var isNew = row.added.indexOf(nv) !== -1;
+                    parts.push(isNew
+                      ? '<span class="px-1 rounded bg-fuchsia-100 text-fuchsia-800 font-black">' + nv + '</span>'
+                      : String(nv));
+                  }
+                  numsHtml = parts.join(", ") + "번";
+                }
+                sHtml += '<div class="rounded-xl px-3 py-2 bg-slate-50 border border-slate-200">' +
+                  '<div class="flex items-start justify-between gap-2">' +
+                    '<div class="min-w-0 flex-1">' +
+                      '<div class="flex items-center gap-1.5 flex-wrap">' +
+                        (row.className ? '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9px] font-black">' + escapeHtml(row.className) + '</span>' : '') +
+                        '<span class="text-xs font-black text-slate-900">' + escapeHtml(row.student) + '</span>' +
+                        '<span class="px-1.5 py-0.5 rounded-full bg-purple-100 text-purple-800 text-[9px] font-black whitespace-nowrap">' + (row.cumulative ? "누적 " : "") + row.count + '문항</span>' +
+                        (dLabel ? '<span class="text-[9.5px] text-slate-400 font-bold">' + (row.cumulative ? "(" + escapeHtml(dLabel) + ")" : escapeHtml(dLabel)) + '</span>' : '') +
+                      '</div>' +
+                      '<p class="text-[11px] font-bold ' + (row.nums.length > 0 ? 'text-purple-700' : 'text-emerald-700') + ' break-words mt-0.5">' + (row.nums.length > 0 ? numsHtml : '✅ 질문 없음') + '</p>' +
+                      ((row.cumulative && row.dates.length > 1) ? '<p class="text-[9.5px] text-slate-500 font-bold mt-0.5 break-words leading-snug">' + wnStatsRowPerDateHtml(row) + '</p>' : '') +
                     '</div>' +
-                    '<p class="text-[11px] font-bold ' + ((sub.nums && sub.nums.length > 0) ? 'text-purple-700' : 'text-emerald-700') + ' break-words mt-0.5">' + ((sub.nums && sub.nums.length > 0) ? ((sub.nums || []).join(", ") + '번') : '✅ 질문 없음') + '</p>' +
-                  '</div>' +
-                  '<div class="flex items-center gap-1 flex-shrink-0">' +
-                    '<button type="button" data-wn-print-sub="' + escapeHtml(sub.id) + '" title="이 학생의 오답노트 출력" class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 border border-indigo-200 text-[10px] font-extrabold flex-shrink-0">🖨️ 출력</button>' +
-                    '<button type="button" data-wn-del-sub="' + escapeHtml(sub.id) + '" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold flex-shrink-0">삭제</button>' +
+                    '<div class="flex items-center gap-1 flex-shrink-0">' +
+                      '<button type="button" data-wn-edit-row="' + s + '" title="제출 문항 수정" class="px-2 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-extrabold flex-shrink-0 transition">✏️ 수정</button>' +
+                      '<button type="button" data-wn-print-row="' + s + '" title="이 학생의 오답노트 출력" class="px-2 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 border border-indigo-200 text-[10px] font-extrabold flex-shrink-0">🖨️ 출력</button>' +
+                      '<button type="button" data-wn-del-row="' + s + '" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold flex-shrink-0">삭제</button>' +
+                    '</div>' +
                   '</div>' +
                 '</div>';
               }
@@ -8313,6 +8561,104 @@
 
         var wrongNoteModal = document.getElementById("wrongNoteModal");
 
+        /* ===== ver.4.56: 학생 본인 제출 ✏️ 수정 모드 ===== */
+        var wnEditingSubId = "";
+
+        function wnFindMySub(id) {
+          for (var i = 0; i < wnMySubmissions.length; i++) {
+            if (wnMySubmissions[i] && wnMySubmissions[i].id === id) return wnMySubmissions[i];
+          }
+          for (var j = 0; j < wnSubmissions.length; j++) {
+            if (wnSubmissions[j] && wnSubmissions[j].id === id) return wnSubmissions[j];
+          }
+          return null;
+        }
+
+        function updateWnEditModeBanner() {
+          var banner = document.getElementById("wnEditModeBanner");
+          var txt = document.getElementById("wnEditModeText");
+          var btn = document.getElementById("wnSubmitBtn");
+          if (!banner) return;
+          var sub = wnEditingSubId ? wnFindMySub(wnEditingSubId) : null;
+          if (!sub) {
+            banner.classList.add("hidden");
+            if (btn) btn.textContent = "📩 선택한 질문 문항 저장하기";
+            return;
+          }
+          if (txt) txt.textContent = "✏️ " + wnDateShort(getSubDateStr(sub)) + " 제출분 수정 중 · 저장하면 그 날짜 제출이 바뀝니다";
+          banner.classList.remove("hidden");
+          if (btn) btn.textContent = "✏️ 수정 내용 저장하기";
+        }
+
+        function clearWnEditMode(silent) {
+          wnEditingSubId = "";
+          updateWnEditModeBanner();
+          if (!silent) showToast("✏️ 수정을 그만뒀습니다. 새 제출로 저장됩니다.");
+        }
+
+        // 교재·단원 선택칸을 지정한 값으로 맞춘다 (없으면 비슷한 이름으로라도)
+        function wnSetBookUnitSelection(bookName, unitName) {
+          var sSel = document.getElementById("wnSubjectSelect");
+          var wantBook = String(bookName || "");
+          var subj = wantBook ? getSubjectForBookName(wantBook) : "";
+          if (sSel && subj && SUBJECT_ORDER.indexOf(subj) !== -1) sSel.value = subj;
+          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", null, "wnSubjectSelect");
+          var bSel = document.getElementById("wnBookSelect");
+          if (bSel && wantBook) {
+            var foundBook = "";
+            for (var i = 0; i < bSel.options.length; i++) {
+              var v = bSel.options[i].value;
+              if (!v) continue;
+              if (v === wantBook) { foundBook = v; break; }
+              if (!foundBook && normalizeBookKey(v) === normalizeBookKey(wantBook)) foundBook = v;
+            }
+            if (foundBook) bSel.value = foundBook;
+          }
+          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", null, "wnSubjectSelect");
+          var uSel = document.getElementById("wnUnitSelect");
+          if (uSel && bSel && bSel.value) {
+            var units = getUnitsForBook(bSel.value);
+            var foundUnit = "";
+            for (var j = 0; j < units.length; j++) {
+              if (String(units[j].unit) === String(unitName || "")) { foundUnit = units[j].id; break; }
+            }
+            if (!foundUnit) {
+              for (var k = 0; k < units.length; k++) {
+                if (normalizeBookKey(units[k].unit) === normalizeBookKey(unitName || "")) { foundUnit = units[k].id; break; }
+              }
+            }
+            if (foundUnit) uSel.value = foundUnit;
+          }
+        }
+
+        function startWnEditMySub(id) {
+          var sub = wnFindMySub(id);
+          if (!sub) { showToast("⚠️ 제출 기록을 찾지 못했어요. [닫고 다시 열기] 후 시도해 주세요."); return; }
+          wnEditingSubId = id;
+          wnPickedSet = {};
+          for (var j = 0; j < (sub.nums || []).length; j++) {
+            var n = Number(sub.nums[j]);
+            if (n) wnPickedSet[n] = true;
+          }
+          wnNoQuestion = !(sub.nums && sub.nums.length);
+          var nameEl = document.getElementById("wnStudentNameInput");
+          if (nameEl && sub.student) nameEl.value = String(sub.student);
+          var clsEl = document.getElementById("wnClassSelect");
+          if (clsEl && sub.className) {
+            for (var c = 0; c < clsEl.options.length; c++) {
+              if (clsEl.options[c].value === String(sub.className)) { clsEl.value = String(sub.className); break; }
+            }
+          }
+          wnSetBookUnitSelection(sub.book, sub.unit);
+          renderWnNumberGrid();
+          updateWnEditModeBanner();
+          var grid = document.getElementById("wnNumberGrid");
+          if (grid && grid.scrollIntoView) {
+            try { grid.scrollIntoView({ block: "center" }); } catch (eScrollGrid) {}
+          }
+          showToast("✏️ " + wnDateShort(getSubDateStr(sub)) + " 제출분을 불러왔습니다. 번호를 고친 뒤 저장하세요.");
+        }
+
         function renderWnMySubmissions() {
           var sec = document.getElementById("wnMySubsSection");
           var box = document.getElementById("wnMySubsListContainer");
@@ -8330,11 +8676,15 @@
               '<div class="min-w-0 flex-1">' +
                 '<div class="flex items-center gap-1 flex-wrap">' +
                   (ms.className ? '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9px] font-black">' + escapeHtml(ms.className) + '</span>' : '') +
+                  '<span class="px-1.5 py-0.5 rounded bg-purple-100 text-purple-800 text-[9px] font-black">' + escapeHtml(wnDateShort(getSubDateStr(ms))) + ' 제출</span>' +
                   '<span class="text-[11px] font-black text-slate-900 truncate">' + escapeHtml(ms.book) + ' · ' + escapeHtml(ms.unit) + '</span>' +
                 '</div>' +
-                '<p class="text-[10px] font-bold text-purple-700 break-words mt-0.5">' + escapeHtml(ms.student) + ' · ' + ((ms.nums && ms.nums.length > 0) ? ((ms.nums || []).join(", ") + '번') : '질문 없음') + ' <span class="text-slate-400">(' + escapeHtml(ms.date || "") + ')</span></p>' +
+                '<p class="text-[10px] font-bold text-purple-700 break-words mt-0.5">' + escapeHtml(ms.student) + ' · ' + ((ms.nums && ms.nums.length > 0) ? ((ms.nums || []).join(", ") + '번') : '질문 없음') + '</p>' +
               '</div>' +
-              '<button type="button" data-wn-cancel-my-sub="' + escapeHtml(ms.id) + '" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0 transition">제출 취소</button>' +
+              '<div class="flex items-center gap-1 flex-shrink-0">' +
+                '<button type="button" data-wn-edit-my-sub="' + escapeHtml(ms.id) + '" class="px-2 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-extrabold whitespace-nowrap transition">✏️ 수정</button>' +
+                '<button type="button" data-wn-cancel-my-sub="' + escapeHtml(ms.id) + '" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-extrabold whitespace-nowrap transition">취소</button>' +
+              '</div>' +
             '</div>';
           }
           box.innerHTML = html;
@@ -8344,6 +8694,11 @@
           populateWnClassSelects();
           populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
           renderWnMySubmissions();
+          // ver.4.56: 열 때마다 수정 모드는 초기화
+          clearWnEditMode(true);
+          wnPickedSet = {};
+          wnNoQuestion = false;
+          renderWnNumberGrid();
           var savedStu = loadStorage("lsh_wn_student_name", "");
           var stuEl = document.getElementById("wnStudentNameInput");
           if (stuEl && savedStu && !stuEl.value) stuEl.value = savedStu;
@@ -8360,6 +8715,7 @@
           openWrongNoteModal("teacher");
         });
         document.getElementById("closeWrongNoteModalBtn").addEventListener("click", function () {
+          clearWnEditMode(true);
           wrongNoteModal.classList.add("hidden");
         });
         document.getElementById("wnTabStudentBtn").addEventListener("click", function () {
@@ -8409,8 +8765,17 @@
           wnNoQuestion = false;
           renderWnNumberGrid();
         });
+        document.getElementById("wnEditModeCancelBtn").addEventListener("click", function () {
+          clearWnEditMode(false);
+        });
 
         document.getElementById("wnMySubsListContainer").addEventListener("click", function (e) {
+          // ver.4.56: 본인 제출 ✏️ 수정 — 그 날짜·번호를 위 그리드에 불러온다
+          var editBtn = e.target.closest("[data-wn-edit-my-sub]");
+          if (editBtn) {
+            startWnEditMySub(editBtn.getAttribute("data-wn-edit-my-sub"));
+            return;
+          }
           var btn = e.target.closest("[data-wn-cancel-my-sub]");
           if (!btn) return;
           var sid = btn.getAttribute("data-wn-cancel-my-sub");
@@ -8453,6 +8818,78 @@
           saveStorage("lsh_wn_student_name", student);
           if (className) saveStorage("lsh_wn_student_class", className);
           var todayDateStr = getKstDateKey();
+
+          // 1) ver.4.56: ✏️ 수정 모드 — 그 제출의 번호만 바꾼다(날짜·교재·단원은 그대로).
+          var editingSub = null;
+          if (wnEditingSubId) {
+            for (var ei = 0; ei < wnSubmissions.length; ei++) {
+              if (wnSubmissions[ei] && wnSubmissions[ei].id === wnEditingSubId) { editingSub = wnSubmissions[ei]; break; }
+            }
+          }
+          if (editingSub && String(editingSub.student) === student &&
+              normalizeBookKey(editingSub.book) === normalizeBookKey(book) &&
+              normalizeBookKey(editingSub.unit) === normalizeBookKey(unitObj.unit)) {
+            editingSub.nums = nums;
+            editingSub.noQuestion = isNone;
+            editingSub.at = Date.now();
+            for (var mi = 0; mi < wnMySubmissions.length; mi++) {
+              if (wnMySubmissions[mi] && wnMySubmissions[mi].id === editingSub.id) {
+                wnMySubmissions[mi].nums = nums;
+                wnMySubmissions[mi].noQuestion = isNone;
+                wnMySubmissions[mi].at = editingSub.at;
+              }
+            }
+            saveStorage("lsh_wn_subs_v1", wnSubmissions);
+            saveStorage("lsh_wn_my_subs_v1", wnMySubmissions);
+            broadcastWnData({ action: "updateMySub", id: editingSub.id, date: getSubDateStr(editingSub), student: student, className: editingSub.className || className, book: editingSub.book, unit: editingSub.unit, nums: nums });
+            wnPickedSet = {};
+            wnNoQuestion = false;
+            wnEditingSubId = "";
+            updateWnEditModeBanner();
+            renderWnNumberGrid();
+            renderWnMySubmissions();
+            renderWnStatsView();
+            showToast("✏️ " + wnDateShort(getSubDateStr(editingSub)) + " 제출분을 수정했습니다!");
+            return;
+          }
+          if (wnEditingSubId) { wnEditingSubId = ""; updateWnEditModeBanner(); }
+
+          // 2) ver.4.56: 같은 날·같은 반·같은 교재·단원에 이미 낸 게 있으면 줄을 하나 더 만들지 않고 그 줄을 갱신한다.
+          var existSub = null;
+          for (var xi = 0; xi < wnSubmissions.length; xi++) {
+            var cand = wnSubmissions[xi];
+            if (!cand || wnDeletedSubIds[cand.id]) continue;
+            if (String(cand.student) !== student) continue;
+            if (getSubDateStr(cand) !== todayDateStr) continue;
+            if (String(cand.className || "") !== String(className || "")) continue;
+            if (normalizeBookKey(cand.book) !== normalizeBookKey(book)) continue;
+            if (normalizeBookKey(cand.unit) !== normalizeBookKey(unitObj.unit)) continue;
+            existSub = cand;
+            break;
+          }
+          if (existSub) {
+            existSub.nums = nums;
+            existSub.noQuestion = isNone;
+            existSub.at = Date.now();
+            for (var yi = 0; yi < wnMySubmissions.length; yi++) {
+              if (wnMySubmissions[yi] && wnMySubmissions[yi].id === existSub.id) {
+                wnMySubmissions[yi].nums = nums;
+                wnMySubmissions[yi].noQuestion = isNone;
+                wnMySubmissions[yi].at = existSub.at;
+              }
+            }
+            saveStorage("lsh_wn_subs_v1", wnSubmissions);
+            saveStorage("lsh_wn_my_subs_v1", wnMySubmissions);
+            broadcastWnData({ action: "updateMySub", id: existSub.id, date: todayDateStr, student: student, className: className, book: book, unit: unitObj.unit, nums: nums });
+            wnPickedSet = {};
+            wnNoQuestion = false;
+            renderWnNumberGrid();
+            renderWnMySubmissions();
+            renderWnStatsView();
+            showToast("✅ 오늘 낸 같은 단원 기록을 새 내용으로 갱신했습니다!");
+            return;
+          }
+
           var sub = {
             id: "ws_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
             date: todayDateStr,
@@ -8474,6 +8911,7 @@
           renderWnNumberGrid();
           renderWnMySubmissions();
           broadcastWnData({ action: "addSub", id: sub.id, date: sub.date, at: sub.at, className: sub.className, book: sub.book, unit: sub.unit, student: sub.student, nums: sub.nums, noQuestion: isNone });
+          renderWnStatsView();
           showToast(isNone
             ? ("✅ [" + (className || "반") + "] " + student + " 학생 [질문 없음]으로 저장되었습니다!")
             : ("✅ [" + (className || "반") + "] " + student + " 학생 질문 문항 " + nums.length + "개가 저장되었습니다!"));
@@ -8573,28 +9011,274 @@
         });
 
         document.getElementById("wnStatsStudentsContainer").addEventListener("click", function (e) {
+          // ver.4.56: 학생 줄은 「✏️ 수정 · 🖨️ 출력 · 삭제」 — 전체 날짜면 그 줄(여러 날) 전체가 대상
+          var editBtn = e.target.closest("[data-wn-edit-row]");
+          if (editBtn) {
+            var eIdx = Number(editBtn.getAttribute("data-wn-edit-row"));
+            var eRow = wnStatsRows[eIdx];
+            if (!eRow) { showToast("⚠️ 제출 기록을 찾지 못했어요. [🔄 새로고침]을 눌러 주세요."); return; }
+            openWnEditSubModal(eRow, "teacher");
+            return;
+          }
           // ver.4.54: 학생별 「🖨️ 출력」 — 그 학생이 낸 문항만 모아 오답노트 미리보기를 연다
-          var printBtn = e.target.closest("[data-wn-print-sub]");
+          var printBtn = e.target.closest("[data-wn-print-row], [data-wn-print-sub]");
           if (printBtn) {
+            var rowAttr = printBtn.getAttribute("data-wn-print-row");
+            if (rowAttr !== null) {
+              var pRow = wnStatsRows[Number(rowAttr)];
+              if (!pRow || !pRow.subs.length) { showToast("⚠️ 제출 기록을 찾지 못했어요. [🔄 새로고침]을 눌러 주세요."); return; }
+              openWnNotePreview(pRow.subs, { merge: true });
+              return;
+            }
             var pid = printBtn.getAttribute("data-wn-print-sub");
             var target = wnSubmissions.filter(function (s) { return s && s.id === pid; })[0];
             if (!target) { showToast("⚠️ 제출 기록을 찾지 못했어요. [🔄 새로고침]을 눌러 주세요."); return; }
             openWnNotePreview([target]);
             return;
           }
-          var btn = e.target.closest("[data-wn-del-sub]");
+          var btn = e.target.closest("[data-wn-del-row], [data-wn-del-sub]");
           if (!btn) return;
           // ver.4.54: 학생별 제출 한 줄을 지우기 전에 확인을 받는다
+          var rowDelAttr = btn.getAttribute("data-wn-del-row");
+          var delSubs = [];
+          if (rowDelAttr !== null) {
+            var dRow = wnStatsRows[Number(rowDelAttr)];
+            if (!dRow) { showToast("⚠️ 제출 기록을 찾지 못했어요. [🔄 새로고침]을 눌러 주세요."); return; }
+            delSubs = dRow.subs.slice();
+          } else {
+            var sid0 = btn.getAttribute("data-wn-del-sub");
+            delSubs = wnSubmissions.filter(function (s) { return s && s.id === sid0; });
+          }
+          if (!delSubs.length) return;
           if (!confirm("정말 삭제하시겠습니까?")) return;
-          var sid = btn.getAttribute("data-wn-del-sub");
-          wnDeletedSubIds[sid] = true;
+          for (var ds = 0; ds < delSubs.length; ds++) {
+            var delId = delSubs[ds].id;
+            wnDeletedSubIds[delId] = true;
+            broadcastWnData({ action: "delSub", id: delId });
+          }
           saveStorage("lsh_wn_del_subs_v1", wnDeletedSubIds);
-          wnSubmissions = wnSubmissions.filter(function (s) { return s.id !== sid; });
+          wnSubmissions = wnSubmissions.filter(function (s) { return !wnDeletedSubIds[s.id]; });
           saveStorage("lsh_wn_subs_v1", wnSubmissions);
-          broadcastWnData({ action: "delSub", id: sid });
           renderWnStatsView();
-          showToast("🗑️ 해당 제출 기록을 삭제했습니다.");
+          showToast(delSubs.length > 1 ? ("🗑️ 제출 기록 " + delSubs.length + "건을 삭제했습니다.") : "🗑️ 해당 제출 기록을 삭제했습니다.");
         });
+
+        /* ===== ver.4.56: 제출 문항 수정 팝업 (선생님 통계 · 학생 내 제출 공용) ===== */
+        var wnEditSubState = null;
+
+        function wnUnitNumberRange(book, unit) {
+          var found = wnBooks.filter(function (u) {
+            return normalizeBookKey(u.book) === normalizeBookKey(book) && normalizeBookKey(u.unit) === normalizeBookKey(unit);
+          })[0];
+          var s = found ? Math.max(1, Number(found.start) || 1) : 1;
+          var e = found ? Math.max(s, Number(found.end) || s) : 40;
+          if (e - s > 399) e = s + 399;
+          return { start: s, end: e };
+        }
+
+        function wnEditSubEntry() {
+          return wnEditSubState ? wnEditSubState.entries[wnEditSubState.idx] : null;
+        }
+
+        function openWnEditSubModal(row, mode) {
+          if (!row || !row.dates || !row.dates.length) return;
+          var byDate = {};
+          for (var si = 0; si < (row.subs || []).length; si++) {
+            var s = row.subs[si];
+            if (!s) continue;
+            var dd = getSubDateStr(s) || "";
+            if (!byDate[dd]) byDate[dd] = [];
+            byDate[dd].push(s);
+          }
+          var entries = [];
+          for (var i = 0; i < row.dates.length; i++) {
+            var d = row.dates[i];
+            var list = (byDate[d] || []).slice().sort(function (a, b) { return (Number(b.at) || 0) - (Number(a.at) || 0); });
+            if (!list.length) continue;
+            var nums = Object.keys((row.byDate && row.byDate[d]) || {}).map(Number).sort(function (a, b) { return a - b; });
+            var extras = [];
+            for (var ei = 1; ei < list.length; ei++) extras.push(list[ei].id);
+            entries.push({ date: d, id: list[0].id, sub: list[0], orig: nums, cur: nums.slice(), extraIds: extras });
+          }
+          if (!entries.length) { showToast("⚠️ 수정할 제출을 찾지 못했어요. [🔄 새로고침]을 눌러 주세요."); return; }
+          entries.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+          wnEditSubState = { entries: entries, idx: entries.length - 1, row: row, mode: mode || "teacher" };
+          var titleEl = document.getElementById("wnEditSubTitle");
+          if (titleEl) titleEl.textContent = "제출 문항 수정";
+          var subEl = document.getElementById("wnEditSubSubTitle");
+          if (subEl) subEl.textContent = String(row.student || "") + " · " + String(row.unit || "");
+          var modal = document.getElementById("wnEditSubModal");
+          if (modal) modal.classList.remove("hidden");
+          paintWnEditSubModal();
+        }
+
+        function closeWnEditSubModal() {
+          var modal = document.getElementById("wnEditSubModal");
+          if (modal) modal.classList.add("hidden");
+          wnEditSubState = null;
+        }
+
+        function paintWnEditSubModal() {
+          if (!wnEditSubState) return;
+          var st = wnEditSubState;
+          var e = wnEditSubEntry();
+          if (!e) return;
+          var chips = document.getElementById("wnEditSubDateChips");
+          if (chips) {
+            if (st.entries.length > 1) {
+              var cHtml = "";
+              for (var i = 0; i < st.entries.length; i++) {
+                var on = i === st.idx;
+                cHtml += '<button type="button" data-wn-edit-date="' + i + '" class="px-2.5 py-1 rounded-lg text-[10px] font-black whitespace-nowrap transition ' +
+                  (on ? 'bg-purple-600 text-white shadow-sm' : 'bg-slate-100 hover:bg-slate-200 text-slate-600') + '">' +
+                  escapeHtml(wnDateShort(st.entries[i].date)) + ' 제출</button>';
+              }
+              chips.innerHTML = cHtml;
+              chips.classList.remove("hidden");
+              chips.classList.add("flex");
+            } else {
+              chips.innerHTML = "";
+              chips.classList.add("hidden");
+              chips.classList.remove("flex");
+            }
+          }
+          var info = document.getElementById("wnEditSubInfo");
+          if (info) {
+            info.innerHTML = (st.row.className ? '<span class="px-1.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[9px] font-black mr-1">' + escapeHtml(st.row.className) + '</span>' : '') +
+              escapeHtml(String(st.row.student || "")) + " · " + escapeHtml(wnDateShort(e.date)) + " 제출 · 기존 " + e.orig.length + "문항" +
+              (st.mode === "student" ? ' <span class="text-amber-700 font-black">(본인 제출)</span>' : "");
+          }
+          var grid = document.getElementById("wnEditSubGrid");
+          if (grid) {
+            var range = wnUnitNumberRange(st.row.book, st.row.unit);
+            var gHtml = "";
+            for (var n = range.start; n <= range.end; n++) {
+              var isOn = e.cur.indexOf(n) !== -1;
+              var wasOn = e.orig.indexOf(n) !== -1;
+              var cls = "py-2 rounded-xl text-xs font-black transition active:scale-95 border ";
+              if (isOn && !wasOn) cls += "bg-fuchsia-600 text-white border-fuchsia-700 shadow-sm ring-2 ring-fuchsia-200";
+              else if (isOn) cls += "bg-purple-600 text-white border-purple-700 shadow-sm";
+              else if (wasOn) cls += "bg-white text-slate-400 border-dashed border-rose-300 line-through";
+              else cls += "bg-white hover:bg-purple-50 text-slate-800 border-slate-200";
+              gHtml += '<button type="button" data-wn-edit-num="' + n + '" aria-pressed="' + (isOn ? "true" : "false") + '" class="' + cls + '">' + n + '</button>';
+            }
+            grid.innerHTML = gHtml;
+          }
+          var sum = document.getElementById("wnEditSubSummary");
+          if (sum) {
+            var added = e.cur.filter(function (n) { return e.orig.indexOf(n) === -1; });
+            var removed = e.orig.filter(function (n) { return e.cur.indexOf(n) === -1; });
+            var left = '<span>기존 ' + e.orig.length + '문항 → <span class="text-fuchsia-700">' + e.cur.length + '문항</span>' +
+              (added.length ? ' <span class="text-fuchsia-600">(' + added.length + '개 추가)</span>' : '') + '</span>';
+            var right = removed.length
+              ? '<span class="text-rose-600">해제: ' + removed.join(", ") + '</span>'
+              : '<span class="px-2 py-0.5 rounded-lg bg-purple-100 text-purple-800">선택: ' + (e.cur.length ? e.cur.join(", ") : "없음") + '</span>';
+            sum.innerHTML = left + right;
+          }
+        }
+
+        function wnFindSubById(id) {
+          for (var i = 0; i < wnSubmissions.length; i++) {
+            if (wnSubmissions[i] && wnSubmissions[i].id === id) return wnSubmissions[i];
+          }
+          return null;
+        }
+
+        document.getElementById("wnEditSubGrid").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-wn-edit-num]");
+          if (!btn || !wnEditSubState) return;
+          var entry = wnEditSubEntry();
+          if (!entry) return;
+          var n = Number(btn.getAttribute("data-wn-edit-num"));
+          var at = entry.cur.indexOf(n);
+          if (at === -1) entry.cur.push(n);
+          else entry.cur.splice(at, 1);
+          entry.cur.sort(function (a, b) { return a - b; });
+          paintWnEditSubModal();
+        });
+
+        document.getElementById("wnEditSubDateChips").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-wn-edit-date]");
+          if (!btn || !wnEditSubState) return;
+          wnEditSubState.idx = Number(btn.getAttribute("data-wn-edit-date")) || 0;
+          paintWnEditSubModal();
+        });
+
+        document.getElementById("wnEditSubCloseBtn").addEventListener("click", closeWnEditSubModal);
+        document.getElementById("wnEditSubCancelBtn").addEventListener("click", closeWnEditSubModal);
+
+        document.getElementById("wnEditSubSaveBtn").addEventListener("click", function () {
+          if (!wnEditSubState) return;
+          var st = wnEditSubState;
+          var changed = 0;
+          for (var i = 0; i < st.entries.length; i++) {
+            var en = st.entries[i];
+            if (en.orig.join(",") === en.cur.join(",")) continue;
+            var sub = wnFindSubById(en.id) || en.sub;
+            var nums = en.cur.slice();
+            if (sub) {
+              sub.nums = nums;
+              sub.noQuestion = nums.length === 0;
+            }
+            var payload = {
+              id: en.id, date: en.date, student: String((sub && sub.student) || st.row.student || ""),
+              className: String((sub && sub.className) || st.row.className || ""),
+              book: String((sub && sub.book) || st.row.book || ""),
+              unit: String((sub && sub.unit) || st.row.unit || ""),
+              nums: nums
+            };
+            if (st.mode === "student") {
+              payload.action = "updateMySub";
+              broadcastWnData(payload);
+            } else {
+              payload.action = "teacherUpdateSub";
+              broadcastWnData(payload);
+              // 같은 날 같은 단원의 옛 중복 줄은 지운다(남겨 두면 지운 번호가 다시 살아난다).
+              for (var xi = 0; xi < (en.extraIds || []).length; xi++) {
+                var xid = en.extraIds[xi];
+                wnDeletedSubIds[xid] = true;
+                broadcastWnData({ action: "delSub", id: xid });
+              }
+            }
+            changed += 1;
+          }
+          if (!changed) { showToast("바뀐 번호가 없습니다."); closeWnEditSubModal(); return; }
+          saveStorage("lsh_wn_del_subs_v1", wnDeletedSubIds);
+          wnSubmissions = wnSubmissions.filter(function (s) { return s && !wnDeletedSubIds[s.id]; });
+          wnMySubmissions = wnMySubmissions.filter(function (s) { return s && !wnDeletedSubIds[s.id]; });
+          saveStorage("lsh_wn_subs_v1", wnSubmissions);
+          saveStorage("lsh_wn_my_subs_v1", wnMySubmissions);
+          closeWnEditSubModal();
+          renderWnStatsView();
+          renderWnMySubmissions();
+          showToast("✅ 제출 문항을 수정했습니다. (" + changed + "건)");
+        });
+
+        // ver.4.56: 학생 검색칸 — 입력하는 대로 바로 거른다.
+        (function bindWnStatsSearch() {
+          var inp = document.getElementById("wnStatsStudentSearch");
+          var clr = document.getElementById("wnStatsStudentSearchClear");
+          if (!inp) return;
+          var syncClear = function () {
+            if (!clr) return;
+            if (String(inp.value || "").length) clr.classList.remove("hidden");
+            else clr.classList.add("hidden");
+          };
+          inp.addEventListener("input", function () { syncClear(); renderWnStatsView(); });
+          inp.addEventListener("search", function () { syncClear(); renderWnStatsView(); });
+          inp.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter") { ev.preventDefault(); inp.blur(); renderWnStatsView(); }
+          });
+          if (clr) {
+            clr.addEventListener("click", function () {
+              inp.value = "";
+              syncClear();
+              renderWnStatsView();
+              try { inp.focus(); } catch (eFocus) {}
+            });
+          }
+          syncClear();
+        })();
 
         document.getElementById("wnResetUnitStatsBtn").addEventListener("click", function () {
           var res = getFilteredWnStats();
@@ -9483,12 +10167,62 @@
           return pages;
         }
 
+        // ver.4.56: 전체 날짜 누적 출력 — 같은 학생·교재·단원의 여러 날 제출을 1개 문서로 합친다.
+        function wnNoteEntriesMerged(subs) {
+          var map = {};
+          var order = [];
+          for (var i = 0; i < (subs || []).length; i++) {
+            var sub = subs[i];
+            if (!sub) continue;
+            var key = wnSubGroupKey(sub);
+            var g = map[key];
+            if (!g) { g = map[key] = { first: sub, dates: [], nums: {} }; order.push(key); }
+            var d = getSubDateStr(sub);
+            if (d && g.dates.indexOf(d) === -1) g.dates.push(d);
+            for (var j = 0; j < (sub.nums || []).length; j++) {
+              var n = Number(sub.nums[j]);
+              if (n > 0) g.nums[n] = true;
+            }
+          }
+          var out = [];
+          for (var k = 0; k < order.length; k++) {
+            var gg = map[order[k]];
+            var nums = Object.keys(gg.nums).map(Number).sort(function (a, b) { return a - b; });
+            if (!nums.length) continue;
+            var sub0 = gg.first;
+            var set = getPvImageSet(sub0.book, sub0.unit);
+            var items = [];
+            for (var m = 0; m < nums.length; m++) {
+              var pair = wnNoteImagePair(sub0.book, sub0.unit, nums[m]);
+              items.push({ num: nums[m], q: pair.q, a: pair.a });
+            }
+            var dates = gg.dates.slice().sort();
+            var multi = dates.length > 1;
+            out.push({
+              sub: sub0,
+              student: String(sub0.student || ""),
+              unit: String(sub0.unit || ""),
+              bookLabel: formatBookShortName(sub0.book || ""),
+              dateLabel: wnNoteDateLabel(sub0),
+              metaLabel: multi
+                ? ("누적 오답 다시보기 (" + dates.map(wnDateShort).join(" · ") + ")")
+                : (wnNoteDateLabel(sub0) + " 오답 다시보기"),
+              dates: dates,
+              nums: nums,
+              cumulative: multi,
+              items: items,
+              hasSet: !!set
+            });
+          }
+          return out;
+        }
+
         function wnNoteHeaderHtml(en) {
           var unit = en.unit || en.bookLabel || "오답 다시보기";
           return '<div class="odn-hdr">' +
             '<div><img class="odn-logo" src="' + WN_NOTE_LOGO_SRC + '" alt="LSH수능수학연구소" /></div>' +
             '<div class="odn-unit">' + escapeHtml(unit) + '</div>' +
-            '<div class="odn-meta"><div>' + escapeHtml(en.dateLabel) + ' 오답 다시보기</div><div>' + escapeHtml(en.student) + '</div></div>' +
+            '<div class="odn-meta' + (en.cumulative ? ' odn-meta-wide' : '') + '"><div>' + escapeHtml(en.metaLabel || (en.dateLabel + ' 오답 다시보기')) + '</div><div>' + escapeHtml(en.student) + '</div></div>' +
           '</div>';
         }
 
@@ -9588,8 +10322,8 @@
         }
 
         // ── 미리보기 열기 ──
-        function openWnNotePreview(subs) {
-          var entries = wnNoteEntries(subs);
+        function openWnNotePreview(subs, opts) {
+          var entries = (opts && opts.merge) ? wnNoteEntriesMerged(subs) : wnNoteEntries(subs);
           if (!entries.length) {
             showToast("출력할 문항이 없습니다. (제출 문항 0건)");
             return;
@@ -9600,15 +10334,20 @@
           wnPrintPreviewRes = null;
           var tEl = document.getElementById("wnPrintPreviewTitle");
           if (tEl) tEl.textContent = (entries.length === 1)
-            ? "인쇄 미리보기 · " + entries[0].student + " 오답 다시보기"
+            ? ("인쇄 미리보기 · " + entries[0].student + (entries[0].cumulative ? " 누적 오답 다시보기" : " 오답 다시보기"))
             : "인쇄 미리보기 · 전원 오답노트 (" + entries.length + "명)";
           var sEl = document.getElementById("wnPrintPreviewSummary");
           if (sEl) {
             var first = entries[0];
             var numsTxt = first.items.map(function (it) { return it.num; }).join(", ");
-            sEl.textContent = ((entries.length === 1)
-              ? (first.unit || first.bookLabel) + " · " + numsTxt + "번 · " + doc.pages.length + "쪽"
-              : "대상 " + entries.length + "명 · 모두 " + doc.pages.length + "쪽") + " · " + wnNoteScopeLabel(scope);
+            var firstLine = (entries.length === 1)
+              ? (first.unit || first.bookLabel) + " · " +
+                (first.cumulative
+                  ? ("누적 " + first.items.length + "문항 (" + (first.dates || []).map(wnDateShort).join(" · ") + ")")
+                  : (numsTxt + "번")) +
+                " · " + doc.pages.length + "쪽"
+              : "대상 " + entries.length + "명 · 모두 " + doc.pages.length + "쪽";
+            sEl.textContent = firstLine + " · " + wnNoteScopeLabel(scope);
           }
           var bodyEl = document.getElementById("wnPrintPreviewBody");
           if (bodyEl) bodyEl.innerHTML = doc.html;
@@ -9638,7 +10377,7 @@
             showToast("출력할 문항이 있는 학생이 없습니다. (제출 문항 0건)");
             return;
           }
-          openWnNotePreview(subs);
+          openWnNotePreview(subs, { merge: true });
         }
 
         // ver.4.54: 미리보기 팝업이 열려 있으면 html.modal-lock(body position:fixed) 때문에
