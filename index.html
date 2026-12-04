@@ -665,7 +665,8 @@
     #wnTeacherDashView:not(.hidden) { display: grid !important; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 10px 16px; align-items: start; }
     #wnTeacherDashView > div:first-child { grid-column: 1 / 9; grid-row: 1; }
     #wnSubStats:not(.hidden) { display: contents !important; }
-    #wnStatsFilterRow1, #wnStatsFilterRow2, #wnStatsSearchRow { display: contents !important; }
+    #wnStatsFilterRow1, #wnStatsFilterRow2, #wnStatsSearchRow,
+    #wnStatsFilterRow2 > div { display: contents !important; }
     #wnStatsToolbarRow { grid-column: 9 / 25; grid-row: 1; justify-content: flex-end !important; flex-wrap: nowrap !important; }
     #wnStatsSubjectSelect { grid-column: 1 / 5; grid-row: 2; }
     #wnStatsBookSelect { grid-column: 5 / 9; grid-row: 2; }
@@ -682,7 +683,7 @@
     #wnStatsRankContainer, #wnStatsStudentsContainer { max-height: 430px !important; }
 
     /* ---------- 기타 모달 / 신청 탭: PC 폭 정돈 ---------- */
-    #problemVideoModal > div { max-width: 896px !important; }
+    #problemVideoModal > div { max-width: 768px !important; }
     #scoreModal > div { max-width: 880px !important; }
     #surveyModal > div { max-width: 840px !important; }
     #privacyModal > div, #consentModal > div { max-width: 820px !important; }
