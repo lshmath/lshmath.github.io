@@ -4,18 +4,21 @@
 <meta charset="utf-8" />
 <title>ver.4.58 미리보기 (검증용 임시 파일)</title>
 <style>
-  html,body{margin:0;background:#cbd5e1;font-family:system-ui,sans-serif}
-  .wrap{display:flex;flex-direction:column;gap:18px;padding:10px;align-items:flex-start}
-  .box{display:flex;flex-direction:column;gap:4px}
-  .cap{font-size:12px;font-weight:700;color:#334155}
-  iframe{border:0;background:#fff;box-shadow:0 2px 8px rgba(15,23,42,.25)}
+  html,body{margin:0;padding:0;background:#fff}
+  iframe{border:0;display:block;background:#fff}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="box"><div class="cap">PC 1440x900</div><iframe id="p1440" src="index.html?v=458a" width="1440" height="900"></iframe></div>
-  <div class="box"><div class="cap">PC 1024x900</div><iframe id="p1024" src="index.html?v=458b" width="1024" height="900"></iframe></div>
-  <div class="box"><div class="cap">MOBILE 390x844</div><iframe id="m390" src="index.html?v=458c" width="390" height="844"></iframe></div>
-</div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get("w")||"1440",10), h = parseInt(q.get("h")||"900",10);
+  var f = document.createElement("iframe");
+  f.id = "frame";
+  f.width = w; f.height = h;
+  f.src = "index.html?v=" + (q.get("v")||"458a") + "&w=" + w;
+  document.body.appendChild(f);
+})();
+</script>
 </body>
 </html>
