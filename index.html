@@ -10,6 +10,24 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <!-- ver.4.59: PC/모바일 보기 전환 — 저장된 선택(lsh_view_mode)을 화면이 그려지기 전에 적용해 깜빡임을 막는다 -->
+  <script>
+    (function () {
+      try {
+        var m = localStorage.getItem("lsh_view_mode");
+        var root = document.documentElement;
+        if (m !== "mobile" && m !== "pc") return;
+        root.classList.add("view-" + m);
+        if (m === "pc") {
+          var w = window.innerWidth || root.clientWidth || 0;
+          if (w > 0 && w < 1152) {
+            root.classList.add("lsh-pc-fit");
+            root.style.setProperty("--lsh-fit", String(w / 1152));
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
   <title>LSH수능수학연구소</title>
   <meta name="application-name" content="LSH수능수학연구소" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -531,12 +549,17 @@
   <!-- ===== ver.4.57: PC(1024px+) 반응형 레이아웃 =====
        모바일(~1023px)은 이 블록의 영향을 받지 않는다(미디어 쿼리 안에서만 적용). -->
   <style id="pcResponsiveStyle">
-  /* ===== ver.4.57 PC 반응형 — 1024px 이상에서만 적용. 모바일(~1023px) 화면은 ver.4.56과 동일하게 둔다. ===== */
+  /* ===== ver.4.57 PC 반응형 — 1024px 이상에서만 적용. 모바일(~1023px) 화면은 ver.4.56과 동일하게 둔다. =====
+       ver.4.59: 아래 규칙을 두 벌로 나눠 PC/모바일 보기 전환에 쓸 수 있게 했다.
+         · html.view-pc        → 화면 폭과 상관없이 PC 레이아웃 (폰에서 'PC 버전'을 눌렀을 때)
+         · 기본(auto) 블록      → 1024px 이상이면서 '모바일 버전'을 강제하지 않았을 때
+         · html.view-mobile    → 1024px 이상이어도 모바일(1열) 레이아웃
+       두 벌의 선택자 specificity가 같으므로, 뒤에 오는 auto 블록이 이긴다
+       (1024~1160px 좁은 PC에서 전화번호를 한 단계 작게 줄이는 규칙이 그대로 살아 있게). */
   .pc-only { display: none !important; }
 
-  @media (min-width: 1024px) {
-    /* ---------- 상단 헤더: 로고·수능D-day·아이콘 왼쪽 / 5개 탭 오른쪽 한 줄 ---------- */
-    #headerInner {
+  /* ---------- 강제 PC 모드(body 없이 html 클래스) ---------- */
+    html.view-pc #headerInner {
       max-width: 1152px !important;
       display: grid !important;
       grid-template-columns: 1fr auto;
@@ -546,61 +569,80 @@
       row-gap: 2px;
       padding: 8px 0 6px !important;
     }
-    #headerBrandRow { grid-area: brand; justify-content: flex-start !important; gap: 20px !important; }
-    #headerLeftGroup { flex: 0 1 auto !important; }
-    #headerLogoBox { flex: 0 0 auto !important; }
-    #headerPillRow { flex-wrap: nowrap !important; }
-    #headerSubText { grid-area: sub !important; margin-top: 0 !important; font-size: 11.5px !important; }
-    #bottomNav { grid-area: nav; width: 660px; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; padding: 5px !important; }
-    .nav-tab-btn { flex-direction: row !important; gap: 6px !important; padding: 9px 6px !important; font-size: 12.5px !important; }
-    .nav-tab-btn > svg { width: 30px !important; height: 12px !important; }
-    .nav-tab-btn > span.h-4 { height: auto !important; }
-
-    /* ---------- 본문 폭 ---------- */
-    main { max-width: 1152px !important; padding: 10px 16px 0 !important; }
-    #noticeBar { padding: 6px 14px !important; }
-    #noticeTextDisplay { font-size: 12.5px !important; }
-    main > footer { padding-top: 8px !important; }
-
-    /* ---------- 홈: 12열 그리드 ---------- */
-    #viewHome:not(.hidden) {
+    html.view-pc #headerBrandRow { grid-area: brand; justify-content: flex-start !important; gap: 20px !important;
+    }
+    html.view-pc #headerLeftGroup { flex: 0 1 auto !important;
+    }
+    html.view-pc #headerLogoBox { flex: 0 0 auto !important;
+    }
+    html.view-pc #headerPillRow { flex-wrap: nowrap !important;
+    }
+    html.view-pc #headerSubText { grid-area: sub !important; margin-top: 0 !important; font-size: 11.5px !important;
+    }
+    html.view-pc #bottomNav { grid-area: nav; width: 660px; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; padding: 5px !important;
+    }
+    html.view-pc .nav-tab-btn { flex-direction: row !important; gap: 6px !important; padding: 9px 6px !important; font-size: 12.5px !important;
+    }
+    html.view-pc .nav-tab-btn > svg { width: 30px !important; height: 12px !important;
+    }
+    html.view-pc .nav-tab-btn > span.h-4 { height: auto !important;
+    }
+    html.view-pc main { max-width: 1152px !important; padding: 10px 16px 0 !important;
+    }
+    html.view-pc #noticeBar { padding: 6px 14px !important;
+    }
+    html.view-pc #noticeTextDisplay { font-size: 12.5px !important;
+    }
+    html.view-pc main > footer { padding-top: 8px !important;
+    }
+    html.view-pc #viewHome:not(.hidden) {
       display: grid !important;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       gap: 14px 16px !important;
       align-items: stretch;
     }
-    #viewHome > * { margin-top: 0 !important; }
-    #homeCardList { display: contents !important; }
-    #homeCardList > * { margin-top: 0 !important; }
-
-    /* 히어로: 왼쪽 소개영상 / 오른쪽 2×2 바둑판 */
-    #viewHome > div:first-child { grid-column: 1 / 7; grid-row: 1 / 3; display: flex; flex-direction: column; }
-    #viewHome > div:first-child > div:first-child {
-      position: relative; aspect-ratio: auto !important; height: 244px !important; overflow: hidden;
+    html.view-pc #viewHome > * { margin-top: 0 !important;
     }
-    #heroYoutubeIframe { height: 319px !important; }
-    #viewHome > div:first-child > div:last-child { margin-top: auto; }
-
-    #pcPhoneTile { display: flex !important; grid-column: 7 / 10; grid-row: 1; }
-    #pcContactTile { display: flex !important; grid-column: 10 / 13; grid-row: 1; }
-    #wifiGuideCard { grid-column: 7 / 10; grid-row: 2; }
-    #matholicGuideCard { grid-column: 10 / 13; grid-row: 2; }
-    #launcherSectionHeader { grid-column: 1 / 13; grid-row: 3; }
-
-    /* 핵심 메뉴 6개: 3열 × 2줄 */
-    [data-pc-card="1"] { grid-column: 1 / 5; grid-row: 4; }
-    [data-pc-card="2"] { grid-column: 5 / 9; grid-row: 4; }
-    [data-pc-card="3"] { grid-column: 9 / 13; grid-row: 4; }
-    [data-pc-card="4"] { grid-column: 1 / 5; grid-row: 5; }
-    [data-pc-card="5"] { grid-column: 5 / 9; grid-row: 5; }
-    [data-pc-card="6"] { grid-column: 9 / 13; grid-row: 5; }
-
-    /* 하단: 설문조사 + 수학 미니게임 2열 */
-    #routineCard { grid-column: 1 / 7; grid-row: 6; }
-    #mathGameLauncherCard { grid-column: 7 / 13; grid-row: 6; }
-
-    /* ---------- PC 전용 2×2 퀵 타일 ---------- */
-    .pc-tile {
+    html.view-pc #homeCardList { display: contents !important;
+    }
+    html.view-pc #homeCardList > * { margin-top: 0 !important;
+    }
+    html.view-pc #viewHome > div:first-child { grid-column: 1 / 7; grid-row: 1 / 3; display: flex; flex-direction: column;
+    }
+    html.view-pc #viewHome > div:first-child > div:first-child {
+      position: relative; aspect-ratio: 16 / 9 !important;
+      height: auto !important; overflow: hidden;
+    }
+    html.view-pc #heroYoutubeIframe {
+      height: 100% !important;
+    }
+    html.view-pc #pcPhoneTile { display: flex !important; grid-column: 7 / 10; grid-row: 1;
+    }
+    html.view-pc #pcContactTile { display: flex !important; grid-column: 10 / 13; grid-row: 1;
+    }
+    html.view-pc #wifiGuideCard { grid-column: 7 / 10; grid-row: 2;
+    }
+    html.view-pc #matholicGuideCard { grid-column: 10 / 13; grid-row: 2;
+    }
+    html.view-pc #launcherSectionHeader { grid-column: 1 / 13; grid-row: 3;
+    }
+    html.view-pc [data-pc-card="1"] { grid-column: 1 / 5; grid-row: 4;
+    }
+    html.view-pc [data-pc-card="2"] { grid-column: 5 / 9; grid-row: 4;
+    }
+    html.view-pc [data-pc-card="3"] { grid-column: 9 / 13; grid-row: 4;
+    }
+    html.view-pc [data-pc-card="4"] { grid-column: 1 / 5; grid-row: 5;
+    }
+    html.view-pc [data-pc-card="5"] { grid-column: 5 / 9; grid-row: 5;
+    }
+    html.view-pc [data-pc-card="6"] { grid-column: 9 / 13; grid-row: 5;
+    }
+    html.view-pc #routineCard { grid-column: 1 / 7; grid-row: 6;
+    }
+    html.view-pc #mathGameLauncherCard { grid-column: 7 / 13; grid-row: 6;
+    }
+    html.view-pc .pc-tile {
       flex-direction: column;
       padding: 12px 14px !important;
       border-radius: 22px !important;
@@ -610,153 +652,638 @@
       overflow: hidden;
       min-height: 0;
     }
-    .pc-tile-head { display: flex; align-items: center; gap: 9px; min-width: 0; }
-    .pc-tile-ico { width: 31px; height: 31px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; }
-    .pc-tile-ico svg { width: 17px; height: 17px; }
-    .pc-tile-txt { min-width: 0; flex: 1 1 auto; }
-    .pc-tile-txt h4 { margin: 0; font-size: 14px; font-weight: 900; color: #0f172a; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pc-tile-txt p { margin: 1px 0 0; font-size: 10.5px; font-weight: 700; color: #64748b; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pc-tile-btn {
+    html.view-pc .pc-tile-head { display: flex; align-items: center; gap: 9px; min-width: 0;
+    }
+    html.view-pc .pc-tile-ico { width: 31px; height: 31px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+    }
+    html.view-pc .pc-tile-ico svg { width: 17px; height: 17px;
+    }
+    html.view-pc .pc-tile-txt { min-width: 0; flex: 1 1 auto;
+    }
+    html.view-pc .pc-tile-txt h4 { margin: 0; font-size: 14px; font-weight: 900; color: #0f172a; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    html.view-pc .pc-tile-txt p { margin: 1px 0 0; font-size: 10.5px; font-weight: 700; color: #64748b; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    html.view-pc .pc-tile-btn {
       margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 4px;
       height: 33px; border-radius: 11px; color: #fff; font-size: 12px; font-weight: 900;
       text-decoration: none; border: 0; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
     }
-    .pc-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: auto; }
-    .pc-trio .pc-tile-btn { margin-top: 0; height: 31px; font-size: 10.5px; padding: 0 3px; border-radius: 10px; white-space: nowrap; }
-
-    /* 와이파이·매쓰홀릭 카드: 바둑판 칸 높이(약 135px)에 맞춰 압축 */
-    #wifiGuideCard, #matholicGuideCard { padding: 12px 14px !important; border-radius: 22px !important; }
-    #wifiGuideCard > div:first-child, #matholicGuideCard > div:first-child { gap: 6px; }
-    #wifiGuideCard > div:first-child > div, #matholicGuideCard > div:first-child > div { gap: 9px !important; }
-    #wifiGuideCard h4, #matholicGuideCard h4 { font-size: 14px !important; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #wifiGuideCard > div:first-child p, #matholicGuideCard > div:first-child p { display: none !important; }
-    #wifiGuideCard > div:first-child > div > span, #matholicGuideCard > div:first-child > div > span { width: 31px !important; height: 31px !important; border-radius: 11px !important; }
-    #wifiGuideCard > div:first-child svg, #matholicGuideCard > div:first-child svg { width: 17px !important; height: 17px !important; }
-    #wifiLockToggleBtn, #matholicLockToggleBtn { font-size: 8.5px !important; padding: 2px 5px !important; }
-    #wifiLockedBox, #matholicLockedBox { padding: 7px 8px !important; margin-top: auto !important; border-radius: 14px !important; }
-    #wifiLockedBox > div, #matholicLockedBox > div { gap: 6px !important; }
-    #wifiPinInput, #matholicPinInput { height: 31px !important; font-size: 10.5px !important; padding: 0 6px !important; border-radius: 10px !important; }
-    #wifiUnlockBtn, #matholicUnlockBtn { height: 31px !important; padding: 0 10px !important; font-size: 11px !important; border-radius: 10px !important; }
-    #wifiUnlockedList, #matholicUnlockedBox { max-height: 78px; overflow-y: auto; }
-
-    /* ===== ver.4.58: PC 2×2 타일 글씨·여백 개선 (1024px 이상에서만 · 모바일은 그대로) ===== */
-    /* 상단 왼쪽(상담번호) · 상단 오른쪽(PGA NEO 학원): 제목은 조금 크게, 전화번호는 큼직하고 선명하게 */
-    #pcPhoneTile, #pcContactTile { padding: 12px 16px !important; }
-    #pcPhoneTile .pc-tile-head, #pcContactTile .pc-tile-head { flex: 1 1 auto; align-items: center; gap: 11px; }
-    #pcPhoneTile .pc-tile-txt, #pcContactTile .pc-tile-txt { display: flex; flex-direction: column; justify-content: center; }
-    #pcPhoneTile .pc-tile-txt h4, #pcContactTile .pc-tile-txt h4 { font-size: 15.5px; font-weight: 900; color: #1e293b; letter-spacing: -0.2px; }
-    #pcPhoneTile .pc-tile-txt p, #pcContactTile .pc-tile-txt p { margin-top: 3px; font-size: 21px; font-weight: 900; letter-spacing: -0.7px; color: #0f172a; line-height: 1.05; }
-    #pcPhoneTile .pc-tile-ico, #pcContactTile .pc-tile-ico { width: 36px; height: 36px; border-radius: 12px; }
-    #pcPhoneTile .pc-tile-ico svg, #pcContactTile .pc-tile-ico svg { width: 20px; height: 20px; }
-    #pcPhoneTile .pc-tile-btn, #pcContactTile .pc-tile-btn { margin-top: 8px; height: 34px; font-size: 12.5px; }
-    /* 1024~1160px처럼 좁은 PC에서는 전화번호가 잘리지 않게 한 단계 작게 */
-    @media (min-width: 1024px) and (max-width: 1160px) {
-      #pcPhoneTile .pc-tile-txt p, #pcContactTile .pc-tile-txt p { font-size: 19px !important; letter-spacing: -0.6px; }
-      #pcPhoneTile .pc-tile-txt h4, #pcContactTile .pc-tile-txt h4 { font-size: 14.5px; }
+    html.view-pc .pc-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: auto;
     }
-
-    /* 하단 2칸(와이파이·매쓰홀릭): 제목이 …로 잘리지 않게 두 줄 허용 · 확인 코드 입력은 한 줄 전체 폭, 확인 버튼은 그 아래 줄 */
-    #wifiGuideCard h4, #matholicGuideCard h4 {
+    html.view-pc .pc-trio .pc-tile-btn { margin-top: 0; height: 31px; font-size: 10.5px; padding: 0 3px; border-radius: 10px; white-space: nowrap;
+    }
+    html.view-pc #wifiGuideCard,
+    html.view-pc #matholicGuideCard { padding: 12px 14px !important; border-radius: 22px !important;
+    }
+    html.view-pc #wifiGuideCard > div:first-child,
+    html.view-pc #matholicGuideCard > div:first-child { gap: 6px;
+    }
+    html.view-pc #wifiGuideCard > div:first-child > div,
+    html.view-pc #matholicGuideCard > div:first-child > div { gap: 9px !important;
+    }
+    html.view-pc #wifiGuideCard h4,
+    html.view-pc #matholicGuideCard h4 { font-size: 14px !important; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    html.view-pc #wifiGuideCard > div:first-child p,
+    html.view-pc #matholicGuideCard > div:first-child p { display: none !important;
+    }
+    html.view-pc #wifiGuideCard > div:first-child > div > span,
+    html.view-pc #matholicGuideCard > div:first-child > div > span { width: 31px !important; height: 31px !important; border-radius: 11px !important;
+    }
+    html.view-pc #wifiGuideCard > div:first-child svg,
+    html.view-pc #matholicGuideCard > div:first-child svg { width: 17px !important; height: 17px !important;
+    }
+    html.view-pc #wifiLockToggleBtn,
+    html.view-pc #matholicLockToggleBtn { font-size: 8.5px !important; padding: 2px 5px !important;
+    }
+    html.view-pc #wifiLockedBox,
+    html.view-pc #matholicLockedBox { padding: 7px 8px !important; margin-top: auto !important; border-radius: 14px !important;
+    }
+    html.view-pc #wifiLockedBox > div,
+    html.view-pc #matholicLockedBox > div { gap: 6px !important;
+    }
+    html.view-pc #wifiPinInput,
+    html.view-pc #matholicPinInput { height: 31px !important; font-size: 10.5px !important; padding: 0 6px !important; border-radius: 10px !important;
+    }
+    html.view-pc #wifiUnlockBtn,
+    html.view-pc #matholicUnlockBtn { height: 31px !important; padding: 0 10px !important; font-size: 11px !important; border-radius: 10px !important;
+    }
+    html.view-pc #wifiUnlockedList,
+    html.view-pc #matholicUnlockedBox { max-height: 78px; overflow-y: auto;
+    }
+    html.view-pc #pcPhoneTile,
+    html.view-pc #pcContactTile { padding: 12px 16px !important;
+    }
+    html.view-pc #pcPhoneTile .pc-tile-head,
+    html.view-pc #pcContactTile .pc-tile-head { flex: 1 1 auto; align-items: center; gap: 11px;
+    }
+    html.view-pc #pcPhoneTile .pc-tile-txt,
+    html.view-pc #pcContactTile .pc-tile-txt { display: flex; flex-direction: column; justify-content: center;
+    }
+    html.view-pc #pcPhoneTile .pc-tile-txt h4,
+    html.view-pc #pcContactTile .pc-tile-txt h4 { font-size: 15.5px; font-weight: 900; color: #1e293b; letter-spacing: -0.2px;
+    }
+    html.view-pc #pcPhoneTile .pc-tile-txt p,
+    html.view-pc #pcContactTile .pc-tile-txt p { margin-top: 3px; font-size: 21px; font-weight: 900; letter-spacing: -0.7px; color: #0f172a; line-height: 1.05;
+    }
+    html.view-pc #pcPhoneTile .pc-tile-ico,
+    html.view-pc #pcContactTile .pc-tile-ico { width: 36px; height: 36px; border-radius: 12px;
+    }
+    html.view-pc #pcPhoneTile .pc-tile-ico svg,
+    html.view-pc #pcContactTile .pc-tile-ico svg { width: 20px; height: 20px;
+    }
+    html.view-pc #pcPhoneTile .pc-tile-btn,
+    html.view-pc #pcContactTile .pc-tile-btn { margin-top: 8px; height: 34px; font-size: 12.5px;
+    }
+    @media (min-width: 1024px) and (max-width: 1160px) {
+      html.view-pc #pcPhoneTile .pc-tile-txt p,
+      html.view-pc #pcContactTile .pc-tile-txt p { font-size: 19px !important; letter-spacing: -0.6px;
+      }
+      html.view-pc #pcPhoneTile .pc-tile-txt h4,
+      html.view-pc #pcContactTile .pc-tile-txt h4 { font-size: 14.5px;
+      }
+    }
+    html.view-pc #wifiGuideCard h4,
+    html.view-pc #matholicGuideCard h4 {
       font-size: 13.5px !important; line-height: 1.12; letter-spacing: -0.2px;
       white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
     }
-    /* 카드가 켜 보이는 만큼 점선 박스가 늘어나 입력칸·버튼이 가운데로 오게 (카드 안 공백 제거) */
-    #wifiGuideCard, #matholicGuideCard { display: flex; flex-direction: column; }
-    #wifiLockedBox, #matholicLockedBox {
+    html.view-pc #wifiGuideCard,
+    html.view-pc #matholicGuideCard { display: flex; flex-direction: column;
+    }
+    html.view-pc #wifiLockedBox,
+    html.view-pc #matholicLockedBox {
       padding: 6px 8px !important; display: flex; flex-direction: column; justify-content: center; flex: 1 1 auto;
     }
-    #wifiLockedBox > div:first-child, #matholicLockedBox > div:first-child {
+    html.view-pc #wifiLockedBox > div:first-child,
+    html.view-pc #matholicLockedBox > div:first-child {
       flex-direction: column !important; align-items: stretch !important; gap: 5px !important;
     }
-    #wifiPinInput, #matholicPinInput { width: 100% !important; height: 30px !important; font-size: 11.5px !important; }
-    #wifiUnlockBtn, #matholicUnlockBtn { width: 100% !important; height: 30px !important; font-size: 12px !important; }
-    #wifiUnlockedList, #matholicUnlockedBox { flex: 1 1 auto; }
+    html.view-pc #wifiPinInput,
+    html.view-pc #matholicPinInput { width: 100% !important; height: 30px !important; font-size: 11.5px !important;
+    }
+    html.view-pc #wifiUnlockBtn,
+    html.view-pc #matholicUnlockBtn { width: 100% !important; height: 30px !important; font-size: 12px !important;
+    }
+    html.view-pc #wifiUnlockedList,
+    html.view-pc #matholicUnlockedBox { flex: 1 1 auto;
+    }
+    html.view-pc [data-pc-card] { display: flex !important; flex-direction: column; padding: 13px 15px !important;
+    }
+    html.view-pc [data-pc-card] > div:first-child { gap: 10px !important;
+    }
+    html.view-pc [data-pc-card] > div:first-child > div:first-child { width: 46px !important; height: 46px !important; border-radius: 15px !important; flex: 0 0 auto !important;
+    }
+    html.view-pc [data-pc-card] h4 { font-size: 17px !important; line-height: 1.18 !important; letter-spacing: -.4px; margin-top: 2px !important;
+    }
+    html.view-pc [data-pc-card] p { font-size: 12px !important; line-height: 1.3 !important; margin-top: 2px !important;
+    }
+    html.view-pc [data-pc-card] > div:last-child { margin-top: auto !important; padding-top: 9px !important;
+    }
+    html.view-pc [data-pc-card] > div:last-child > a,
+    html.view-pc [data-pc-card] > div:last-child > button { padding-top: 9px !important; padding-bottom: 9px !important; font-size: 12.5px !important;
+    }
+    html.view-pc #routineCard { display: flex !important; flex-direction: column; justify-content: flex-start !important; align-self: start !important; padding: 20px 24px !important; min-height: 148px;
+    }
+    html.view-pc #routineCard > * + * { margin-top: 10px !important;
+    }
+    html.view-pc #routineCard #routineTitle { font-size: 18px !important;
+    }
+    html.view-pc #routineCard #surveyCardBadge { font-size: 12px !important; padding: 4px 10px !important;
+    }
+    html.view-pc #routineCard #surveyOpenBtn { font-size: 13.5px !important; padding: 13px !important;
+    }
+    html.view-pc #routineCard .h-2 { height: 10px !important;
+    }
+    html.view-pc #wrongNoteModal > div { max-width: 1024px !important;
+    }
+    html.view-pc #wrongNoteModal > div > div.p-4 { padding: 16px 20px 18px !important;
+    }
+    html.view-pc #wnNumberGrid { grid-template-columns: repeat(10, minmax(0, 1fr)) !important; max-height: 320px !important;
+    }
+    html.view-pc #wnTeacherDashView:not(.hidden) { display: grid !important; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 10px 16px; align-items: start;
+    }
+    html.view-pc #wnTeacherDashView > div:first-child { grid-column: 1 / 9; grid-row: 1;
+    }
+    html.view-pc #wnSubStats:not(.hidden) { display: contents !important;
+    }
+    html.view-pc #wnStatsFilterRow1,
+    html.view-pc #wnStatsFilterRow2,
+    html.view-pc #wnStatsSearchRow,
+    html.view-pc #wnStatsFilterRow2 > div { display: contents !important;
+    }
+    html.view-pc #wnStatsToolbarRow { grid-column: 9 / 25; grid-row: 1; justify-content: flex-end !important; flex-wrap: nowrap !important;
+    }
+    html.view-pc #wnStatsSubjectSelect { grid-column: 1 / 5; grid-row: 2;
+    }
+    html.view-pc #wnStatsBookSelect { grid-column: 5 / 9; grid-row: 2;
+    }
+    html.view-pc #wnStatsUnitSelect { grid-column: 9 / 13; grid-row: 2;
+    }
+    html.view-pc #wnStatsClassSelect { grid-column: 13 / 16; grid-row: 2;
+    }
+    html.view-pc #wnStatsDateInput { grid-column: 16 / 19; grid-row: 2;
+    }
+    html.view-pc #wnStatsSearchRow > div { grid-column: 19 / 25; grid-row: 2;
+    }
+    html.view-pc #wnStatsSummaryBanner { grid-column: 1 / 25; grid-row: 3;
+    }
+    html.view-pc #wnStatsRankBlock { grid-column: 1 / 13; grid-row: 4;
+    }
+    html.view-pc #wnStatsStudentsBlock { grid-column: 13 / 25; grid-row: 4;
+    }
+    html.view-pc #wnSubBooks:not(.hidden),
+    html.view-pc #wnSubSheets:not(.hidden) { grid-column: 1 / 25; grid-row: 2 / 7;
+    }
+    html.view-pc #wnStatsSubjectSelect,
+    html.view-pc #wnStatsBookSelect,
+    html.view-pc #wnStatsUnitSelect,
+    html.view-pc #wnStatsClassSelect,
+    html.view-pc #wnStatsDateInput,
+    html.view-pc #wnStatsStudentSearch { height: 36px !important; font-size: 12px !important;
+    }
+    html.view-pc #wnStatsRankContainer,
+    html.view-pc #wnStatsStudentsContainer { max-height: 430px !important;
+    }
+    html.view-pc #problemVideoModal > div { max-width: 768px !important;
+    }
+    html.view-pc #scoreModal > div { max-width: 880px !important;
+    }
+    html.view-pc #surveyModal > div { max-width: 840px !important;
+    }
+    html.view-pc #privacyModal > div,
+    html.view-pc #consentModal > div { max-width: 820px !important;
+    }
+    html.view-pc #noticeModal > div,
+    html.view-pc #noticeHistoryModal > div { max-width: 760px !important;
+    }
+    html.view-pc #academyCalendarModal > div { max-width: 980px !important;
+    }
+    html.view-pc #counselCalendarModal > div { max-width: 620px !important;
+    }
+    html.view-pc #mathGameModal > div,
+    html.view-pc #mathRankModal > div { max-width: 760px !important;
+    }
+    html.view-pc #bandModal > div,
+    html.view-pc #urgentNoticePopupModal > div { max-width: 560px !important;
+    }
+    html.view-pc #viewMemo:not(.hidden) { display: grid !important; grid-template-columns: 1.15fr .85fr; gap: 14px 16px; align-items: start;
+    }
+    html.view-pc #viewMemo > * { margin-top: 0 !important;
+    }
+    html.view-pc #viewMemo > div:first-child { grid-column: 1 / 3;
+    }
+    html.view-pc #viewMemo > div:nth-child(2) { grid-column: 1; grid-row: 2;
+    }
+    html.view-pc #viewMemo > div:nth-child(3) { grid-column: 2; grid-row: 2 / 4;
+    }
+    html.view-pc #viewCounsel:not(.hidden) { display: grid !important; grid-template-columns: 1.1fr .9fr; gap: 14px 16px; align-items: start;
+    }
+    html.view-pc #viewCounsel > * { margin-top: 0 !important;
+    }
+    html.view-pc #viewCounsel > div:first-child { grid-column: 1 / 3;
+    }
+    html.view-pc #viewCounsel > div:nth-child(2) { grid-column: 1; grid-row: 2;
+    }
+    html.view-pc #myCounselSection { grid-column: 1; grid-row: 3;
+    }
+    html.view-pc #viewCounsel > div:last-child { grid-column: 2; grid-row: 2 / 5;
+    }
+    html.view-pc #viewMakeup:not(.hidden) { display: grid !important; grid-template-columns: 1.1fr .9fr; gap: 14px 16px; align-items: start;
+    }
+    html.view-pc #viewMakeup > * { margin-top: 0 !important;
+    }
+    html.view-pc #viewMakeup > div:first-child { grid-column: 1 / 3;
+    }
+    html.view-pc #viewMakeup > div:nth-child(2) { grid-column: 1; grid-row: 2;
+    }
+    html.view-pc #viewMakeup > div:nth-child(3) { grid-column: 1; grid-row: 3;
+    }
+    html.view-pc #myMakeupSection { grid-column: 1; grid-row: 4;
+    }
+    html.view-pc #viewMakeup > div:last-child { grid-column: 2; grid-row: 2 / 6;
+    }
+    html.view-pc #viewContact:not(.hidden) { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px 16px; align-items: start;
+    }
+    html.view-pc #viewContact > * { margin-top: 0 !important;
+    }
+    html.view-pc #viewContact > div:first-child { grid-column: 1 / 3;
+    }
+    html.view-pc #viewContact > div:nth-child(2) { display: contents !important;
+    }
+    html.view-pc #viewContact > div:nth-child(2) > * { margin-top: 0 !important;
+    }
 
-    /* 핵심 메뉴 카드: 3열에 맞춰 조금 압축 */
-    [data-pc-card] { display: flex !important; flex-direction: column; padding: 13px 15px !important; }
-    [data-pc-card] > div:first-child { gap: 10px !important; }
-    [data-pc-card] > div:first-child > div:first-child { width: 46px !important; height: 46px !important; border-radius: 15px !important; flex: 0 0 auto !important; }
-    [data-pc-card] h4 { font-size: 17px !important; line-height: 1.18 !important; letter-spacing: -.4px; margin-top: 2px !important; }
-    [data-pc-card] p { font-size: 12px !important; line-height: 1.3 !important; margin-top: 2px !important; }
-    [data-pc-card] > div:last-child { margin-top: auto !important; padding-top: 9px !important; }
-    [data-pc-card] > div:last-child > a,
-    [data-pc-card] > div:last-child > button { padding-top: 9px !important; padding-bottom: 9px !important; font-size: 12.5px !important; }
-
-    /* 설문조사 카드 (renderTheme가 클래스를 다시 쓰므로 ID로 잡는다) */
-    #routineCard { display: flex !important; flex-direction: column; justify-content: flex-start !important; align-self: start !important; padding: 20px 24px !important; min-height: 148px; }
-    #routineCard > * + * { margin-top: 10px !important; }
-    #routineCard #routineTitle { font-size: 18px !important; }
-    #routineCard #surveyCardBadge { font-size: 12px !important; padding: 4px 10px !important; }
-    #routineCard #surveyOpenBtn { font-size: 13.5px !important; padding: 13px !important; }
-    #routineCard .h-2 { height: 10px !important; }
-
-    /* ---------- 선생님 질문 통계 모달 ---------- */
-    #wrongNoteModal > div { max-width: 1024px !important; }
-    #wrongNoteModal > div > div.p-4 { padding: 16px 20px 18px !important; }
-    #wnNumberGrid { grid-template-columns: repeat(10, minmax(0, 1fr)) !important; max-height: 320px !important; }
-
-    #wnTeacherDashView:not(.hidden) { display: grid !important; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 10px 16px; align-items: start; }
-    #wnTeacherDashView > div:first-child { grid-column: 1 / 9; grid-row: 1; }
-    #wnSubStats:not(.hidden) { display: contents !important; }
-    #wnStatsFilterRow1, #wnStatsFilterRow2, #wnStatsSearchRow,
-    #wnStatsFilterRow2 > div { display: contents !important; }
-    #wnStatsToolbarRow { grid-column: 9 / 25; grid-row: 1; justify-content: flex-end !important; flex-wrap: nowrap !important; }
-    #wnStatsSubjectSelect { grid-column: 1 / 5; grid-row: 2; }
-    #wnStatsBookSelect { grid-column: 5 / 9; grid-row: 2; }
-    #wnStatsUnitSelect { grid-column: 9 / 13; grid-row: 2; }
-    #wnStatsClassSelect { grid-column: 13 / 16; grid-row: 2; }
-    #wnStatsDateInput { grid-column: 16 / 19; grid-row: 2; }
-    #wnStatsSearchRow > div { grid-column: 19 / 25; grid-row: 2; }
-    #wnStatsSummaryBanner { grid-column: 1 / 25; grid-row: 3; }
-    #wnStatsRankBlock { grid-column: 1 / 13; grid-row: 4; }
-    #wnStatsStudentsBlock { grid-column: 13 / 25; grid-row: 4; }
-    #wnSubBooks:not(.hidden), #wnSubSheets:not(.hidden) { grid-column: 1 / 25; grid-row: 2 / 7; }
-    #wnStatsSubjectSelect, #wnStatsBookSelect, #wnStatsUnitSelect, #wnStatsClassSelect,
-    #wnStatsDateInput, #wnStatsStudentSearch { height: 36px !important; font-size: 12px !important; }
-    #wnStatsRankContainer, #wnStatsStudentsContainer { max-height: 430px !important; }
-
-    /* ---------- 기타 모달 / 신청 탭: PC 폭 정돈 ---------- */
-    #problemVideoModal > div { max-width: 768px !important; }
-    #scoreModal > div { max-width: 880px !important; }
-    #surveyModal > div { max-width: 840px !important; }
-    #privacyModal > div, #consentModal > div { max-width: 820px !important; }
-    #noticeModal > div, #noticeHistoryModal > div { max-width: 760px !important; }
-    #academyCalendarModal > div { max-width: 980px !important; }
-    #counselCalendarModal > div { max-width: 620px !important; }
-    #mathGameModal > div, #mathRankModal > div { max-width: 760px !important; }
-    #bandModal > div, #urgentNoticePopupModal > div { max-width: 560px !important; }
-
-    /* 질문 신청 탭 */
-    #viewMemo:not(.hidden) { display: grid !important; grid-template-columns: 1.15fr .85fr; gap: 14px 16px; align-items: start; }
-    #viewMemo > * { margin-top: 0 !important; }
-    #viewMemo > div:first-child { grid-column: 1 / 3; }
-    #viewMemo > div:nth-child(2) { grid-column: 1; grid-row: 2; }
-    #viewMemo > div:nth-child(3) { grid-column: 2; grid-row: 2 / 4; }
-
-    /* 상담 신청 탭 */
-    #viewCounsel:not(.hidden) { display: grid !important; grid-template-columns: 1.1fr .9fr; gap: 14px 16px; align-items: start; }
-    #viewCounsel > * { margin-top: 0 !important; }
-    #viewCounsel > div:first-child { grid-column: 1 / 3; }
-    #viewCounsel > div:nth-child(2) { grid-column: 1; grid-row: 2; }
-    #myCounselSection { grid-column: 1; grid-row: 3; }
-    #viewCounsel > div:last-child { grid-column: 2; grid-row: 2 / 5; }
-
-    /* 보충 신청 탭 */
-    #viewMakeup:not(.hidden) { display: grid !important; grid-template-columns: 1.1fr .9fr; gap: 14px 16px; align-items: start; }
-    #viewMakeup > * { margin-top: 0 !important; }
-    #viewMakeup > div:first-child { grid-column: 1 / 3; }
-    #viewMakeup > div:nth-child(2) { grid-column: 1; grid-row: 2; }
-    #viewMakeup > div:nth-child(3) { grid-column: 1; grid-row: 3; }
-    #myMakeupSection { grid-column: 1; grid-row: 4; }
-    #viewMakeup > div:last-child { grid-column: 2; grid-row: 2 / 6; }
-
-    /* 연락처 탭: 헤더 아래 4개 카드 2×2 */
-    #viewContact:not(.hidden) { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px 16px; align-items: start; }
-    #viewContact > * { margin-top: 0 !important; }
-    #viewContact > div:first-child { grid-column: 1 / 3; }
-    #viewContact > div:nth-child(2) { display: contents !important; }
-    #viewContact > div:nth-child(2) > * { margin-top: 0 !important; }
+  /* 강제 PC 모드를 폰처럼 좁은 화면에서 볼 때: 1152px PC 화면을 화면 폭에 맞춰 축소해서
+     가로 스크롤·손가락 확대 없이 PC 레이아웃 전체가 보이게 한다. (배율은 스크립트가 --lsh-fit 로 넣는다) */
+  html.lsh-pc-fit body {
+    width: 1152px !important;
+    min-width: 1152px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    zoom: var(--lsh-fit, 1);
   }
+
+  /* ---------- 기본(auto): 1024px 이상 + '모바일 버전' 강제 아님 ---------- */
+  @media (min-width: 1024px) {
+      html:not(.view-mobile) #headerInner {
+      max-width: 1152px !important;
+      display: grid !important;
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "brand nav" "sub nav";
+      align-items: center;
+      column-gap: 26px;
+      row-gap: 2px;
+      padding: 8px 0 6px !important;
+      }
+      html:not(.view-mobile) #headerBrandRow { grid-area: brand; justify-content: flex-start !important; gap: 20px !important;
+      }
+      html:not(.view-mobile) #headerLeftGroup { flex: 0 1 auto !important;
+      }
+      html:not(.view-mobile) #headerLogoBox { flex: 0 0 auto !important;
+      }
+      html:not(.view-mobile) #headerPillRow { flex-wrap: nowrap !important;
+      }
+      html:not(.view-mobile) #headerSubText { grid-area: sub !important; margin-top: 0 !important; font-size: 11.5px !important;
+      }
+      html:not(.view-mobile) #bottomNav { grid-area: nav; width: 660px; grid-template-columns: repeat(5, minmax(0, 1fr)) !important; padding: 5px !important;
+      }
+      html:not(.view-mobile) .nav-tab-btn { flex-direction: row !important; gap: 6px !important; padding: 9px 6px !important; font-size: 12.5px !important;
+      }
+      html:not(.view-mobile) .nav-tab-btn > svg { width: 30px !important; height: 12px !important;
+      }
+      html:not(.view-mobile) .nav-tab-btn > span.h-4 { height: auto !important;
+      }
+      html:not(.view-mobile) main { max-width: 1152px !important; padding: 10px 16px 0 !important;
+      }
+      html:not(.view-mobile) #noticeBar { padding: 6px 14px !important;
+      }
+      html:not(.view-mobile) #noticeTextDisplay { font-size: 12.5px !important;
+      }
+      html:not(.view-mobile) main > footer { padding-top: 8px !important;
+      }
+      html:not(.view-mobile) #viewHome:not(.hidden) {
+      display: grid !important;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 14px 16px !important;
+      align-items: stretch;
+      }
+      html:not(.view-mobile) #viewHome > * { margin-top: 0 !important;
+      }
+      html:not(.view-mobile) #homeCardList { display: contents !important;
+      }
+      html:not(.view-mobile) #homeCardList > * { margin-top: 0 !important;
+      }
+      html:not(.view-mobile) #viewHome > div:first-child { grid-column: 1 / 7; grid-row: 1 / 3; display: flex; flex-direction: column;
+      }
+      html:not(.view-mobile) #viewHome > div:first-child > div:first-child {
+      position: relative; aspect-ratio: 16 / 9 !important;
+      height: auto !important; overflow: hidden;
+      }
+      html:not(.view-mobile) #heroYoutubeIframe {
+      height: 100% !important;
+      }
+      html:not(.view-mobile) #pcPhoneTile { display: flex !important; grid-column: 7 / 10; grid-row: 1;
+      }
+      html:not(.view-mobile) #pcContactTile { display: flex !important; grid-column: 10 / 13; grid-row: 1;
+      }
+      html:not(.view-mobile) #wifiGuideCard { grid-column: 7 / 10; grid-row: 2;
+      }
+      html:not(.view-mobile) #matholicGuideCard { grid-column: 10 / 13; grid-row: 2;
+      }
+      html:not(.view-mobile) #launcherSectionHeader { grid-column: 1 / 13; grid-row: 3;
+      }
+      html:not(.view-mobile) [data-pc-card="1"] { grid-column: 1 / 5; grid-row: 4;
+      }
+      html:not(.view-mobile) [data-pc-card="2"] { grid-column: 5 / 9; grid-row: 4;
+      }
+      html:not(.view-mobile) [data-pc-card="3"] { grid-column: 9 / 13; grid-row: 4;
+      }
+      html:not(.view-mobile) [data-pc-card="4"] { grid-column: 1 / 5; grid-row: 5;
+      }
+      html:not(.view-mobile) [data-pc-card="5"] { grid-column: 5 / 9; grid-row: 5;
+      }
+      html:not(.view-mobile) [data-pc-card="6"] { grid-column: 9 / 13; grid-row: 5;
+      }
+      html:not(.view-mobile) #routineCard { grid-column: 1 / 7; grid-row: 6;
+      }
+      html:not(.view-mobile) #mathGameLauncherCard { grid-column: 7 / 13; grid-row: 6;
+      }
+      html:not(.view-mobile) .pc-tile {
+      flex-direction: column;
+      padding: 12px 14px !important;
+      border-radius: 22px !important;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+      min-height: 0;
+      }
+      html:not(.view-mobile) .pc-tile-head { display: flex; align-items: center; gap: 9px; min-width: 0;
+      }
+      html:not(.view-mobile) .pc-tile-ico { width: 31px; height: 31px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto;
+      }
+      html:not(.view-mobile) .pc-tile-ico svg { width: 17px; height: 17px;
+      }
+      html:not(.view-mobile) .pc-tile-txt { min-width: 0; flex: 1 1 auto;
+      }
+      html:not(.view-mobile) .pc-tile-txt h4 { margin: 0; font-size: 14px; font-weight: 900; color: #0f172a; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      html:not(.view-mobile) .pc-tile-txt p { margin: 1px 0 0; font-size: 10.5px; font-weight: 700; color: #64748b; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      html:not(.view-mobile) .pc-tile-btn {
+      margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 4px;
+      height: 33px; border-radius: 11px; color: #fff; font-size: 12px; font-weight: 900;
+      text-decoration: none; border: 0; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+      }
+      html:not(.view-mobile) .pc-trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: auto;
+      }
+      html:not(.view-mobile) .pc-trio .pc-tile-btn { margin-top: 0; height: 31px; font-size: 10.5px; padding: 0 3px; border-radius: 10px; white-space: nowrap;
+      }
+      html:not(.view-mobile) #wifiGuideCard,
+      html:not(.view-mobile) #matholicGuideCard { padding: 12px 14px !important; border-radius: 22px !important;
+      }
+      html:not(.view-mobile) #wifiGuideCard > div:first-child,
+      html:not(.view-mobile) #matholicGuideCard > div:first-child { gap: 6px;
+      }
+      html:not(.view-mobile) #wifiGuideCard > div:first-child > div,
+      html:not(.view-mobile) #matholicGuideCard > div:first-child > div { gap: 9px !important;
+      }
+      html:not(.view-mobile) #wifiGuideCard h4,
+      html:not(.view-mobile) #matholicGuideCard h4 { font-size: 14px !important; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      html:not(.view-mobile) #wifiGuideCard > div:first-child p,
+      html:not(.view-mobile) #matholicGuideCard > div:first-child p { display: none !important;
+      }
+      html:not(.view-mobile) #wifiGuideCard > div:first-child > div > span,
+      html:not(.view-mobile) #matholicGuideCard > div:first-child > div > span { width: 31px !important; height: 31px !important; border-radius: 11px !important;
+      }
+      html:not(.view-mobile) #wifiGuideCard > div:first-child svg,
+      html:not(.view-mobile) #matholicGuideCard > div:first-child svg { width: 17px !important; height: 17px !important;
+      }
+      html:not(.view-mobile) #wifiLockToggleBtn,
+      html:not(.view-mobile) #matholicLockToggleBtn { font-size: 8.5px !important; padding: 2px 5px !important;
+      }
+      html:not(.view-mobile) #wifiLockedBox,
+      html:not(.view-mobile) #matholicLockedBox { padding: 7px 8px !important; margin-top: auto !important; border-radius: 14px !important;
+      }
+      html:not(.view-mobile) #wifiLockedBox > div,
+      html:not(.view-mobile) #matholicLockedBox > div { gap: 6px !important;
+      }
+      html:not(.view-mobile) #wifiPinInput,
+      html:not(.view-mobile) #matholicPinInput { height: 31px !important; font-size: 10.5px !important; padding: 0 6px !important; border-radius: 10px !important;
+      }
+      html:not(.view-mobile) #wifiUnlockBtn,
+      html:not(.view-mobile) #matholicUnlockBtn { height: 31px !important; padding: 0 10px !important; font-size: 11px !important; border-radius: 10px !important;
+      }
+      html:not(.view-mobile) #wifiUnlockedList,
+      html:not(.view-mobile) #matholicUnlockedBox { max-height: 78px; overflow-y: auto;
+      }
+      html:not(.view-mobile) #pcPhoneTile,
+      html:not(.view-mobile) #pcContactTile { padding: 12px 16px !important;
+      }
+      html:not(.view-mobile) #pcPhoneTile .pc-tile-head,
+      html:not(.view-mobile) #pcContactTile .pc-tile-head { flex: 1 1 auto; align-items: center; gap: 11px;
+      }
+      html:not(.view-mobile) #pcPhoneTile .pc-tile-txt,
+      html:not(.view-mobile) #pcContactTile .pc-tile-txt { display: flex; flex-direction: column; justify-content: center;
+      }
+      html:not(.view-mobile) #pcPhoneTile .pc-tile-txt h4,
+      html:not(.view-mobile) #pcContactTile .pc-tile-txt h4 { font-size: 15.5px; font-weight: 900; color: #1e293b; letter-spacing: -0.2px;
+      }
+      html:not(.view-mobile) #pcPhoneTile .pc-tile-txt p,
+      html:not(.view-mobile) #pcContactTile .pc-tile-txt p { margin-top: 3px; font-size: 21px; font-weight: 900; letter-spacing: -0.7px; color: #0f172a; line-height: 1.05;
+      }
+      html:not(.view-mobile) #pcPhoneTile .pc-tile-ico,
+      html:not(.view-mobile) #pcContactTile .pc-tile-ico { width: 36px; height: 36px; border-radius: 12px;
+      }
+      html:not(.view-mobile) #pcPhoneTile .pc-tile-ico svg,
+      html:not(.view-mobile) #pcContactTile .pc-tile-ico svg { width: 20px; height: 20px;
+      }
+      html:not(.view-mobile) #pcPhoneTile .pc-tile-btn,
+      html:not(.view-mobile) #pcContactTile .pc-tile-btn { margin-top: 8px; height: 34px; font-size: 12.5px;
+      }
+      @media (min-width: 1024px) and (max-width: 1160px) {
+        html:not(.view-mobile) #pcPhoneTile .pc-tile-txt p,
+        html:not(.view-mobile) #pcContactTile .pc-tile-txt p { font-size: 19px !important; letter-spacing: -0.6px;
+        }
+        html:not(.view-mobile) #pcPhoneTile .pc-tile-txt h4,
+        html:not(.view-mobile) #pcContactTile .pc-tile-txt h4 { font-size: 14.5px;
+        }
+      }
+      html:not(.view-mobile) #wifiGuideCard h4,
+      html:not(.view-mobile) #matholicGuideCard h4 {
+      font-size: 13.5px !important; line-height: 1.12; letter-spacing: -0.2px;
+      white-space: normal !important; overflow: visible !important; text-overflow: clip !important;
+      }
+      html:not(.view-mobile) #wifiGuideCard,
+      html:not(.view-mobile) #matholicGuideCard { display: flex; flex-direction: column;
+      }
+      html:not(.view-mobile) #wifiLockedBox,
+      html:not(.view-mobile) #matholicLockedBox {
+      padding: 6px 8px !important; display: flex; flex-direction: column; justify-content: center; flex: 1 1 auto;
+      }
+      html:not(.view-mobile) #wifiLockedBox > div:first-child,
+      html:not(.view-mobile) #matholicLockedBox > div:first-child {
+      flex-direction: column !important; align-items: stretch !important; gap: 5px !important;
+      }
+      html:not(.view-mobile) #wifiPinInput,
+      html:not(.view-mobile) #matholicPinInput { width: 100% !important; height: 30px !important; font-size: 11.5px !important;
+      }
+      html:not(.view-mobile) #wifiUnlockBtn,
+      html:not(.view-mobile) #matholicUnlockBtn { width: 100% !important; height: 30px !important; font-size: 12px !important;
+      }
+      html:not(.view-mobile) #wifiUnlockedList,
+      html:not(.view-mobile) #matholicUnlockedBox { flex: 1 1 auto;
+      }
+      html:not(.view-mobile) [data-pc-card] { display: flex !important; flex-direction: column; padding: 13px 15px !important;
+      }
+      html:not(.view-mobile) [data-pc-card] > div:first-child { gap: 10px !important;
+      }
+      html:not(.view-mobile) [data-pc-card] > div:first-child > div:first-child { width: 46px !important; height: 46px !important; border-radius: 15px !important; flex: 0 0 auto !important;
+      }
+      html:not(.view-mobile) [data-pc-card] h4 { font-size: 17px !important; line-height: 1.18 !important; letter-spacing: -.4px; margin-top: 2px !important;
+      }
+      html:not(.view-mobile) [data-pc-card] p { font-size: 12px !important; line-height: 1.3 !important; margin-top: 2px !important;
+      }
+      html:not(.view-mobile) [data-pc-card] > div:last-child { margin-top: auto !important; padding-top: 9px !important;
+      }
+      html:not(.view-mobile) [data-pc-card] > div:last-child > a,
+      html:not(.view-mobile) [data-pc-card] > div:last-child > button { padding-top: 9px !important; padding-bottom: 9px !important; font-size: 12.5px !important;
+      }
+      html:not(.view-mobile) #routineCard { display: flex !important; flex-direction: column; justify-content: flex-start !important; align-self: start !important; padding: 20px 24px !important; min-height: 148px;
+      }
+      html:not(.view-mobile) #routineCard > * + * { margin-top: 10px !important;
+      }
+      html:not(.view-mobile) #routineCard #routineTitle { font-size: 18px !important;
+      }
+      html:not(.view-mobile) #routineCard #surveyCardBadge { font-size: 12px !important; padding: 4px 10px !important;
+      }
+      html:not(.view-mobile) #routineCard #surveyOpenBtn { font-size: 13.5px !important; padding: 13px !important;
+      }
+      html:not(.view-mobile) #routineCard .h-2 { height: 10px !important;
+      }
+      html:not(.view-mobile) #wrongNoteModal > div { max-width: 1024px !important;
+      }
+      html:not(.view-mobile) #wrongNoteModal > div > div.p-4 { padding: 16px 20px 18px !important;
+      }
+      html:not(.view-mobile) #wnNumberGrid { grid-template-columns: repeat(10, minmax(0, 1fr)) !important; max-height: 320px !important;
+      }
+      html:not(.view-mobile) #wnTeacherDashView:not(.hidden) { display: grid !important; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 10px 16px; align-items: start;
+      }
+      html:not(.view-mobile) #wnTeacherDashView > div:first-child { grid-column: 1 / 9; grid-row: 1;
+      }
+      html:not(.view-mobile) #wnSubStats:not(.hidden) { display: contents !important;
+      }
+      html:not(.view-mobile) #wnStatsFilterRow1,
+      html:not(.view-mobile) #wnStatsFilterRow2,
+      html:not(.view-mobile) #wnStatsSearchRow,
+      html:not(.view-mobile) #wnStatsFilterRow2 > div { display: contents !important;
+      }
+      html:not(.view-mobile) #wnStatsToolbarRow { grid-column: 9 / 25; grid-row: 1; justify-content: flex-end !important; flex-wrap: nowrap !important;
+      }
+      html:not(.view-mobile) #wnStatsSubjectSelect { grid-column: 1 / 5; grid-row: 2;
+      }
+      html:not(.view-mobile) #wnStatsBookSelect { grid-column: 5 / 9; grid-row: 2;
+      }
+      html:not(.view-mobile) #wnStatsUnitSelect { grid-column: 9 / 13; grid-row: 2;
+      }
+      html:not(.view-mobile) #wnStatsClassSelect { grid-column: 13 / 16; grid-row: 2;
+      }
+      html:not(.view-mobile) #wnStatsDateInput { grid-column: 16 / 19; grid-row: 2;
+      }
+      html:not(.view-mobile) #wnStatsSearchRow > div { grid-column: 19 / 25; grid-row: 2;
+      }
+      html:not(.view-mobile) #wnStatsSummaryBanner { grid-column: 1 / 25; grid-row: 3;
+      }
+      html:not(.view-mobile) #wnStatsRankBlock { grid-column: 1 / 13; grid-row: 4;
+      }
+      html:not(.view-mobile) #wnStatsStudentsBlock { grid-column: 13 / 25; grid-row: 4;
+      }
+      html:not(.view-mobile) #wnSubBooks:not(.hidden),
+      html:not(.view-mobile) #wnSubSheets:not(.hidden) { grid-column: 1 / 25; grid-row: 2 / 7;
+      }
+      html:not(.view-mobile) #wnStatsSubjectSelect,
+      html:not(.view-mobile) #wnStatsBookSelect,
+      html:not(.view-mobile) #wnStatsUnitSelect,
+      html:not(.view-mobile) #wnStatsClassSelect,
+      html:not(.view-mobile) #wnStatsDateInput,
+      html:not(.view-mobile) #wnStatsStudentSearch { height: 36px !important; font-size: 12px !important;
+      }
+      html:not(.view-mobile) #wnStatsRankContainer,
+      html:not(.view-mobile) #wnStatsStudentsContainer { max-height: 430px !important;
+      }
+      html:not(.view-mobile) #problemVideoModal > div { max-width: 768px !important;
+      }
+      html:not(.view-mobile) #scoreModal > div { max-width: 880px !important;
+      }
+      html:not(.view-mobile) #surveyModal > div { max-width: 840px !important;
+      }
+      html:not(.view-mobile) #privacyModal > div,
+      html:not(.view-mobile) #consentModal > div { max-width: 820px !important;
+      }
+      html:not(.view-mobile) #noticeModal > div,
+      html:not(.view-mobile) #noticeHistoryModal > div { max-width: 760px !important;
+      }
+      html:not(.view-mobile) #academyCalendarModal > div { max-width: 980px !important;
+      }
+      html:not(.view-mobile) #counselCalendarModal > div { max-width: 620px !important;
+      }
+      html:not(.view-mobile) #mathGameModal > div,
+      html:not(.view-mobile) #mathRankModal > div { max-width: 760px !important;
+      }
+      html:not(.view-mobile) #bandModal > div,
+      html:not(.view-mobile) #urgentNoticePopupModal > div { max-width: 560px !important;
+      }
+      html:not(.view-mobile) #viewMemo:not(.hidden) { display: grid !important; grid-template-columns: 1.15fr .85fr; gap: 14px 16px; align-items: start;
+      }
+      html:not(.view-mobile) #viewMemo > * { margin-top: 0 !important;
+      }
+      html:not(.view-mobile) #viewMemo > div:first-child { grid-column: 1 / 3;
+      }
+      html:not(.view-mobile) #viewMemo > div:nth-child(2) { grid-column: 1; grid-row: 2;
+      }
+      html:not(.view-mobile) #viewMemo > div:nth-child(3) { grid-column: 2; grid-row: 2 / 4;
+      }
+      html:not(.view-mobile) #viewCounsel:not(.hidden) { display: grid !important; grid-template-columns: 1.1fr .9fr; gap: 14px 16px; align-items: start;
+      }
+      html:not(.view-mobile) #viewCounsel > * { margin-top: 0 !important;
+      }
+      html:not(.view-mobile) #viewCounsel > div:first-child { grid-column: 1 / 3;
+      }
+      html:not(.view-mobile) #viewCounsel > div:nth-child(2) { grid-column: 1; grid-row: 2;
+      }
+      html:not(.view-mobile) #myCounselSection { grid-column: 1; grid-row: 3;
+      }
+      html:not(.view-mobile) #viewCounsel > div:last-child { grid-column: 2; grid-row: 2 / 5;
+      }
+      html:not(.view-mobile) #viewMakeup:not(.hidden) { display: grid !important; grid-template-columns: 1.1fr .9fr; gap: 14px 16px; align-items: start;
+      }
+      html:not(.view-mobile) #viewMakeup > * { margin-top: 0 !important;
+      }
+      html:not(.view-mobile) #viewMakeup > div:first-child { grid-column: 1 / 3;
+      }
+      html:not(.view-mobile) #viewMakeup > div:nth-child(2) { grid-column: 1; grid-row: 2;
+      }
+      html:not(.view-mobile) #viewMakeup > div:nth-child(3) { grid-column: 1; grid-row: 3;
+      }
+      html:not(.view-mobile) #myMakeupSection { grid-column: 1; grid-row: 4;
+      }
+      html:not(.view-mobile) #viewMakeup > div:last-child { grid-column: 2; grid-row: 2 / 6;
+      }
+      html:not(.view-mobile) #viewContact:not(.hidden) { display: grid !important; grid-template-columns: 1fr 1fr; gap: 14px 16px; align-items: start;
+      }
+      html:not(.view-mobile) #viewContact > * { margin-top: 0 !important;
+      }
+      html:not(.view-mobile) #viewContact > div:first-child { grid-column: 1 / 3;
+      }
+      html:not(.view-mobile) #viewContact > div:nth-child(2) { display: contents !important;
+      }
+      html:not(.view-mobile) #viewContact > div:nth-child(2) > * { margin-top: 0 !important;
+      }
+  }
+
   </style>
 </head>
 <body id="appBody" class="bg-mesh-colorful text-slate-900 min-h-screen pb-24 transition-colors duration-300">
@@ -891,15 +1418,6 @@
             referrerpolicy="strict-origin-when-cross-origin"
             allowfullscreen
           ></iframe>
-        </div>
-        <div class="px-3.5 py-2.5 bg-gradient-to-r from-slate-950 via-slate-900 to-indigo-950 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 min-w-0">
-            <span class="text-xs">🎬</span>
-            <span class="text-[11px] font-extrabold text-amber-300 truncate">LSH 수능수학연구소 공식 소개영상</span>
-          </div>
-          <a href="https://youtu.be/kf-R9h3ua_I" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[10px] font-bold text-white whitespace-nowrap flex-shrink-0 transition">
-            유튜브로 보기 ↗
-          </a>
         </div>
       </div>
 
@@ -1362,7 +1880,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.58</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.59</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -1659,9 +2177,15 @@
 
     <!-- FOOTER: 개인정보처리방침 · 이용안내 (법정 고지) -->
     <footer class="pt-1 pb-4 text-center space-y-1.5">
+      <!-- ver.4.59: 개인정보처리방침 옆에 PC/모바일 보기 전환 버튼 -->
+      <div class="flex items-center justify-center gap-1.5 flex-wrap px-2">
       <button type="button" data-open-privacy class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/75 border border-slate-200 text-[11px] font-extrabold text-slate-500 hover:text-slate-800 hover:border-slate-300 hover:bg-white shadow-sm transition">
         <span>🔒</span><span class="underline decoration-slate-300 underline-offset-2">개인정보처리방침 · 이용안내</span>
       </button>
+      <button type="button" id="viewModeToggleBtn" aria-label="PC 버전과 모바일 버전 전환" title="다른 화면 버전으로 보기" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-indigo-50 border border-indigo-200 text-[11px] font-extrabold text-indigo-600 hover:text-indigo-900 hover:border-indigo-300 hover:bg-indigo-100 shadow-sm transition">
+        <span id="viewModeToggleIcon">📱</span><span id="viewModeToggleLabel">모바일 버전</span>
+      </button>
+      </div>
       <p class="text-[10px] font-bold text-slate-400 leading-relaxed">LSH수능수학연구소 · 대표 이승환 · <a href="tel:010-5608-3301" class="font-extrabold text-slate-500 hover:text-slate-700 underline decoration-slate-300 underline-offset-2">010-5608-3301</a></p>
     </footer>
 
@@ -19614,6 +20138,67 @@
 
         paintStatus();
       });
+    })();
+  </script>
+
+  <!-- ver.4.59: 맨 아래 'PC 버전 / 모바일 버전' 전환 버튼 동작 -->
+  <script>
+    (function () {
+      var PC_LAYOUT_WIDTH = 1152;   /* PC 반응형 레이아웃 기준 폭 */
+      var MIN_PC_WIDTH = 1024;      /* 이 폭 이상이면 기본(auto)값이 PC 화면 */
+      var root = document.documentElement;
+      var btn = document.getElementById("viewModeToggleBtn");
+      var iconEl = document.getElementById("viewModeToggleIcon");
+      var labelEl = document.getElementById("viewModeToggleLabel");
+
+      function savedMode() {
+        try {
+          var m = localStorage.getItem("lsh_view_mode");
+          return (m === "mobile" || m === "pc") ? m : "";
+        } catch (e) { return ""; }
+      }
+      function currentMode() {
+        var m = savedMode();
+        if (m) return m;
+        var w = window.innerWidth || root.clientWidth || 0;
+        return w >= MIN_PC_WIDTH ? "pc" : "mobile";
+      }
+      function applyFit() {
+        var w = window.innerWidth || root.clientWidth || 0;
+        var fit = root.classList.contains("view-pc") && w > 0 && w < PC_LAYOUT_WIDTH;
+        root.classList.toggle("lsh-pc-fit", fit);
+        if (fit) root.style.setProperty("--lsh-fit", String(w / PC_LAYOUT_WIDTH));
+        else root.style.removeProperty("--lsh-fit");
+      }
+      function refreshLabel() {
+        var pc = currentMode() === "pc";
+        if (iconEl) iconEl.textContent = pc ? "📱" : "🖥️";
+        if (labelEl) labelEl.textContent = pc ? "모바일 버전" : "PC 버전";
+        if (btn) btn.title = pc ? "휴대폰처럼 1열 화면으로 보기" : "PC처럼 넓은 화면으로 보기";
+      }
+      function setMode(mode) {
+        try { localStorage.setItem("lsh_view_mode", mode); } catch (e) {}
+        root.classList.toggle("view-mobile", mode === "mobile");
+        root.classList.toggle("view-pc", mode === "pc");
+        applyFit();
+        refreshLabel();
+      }
+      if (btn) {
+        btn.addEventListener("click", function () {
+          setMode(currentMode() === "pc" ? "mobile" : "pc");
+        });
+      }
+      window.addEventListener("resize", function () { applyFit(); refreshLabel(); });
+      window.addEventListener("storage", function (e) {
+        if (e.key !== "lsh_view_mode") return;
+        var m = savedMode();
+        root.classList.toggle("view-mobile", m === "mobile");
+        root.classList.toggle("view-pc", m === "pc");
+        applyFit();
+        refreshLabel();
+      });
+      applyFit();
+      refreshLabel();
     })();
   </script>
 </body>
