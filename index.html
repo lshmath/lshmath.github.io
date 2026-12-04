@@ -116,6 +116,11 @@
     #wnPrintPreviewBody .wnp-break { padding-top: 14px !important; margin-top: 16px !important; border-top: 1px dashed #cbd5e1; }
 
     /* ── ver.4.54: 학생별「오답 다시보기」 출력물 (문제 1단 1문제 · 2단 · 정답과 해설) ── */
+    /* 인쇄 영역은 화면에서는 보이지 않게 화면 밖에 두되 display:none 은 쓰지 않는다.
+       display:none 이면 이미지가 레이아웃되지 않아 print() 직후 이미지가 빈 채로 찍힌다. */
+    @media screen {
+      #wrongNotePrintArea { display: block !important; position: fixed !important; left: -20000px !important; top: 0 !important; width: 210mm !important; height: auto !important; margin: 0 !important; padding: 0 !important; z-index: -1; pointer-events: none; }
+    }
     #wnPrintPreviewModal.wn-note > div { max-width: 60rem; }
     #wnPrintPreviewBody .odn-doc { display: flex; flex-direction: column; gap: 10px; align-items: center; }
     #wnPrintPreviewBody .odn-page {
@@ -142,16 +147,18 @@
     .odn-ftr { border-top: 3px solid #6b21a8; margin-top: 9px; padding-top: 4px; text-align: center; font-size: 10px; font-weight: 700; color: #475569; }
 
     @media print {
+      html, body { margin: 0 !important; padding: 0 !important; }
+      #wrongNotePrintArea { margin: 0 !important; padding: 0 !important; }
       #wrongNotePrintArea .odn-doc { display: block; }
       #wrongNotePrintArea .odn-page {
         width: auto; max-width: none; margin: 0; border: none; border-radius: 0; box-shadow: none;
-        padding: 10mm 11mm; height: 296mm; overflow: hidden;
+        padding: 10mm 11mm; height: 292mm; overflow: hidden;
         display: flex; flex-direction: column; justify-content: space-between;
         page-break-after: always; break-after: page; page-break-inside: avoid;
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
       }
       #wrongNotePrintArea .odn-page:last-child { page-break-after: auto; break-after: auto; }
-      #wrongNotePrintArea .odn-doc.odn-landscape .odn-page { height: 209mm; padding: 8mm 10mm; }
+      #wrongNotePrintArea .odn-doc.odn-landscape .odn-page { height: 205mm; padding: 8mm 10mm; }
       #wrongNotePrintArea .odn-hdr { border-bottom-width: 0.95mm; padding-bottom: 1.6mm; margin-bottom: 3.2mm; gap: 2.5mm; }
       #wrongNotePrintArea .odn-logo { height: 8.5mm; }
       #wrongNotePrintArea .odn-unit { font-size: 11pt; padding: 1.5mm 7mm; min-width: 60mm; border-width: 0.4mm; box-shadow: 0.75mm 0.75mm 0 #475569; letter-spacing: 0.4pt; }
@@ -9288,6 +9295,11 @@
             modal.classList.add("hidden");
             modal.classList.remove("wn-note");
           }
+          if (wnNoteMode) {
+            // 오답노트 인쇄용으로 넣어 둔 문서를 비운다(다음 통계표 인쇄와 섞이지 않게)
+            var pa = document.getElementById("wrongNotePrintArea");
+            if (pa && pa.querySelector(".odn-page")) { try { pa.innerHTML = ""; } catch (eClearNote) {} }
+          }
           wnNoteMode = null;   // ver.4.54: 다음에 열 때 통계표/오답노트가 섞이지 않게
         }
         window.openWnPrintPreview = openWnPrintPreview;
@@ -9562,6 +9574,10 @@
           }
           var bodyEl = document.getElementById("wnPrintPreviewBody");
           if (bodyEl) bodyEl.innerHTML = doc.html;
+          // 인쇄 영역에도 같은 문서를 미리 넣어 둔다 — 누를 때 처음 만들어 인쇄하면
+          // 이미지가 로드되기 전에 찍혀 빈 종이가 나간다.
+          var printAreaEl = document.getElementById("wrongNotePrintArea");
+          if (printAreaEl) printAreaEl.innerHTML = doc.html;
           var stEl = document.getElementById("wnPrintPreviewStatus");
           if (stEl) stEl.textContent = "";
           var modal = document.getElementById("wnPrintPreviewModal");
@@ -9608,10 +9624,12 @@
         function printWnNoteNow() {
           if (!wnNoteMode) return;
           applyWnPrintOrientation(wnPrintOrientation, { persist: false });
-          var doc = wnNoteDocHtml(wnNoteMode.entries, wnPrintOrientation);
           var printArea = document.getElementById("wrongNotePrintArea");
           if (!printArea) { showToast("⚠️ 인쇄 영역을 찾지 못했어요."); return; }
-          printArea.innerHTML = doc.html;
+          // 미리보기를 열 때 넣어 둔 문서를 그대로 쓴다(이미지가 이미 로드·레이아웃됨)
+          if (!printArea.querySelector(".odn-page")) {
+            printArea.innerHTML = wnNoteDocHtml(wnNoteMode.entries, wnPrintOrientation).html;
+          }
           var seq = ++wnPrintSeq;
           var startedAt = Date.now();
           var relock = null;
@@ -9620,7 +9638,6 @@
             var wait = 1500 - (Date.now() - startedAt);
             if (wait > 0) { setTimeout(cleanup, wait); return; }
             window.removeEventListener("afterprint", cleanup);
-            try { printArea.innerHTML = ""; } catch (eClear) {}
             if (relock) { try { relock(); } catch (eLock) {} }
           };
           window.addEventListener("afterprint", cleanup);
