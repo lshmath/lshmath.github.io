@@ -649,6 +649,11 @@
     #pcPhoneTile .pc-tile-ico, #pcContactTile .pc-tile-ico { width: 36px; height: 36px; border-radius: 12px; }
     #pcPhoneTile .pc-tile-ico svg, #pcContactTile .pc-tile-ico svg { width: 20px; height: 20px; }
     #pcPhoneTile .pc-tile-btn, #pcContactTile .pc-tile-btn { margin-top: 8px; height: 34px; font-size: 12.5px; }
+    /* 1024~1160px처럼 좁은 PC에서는 전화번호가 잘리지 않게 한 단계 작게 */
+    @media (min-width: 1024px) and (max-width: 1160px) {
+      #pcPhoneTile .pc-tile-txt p, #pcContactTile .pc-tile-txt p { font-size: 19px !important; letter-spacing: -0.6px; }
+      #pcPhoneTile .pc-tile-txt h4, #pcContactTile .pc-tile-txt h4 { font-size: 14.5px; }
+    }
 
     /* 하단 2칸(와이파이·매쓰홀릭): 제목이 …로 잘리지 않게 두 줄 허용 · 확인 코드 입력은 한 줄 전체 폭, 확인 버튼은 그 아래 줄 */
     #wifiGuideCard h4, #matholicGuideCard h4 {
