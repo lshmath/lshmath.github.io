@@ -1867,7 +1867,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.61</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.62</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -2336,6 +2336,16 @@
       <div class="px-4 py-3 border-t border-slate-100 bg-slate-50 flex-shrink-0">
         <button id="consentSubmitBtn" type="button" class="w-full rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-sm font-black py-3 shadow-sm active:scale-[0.99] transition">서명 완료 및 동의</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONSENT SUBMISSION DONE -->
+  <div id="consentDoneModal" class="fixed inset-0 z-[80] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl border border-emerald-200 text-center space-y-3">
+      <div class="mx-auto w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-2xl">✅</div>
+      <h3 class="text-base font-black text-slate-900">제출이 완료됐습니다.</h3>
+      <p id="consentDoneDetail" class="text-xs font-bold text-slate-500 leading-relaxed"></p>
+      <button id="consentDoneOkBtn" type="button" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black py-2.5 shadow-sm active:scale-[0.99] transition">확인</button>
     </div>
   </div>
 
@@ -19920,6 +19930,12 @@
         var submitBtn = document.getElementById("consentSubmitBtn");
         var clearBtn = document.getElementById("consentClearBtn");
         var closeBtn = document.getElementById("closeConsentModalBtn");
+        var doneModal = document.getElementById("consentDoneModal");
+        var doneDetailEl = document.getElementById("consentDoneDetail");
+        var doneOkBtn = document.getElementById("consentDoneOkBtn");
+        if (doneOkBtn && doneModal) {
+          doneOkBtn.addEventListener("click", function () { doneModal.classList.add("hidden"); });
+        }
 
         var drawing = false;
         var hasInk = false;
@@ -20040,7 +20056,11 @@
         function closeConsent() {
           if (!consentModal) return;
           consentModal.classList.add("hidden");
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "서명 완료 및 동의"; }
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.classList.remove("opacity-60", "cursor-not-allowed");
+            submitBtn.textContent = "서명 완료 및 동의";
+          }
           sending = false;
         }
         function openPrivacy(e) {
@@ -20066,7 +20086,11 @@
           sending = true;
           setError("");
           clearNotice();
-          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = "전송 중..."; }
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.classList.add("opacity-60", "cursor-not-allowed");
+            submitBtn.textContent = "제출 중입니다... (잠시만 기다려 주세요)";
+          }
           var body = JSON.stringify({
             action: "saveConsentSignature",
             name: name,
@@ -20077,7 +20101,11 @@
 
           function resetButton() {
             sending = false;
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = "서명 완료 및 동의"; }
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.classList.remove("opacity-60", "cursor-not-allowed");
+              submitBtn.textContent = "서명 완료 및 동의";
+            }
           }
           function finishOk(res) {
             resetButton();
@@ -20093,10 +20121,10 @@
             paintStatus();
             notifyConsentPush(savedName, className, savedAt);
             closeConsent();
-            if (noticeEl) {
-              noticeEl.textContent = "✅ 동의 서명이 저장되었습니다.";
-              noticeEl.classList.remove("hidden");
-            }
+            closePrivacy();
+            if (doneDetailEl) doneDetailEl.textContent = savedName + " · " + savedAt;
+            if (doneModal) doneModal.classList.remove("hidden");
+            try { showToast("✅ 제출이 완료됐습니다."); } catch (err) {}
           }
           function finishFail(msg) {
             resetButton();
