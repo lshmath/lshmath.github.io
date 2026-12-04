@@ -114,6 +114,60 @@
       #wnPrintPreviewBody.wn-orient-landscape .wnp-body { padding: 16px 18px 18px; }
     }
     #wnPrintPreviewBody .wnp-break { padding-top: 14px !important; margin-top: 16px !important; border-top: 1px dashed #cbd5e1; }
+
+    /* ── ver.4.54: 학생별「오답 다시보기」 출력물 (문제 1단 1문제 · 2단 · 정답과 해설) ── */
+    #wnPrintPreviewModal.wn-note > div { max-width: 60rem; }
+    #wnPrintPreviewBody .odn-doc { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+    #wnPrintPreviewBody .odn-page {
+      width: 100%; max-width: 210mm; box-sizing: border-box;
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 12px 14px 10px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .odn-hdr { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding-bottom: 5px; border-bottom: 3px solid #6b21a8; margin-bottom: 9px; }
+    .odn-logo { height: 26px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; display: block; }
+    .odn-unit { background: #e2e8f0; border: 1.5px solid #334155; box-shadow: 2px 2px 0 #475569; padding: 4px 20px; min-width: 170px; text-align: center; font-size: 12px; font-weight: 900; color: #0f172a; letter-spacing: 0.2px; white-space: nowrap; }
+    .odn-meta { text-align: right; font-size: 10px; font-weight: 800; color: #0f172a; line-height: 1.32; white-space: nowrap; }
+    .odn-body { display: grid; grid-template-columns: 1fr 1fr; flex: 1; align-items: start; }
+    .odn-col { display: flex; flex-direction: column; gap: 10px; padding: 0 10px; min-width: 0; }
+    .odn-col.odn-left { border-right: 1px solid #94a3b8; padding-left: 0; }
+    .odn-col.odn-right { padding-right: 0; }
+    .odn-img { width: 100%; max-height: 170px; object-fit: contain; object-position: left top; display: block; }
+    .odn-sol-banner { background: linear-gradient(90deg, #0f766e, #1d4ed8); color: #ffffff; font-size: 11px; font-weight: 900; letter-spacing: 1px; padding: 4px 10px; border-radius: 3px; text-align: center; }
+    .odn-sol-item { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .odn-sol-label { font-size: 10px; font-weight: 900; color: #0f172a; }
+    .odn-sol-badge { background: #1e293b; color: #ffffff; font-size: 8.5px; font-weight: 800; padding: 1px 4px; border-radius: 2px; margin-left: 2px; }
+    .odn-sol-img { width: 100%; max-height: 150px; object-fit: contain; object-position: left top; display: block; }
+    .odn-missing { border: 1px dashed #cbd5e1; border-radius: 4px; padding: 10px 8px; font-size: 10px; font-weight: 700; color: #64748b; line-height: 1.4; }
+    .odn-ftr { border-top: 3px solid #6b21a8; margin-top: 9px; padding-top: 4px; text-align: center; font-size: 10px; font-weight: 700; color: #475569; }
+
+    @media print {
+      #wrongNotePrintArea .odn-doc { display: block; }
+      #wrongNotePrintArea .odn-page {
+        width: auto; max-width: none; margin: 0; border: none; border-radius: 0; box-shadow: none;
+        padding: 10mm 11mm; height: 272mm; overflow: hidden;
+        display: flex; flex-direction: column; justify-content: space-between;
+        page-break-after: always; break-after: page; page-break-inside: avoid;
+        -webkit-print-color-adjust: exact; print-color-adjust: exact;
+      }
+      #wrongNotePrintArea .odn-page:last-child { page-break-after: auto; break-after: auto; }
+      #wrongNotePrintArea .odn-doc.odn-landscape .odn-page { height: 185mm; padding: 8mm 10mm; }
+      #wrongNotePrintArea .odn-hdr { border-bottom-width: 0.95mm; padding-bottom: 1.6mm; margin-bottom: 3.2mm; gap: 2.5mm; }
+      #wrongNotePrintArea .odn-logo { height: 8.5mm; }
+      #wrongNotePrintArea .odn-unit { font-size: 11pt; padding: 1.5mm 7mm; min-width: 60mm; border-width: 0.4mm; box-shadow: 0.75mm 0.75mm 0 #475569; letter-spacing: 0.4pt; }
+      #wrongNotePrintArea .odn-meta { font-size: 9pt; line-height: 1.35; }
+      #wrongNotePrintArea .odn-col { padding: 0 3.5mm; gap: 3.5mm; }
+      #wrongNotePrintArea .odn-col.odn-left { border-right-width: 0.3mm; }
+      #wrongNotePrintArea .odn-img { max-height: 108mm; }
+      #wrongNotePrintArea .odn-doc.odn-landscape .odn-img { max-height: 60mm; }
+      #wrongNotePrintArea .odn-sol-banner { font-size: 10pt; padding: 1.3mm 3mm; border-radius: 0.8mm; letter-spacing: 2pt; }
+      #wrongNotePrintArea .odn-sol-label { font-size: 8.5pt; }
+      #wrongNotePrintArea .odn-sol-badge { font-size: 7pt; padding: 0.2mm 1mm; border-radius: 0.6mm; }
+      #wrongNotePrintArea .odn-sol-img { max-height: 76mm; }
+      #wrongNotePrintArea .odn-doc.odn-landscape .odn-sol-img { max-height: 42mm; }
+      #wrongNotePrintArea .odn-missing { font-size: 8pt; padding: 2.5mm 2mm; }
+      #wrongNotePrintArea .odn-ftr { border-top-width: 0.95mm; margin-top: 2.5mm; padding-top: 1.2mm; font-size: 8pt; }
+    }
   </style>
   <style>
     body {
@@ -1033,7 +1087,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.53</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.54</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -2399,7 +2453,10 @@
             </div>
 
             <div class="space-y-1.5 pt-1 border-t border-slate-100">
-              <h5 class="text-[11px] font-black text-slate-700">🧑‍🎓 학생별 제출 현황</h5>
+              <div class="flex items-center justify-between gap-1.5">
+                <h5 class="text-[11px] font-black text-slate-700">🧑‍🎓 학생별 제출 현황</h5>
+                <button id="wnPrintAllBtn" type="button" title="문항을 낸 학생 전원의 오답노트를 이어서 출력" class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 border border-indigo-200 text-[10px] font-extrabold">🖨️ 전원 출력</button>
+              </div>
               <div id="wnStatsStudentsContainer" class="space-y-1.5 max-h-40 overflow-y-auto pr-0.5"></div>
             </div>
           </div>
@@ -7761,7 +7818,10 @@
                     '</div>' +
                     '<p class="text-[11px] font-bold ' + ((sub.nums && sub.nums.length > 0) ? 'text-purple-700' : 'text-emerald-700') + ' break-words mt-0.5">' + ((sub.nums && sub.nums.length > 0) ? ((sub.nums || []).join(", ") + '번') : '✅ 질문 없음') + '</p>' +
                   '</div>' +
-                  '<button type="button" data-wn-del-sub="' + escapeHtml(sub.id) + '" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold flex-shrink-0">삭제</button>' +
+                  '<div class="flex items-center gap-1 flex-shrink-0">' +
+                    '<button type="button" data-wn-print-sub="' + escapeHtml(sub.id) + '" title="이 학생의 오답노트 출력" class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 border border-indigo-200 text-[10px] font-extrabold flex-shrink-0">🖨️ 출력</button>' +
+                    '<button type="button" data-wn-del-sub="' + escapeHtml(sub.id) + '" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold flex-shrink-0">삭제</button>' +
+                  '</div>' +
                 '</div>';
               }
               stuBox.innerHTML = sHtml;
@@ -8495,8 +8555,19 @@
         });
 
         document.getElementById("wnStatsStudentsContainer").addEventListener("click", function (e) {
+          // ver.4.54: 학생별 「🖨️ 출력」 — 그 학생이 낸 문항만 모아 오답노트 미리보기를 연다
+          var printBtn = e.target.closest("[data-wn-print-sub]");
+          if (printBtn) {
+            var pid = printBtn.getAttribute("data-wn-print-sub");
+            var target = wnSubmissions.filter(function (s) { return s && s.id === pid; })[0];
+            if (!target) { showToast("⚠️ 제출 기록을 찾지 못했어요. [🔄 새로고침]을 눌러 주세요."); return; }
+            openWnNotePreview([target]);
+            return;
+          }
           var btn = e.target.closest("[data-wn-del-sub]");
           if (!btn) return;
+          // ver.4.54: 학생별 제출 한 줄을 지우기 전에 확인을 받는다
+          if (!confirm("정말 삭제하시겠습니까?")) return;
           var sid = btn.getAttribute("data-wn-del-sub");
           wnDeletedSubIds[sid] = true;
           saveStorage("lsh_wn_del_subs_v1", wnDeletedSubIds);
@@ -8636,6 +8707,9 @@
           if (modal) modal.classList.toggle("wn-orient-landscape", o === "landscape");
           var previewBody = document.getElementById("wnPrintPreviewBody");
           if (previewBody) previewBody.classList.toggle("wn-orient-landscape", o === "landscape");
+          // ver.4.54: 오답노트 출력물도 같은 방향으로 — 미리보기·인쇄 영역의 문서에 함께 적용
+          var noteDocs = document.querySelectorAll(".odn-doc");
+          for (var d = 0; d < noteDocs.length; d++) noteDocs[d].classList.toggle("odn-landscape", o === "landscape");
           var pairs = [
             [document.getElementById("wnPrintOrientPortrait"), o === "portrait"],
             [document.getElementById("wnPrintOrientLandscape"), o === "landscape"]
@@ -9206,7 +9280,11 @@
 
         function closeWnPrintPreview() {
           var modal = document.getElementById("wnPrintPreviewModal");
-          if (modal) modal.classList.add("hidden");
+          if (modal) {
+            modal.classList.add("hidden");
+            modal.classList.remove("wn-note");
+          }
+          wnNoteMode = null;   // ver.4.54: 다음에 열 때 통계표/오답노트가 섞이지 않게
         }
         window.openWnPrintPreview = openWnPrintPreview;
 
@@ -9222,11 +9300,23 @@
           var closeBtn2 = document.getElementById("wnPrintPreviewCloseBtn2");
           if (closeBtn2) closeBtn2.addEventListener("click", closeWnPrintPreview);
           var shareBtn = document.getElementById("wnPrintPdfShareBtn");
-          if (shareBtn) shareBtn.addEventListener("click", wnShareStatsPdf);
+          if (shareBtn) shareBtn.addEventListener("click", function () {
+            if (wnNoteMode) { wnShareNotePdf(); return; }
+            wnShareStatsPdf();
+          });
           var shareBtnTop = document.getElementById("wnPrintPdfShareBtnTop");
-          if (shareBtnTop) shareBtnTop.addEventListener("click", wnShareStatsPdf);
+          if (shareBtnTop) shareBtnTop.addEventListener("click", function () {
+            if (wnNoteMode) { wnShareNotePdf(); return; }
+            wnShareStatsPdf();
+          });
           var printBtn = document.getElementById("wnPrintBrowserBtn");
-          if (printBtn) printBtn.addEventListener("click", printWnStatsNow);
+          if (printBtn) printBtn.addEventListener("click", function () {
+            if (wnNoteMode) { printWnNoteNow(); return; }
+            printWnStatsNow();
+          });
+          // 🖨️ 전원 출력 (학생별 제출 현황 제목 오른쪽)
+          var printAllBtn = document.getElementById("wnPrintAllBtn");
+          if (printAllBtn) printAllBtn.addEventListener("click", openWnNotePreviewAll);
           // 세로 A4 / 가로 A4 전환 — 고른 방향은 기기에 남겨 두고 다음에도 그대로 쓴다
           var orientPortraitBtn = document.getElementById("wnPrintOrientPortrait");
           if (orientPortraitBtn) orientPortraitBtn.addEventListener("click", function () { applyWnPrintOrientation("portrait"); });
@@ -9238,6 +9328,581 @@
             if (e.target === modal) closeWnPrintPreview();
           });
         })();
+
+        // ── ver.4.54: 학생별 「오답 다시보기」 출력 (문제 1단 1문제 · 2단 · 정답과 해설) ──
+        //   · 개별 학생 행의 [🖨️ 출력] → 그 학생이 낸 문항만
+        //   · [🖨️ 전원 출력] → 지금 필터에 걸린 학생 전원을 학생마다 새 페이지로 이어서
+        //   · 종이(A4)에는 #wrongNotePrintArea 로 그대로 옮겨 인쇄하고, [📄 프린트 / PDF 저장]은
+        //     같은 배치를 canvas 에 다시 그려 PDF 파일로 만든다(이미지 포함). 미리보기는 화면용 배치.
+        var wnNoteMode = null;                 // null 이면 통계표 인쇄, 값이 있으면 오답노트 인쇄
+        var WN_NOTE_IMG_TEMPLATE = "https://lh3.googleusercontent.com/d/{id}=w1200";
+        var WN_NOTE_LOGO_SRC = "assets/lsh-logo.jpg";
+        var wnNoteImgCache = {};
+
+        function wnNotePad2(v) { return (v < 10 ? "0" : "") + v; }
+
+        // "12월03일(목)" — 제출한 날짜(없으면 오늘)로 만든다
+        function wnNoteDateLabel(sub) {
+          var raw = getSubDateStr(sub);
+          var y, m, d;
+          if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+            y = Number(raw.slice(0, 4)); m = Number(raw.slice(5, 7)); d = Number(raw.slice(8, 10));
+          } else {
+            var now = new Date();
+            y = now.getFullYear(); m = now.getMonth() + 1; d = now.getDate();
+          }
+          var wd = ["일", "월", "화", "수", "목", "금", "토"][new Date(y, m - 1, d).getDay()];
+          return wnNotePad2(m) + "월" + wnNotePad2(d) + "일(" + wd + ")";
+        }
+
+        // 해당 교재·단원·번호의 문제/해설 이미지 주소 (PV_IMAGE_SETS 재사용, 미등록이면 빈 문자열)
+        function wnNoteImagePair(book, unit, num) {
+          var out = { q: "", a: "" };
+          var set = getPvImageSet(book, unit);
+          if (!set || !set.items) return out;
+          var pair = set.items[String(num)];
+          if (!pair || !pair.length) return out;
+          if (pair[0]) out.q = WN_NOTE_IMG_TEMPLATE.replace("{id}", String(pair[0]));
+          if (pair.length > 1 && pair[1]) out.a = WN_NOTE_IMG_TEMPLATE.replace("{id}", String(pair[1]));
+          return out;
+        }
+
+        function wnNoteChunks(arr, size) {
+          var out = [];
+          for (var i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+          return out;
+        }
+
+        // 출력할 학생 묶음 만들기 (문항이 없는 제출은 뺀다)
+        function wnNoteEntries(subs) {
+          var out = [];
+          for (var i = 0; i < (subs || []).length; i++) {
+            var sub = subs[i];
+            if (!sub) continue;
+            var seen = {};
+            var nums = [];
+            var raw = sub.nums || [];
+            for (var j = 0; j < raw.length; j++) {
+              var n = Number(raw[j]);
+              if (!n || n < 1 || seen[n]) continue;
+              seen[n] = true;
+              nums.push(n);
+            }
+            if (!nums.length) continue;
+            var set = getPvImageSet(sub.book, sub.unit);
+            var items = [];
+            for (var k = 0; k < nums.length; k++) {
+              var pair = wnNoteImagePair(sub.book, sub.unit, nums[k]);
+              items.push({ num: nums[k], q: pair.q, a: pair.a });
+            }
+            out.push({
+              sub: sub,
+              student: String(sub.student || ""),
+              unit: String(sub.unit || ""),
+              bookLabel: formatBookShortName(sub.book || ""),
+              dateLabel: wnNoteDateLabel(sub),
+              items: items,
+              hasSet: !!set
+            });
+          }
+          return out;
+        }
+
+        // 페이지 계획 — 미리보기(HTML)·종이 인쇄·PDF(canvas)가 같은 배치를 쓴다
+        function wnNotePlan(entries) {
+          var pages = [];
+          for (var e = 0; e < entries.length; e++) {
+            var en = entries[e];
+            if (!en.hasSet) {
+              pages.push({ type: "notice", en: en, items: en.items, banner: false });
+              continue;
+            }
+            var probChunks = wnNoteChunks(en.items, 2);
+            for (var p = 0; p < probChunks.length; p++) {
+              pages.push({ type: "prob", en: en, items: probChunks[p], banner: false });
+            }
+            var solChunks = wnNoteChunks(en.items, 4);
+            for (var s = 0; s < solChunks.length; s++) {
+              pages.push({ type: "sol", en: en, items: solChunks[s], banner: s === 0 });
+            }
+          }
+          for (var i = 0; i < pages.length; i++) pages[i].no = i + 1;
+          return pages;
+        }
+
+        function wnNoteHeaderHtml(en) {
+          var unit = en.unit || en.bookLabel || "오답 다시보기";
+          return '<div class="odn-hdr">' +
+            '<div><img class="odn-logo" src="' + WN_NOTE_LOGO_SRC + '" alt="LSH수능수학연구소" /></div>' +
+            '<div class="odn-unit">' + escapeHtml(unit) + '</div>' +
+            '<div class="odn-meta"><div>' + escapeHtml(en.dateLabel) + ' 오답 다시보기</div><div>' + escapeHtml(en.student) + '</div></div>' +
+          '</div>';
+        }
+
+        function wnNoteProblemHtml(item, en) {
+          if (!item) return "";
+          if (!item.q) {
+            return '<div class="odn-missing">' + escapeHtml(String(item.num)) + '번 문제 이미지가 등록되어 있지 않습니다.</div>';
+          }
+          return '<img class="odn-img" src="' + escapeAttr(item.q) + '" alt="' + escapeAttr(en.student + " " + item.num + "번 문제") + '" />';
+        }
+
+        function wnNoteSolutionHtml(item) {
+          var head = '<div class="odn-sol-label">' + escapeHtml(String(item.num)) + '. <span class="odn-sol-badge">해설</span></div>';
+          var body = item.a
+            ? '<img class="odn-sol-img" src="' + escapeAttr(item.a) + '" alt="' + escapeAttr(item.num + "번 해설") + '" />'
+            : '<div class="odn-missing">' + escapeHtml(String(item.num)) + '번 해설 이미지가 등록되어 있지 않습니다.</div>';
+          return '<div class="odn-sol-item">' + head + body + '</div>';
+        }
+
+        function wnNoteNoticeHtml(en) {
+          var nums = en.items.map(function (it) { return it.num + "번"; }).join(", ");
+          return '<div class="odn-col odn-left" style="border-right:none;">' +
+            '<div class="odn-missing">이 단원(' + escapeHtml(en.unit || en.bookLabel || "-") + ')은 문제·해설 이미지가 아직 등록되어 있지 않습니다.<br />' +
+            '출력할 문항: ' + escapeHtml(nums) + '</div>' +
+          '</div>';
+        }
+
+        function wnNotePageHtml(page, land) {
+          var en = page.en;
+          var html = '<div class="odn-page">' + wnNoteHeaderHtml(en) + '<div class="odn-body">';
+          if (page.type === "notice") {
+            html += wnNoteNoticeHtml(en);
+          } else if (page.type === "prob") {
+            html += '<div class="odn-col odn-left">' + wnNoteProblemHtml(page.items[0], en) + '</div>';
+            html += '<div class="odn-col odn-right">' + wnNoteProblemHtml(page.items[1], en) + '</div>';
+          } else {
+            var half = Math.ceil(page.items.length / 2);
+            html += '<div class="odn-col odn-left">';
+            if (page.banner) html += '<div class="odn-sol-banner">정답과 해설</div>';
+            for (var l = 0; l < half; l++) html += wnNoteSolutionHtml(page.items[l]);
+            html += '</div><div class="odn-col odn-right">';
+            for (var r = half; r < page.items.length; r++) html += wnNoteSolutionHtml(page.items[r]);
+            html += '</div>';
+          }
+          html += '</div><div class="odn-ftr">- ' + page.no + ' -</div></div>';
+          return html;
+        }
+
+        function wnNoteDocHtml(entries, orient) {
+          var land = orient === "landscape";
+          var pages = wnNotePlan(entries);
+          var html = '<div class="odn-doc' + (land ? " odn-landscape" : "") + '">';
+          for (var i = 0; i < pages.length; i++) html += wnNotePageHtml(pages[i], land);
+          html += '</div>';
+          return { html: html, pages: pages };
+        }
+
+        // ── 이미지 미리 불러오기 (미리보기를 여는 순간 시작 → 인쇄·PDF가 빈칸 없이 나간다) ──
+        function wnNoteLoadImage(url) {
+          if (!url) return null;
+          var hit = wnNoteImgCache[url];
+          if (hit) return hit;
+          var rec = { img: new Image(), done: false, ok: false };
+          rec.img.crossOrigin = "anonymous";
+          rec.img.onload = function () { rec.done = true; rec.ok = true; };
+          rec.img.onerror = function () { rec.done = true; rec.ok = false; };
+          rec.img.src = url;
+          wnNoteImgCache[url] = rec;
+          return rec;
+        }
+
+        function wnNoteImageUrls(entries) {
+          var urls = [WN_NOTE_LOGO_SRC];
+          for (var e = 0; e < entries.length; e++) {
+            var items = entries[e].items || [];
+            for (var i = 0; i < items.length; i++) {
+              if (items[i].q) urls.push(items[i].q);
+              if (items[i].a) urls.push(items[i].a);
+            }
+          }
+          return urls;
+        }
+
+        function wnNotePreload(entries) {
+          var urls = wnNoteImageUrls(entries);
+          for (var i = 0; i < urls.length; i++) wnNoteLoadImage(urls[i]);
+        }
+
+        function wnNoteAllLoaded(entries) {
+          var urls = wnNoteImageUrls(entries);
+          for (var i = 0; i < urls.length; i++) {
+            var rec = wnNoteLoadImage(urls[i]);
+            if (!rec) continue;
+            if (!rec.done) return false;
+          }
+          return true;
+        }
+
+        // ── 미리보기 열기 ──
+        function openWnNotePreview(subs) {
+          var entries = wnNoteEntries(subs);
+          if (!entries.length) {
+            showToast("출력할 문항이 없습니다. (제출 문항 0건)");
+            return;
+          }
+          var doc = wnNoteDocHtml(entries, wnPrintOrientation);
+          wnNoteMode = { entries: entries };
+          wnPrintPreviewRes = null;
+          var tEl = document.getElementById("wnPrintPreviewTitle");
+          if (tEl) tEl.textContent = (entries.length === 1)
+            ? "인쇄 미리보기 · " + entries[0].student + " 오답 다시보기"
+            : "인쇄 미리보기 · 전원 오답노트 (" + entries.length + "명)";
+          var sEl = document.getElementById("wnPrintPreviewSummary");
+          if (sEl) {
+            var first = entries[0];
+            var numsTxt = first.items.map(function (it) { return it.num; }).join(", ");
+            sEl.textContent = (entries.length === 1)
+              ? (first.unit || first.bookLabel) + " · " + numsTxt + "번 · " + doc.pages.length + "쪽"
+              : "대상 " + entries.length + "명 · 모두 " + doc.pages.length + "쪽";
+          }
+          var bodyEl = document.getElementById("wnPrintPreviewBody");
+          if (bodyEl) bodyEl.innerHTML = doc.html;
+          var stEl = document.getElementById("wnPrintPreviewStatus");
+          if (stEl) stEl.textContent = "";
+          var modal = document.getElementById("wnPrintPreviewModal");
+          if (modal) {
+            modal.classList.add("wn-note");
+            modal.classList.remove("hidden");
+            modal.classList.toggle("wn-orient-landscape", wnPrintOrientation === "landscape");
+          }
+          var bodyBox = document.getElementById("wnPrintPreviewBody");
+          if (bodyBox) { try { bodyBox.scrollTop = 0; } catch (eScroll) {} }
+          wnNotePreload(entries);
+        }
+        window.openWnNotePreview = openWnNotePreview;
+
+        // [🖨️ 전원 출력] — 지금 필터에 걸린 학생 중 문항이 있는 사람 전원
+        function openWnNotePreviewAll() {
+          var res = getFilteredWnStats();
+          var subs = (res.subs || []).filter(function (s) { return s && s.nums && s.nums.length > 0; });
+          if (!subs.length) {
+            showToast("출력할 문항이 있는 학생이 없습니다. (제출 문항 0건)");
+            return;
+          }
+          openWnNotePreview(subs);
+        }
+
+        // ── 종이 인쇄 ──
+        function printWnNoteNow() {
+          if (!wnNoteMode) return;
+          applyWnPrintOrientation(wnPrintOrientation, { persist: false });
+          var doc = wnNoteDocHtml(wnNoteMode.entries, wnPrintOrientation);
+          var printArea = document.getElementById("wrongNotePrintArea");
+          if (!printArea) { showToast("⚠️ 인쇄 영역을 찾지 못했어요."); return; }
+          printArea.innerHTML = doc.html;
+          var seq = ++wnPrintSeq;
+          var startedAt = Date.now();
+          var cleanup = function () {
+            if (seq !== wnPrintSeq) return;
+            var wait = 1500 - (Date.now() - startedAt);
+            if (wait > 0) { setTimeout(cleanup, wait); return; }
+            window.removeEventListener("afterprint", cleanup);
+            try { printArea.innerHTML = ""; } catch (eClear) {}
+          };
+          window.addEventListener("afterprint", cleanup);
+          setTimeout(cleanup, 120000);
+          try {
+            window.print();
+          } catch (ePrint) {
+            cleanup();
+            showToast("⚠️ 인쇄를 열 수 없어요. [📄 프린트 / PDF 저장]을 써 주세요.");
+          }
+        }
+
+        // ── PDF (canvas → JPEG → A4 PDF) ──
+        function wnNotePxPerMm(land) { return (land ? WN_PAGE_SIZES.landscape.w : WN_PAGE_SIZES.portrait.w) / (land ? 297 : 210); }
+
+        function wnNoteDrawContain(g, img, x, y, maxW, maxH) {
+          var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+          if (!iw || !ih) return 0;
+          var s = Math.min(maxW / iw, maxH / ih);
+          var w = iw * s, h = ih * s;
+          g.drawImage(img, x, y, w, h);
+          return h;
+        }
+
+        function wnNoteDrawMissing(g, x, y, w, h, msg, pxmm) {
+          g.save();
+          g.strokeStyle = "#cbd5e1";
+          g.lineWidth = 0.3 * pxmm;
+          if (g.setLineDash) g.setLineDash([1.6 * pxmm, 1.2 * pxmm]);
+          g.strokeRect(x, y, w, h);
+          g.restore();
+          g.fillStyle = "#64748b";
+          g.font = wnPdfFont("700", Math.round(3.1 * pxmm));
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          g.fillText(msg, x + w / 2, y + h / 2);
+        }
+
+        function wnNoteBuildPdfCanvasPages(entries, orient) {
+          var land = orient === "landscape";
+          var SZ = WN_PAGE_SIZES[land ? "landscape" : "portrait"];
+          var W = SZ.w, H = SZ.h;
+          var K = wnNotePxPerMm(land);
+          function px(mm) { return mm * K; }
+          var mx = px(land ? 10 : 11);
+          var my = px(land ? 8 : 10);
+          var hdrBottom = px(land ? 20 : 26);
+          var bodyTop = hdrBottom + px(3);
+          var ftrY = px(land ? 190 : 282);
+          var bodyBottom = ftrY - px(3);
+          var cx = W / 2;
+          var colGap = px(3.5);
+          var leftX = mx, leftW = cx - colGap - mx;
+          var rightX = cx + colGap, rightW = W - mx - rightX;
+          var probMax = px(land ? 58 : 106);
+          var solMax = px(land ? 40 : 72);
+          var plan = wnNotePlan(entries);
+          var canvases = [];
+
+          for (var p = 0; p < plan.length; p++) {
+            var page = plan[p];
+            var en = page.en;
+            var canvas = document.createElement("canvas");
+            canvas.width = W;
+            canvas.height = H;
+            var g = canvas.getContext("2d");
+            g.textBaseline = "middle";
+            g.fillStyle = "#ffffff";
+            g.fillRect(0, 0, W, H);
+
+            // 머리글 — 왼쪽 로고
+            var logoRec = wnNoteLoadImage(WN_NOTE_LOGO_SRC);
+            var logoH = px(8.5);
+            var logoDrawn = false;
+            if (logoRec && logoRec.done && logoRec.ok) {
+              var lw = logoRec.img.naturalWidth * (logoH / logoRec.img.naturalHeight);
+              g.drawImage(logoRec.img, mx, my, lw, logoH);
+              logoDrawn = true;
+            }
+            if (!logoDrawn) {
+              g.fillStyle = "#0f172a";
+              g.font = wnPdfFont("900", Math.round(px(4)));
+              g.textAlign = "left";
+              g.fillText("LSH수능수학연구소", mx, my + logoH / 2);
+            }
+
+            // 가운데 단원명 박스
+            var unitTxt = en.unit || en.bookLabel || "오답 다시보기";
+            var unitFont = wnPdfFont("900", Math.round(px(3.9)));
+            g.font = unitFont;
+            var tw = g.measureText(unitTxt).width;
+            var boxW = Math.max(px(land ? 70 : 62), tw + px(14));
+            var boxH = px(9);
+            var boxX = cx - boxW / 2;
+            var boxY = my + (logoH - boxH) / 2;
+            g.fillStyle = "#475569";
+            g.fillRect(boxX + px(0.75), boxY + px(0.75), boxW, boxH);
+            g.fillStyle = "#e2e8f0";
+            g.fillRect(boxX, boxY, boxW, boxH);
+            g.strokeStyle = "#334155";
+            g.lineWidth = px(0.4);
+            g.strokeRect(boxX, boxY, boxW, boxH);
+            g.fillStyle = "#0f172a";
+            g.textAlign = "center";
+            g.font = unitFont;
+            g.fillText(unitTxt, cx, boxY + boxH / 2 + px(0.3));
+
+            // 오른쪽 — 날짜 · 이름
+            var metaFont = wnPdfFont("800", Math.round(px(3.2)));
+            g.font = metaFont;
+            g.textAlign = "right";
+            g.fillStyle = "#0f172a";
+            var metaCx = my + logoH / 2;
+            g.fillText(en.dateLabel + " 오답 다시보기", W - mx, metaCx - px(2.2));
+            g.fillText(en.student, W - mx, metaCx + px(2.2));
+
+            // 머리글 아래 보라색 구분선
+            g.strokeStyle = "#6b21a8";
+            g.lineWidth = px(0.95);
+            g.beginPath();
+            g.moveTo(mx, hdrBottom);
+            g.lineTo(W - mx, hdrBottom);
+            g.stroke();
+
+            // 가운데 얇은 세로선
+            g.strokeStyle = "#94a3b8";
+            g.lineWidth = px(0.3);
+            g.beginPath();
+            g.moveTo(cx, bodyTop);
+            g.lineTo(cx, bodyBottom);
+            g.stroke();
+
+            var i;
+            if (page.type === "notice") {
+              wnNoteDrawMissing(g, leftX, bodyTop, leftW, px(24),
+                "이 단원은 문제·해설 이미지가 아직 등록되어 있지 않습니다.", K);
+            } else if (page.type === "prob") {
+              for (i = 0; i < 2; i++) {
+                var it = page.items[i];
+                if (!it) continue;
+                var x0 = i === 0 ? leftX : rightX;
+                var w0 = i === 0 ? leftW : rightW;
+                if (!it.q) {
+                  wnNoteDrawMissing(g, x0, bodyTop, w0, probMax, it.num + "번 문제 이미지가 없습니다.", K);
+                } else {
+                  var rec = wnNoteLoadImage(it.q);
+                  if (rec && rec.done && rec.ok) wnNoteDrawContain(g, rec.img, x0, bodyTop, w0, probMax);
+                  else wnNoteDrawMissing(g, x0, bodyTop, w0, probMax, it.num + "번 문제 이미지를 불러오지 못했습니다.", K);
+                }
+              }
+            } else {
+              var half = Math.ceil(page.items.length / 2);
+              var cols = [
+                { x: leftX, w: leftW, items: page.items.slice(0, half), banner: page.banner },
+                { x: rightX, w: rightW, items: page.items.slice(half), banner: false }
+              ];
+              for (var c = 0; c < 2; c++) {
+                var col = cols[c];
+                var y = bodyTop;
+                if (col.banner) {
+                  var bh = px(7);
+                  var grad = g.createLinearGradient(col.x, y, col.x + col.w, y);
+                  grad.addColorStop(0, "#0f766e");
+                  grad.addColorStop(1, "#1d4ed8");
+                  g.fillStyle = grad;
+                  g.fillRect(col.x, y, col.w, bh);
+                  g.fillStyle = "#ffffff";
+                  g.font = wnPdfFont("900", Math.round(px(3.5)));
+                  g.textAlign = "center";
+                  g.fillText("정 답 과   해 설", col.x + col.w / 2, y + bh / 2 + px(0.2));
+                  y += bh + px(3);
+                }
+                var slotH = col.items.length ? (bodyBottom - y) / col.items.length : 0;
+                for (var k = 0; k < col.items.length; k++) {
+                  var sol = col.items[k];
+                  g.fillStyle = "#0f172a";
+                  g.font = wnPdfFont("900", Math.round(px(3)));
+                  g.textAlign = "left";
+                  g.fillText(sol.num + ". 해설", col.x, y + px(2));
+                  var iy = y + px(4.2);
+                  var availH = Math.min(solMax, slotH - px(5));
+                  if (!sol.a) {
+                    wnNoteDrawMissing(g, col.x, iy, col.w, Math.max(px(16), availH), sol.num + "번 해설 이미지가 없습니다.", K);
+                  } else {
+                    var rec2 = wnNoteLoadImage(sol.a);
+                    if (rec2 && rec2.done && rec2.ok) wnNoteDrawContain(g, rec2.img, col.x, iy, col.w, Math.max(px(16), availH));
+                    else wnNoteDrawMissing(g, col.x, iy, col.w, Math.max(px(16), availH), sol.num + "번 해설 이미지를 불러오지 못했습니다.", K);
+                  }
+                  y += slotH;
+                }
+              }
+            }
+
+            // 바닥글 — 보라색 선 + 페이지 번호
+            g.strokeStyle = "#6b21a8";
+            g.lineWidth = px(0.95);
+            g.beginPath();
+            g.moveTo(mx, ftrY);
+            g.lineTo(W - mx, ftrY);
+            g.stroke();
+            g.fillStyle = "#475569";
+            g.font = wnPdfFont("700", Math.round(px(3)));
+            g.textAlign = "center";
+            g.fillText("- " + page.no + " -", W / 2, ftrY + px(3.6));
+
+            canvases.push(canvas);
+          }
+          return canvases;
+        }
+
+        function wnNotePdfFileName(entries) {
+          var name = entries.length === 1 ? entries[0].student : ("오답노트_" + entries.length + "명");
+          return ("오답다시보기_" + name).replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "") + ".pdf";
+        }
+
+        function wnNoteBuildPdfBlob(entries, orient) {
+          var canvases = wnNoteBuildPdfCanvasPages(entries, orient);
+          if (!canvases.length) return null;
+          var jpegs = [];
+          for (var i = 0; i < canvases.length; i++) {
+            var dataUrl = canvases[i].toDataURL("image/jpeg", 0.92);
+            jpegs.push(wnBase64ToBytes(dataUrl.substring(dataUrl.indexOf(",") + 1)));
+          }
+          var SZ = WN_PAGE_SIZES[orient === "landscape" ? "landscape" : "portrait"];
+          return wnBuildPdfBlobFromJpegPages(jpegs, canvases[0].width, canvases[0].height, SZ.ptW, SZ.ptH);
+        }
+
+        function wnNoteShareOrSave(blob, fileName, statusEl) {
+          function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+          var file = null;
+          try { file = new File([blob], fileName, { type: "application/pdf" }); } catch (eFile) {
+            try { blob.name = fileName; } catch (eName) {}
+            file = blob;
+          }
+          var canShareFiles = false;
+          try { canShareFiles = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (eCan) { canShareFiles = false; }
+          if (canShareFiles && navigator.share) {
+            try {
+              var pr = navigator.share({ files: [file], title: "오답 다시보기" });
+              setStatus("📤 공유 시트를 여는 중… ‘프린트’ 또는 ‘파일에 저장’을 고르세요.");
+              if (pr && pr.catch) {
+                pr.catch(function (err) {
+                  if (err && err.name === "AbortError") { setStatus("공유를 취소했습니다."); return; }
+                  wnSavePdfBlob(blob, fileName);
+                  setStatus("📄 공유가 막혀 PDF 파일로 저장했어요. 파일 앱 → 다운로드에서 열 수 있습니다.");
+                });
+              }
+              return;
+            } catch (eShare) {}
+          }
+          wnSavePdfBlob(blob, fileName);
+          setStatus("📄 PDF 파일로 저장했어요. PC는 다운로드 폴더, 아이폰은 파일 앱 → 다운로드에서 열 수 있습니다.");
+        }
+
+        function wnShareNotePdf() {
+          if (!wnNoteMode) return;
+          var entries = wnNoteMode.entries;
+          var statusEl = document.getElementById("wnPrintPreviewStatus");
+          function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+          var fileName = wnNotePdfFileName(entries);
+          // 이미지가 다 준비됐으면 클릭 안에서 바로 만든다(아이폰 공유 시트가 열린다)
+          if (wnNoteAllLoaded(entries)) {
+            var blob = null;
+            try {
+              blob = wnNoteBuildPdfBlob(entries, wnPrintOrientation);
+            } catch (eBuild) {
+              setStatus("⚠️ PDF 생성에 실패했어요. [🖨️ 브라우저 인쇄]를 써 주세요.");
+              showToast("⚠️ PDF를 만들지 못했어요. 브라우저 인쇄를 써 주세요.");
+              return;
+            }
+            if (!blob) { setStatus("⚠️ PDF로 만들 페이지가 없습니다."); return; }
+            wnNoteShareOrSave(blob, fileName, statusEl);
+            return;
+          }
+          // 아직이면 이어받아 만든다(이미지가 다 오면 자동으로 저장 — 공유 시트는 손가락 동작이 필요해 건너뛴다)
+          setStatus("🖼️ 문제·해설 이미지를 불러오는 중… 불러오면 자동으로 PDF를 만듭니다.");
+          var urls = wnNoteImageUrls(entries);
+          var remain = 0;
+          var fired = false;
+          var finish = function () {
+            if (fired) return;
+            fired = true;
+            if (!wnNoteAllLoaded(entries)) { setStatus("⚠️ 이미지를 다 불러오지 못했어요. [🖨️ 브라우저 인쇄]를 써 주세요."); return; }
+            var b = null;
+            try { b = wnNoteBuildPdfBlob(entries, wnPrintOrientation); } catch (e2) { b = null; }
+            if (!b) { setStatus("⚠️ PDF를 만들지 못했어요. [🖨️ 브라우저 인쇄]를 써 주세요."); return; }
+            wnSavePdfBlob(b, fileName);
+            setStatus("📄 PDF 파일로 저장했어요. (다운로드 폴더 / 파일 앱 → 다운로드)");
+          };
+          for (var i = 0; i < urls.length; i++) {
+            var rec = wnNoteLoadImage(urls[i]);
+            if (!rec) continue;
+            if (rec.done) continue;
+            remain += 1;
+            (function (r) {
+              var check = function () {
+                remain -= 1;
+                if (remain <= 0) setTimeout(finish, 30);
+              };
+              r.img.addEventListener("load", check, { once: true });
+              r.img.addEventListener("error", check, { once: true });
+            })(rec);
+          }
+          if (remain === 0) setTimeout(finish, 0);
+        }
 
         // === 교재·단원 수정 저장 ===
         function refreshWnBookViews() {
