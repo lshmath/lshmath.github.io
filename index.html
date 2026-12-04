@@ -133,7 +133,7 @@
     .odn-logo { height: 26px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; display: block; }
     .odn-unit { background: #e2e8f0; border: 1.5px solid #334155; box-shadow: 2px 2px 0 #475569; padding: 4px 20px; min-width: 170px; text-align: center; font-size: 12px; font-weight: 900; color: #0f172a; letter-spacing: 0.2px; white-space: nowrap; }
     .odn-meta { text-align: right; font-size: 10px; font-weight: 800; color: #0f172a; line-height: 1.32; white-space: nowrap; }
-    .odn-body { display: grid; grid-template-columns: 1fr 1fr; flex: 1; align-items: start; }
+    .odn-body { display: grid; grid-template-columns: 1fr 1fr; flex: 1; align-items: stretch; }
     .odn-col { display: flex; flex-direction: column; gap: 10px; padding: 0 10px; min-width: 0; }
     .odn-col.odn-left { border-right: 1px solid #94a3b8; padding-left: 0; }
     .odn-col.odn-right { padding-right: 0; }
@@ -165,7 +165,7 @@
       #wrongNotePrintArea .odn-meta { font-size: 9pt; line-height: 1.35; }
       #wrongNotePrintArea .odn-col { padding: 0 3.5mm; gap: 3.5mm; }
       #wrongNotePrintArea .odn-col.odn-left { border-right-width: 0.3mm; }
-      #wrongNotePrintArea .odn-img { max-height: 108mm; }
+      #wrongNotePrintArea .odn-img { max-height: 118mm; }
       #wrongNotePrintArea .odn-doc.odn-landscape .odn-img { max-height: 60mm; }
       #wrongNotePrintArea .odn-sol-banner { font-size: 10pt; padding: 1.3mm 3mm; border-radius: 0.8mm; letter-spacing: 2pt; }
       #wrongNotePrintArea .odn-sol-label { font-size: 8.5pt; }
@@ -9693,7 +9693,7 @@
           var colGap = px(3.5);
           var leftX = mx, leftW = cx - colGap - mx;
           var rightX = cx + colGap, rightW = W - mx - rightX;
-          var probMax = px(land ? 58 : 106);
+          var probMax = px(land ? 62 : 118);
           var solMax = px(land ? 40 : 72);
           var plan = wnNotePlan(entries);
           var canvases = [];
@@ -9811,23 +9811,31 @@
                   g.fillText("정 답 과   해 설", col.x + col.w / 2, y + bh / 2 + px(0.2));
                   y += bh + px(3);
                 }
-                var slotH = col.items.length ? (bodyBottom - y) / col.items.length : 0;
-                for (var k = 0; k < col.items.length; k++) {
+                // 해설은 위에서부터 차례로 쌓는다(칸마다 같은 높이로 나누면 짧은 해설 사이가 벌어진다)
+                var solN = col.items.length;
+                var labelH = px(5.4);
+                var capH = solN ? Math.min(solMax, (bodyBottom - y - labelH * solN) / solN) : 0;
+                capH = Math.max(px(18), capH);
+                for (var k = 0; k < solN; k++) {
                   var sol = col.items[k];
                   g.fillStyle = "#0f172a";
                   g.font = wnPdfFont("900", Math.round(px(3)));
                   g.textAlign = "left";
-                  g.fillText(sol.num + ". 해설", col.x, y + px(2));
-                  var iy = y + px(4.2);
-                  var availH = Math.min(solMax, slotH - px(5));
+                  g.fillText(sol.num + ". 해설", col.x, y + px(2.2));
+                  var iy = y + labelH - px(1.4);
+                  var drawH = 0;
                   if (!sol.a) {
-                    wnNoteDrawMissing(g, col.x, iy, col.w, Math.max(px(16), availH), sol.num + "번 해설 이미지가 없습니다.", K);
+                    wnNoteDrawMissing(g, col.x, iy, col.w, capH, sol.num + "번 해설 이미지가 없습니다.", K);
+                    drawH = capH;
                   } else {
                     var rec2 = wnNoteLoadImage(sol.a);
-                    if (rec2 && rec2.done && rec2.ok) wnNoteDrawContain(g, rec2.img, col.x, iy, col.w, Math.max(px(16), availH));
-                    else wnNoteDrawMissing(g, col.x, iy, col.w, Math.max(px(16), availH), sol.num + "번 해설 이미지를 불러오지 못했습니다.", K);
+                    if (rec2 && rec2.done && rec2.ok) drawH = wnNoteDrawContain(g, rec2.img, col.x, iy, col.w, capH);
+                    if (!drawH) {
+                      wnNoteDrawMissing(g, col.x, iy, col.w, capH, sol.num + "번 해설 이미지를 불러오지 못했습니다.", K);
+                      drawH = capH;
+                    }
                   }
-                  y += slotH;
+                  y = iy + drawH + px(4);
                 }
               }
             }
@@ -9859,7 +9867,7 @@
           if (!canvases.length) return null;
           var jpegs = [];
           for (var i = 0; i < canvases.length; i++) {
-            var dataUrl = canvases[i].toDataURL("image/jpeg", 0.92);
+            var dataUrl = canvases[i].toDataURL("image/jpeg", 0.95);
             jpegs.push(wnBase64ToBytes(dataUrl.substring(dataUrl.indexOf(",") + 1)));
           }
           var SZ = WN_PAGE_SIZES[orient === "landscape" ? "landscape" : "portrait"];
