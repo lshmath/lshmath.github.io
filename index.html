@@ -2041,7 +2041,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.72</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.73</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3302,6 +3302,11 @@
                 <label for="wnSubjectSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">1. 과목 선택</label>
                 <select id="wnSubjectSelect" class="w-full rounded-xl border border-purple-300 bg-purple-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
               </div>
+              <!-- ver.4.73: 1. 과목이 '고3(모의고사)'일 때만 나타나는 모의고사 종류(교육청·평가원 / 강대K …) -->
+              <div id="wnExamTypeWrap" class="min-w-0 hidden">
+                <label for="wnExamTypeSelect" class="block text-[11px] font-extrabold text-purple-700 mb-1">모의고사 종류</label>
+                <select id="wnExamTypeSelect" class="w-full rounded-xl border border-purple-300 bg-purple-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
+              </div>
               <div class="min-w-0">
                 <label for="wnBookSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">2. 교재 선택</label>
                 <select id="wnBookSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
@@ -3600,6 +3605,11 @@
             <div class="min-w-0">
               <label for="pvSubjectSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">1. 과목 선택</label>
               <select id="pvSubjectSelect" class="w-full rounded-xl border border-orange-300 bg-orange-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
+            </div>
+            <!-- ver.4.73: 1. 과목이 '고3(모의고사)'일 때만 나타나는 모의고사 종류(교육청·평가원 / 강대K …) -->
+            <div id="pvExamTypeWrap" class="min-w-0 hidden">
+              <label for="pvExamTypeSelect" class="block text-[11px] font-extrabold text-orange-700 mb-1">모의고사 종류</label>
+              <select id="pvExamTypeSelect" class="w-full rounded-xl border border-orange-300 bg-orange-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
             </div>
             <div class="min-w-0">
               <label for="pvBookSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">2. 교재 선택</label>
@@ -8370,6 +8380,117 @@
         // 같은 과목 안에서 표시명이 겹치는 교재는 대표 키 하나만 남겨 옵션이 중복되지 않게 한다.
         // 단, 서로 다른 교재인데 짧은 이름만 같은 경우(예: "GROW UP 확률과 통계"·"GROW UP 미적분2" → 둘 다 "GROW UP")에는
         // 한쪽이 목록에서 사라지므로, 그때는 교재명 전체를 표시해 둘 다 고를 수 있게 한다. (ver.4.66)
+        // ===== ver.4.73: 고3(모의고사) '모의고사 종류' 분류 =====
+        // 과목이 고3(모의고사)일 때 한 번 더 교육청 · 평가원 / 강대K … 로 나눈 뒤 교재 목록을 보여 준다.
+        // 새 사설 모의고사를 붙일 때는 아래 MOCK_SERIES에 { key, label, test } 한 줄만 더 넣으면,
+        // 그 교재가 교재목록/PV_IMAGE_SETS에 들어오는 순간부터 드롭다운 항목과 교재 분류가 자동으로 따라온다.
+        // (test에 걸리지 않는 교재는 첫 항목 '교육청 · 평가원'으로 묶인다. bookLabel을 주면 교재 이름 대신 그 문구를 보여 준다.)
+        var MOCK_SUBJECT = "고3(모의고사)";
+        var MOCK_SERIES = [
+          { key: "official", label: "교육청 · 평가원", test: null },
+          { key: "kangk", label: "강대K", test: /강대\s*K/i, bookLabel: function (name) { return formatMockRoundLabel(name, 2026); } }
+        ];
+        // 교재 선택 드롭다운 id → 그 위에 붙는 모의고사 종류 드롭다운 id
+        var MOCK_TYPE_UI = {
+          wnBookSelect: { select: "wnExamTypeSelect", wrap: "wnExamTypeWrap" },
+          pvBookSelect: { select: "pvExamTypeSelect", wrap: "pvExamTypeWrap" }
+        };
+
+        // '강대K 모의고사 12회' → '2026년 12회' (교재명에 연도가 있으면 그 연도를 쓴다)
+        function formatMockRoundLabel(bookName, fallbackYear) {
+          var name = String(bookName || "");
+          var rm = name.match(/(\d+)\s*회/);
+          if (!rm) return "";
+          var round = parseInt(rm[1], 10);
+          if (!(round > 0)) return "";
+          var ym = name.match(/(20\d{2})/);
+          var year = ym ? parseInt(ym[1], 10) : (Number(fallbackYear) || 0);
+          var roundTxt = round < 10 ? ("0" + round) : String(round);
+          return year ? (year + "년 " + roundTxt + "회") : (roundTxt + "회");
+        }
+
+        function getMockSeriesByKey(key) {
+          for (var i = 0; i < MOCK_SERIES.length; i++) {
+            if (MOCK_SERIES[i].key === key) return MOCK_SERIES[i];
+          }
+          return null;
+        }
+
+        // 이 교재가 속한 모의고사 시리즈 (test에 안 걸리면 첫 항목 = 교육청 · 평가원)
+        function mockSeriesOfBook(bookName) {
+          var name = String(bookName || "");
+          for (var i = 0; i < MOCK_SERIES.length; i++) {
+            var s = MOCK_SERIES[i];
+            if (s.test && s.test.test(name)) return s;
+          }
+          return MOCK_SERIES[0];
+        }
+
+        // 교재가 실제로 있는 시리즈만 돌려준다 (첫 항목은 항상 포함).
+        function getMockSeriesList(names) {
+          var out = [];
+          names = names || [];
+          for (var i = 0; i < MOCK_SERIES.length; i++) {
+            var s = MOCK_SERIES[i];
+            if (!s.test) { out.push(s); continue; }
+            for (var j = 0; j < names.length; j++) {
+              if (s.test.test(String(names[j] || ""))) { out.push(s); break; }
+            }
+          }
+          return out;
+        }
+
+        function filterMockBooksByName(names, seriesKey) {
+          var out = [];
+          names = names || [];
+          if (!seriesKey) return out;
+          for (var i = 0; i < names.length; i++) {
+            if (mockSeriesOfBook(names[i]).key === seriesKey) out.push(names[i]);
+          }
+          return out;
+        }
+
+        // 모의고사 종류 드롭다운을 보이거나 숨기고, 항목을 다시 채운다. (고를 수 있는 값이 아니면 반환값 "")
+        function syncMockSeriesSelect(typeSelId, wrapId, subject, names) {
+          var sel = typeSelId ? document.getElementById(typeSelId) : null;
+          var wrap = wrapId ? document.getElementById(wrapId) : null;
+          var isMock = (subject === MOCK_SUBJECT);
+          if (wrap) {
+            if (isMock) wrap.classList.remove("hidden");
+            else wrap.classList.add("hidden");
+          }
+          if (!sel || !isMock) return "";
+          var list = getMockSeriesList(names);
+          var entries = [];
+          for (var i = 0; i < list.length; i++) entries.push({ value: list[i].key, label: list[i].label });
+          var prev = String(sel.value || "");
+          var want = "";
+          for (var j = 0; j < entries.length; j++) {
+            if (entries[j].value === prev) { want = prev; break; }
+          }
+          if (!want && entries.length > 0) want = entries[0].value;
+          setSelectOptions(sel, entries, want, "");
+          return String(sel.value || "");
+        }
+
+        // 저장된 오답노트를 불러올 때: 그 교재가 속한 모의고사 종류로 드롭다운을 먼저 맞춘다.
+        function setMockSeriesForBook(bookSelId, bookName) {
+          var ui = MOCK_TYPE_UI[bookSelId];
+          if (!ui || !bookName) return;
+          var sel = document.getElementById(ui.select);
+          if (!sel) return;
+          var key = mockSeriesOfBook(bookName).key;
+          if (!key || sel.value === key) return;
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value === key) { sel.value = key; return; }
+          }
+          // 아직 항목이 안 채워졌으면 한 번 채우고 다시 찾는다.
+          syncMockSeriesSelect(ui.select, ui.wrap, MOCK_SUBJECT, getBookNamesForSubject(MOCK_SUBJECT));
+          for (var j = 0; j < sel.options.length; j++) {
+            if (sel.options[j].value === key) { sel.value = key; return; }
+          }
+        }
+
         function buildBookOptionEntries(names, subject, unitCounter) {
           var entries = [];
           var seenKey = {};
@@ -8380,7 +8501,16 @@
             var nameKey = normalizeBookKey(name);
             if (!nameKey || seenKey[nameKey]) continue;
             seenKey[nameKey] = true;
-            entries.push({ value: name, label: formatBookShortName(name, subject) });
+            var label = formatBookShortName(name, subject);
+            // ver.4.73: 강대K 같은 사설 모의고사는 고유 표기('2026년 01회')로 보여 주고, 값(value)은 시트 그대로 둔다.
+            if (subject === MOCK_SUBJECT) {
+              var mockSeries = mockSeriesOfBook(name);
+              if (mockSeries && typeof mockSeries.bookLabel === "function") {
+                var mockLabel = mockSeries.bookLabel(name);
+                if (mockLabel) label = mockLabel;
+              }
+            }
+            entries.push({ value: name, label: label });
           }
           var labelCount = {};
           for (var j = 0; j < entries.length; j++) {
@@ -8589,6 +8719,12 @@
           }
 
           var names = subjectSelId ? getBookNamesForSubject(subject) : getUniqueBookNames();
+          // ver.4.73: 고3(모의고사)면 '모의고사 종류'(교육청 · 평가원 / 강대K …)로 한 번 더 나눈다.
+          var typeUi = MOCK_TYPE_UI[bookSelId];
+          if (typeUi) {
+            var seriesKey = syncMockSeriesSelect(typeUi.select, typeUi.wrap, subject, names);
+            if (subject === MOCK_SUBJECT) names = filterMockBooksByName(names, seriesKey);
+          }
           var bookEntries = buildBookOptionEntries(names, subject, function (n) { return getUnitsForBook(n).length; });
           var keepBook = (prevBook && names.indexOf(prevBook) !== -1) ? prevBook : "";
           setSelectOptions(bookSel, bookEntries, keepBook, "등록된 교재가 없습니다");
@@ -9633,6 +9769,10 @@
           var subj = wantBook ? getSubjectForBookName(wantBook) : "";
           if (sSel && subj && SUBJECT_ORDER.indexOf(subj) !== -1) sSel.value = subj;
           populateBookUnitSelects("wnBookSelect", "wnUnitSelect", null, "wnSubjectSelect");
+          // ver.4.73: 저장된 오답노트의 교재가 '강대K' 같은 사설 모의고사면 모의고사 종류를 먼저 그쪽으로 맞춘다.
+          setMockSeriesForBook("wnBookSelect", wantBook);
+          // 종류가 바뀌었을 수 있으니 교재 목록을 그 종류로 다시 채운 뒤에 교재를 찾는다.
+          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", null, "wnSubjectSelect");
           var bSel = document.getElementById("wnBookSelect");
           if (bSel && wantBook) {
             var foundBook = "";
@@ -9772,6 +9912,12 @@
           populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
         });
         document.getElementById("wnBookSelect").addEventListener("change", function () {
+          wnPickedSet = {};
+          wnNoQuestion = false;
+          populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
+        });
+        // ver.4.73: 모의고사 종류(교육청 · 평가원 / 강대K …)를 바꾸면 교재·단원 목록을 그 종류만 다시 채운다.
+        document.getElementById("wnExamTypeSelect").addEventListener("change", function () {
           wnPickedSet = {};
           wnNoQuestion = false;
           populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
@@ -22855,8 +23001,12 @@
 
           function fillPvBooks(desiredBook) {
             var list = subjectSel ? booksForSubject(subjectSel.value) : booksForSubject(null);
+            var subjectName = subjectSel ? subjectSel.value : "";
+            // ver.4.73: 고3(모의고사)면 '모의고사 종류'(교육청 · 평가원 / 강대K …)로 한 번 더 나눈다.
+            var pvSeriesKey = syncMockSeriesSelect("pvExamTypeSelect", "pvExamTypeWrap", subjectName, list);
+            if (subjectName === MOCK_SUBJECT) list = filterMockBooksByName(list, pvSeriesKey);
             var keep = (desiredBook && list.indexOf(desiredBook) !== -1) ? desiredBook : "";
-            setSelectOptions(bookSel, buildBookOptionEntries(list, subjectSel ? subjectSel.value : "", function (n) {
+            setSelectOptions(bookSel, buildBookOptionEntries(list, subjectName, function (n) {
               var cnt = 0;
               for (var ci = 0; ci < combined.length; ci++) { if (combined[ci].book === n) cnt += 1; }
               return cnt;
@@ -22886,6 +23036,15 @@
             fillPvUnits();
           };
           unitSel.onchange = renderPvNumberGrid;
+          var pvExamTypeSel = document.getElementById("pvExamTypeSelect");
+          if (pvExamTypeSel) {
+            // ver.4.73: 모의고사 종류를 바꾸면 교재·단원 목록을 그 종류만 다시 채운다.
+            pvExamTypeSel.onchange = function () {
+              prevUnit = "";
+              fillPvBooks("");
+              fillPvUnits();
+            };
+          }
           if (subjectSel) {
             subjectSel.onchange = function () {
               prevUnit = "";
@@ -26283,8 +26442,8 @@
       "use strict";
 
       var TARGET_IDS = [
-        "pvSubjectSelect", "pvBookSelect", "pvUnitSelect",
-        "wnSubjectSelect", "wnBookSelect", "wnUnitSelect", "wnClassSelect"
+        "pvSubjectSelect", "pvExamTypeSelect", "pvBookSelect", "pvUnitSelect",
+        "wnSubjectSelect", "wnExamTypeSelect", "wnBookSelect", "wnUnitSelect", "wnClassSelect"
       ];
       var registry = {};
       var openId = "";
