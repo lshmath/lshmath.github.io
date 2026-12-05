@@ -4291,6 +4291,7 @@
         var secSub = document.getElementById("launcherSectionSub");
         var routineCard = document.getElementById("routineCard");
         var routineTitle = document.getElementById("routineTitle");
+        var surveyTitleEl = document.getElementById("surveyActiveTitle"); /* ver.4.81: 어두운 테마에서도 제목이 읽히게 */
         var headerSubText = document.getElementById("headerSubText");
 
         if (state.theme === "dark") {
@@ -4303,6 +4304,7 @@
           if (secSub) secSub.className = "text-xs text-slate-300 leading-snug";
           if (routineCard) routineCard.className = "rounded-3xl p-4 bg-amber-400/15 backdrop-blur-md border border-amber-400/40 shadow-sm space-y-2";
           if (routineTitle) routineTitle.className = "text-base font-black text-white flex items-center gap-1.5";
+          if (surveyTitleEl) surveyTitleEl.style.color = "#e2e8f0";
         } else if (state.theme === "clean") {
           body.className = "bg-slate-50 text-slate-900 min-h-screen pb-24 transition-colors duration-300";
           header.className = "sticky top-0 z-30 backdrop-blur-xl bg-white/95 border-b border-slate-200 transition-colors duration-300 shadow-sm";
@@ -4313,6 +4315,7 @@
           if (secSub) secSub.className = "text-xs text-slate-500 leading-snug";
           if (routineCard) routineCard.className = "rounded-3xl p-4 bg-amber-100 border border-amber-300 shadow-md shadow-amber-200/60 space-y-2";
           if (routineTitle) routineTitle.className = "text-base font-black text-slate-900 flex items-center gap-1.5";
+          if (surveyTitleEl) surveyTitleEl.style.color = "";
         } else {
           body.className = "bg-mesh-colorful text-slate-900 min-h-screen pb-24 transition-colors duration-300";
           header.className = "sticky top-0 z-30 backdrop-blur-xl bg-white/90 border-b border-slate-200/80 transition-colors duration-300 shadow-sm";
@@ -4323,6 +4326,7 @@
           if (secSub) secSub.className = "text-xs text-slate-500 leading-snug";
           if (routineCard) routineCard.className = "rounded-3xl p-4 bg-amber-100 border border-amber-300 shadow-md shadow-amber-200/60 space-y-2";
           if (routineTitle) routineTitle.className = "text-base font-black text-slate-900 flex items-center gap-1.5";
+          if (surveyTitleEl) surveyTitleEl.style.color = "";
         }
         updateNavButtons();
       }
