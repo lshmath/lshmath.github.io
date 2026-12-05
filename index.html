@@ -2041,7 +2041,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.75</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.76</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -8233,6 +8233,11 @@
         var wnMySubmissions = loadStorage("lsh_wn_my_subs_v1", []);
         var wnDeletedSubIds = loadStorage("lsh_wn_del_subs_v1", {});
         var wnDeletedBookIds = loadStorage("lsh_wn_del_books_v1", {});
+        // ver.4.76: 캐시(lsh_wn_books_v1)에 같은 교재+단원이 다른 ID 로 두 번 들어 있으면 읽는 즉시 하나만 남긴다.
+        //  (예: 옛 ID bk_ssbm1_05 와 시트 ID bk_1795874025123 이 함께 남아 단원이 두 줄로 보이던 문제)
+        var wnBooksDeduped = dedupeWnBooks(wnBooks);
+        if (JSON.stringify(wnBooksDeduped) !== JSON.stringify(wnBooks)) saveStorage("lsh_wn_books_v1", wnBooksDeduped);
+        wnBooks = wnBooksDeduped;
         var wnDeletedClassIds = loadStorage("lsh_wn_del_classes_v1", {});
         // ver.4.37: 보안 마무리 — Apps Script 새 배포(/exec)로 주소를 교체했다. 옛 배포는 보관 처리.
         // ver.4.33: 서버 주소는 이 상수 하나로 고정한다. localStorage·네트워크 응답으로 바뀌지 않는다.
@@ -8267,6 +8272,27 @@
           var s = String(str || "");
           if (s.normalize) s = s.normalize("NFC");
           return s.replace(/[\s\-_·•–—~]+/g, "").toLowerCase();
+        }
+
+        // ver.4.76: 교재+단원 중복 판정 키. 같은 단원이 다른 ID 로 두 번 들어와도 이 키가 같으면 하나로 본다.
+        function wnBookUnitKey(book, unit) {
+          return normalizeBookKey(book) + "||" + normalizeBookKey(unit);
+        }
+
+        // ver.4.76: 같은 교재+단원 항목은 자리(순서)는 그대로 두고 가장 나중에 받은 값(보통 시트에서 새로 내려온 것)만 남긴다.
+        function dedupeWnBooks(list) {
+          var arr = Array.isArray(list) ? list : [];
+          var out = [];
+          var at = {};
+          for (var i = 0; i < arr.length; i++) {
+            var item = arr[i];
+            if (!item || !item.id || !item.book || !item.unit) continue;
+            var key = wnBookUnitKey(item.book, item.unit);
+            if (at[key] !== undefined) { out[at[key]] = item; continue; }
+            at[key] = out.length;
+            out.push(item);
+          }
+          return out;
         }
 
         // === 교재 표시명 정리 ===
@@ -8551,8 +8577,16 @@
 
         function getUnitsForBook(bookName) {
           var targetKey = normalizeBookKey(bookName);
+          // ver.4.76: 같은 교재+단원이 캐시에 두 번 있어도 단원 목록에는 한 번만 나오게 한다.
+          var seenUnit = {};
           return wnBooks
-            .filter(function (item) { return normalizeBookKey(item.book) === targetKey; })
+            .filter(function (item) {
+              if (!item || normalizeBookKey(item.book) !== targetKey) return false;
+              var ukey = wnBookUnitKey(item.book, item.unit);
+              if (seenUnit[ukey]) return false;
+              seenUnit[ukey] = true;
+              return true;
+            })
             .sort(function (a, b) { return compareUnitName(a.unit, b.unit); });
         }
 
@@ -9397,24 +9431,32 @@
         function mergeWnRemoteBooksAndSubs(remoteBooks, remoteSubs, remoteClasses) {
           var changed = false;
           if (Array.isArray(remoteBooks) && remoteBooks.length > 0) {
-            var bIndex = {};
-            for (var i = 0; i < wnBooks.length; i++) bIndex[wnBooks[i].id] = i;
+            // ver.4.76: 예전에는 시트 항목을 기존 캐시에 push 만 해서, 시트에 없는 옛 ID 항목이 캐시에 남아
+            //  같은 교재+단원이 두 줄로 보였다(예: bk_ssbm1_05 + bk_1795874025123). 이제 시트 '교재목록'을
+            //  정상적으로 받으면 wnBooks 를 시트 목록과 정확히 일치시킨다(wnDeletedBookIds 는 기존처럼 제외).
+            //  교재명·단원명 변경은 교체 전에 기존 캐시와 비교해 제출 기록·풀이영상 이름을 먼저 맞춘다.
+            var localById = {};
+            for (var i0 = 0; i0 < wnBooks.length; i0++) {
+              if (wnBooks[i0] && wnBooks[i0].id) localById[wnBooks[i0].id] = wnBooks[i0];
+            }
+            var nextBooks = [];
+            var nextUnitKeys = {};
             for (var rb = 0; rb < remoteBooks.length; rb++) {
               var bk = remoteBooks[rb];
               if (!bk || !bk.id || wnDeletedBookIds[bk.id] || !bk.book || !bk.unit) continue;
-              if (bIndex[bk.id] === undefined) {
-                wnBooks.push({ id: bk.id, book: bk.book, unit: bk.unit, start: Number(bk.start) || 1, end: Number(bk.end) || 100 });
-                bIndex[bk.id] = wnBooks.length - 1;
-                changed = true;
-                continue;
-              }
-              // 시트에서 교재명·단원명·번호를 수정해도 화면에 그대로 반영한다
-              var localBook = wnBooks[bIndex[bk.id]];
-              if (!localBook) continue;
               var remoteBookName = String(bk.book);
               var remoteUnitName = String(bk.unit);
               var remoteStart = Number(bk.start) || 1;
               var remoteEnd = Number(bk.end) || 100;
+              var remoteUnitKey = wnBookUnitKey(remoteBookName, remoteUnitName);
+              if (nextUnitKeys[remoteUnitKey]) continue;
+              nextUnitKeys[remoteUnitKey] = true;
+              var localBook = localById[bk.id];
+              if (!localBook) {
+                nextBooks.push({ id: bk.id, book: remoteBookName, unit: remoteUnitName, start: remoteStart, end: remoteEnd });
+                continue;
+              }
+              // 시트에서 교재명·단원명·번호를 수정해도 화면에 그대로 반영한다
               var bookRenamed = normalizeBookKey(localBook.book) !== normalizeBookKey(remoteBookName);
               var unitRenamed = String(localBook.unit || "") !== remoteUnitName;
               if (bookRenamed || unitRenamed || Number(localBook.start) !== remoteStart || Number(localBook.end) !== remoteEnd) {
@@ -9422,14 +9464,21 @@
                 var localUnitName = String(localBook.unit || "");
                 if (bookRenamed) renameBookReferences(localBookKey, remoteBookName);
                 else if (unitRenamed) renameUnitReferences(localBookKey, localUnitName, remoteUnitName);
-                localBook.book = remoteBookName;
-                localBook.unit = remoteUnitName;
-                localBook.start = remoteStart;
-                localBook.end = remoteEnd;
-                changed = true;
               }
+              localBook.book = remoteBookName;
+              localBook.unit = remoteUnitName;
+              localBook.start = remoteStart;
+              localBook.end = remoteEnd;
+              nextBooks.push(localBook);
             }
-            saveStorage("lsh_wn_books_v1", wnBooks);
+            if (nextBooks.length > 0) {
+              var beforeSig = [], afterSig = [];
+              for (var bs = 0; bs < wnBooks.length; bs++) beforeSig.push([wnBooks[bs] && wnBooks[bs].id, wnBooks[bs] && wnBooks[bs].book, wnBooks[bs] && wnBooks[bs].unit, wnBooks[bs] && wnBooks[bs].start, wnBooks[bs] && wnBooks[bs].end]);
+              for (var asg = 0; asg < nextBooks.length; asg++) afterSig.push([nextBooks[asg].id, nextBooks[asg].book, nextBooks[asg].unit, nextBooks[asg].start, nextBooks[asg].end]);
+              if (JSON.stringify(beforeSig) !== JSON.stringify(afterSig)) changed = true;
+              wnBooks = nextBooks;
+              saveStorage("lsh_wn_books_v1", wnBooks);
+            }
           }
           if (Array.isArray(remoteSubs) && remoteSubs.length > 0) {
             // ver.4.50: 이미 캐시에 있는 제출도 시트 값과 다르면 덮어쓴다.
