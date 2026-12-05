@@ -21,7 +21,7 @@ if (q.get('seed') === '1') {
   ];
   localStorage.setItem('lsh_wn_books_v1', JSON.stringify(ghost));
   show('seeded ' + ghost.length + ' ghost rows, redirecting to app...');
-  location.replace('./');
+  location.replace('./?v=476');
 } else if (q.get('reset') === '1') {
   localStorage.clear();
   show('localStorage cleared');
@@ -44,6 +44,8 @@ if (q.get('seed') === '1') {
     ghostIdsLeft: ghostLeft,
     unit05: u05,
     bookNames: books.map(function (b) { return b.book; }).filter(function (v, i, a) { return a.indexOf(v) === i; }),
+    ids: books.map(function (b) { return b.id; }),
+    unitsSsb1: books.filter(function (b) { return b.book === '쎈B 공통수학1'; }).map(function (b) { return b.unit + ' ' + b.id; }),
     subsCount: subs.length,
     subsSum: sum,
     jangCount: jang.length,
