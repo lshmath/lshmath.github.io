@@ -560,6 +560,125 @@
       box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.06);
     }
     .cal-color-chip.is-on { border-color: #0f172a; box-shadow: 0 0 0 2px #f59e0b; }
+    /* ===== ver.4.71: 입력창 너비에 맞춰 바로 아래로 내려오는 자체 드롭다운 =====
+       iOS Safari 기본 <select> 팝오버(폭 좁음·글씨 큼)를 걷어내고, 원본 select는 숨긴 채
+       같은 자리에 같은 모양의 버튼(트리거)을 두고 그 아래로 메뉴를 띄운다. */
+    .cs-wrap { position: relative; width: 100%; min-width: 0; }
+    .cs-native {
+      position: absolute !important;
+      left: 0 !important;
+      top: 0 !important;
+      width: 1px !important;
+      height: 1px !important;
+      min-width: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      overflow: hidden !important;
+      clip: rect(0 0 0 0) !important;
+      white-space: nowrap !important;
+    }
+    .cs-trigger {
+      display: flex !important;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100% !important;
+      min-width: 0;
+      text-align: left;
+      line-height: 1.35;
+      -webkit-appearance: none;
+      appearance: none;
+      cursor: pointer;
+    }
+    .cs-trigger.cs-disabled { opacity: 0.55; cursor: default; }
+    .cs-trigger:focus-visible { outline: 2px solid #6366f1; outline-offset: 1px; }
+    .cs-trigger-label {
+      display: block;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .cs-trigger-arrow {
+      flex: 0 0 auto;
+      width: 12px;
+      height: 12px;
+      opacity: 0.55;
+      transition: transform 0.15s ease;
+    }
+    .cs-trigger[aria-expanded="true"] .cs-trigger-arrow { transform: rotate(180deg); }
+    .cs-menu {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 2147483400;
+      display: none;
+      box-sizing: border-box;
+      max-height: 240px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 4px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.12);
+    }
+    .cs-menu.cs-open { display: block; }
+    .cs-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 8px 12px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      text-align: left;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #1e293b;
+      white-space: nowrap;
+      overflow: hidden;
+      cursor: pointer;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .cs-item + .cs-item { margin-top: 1px; }
+    .cs-item-label {
+      display: block;
+      flex: 1 1 auto;
+      min-width: 0;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+    .cs-item-check {
+      flex: 0 0 auto;
+      width: 12px;
+      font-size: 11px;
+      font-weight: 900;
+      color: #7c3aed;
+      text-align: center;
+    }
+    .cs-item.is-selected { background: #f3e8ff; color: #5b21b6; }
+    .cs-item:active { background: #ede9fe; }
+    .cs-item[disabled] { color: #cbd5e1; cursor: default; background: transparent; }
+    .cs-menu-empty {
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-align: center;
+      white-space: nowrap;
+    }
   </style>
 
   <!-- ===== ver.4.57: PC(1024px+) 반응형 레이아웃 =====
@@ -1922,7 +2041,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.70</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.71</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -25577,6 +25696,299 @@
       });
       applyFit();
       refreshLabel();
+    })();
+  </script>
+  <!-- ===== ver.4.71: 선택창(과목·교재·단원·반)을 입력창 너비에 맞춰 내려오는 자체 드롭다운으로 교체 =====
+       iOS Safari 기본 <select> 팝오버는 폭이 좁고 글씨가 커서 '2026년 03월 모의고사'가 두 줄로 접혔다.
+       원본 <select>는 화면에서만 숨기고 DOM·id·options·value·change 리스너는 그대로 둬서 기존 로직이 100% 그대로 돈다.
+       항목은 12px 굵은 글씨·한 줄(nowrap+말줄임)·좁은 여백으로, 메뉴는 입력창과 같은 너비로 바로 아래에 뜨고
+       모달 안쪽 스크롤(overflow-y-auto)에 잘리지 않도록 화면 기준(position:fixed)으로 띄운다. -->
+  <script>
+    (function () {
+      "use strict";
+
+      var TARGET_IDS = [
+        "pvSubjectSelect", "pvBookSelect", "pvUnitSelect",
+        "wnSubjectSelect", "wnBookSelect", "wnUnitSelect", "wnClassSelect"
+      ];
+      var registry = {};
+      var openId = "";
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      /* 'PC 버전'을 폰에서 볼 때 body에 zoom이 걸리므로, 화면 좌표를 body 기준 좌표로 되돌린다. */
+      function zoomFactor() {
+        try {
+          var cs = window.getComputedStyle(document.body);
+          var z = cs ? parseFloat(cs.zoom) : 1;
+          if (z && z > 0 && z !== 1) return z;
+        } catch (e) {}
+        return 1;
+      }
+
+      function optionLabel(o) {
+        if (!o) return "";
+        return String(o.textContent || o.label || o.text || "");
+      }
+
+      function closeAll(exceptId) {
+        for (var k in registry) {
+          if (!registry.hasOwnProperty(k)) continue;
+          if (exceptId && k === exceptId) continue;
+          registry[k].close();
+        }
+        if (!exceptId) openId = "";
+      }
+
+      function notifySelect(sel) {
+        var api = sel && sel.id ? registry[sel.id] : null;
+        if (!api) return;
+        api.sync();
+        if (openId === sel.id) api.close();
+      }
+
+      /* 값이 코드로 바뀔 때(.value = ...)도 버튼 글씨가 즉시 따라가게 한다.
+         'change' 이벤트는 코드로 값을 넣을 때 안 나오기 때문. */
+      (function patchSelectValue() {
+        try {
+          var proto = window.HTMLSelectElement && window.HTMLSelectElement.prototype;
+          if (!proto || proto.__csValuePatched) return;
+          var desc = Object.getOwnPropertyDescriptor(proto, "value");
+          if (!desc || !desc.get || !desc.set) return;
+          Object.defineProperty(proto, "value", {
+            configurable: true,
+            enumerable: desc.enumerable,
+            get: function () { return desc.get.call(this); },
+            set: function (v) {
+              var before = desc.get.call(this);
+              desc.set.call(this, v);
+              if (before !== desc.get.call(this)) notifySelect(this);
+            }
+          });
+          proto.__csValuePatched = true;
+        } catch (e) {}
+      })();
+
+      function initOne(sel) {
+        if (!sel || !sel.id) return;
+        if (registry[sel.id]) return;
+
+        var id = sel.id;
+
+        var wrap = document.createElement("div");
+        wrap.className = "cs-wrap";
+        sel.parentNode.insertBefore(wrap, sel);
+        wrap.appendChild(sel);
+        sel.classList.add("cs-native");
+        sel.setAttribute("aria-hidden", "true");
+        sel.setAttribute("tabindex", "-1");
+
+        /* 원본 select의 테두리·배경·글씨 크기를 그대로 가져와 트리거 버튼에 입힌다. */
+        var baseClass = String(sel.className || "").split(/\s+/).filter(function (c) {
+          return c && c !== "cs-native" && c.indexOf("focus:") !== 0;
+        }).join(" ");
+
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cs-trigger " + baseClass;
+        btn.setAttribute("aria-haspopup", "listbox");
+        btn.setAttribute("aria-expanded", "false");
+        btn.setAttribute("aria-controls", id + "__csmenu");
+        btn.innerHTML = '<span class="cs-trigger-label"></span>' +
+          '<svg class="cs-trigger-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8l4.5 4.5L14.5 8"/></svg>';
+        var labelEl = btn.getElementsByTagName("span")[0];
+        wrap.appendChild(btn);
+
+        var menu = document.createElement("div");
+        menu.className = "cs-menu";
+        menu.id = id + "__csmenu";
+        menu.setAttribute("role", "listbox");
+        document.body.appendChild(menu);
+
+        function syncLabel() {
+          var txt = optionLabel(sel.options[sel.selectedIndex]);
+          labelEl.textContent = txt || "선택";
+          if (txt) btn.setAttribute("title", txt);
+          else btn.removeAttribute("title");
+          var dis = !!sel.disabled;
+          btn.disabled = dis;
+          if (dis) btn.classList.add("cs-disabled");
+          else btn.classList.remove("cs-disabled");
+        }
+
+        function renderMenu() {
+          var opts = sel.options || [];
+          if (!opts.length) {
+            menu.innerHTML = '<div class="cs-menu-empty">항목이 없습니다</div>';
+            return;
+          }
+          var html = "";
+          for (var i = 0; i < opts.length; i++) {
+            var o = opts[i];
+            var on = (i === sel.selectedIndex);
+            html += '<button type="button" class="cs-item' + (on ? " is-selected" : "") + '"' +
+              ' role="option" aria-selected="' + (on ? "true" : "false") + '"' +
+              ' data-cs-i="' + i + '"' + (o.disabled ? " disabled" : "") + '>' +
+              '<span class="cs-item-check">' + (on ? "✓" : "") + '</span>' +
+              '<span class="cs-item-label">' + esc(optionLabel(o)) + '</span>' +
+              '</button>';
+          }
+          menu.innerHTML = html;
+        }
+
+        /* 입력창 바로 아래(자리가 모자라면 위)에 같은 너비로 붙인다. */
+        function place() {
+          var r = btn.getBoundingClientRect();
+          if (!btn.isConnected || !r || r.width < 2 || r.height < 2) { close(); return; }
+          var z = zoomFactor();
+          var vp = window.visualViewport;
+          var vh = ((vp && vp.height) ? vp.height : window.innerHeight) / z;
+          var topY = r.top / z;
+          var botY = r.bottom / z;
+
+          menu.style.width = Math.round(r.width / z) + "px";
+          menu.style.left = Math.round(Math.max(4, r.left / z)) + "px";
+          menu.style.maxHeight = "none";
+          var natural = menu.scrollHeight || 0;
+
+          var below = Math.max(0, vh - botY - 6);
+          var above = Math.max(0, topY - 6);
+          var goUp = (natural > below && above > below);
+          var room = goUp ? above : below;
+          menu.style.maxHeight = Math.max(60, Math.min(240, room)) + "px";
+
+          if (goUp) {
+            menu.style.top = "auto";
+            menu.style.bottom = Math.round(vh - topY + 2) + "px";
+          } else {
+            menu.style.bottom = "auto";
+            menu.style.top = Math.round(botY + 2) + "px";
+          }
+        }
+
+        function open() {
+          if (sel.disabled || !btn.isConnected) return;
+          closeAll(id);
+          openId = id;
+          renderMenu();
+          menu.classList.add("cs-open");
+          btn.setAttribute("aria-expanded", "true");
+          place();
+          if (menu.classList.contains("cs-open") === false) return;
+          var cur = menu.querySelector(".cs-item.is-selected");
+          if (cur) {
+            var to = cur.offsetTop - (menu.clientHeight / 2) + (cur.offsetHeight / 2);
+            menu.scrollTop = Math.max(0, to);
+          }
+        }
+
+        function close() {
+          menu.classList.remove("cs-open");
+          btn.setAttribute("aria-expanded", "false");
+          if (openId === id) openId = "";
+        }
+
+        function toggle() {
+          if (menu.classList.contains("cs-open")) close();
+          else open();
+        }
+
+        btn.addEventListener("click", function (e) {
+          e.preventDefault();
+          toggle();
+        });
+
+        menu.addEventListener("click", function (e) {
+          var item = e.target && e.target.closest ? e.target.closest("[data-cs-i]") : null;
+          if (!item || item.disabled) return;
+          var idx = parseInt(item.getAttribute("data-cs-i"), 10);
+          if (isNaN(idx) || !sel.options[idx]) return;
+          sel.selectedIndex = idx;
+          syncLabel();
+          close();
+          try { sel.dispatchEvent(new Event("input", { bubbles: true })); } catch (e1) {}
+          try { sel.dispatchEvent(new Event("change", { bubbles: true })); } catch (e2) {}
+        });
+
+        sel.addEventListener("change", function () {
+          syncLabel();
+          if (openId === id) renderMenu();
+        });
+
+        /* 과목을 바꾸면 교재·단원 options가 다시 그려진다. 그 변화를 그대로 따라간다. */
+        if (window.MutationObserver) {
+          var mo = new MutationObserver(function () {
+            syncLabel();
+            if (openId === id) {
+              if (sel.disabled) close();
+              else { renderMenu(); }
+            }
+          });
+          mo.observe(sel, { childList: true, subtree: true, attributes: true, characterData: true });
+        }
+
+        /* 라벨 글씨('2. 교재 선택')를 눌러도 열리게 */
+        var lab = document.querySelector('label[for="' + id + '"]');
+        if (lab) {
+          lab.addEventListener("click", function (e) {
+            e.preventDefault();
+            if (sel.disabled) return;
+            open();
+          });
+        }
+
+        registry[id] = { id: id, select: sel, trigger: btn, menu: menu, open: open, close: close, sync: syncLabel };
+        syncLabel();
+      }
+
+      /* 바깥을 누르거나 다른 곳이 스크롤되면 닫는다. */
+      document.addEventListener("click", function (e) {
+        if (!openId) return;
+        var api = registry[openId];
+        if (!api) { openId = ""; return; }
+        var t = e.target;
+        if ((api.menu && api.menu.contains(t)) || (api.trigger && api.trigger.contains(t))) return;
+        var lab = document.querySelector('label[for="' + openId + '"]');
+        if (lab && lab.contains(t)) return;
+        api.close();
+      }, true);
+
+      document.addEventListener("scroll", function (e) {
+        if (!openId) return;
+        var api = registry[openId];
+        if (!api) { openId = ""; return; }
+        if (e.target === api.menu) return;
+        api.close();
+      }, true);
+
+      function closeOpen() {
+        if (!openId) return;
+        var api = registry[openId];
+        if (api) api.close();
+        openId = "";
+      }
+      window.addEventListener("resize", closeOpen);
+      window.addEventListener("orientationchange", closeOpen);
+      document.addEventListener("keydown", function (e) {
+        if ((e.key === "Escape" || e.keyCode === 27) && openId) closeOpen();
+      });
+
+      function initAll() {
+        for (var i = 0; i < TARGET_IDS.length; i++) {
+          var el = document.getElementById(TARGET_IDS[i]);
+          if (el) initOne(el);
+        }
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initAll);
+      else initAll();
     })();
   </script>
 </body>
