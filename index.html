@@ -1300,6 +1300,45 @@
 </head>
 <body id="appBody" class="bg-mesh-colorful text-slate-900 min-h-screen pb-24 transition-colors duration-300">
 
+  <!-- ver.4.69: 저장·제출·수정·삭제가 끝났을 때 어느 화면(모달) 위에서든 가장 위에 뜨는 공용 확인 팝업 -->
+  <div id="globalSavedModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm" style="display:none;z-index:2147483600;align-items:center;justify-content:center;padding:1rem;" role="dialog" aria-modal="true" aria-labelledby="globalSavedModalTitle">
+    <div class="bg-white rounded-3xl max-w-[19rem] w-full p-6 shadow-2xl border border-emerald-200 text-center space-y-3">
+      <div class="mx-auto w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-2xl">✅</div>
+      <h3 id="globalSavedModalTitle" class="text-base font-black text-slate-900">저장 됐습니다.</h3>
+      <p id="globalSavedModalDetail" class="hidden text-xs font-bold text-slate-500 leading-relaxed"></p>
+      <button id="globalSavedModalOkBtn" type="button" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black py-2.5 shadow-sm active:scale-[0.99] transition">확인</button>
+    </div>
+  </div>
+  <script>
+    /* ver.4.69: 공용 "저장 됐습니다." 확인 팝업 — 어떤 모달보다 위(z-index 2147483600)에 뜨고 [확인]을 눌러야 닫힌다. */
+    (function () {
+      function gsmEl(id) { return document.getElementById(id); }
+      window.showSavedModal = function (msg, detail) {
+        var m = gsmEl("globalSavedModal");
+        if (!m) return;
+        var t = gsmEl("globalSavedModalTitle");
+        var d = gsmEl("globalSavedModalDetail");
+        if (t) t.textContent = msg || "저장 됐습니다.";
+        if (d) {
+          if (detail) { d.textContent = detail; d.style.display = "block"; }
+          else { d.textContent = ""; d.style.display = "none"; }
+        }
+        m.style.display = "flex";
+        m.style.zIndex = "2147483600";
+      };
+      window.hideSavedModal = function () {
+        var m = gsmEl("globalSavedModal");
+        if (m) m.style.display = "none";
+      };
+      document.addEventListener("click", function (e) {
+        var ok = (e.target && e.target.closest) ? e.target.closest("#globalSavedModalOkBtn") : null;
+        if (!ok) return;
+        e.preventDefault();
+        window.hideSavedModal();
+      }, true);
+    })();
+  </script>
+
   <!-- Top Sticky App Bar + Top Navigation Tabs (Moved to top so Netlify badge or bottom bars never cover tabs or text!) -->
   <header id="appHeader" class="sticky top-0 z-30 backdrop-blur-xl bg-white/90 border-b border-slate-200/80 transition-colors duration-300 shadow-sm">
     <div id="headerInner" class="max-w-md mx-auto px-3.5 pt-3 pb-2.5 space-y-2.5">
@@ -1883,7 +1922,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.68</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.69</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -2355,15 +2394,7 @@
     </div>
   </div>
 
-  <!-- MODAL: CONSENT SUBMISSION DONE -->
-  <div id="consentDoneModal" class="fixed inset-0 z-[80] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-xs w-full p-6 shadow-2xl border border-emerald-200 text-center space-y-3">
-      <div class="mx-auto w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-2xl">✅</div>
-      <h3 class="text-base font-black text-slate-900">제출이 완료됐습니다.</h3>
-      <p id="consentDoneDetail" class="text-xs font-bold text-slate-500 leading-relaxed"></p>
-      <button id="consentDoneOkBtn" type="button" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black py-2.5 shadow-sm active:scale-[0.99] transition">확인</button>
-    </div>
-  </div>
+  <!-- MODAL: CONSENT SUBMISSION DONE — ver.4.69: 공용 #globalSavedModal("저장 됐습니다.")로 통합, 옛 팝업은 제거 -->
 
   <!-- MODAL 1: NAVER BAND CLASS LINK CONFIGURATION -->
   <div id="bandModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -2405,12 +2436,18 @@
   <div id="urgentNoticePopupModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border-2 border-amber-400">
       <!-- Top Colorful Header Banner -->
-      <div class="bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 px-5 py-4 text-white flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="px-2.5 py-1 rounded-full bg-white text-rose-600 text-xs font-black tracking-tight shadow-sm">📢 공지사항</span>
-          <span class="text-xs font-bold text-white/90">LSH 수능수학연구소</span>
+      <div class="bg-gradient-to-r from-rose-500 via-orange-500 to-amber-500 px-5 py-4 text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2.5 py-1 rounded-full bg-white text-rose-600 text-xs font-black tracking-tight shadow-sm flex-shrink-0">📢 공지사항</span>
+          <span class="text-xs font-bold text-white/90 truncate">LSH 수능수학연구소</span>
         </div>
-        <button id="closeUrgentNoticeXBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <!-- ver.4.69: 관리자용 🔒 을 하단에서 헤더(✕ 왼쪽)로 옮겼다. 그라데이션 위에서 보이도록 반투명 흰 원형 -->
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button id="jumpToEditNoticeFromPopupBtn" type="button" aria-label="공지 수정 (관리자 전용)" title="관리자 전용" class="w-8 h-8 -my-1 rounded-full flex items-center justify-center text-[14px] leading-none bg-white/25 border border-white/60 shadow-sm backdrop-blur-sm hover:bg-white/40 active:scale-95 transition">
+            🔒
+          </button>
+          <button id="closeUrgentNoticeXBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
       </div>
 
       <!-- Notice Body Content -->
@@ -2439,15 +2476,13 @@
               ✅ 확인했습니다
             </button>
           </div>
-          <button id="hideNoticeForeverBtn" type="button" class="w-full py-2.5 rounded-2xl bg-white border border-slate-300 text-slate-600 hover:bg-slate-50 text-xs font-extrabold transition">
-            🙈 다시 보지 않기
-          </button>
-          <div class="flex items-center justify-between px-1 pt-0.5">
-            <button id="hideNoticeTodayBtn" type="button" class="text-[11px] font-bold text-slate-400 hover:text-slate-600 py-1">
+          <!-- ver.4.69: 하단은 「오늘 하루 그만 보기」+「다시 보지 않기」 한 줄 좌우 끝 배치 (큰 흰 박스 버튼 제거) -->
+          <div class="flex items-center justify-between gap-2 px-1 pt-1">
+            <button id="hideNoticeTodayBtn" type="button" class="text-[11px] font-bold text-slate-400 hover:text-slate-600 py-1 text-left">
               오늘 하루 이 공지 그만 보기
             </button>
-            <button id="jumpToEditNoticeFromPopupBtn" type="button" class="text-[11px] font-bold text-slate-300 hover:text-slate-500 px-2 py-1" title="관리자 전용">
-              🔒
+            <button id="hideNoticeForeverBtn" type="button" class="text-[11px] font-bold text-slate-400 hover:text-slate-600 py-1 text-right whitespace-nowrap">
+              🙈 다시 보지 않기
             </button>
           </div>
         </div>
@@ -3146,16 +3181,16 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <div class="min-w-0">
                 <label for="wnSubjectSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">1. 과목 선택</label>
-                <select id="wnSubjectSelect" class="w-full rounded-xl border border-purple-300 bg-purple-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
+                <select id="wnSubjectSelect" class="w-full rounded-xl border border-purple-300 bg-purple-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
               </div>
               <div class="min-w-0">
                 <label for="wnBookSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">2. 교재 선택</label>
-                <select id="wnBookSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
+                <select id="wnBookSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
               </div>
             </div>
             <div class="min-w-0">
               <label for="wnUnitSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">3. 단원 선택</label>
-              <select id="wnUnitSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
+              <select id="wnUnitSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
             </div>
           </div>
 
@@ -3445,16 +3480,16 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div class="min-w-0">
               <label for="pvSubjectSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">1. 과목 선택</label>
-              <select id="pvSubjectSelect" class="w-full rounded-xl border border-orange-300 bg-orange-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
+              <select id="pvSubjectSelect" class="w-full rounded-xl border border-orange-300 bg-orange-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
             </div>
             <div class="min-w-0">
               <label for="pvBookSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">2. 교재 선택</label>
-              <select id="pvBookSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
+              <select id="pvBookSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
             </div>
           </div>
           <div class="min-w-0">
             <label for="pvUnitSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">3. 단원 선택</label>
-            <select id="pvUnitSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
+            <select id="pvUnitSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
           </div>
         </div>
 
@@ -4831,6 +4866,8 @@
           }
           sendNtfyPush(stu || "학생", content, false);
           showToast("✅ 질문이 등록되어 선생님 폰으로 실시간 알림이 발송되었습니다!");
+          // ver.4.69: 질문 등록 성공 → 공용 "저장 됐습니다." 확인 팝업
+          try { window.showSavedModal("저장 됐습니다."); } catch (eSavedMemo) {}
         });
 
         document.getElementById("testNtfyPushBtn").addEventListener("click", function () {
@@ -4891,6 +4928,8 @@
             }
             renderMemos();
             showToast("🗑️ 질문 항목을 삭제했습니다.");
+            // ver.4.69: 선생님 질문 삭제 성공 → 공용 "저장 됐습니다." 확인 팝업
+            try { window.showSavedModal("저장 됐습니다."); } catch (eSavedDelMemo) {}
           }
         });
 
@@ -5436,6 +5475,8 @@
           }
           renderCounselings();
           showToast("🗑️ 상담 내역을 삭제했습니다.");
+          // ver.4.69: 선생님 상담 삭제 성공 → 공용 "저장 됐습니다." 확인 팝업
+          try { window.showSavedModal("저장 됐습니다."); } catch (eSavedDelCounsel) {}
         });
 
         function renderCounselTypeButtons() {
@@ -5598,6 +5639,8 @@
           renderCounselings();
           renderMyCounselings();
           showToast("✅ 상담 신청이 완료되었습니다! 확정 시간 연락드리겠습니다.");
+          // ver.4.69: 상담 신청 성공 → 공용 "저장 됐습니다." 확인 팝업
+          try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCounsel) {}
         });
         document.getElementById("editNoticeBtn").addEventListener("click", openNoticeEditor);
         document.getElementById("jumpToEditNoticeFromPopupBtn").addEventListener("click", openNoticeEditor);
@@ -5681,6 +5724,8 @@
             } else {
               showToast("🗑️ 공지가 비워졌습니다! 모든 학생 화면에서 공지 없음으로 반영됩니다.");
             }
+            // ver.4.69: 공지 저장 성공 → 공용 "저장 됐습니다." 확인 팝업
+            try { window.showSavedModal("저장 됐습니다."); } catch (eSavedNotice) {}
           });
         });
 
@@ -5694,6 +5739,8 @@
           saveNoticeToSheet(true);
           broadcastNoticeToNtfy().then(function () {
             showToast("🗑️ 공지가 비워졌습니다! 새 공지를 언제든 작성하실 수 있습니다.");
+            // ver.4.69: 공지 비우기 성공 → 공용 "저장 됐습니다." 확인 팝업
+            try { window.showSavedModal("저장 됐습니다."); } catch (eSavedClearNotice) {}
           });
         });
 
@@ -7790,6 +7837,8 @@
           renderMakeups();
           renderMyMakeups();
           showToast("✅ 보충 신청이 완료되었습니다!");
+          // ver.4.69: 보충 신청 성공 → 공용 "저장 됐습니다." 확인 팝업
+          try { window.showSavedModal("저장 됐습니다."); } catch (eSavedMakeup) {}
         });
 
         // === ver.4.15: 수업 일정 변경 신청 (보충 신청 탭 안쪽 보조·접힘) ===
@@ -7887,6 +7936,8 @@
             renderMakeups();
             renderMyMakeups();
             showToast("✅ 수업 일정 변경 신청이 접수되었습니다!");
+            // ver.4.69: 일정 변경 신청 성공 → 공용 "저장 됐습니다." 확인 팝업
+            try { window.showSavedModal("저장 됐습니다."); } catch (eSavedSch) {}
           });
         }
 
@@ -7921,6 +7972,8 @@
             sendTeacherAlert(isChangeTarget ? "❌ 일정 변경 신청이 취소되었어요." : "❌ 보충 신청이 취소되었어요.", ["x", "books"]);
           }
           showToast(isChangeTarget ? "수업 일정 변경 신청이 취소되었습니다." : "보충 신청이 취소되었습니다.");
+          // ver.4.69: 보충·일정 변경 신청 취소(제출) 성공 → 공용 "저장 됐습니다." 확인 팝업
+          try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCancelMakeup) {}
         });
 
         document.getElementById("makeupLockToggleBtn").addEventListener("click", function () {
@@ -7988,6 +8041,8 @@
             }
             renderMakeups();
             showToast("🗑️ 보충 신청 내역을 삭제했습니다.");
+            // ver.4.69: 선생님 보충 삭제 성공 → 공용 "저장 됐습니다." 확인 팝업
+            try { window.showSavedModal("저장 됐습니다."); } catch (eSavedDelMakeup) {}
           }
         });
 
@@ -9073,6 +9128,12 @@
           //  - addSub / cancelMySub 는 학생이 보내므로 비밀번호가 없다.
           //  - 교재·반·제출 삭제 등 선생님 전용 변경은 postTeacherAction 으로 비밀번호를 붙여 보낸다.
           if (!payload) return;
+          // ver.4.69: 오답노트의 저장·제출·수정·삭제(문제 저장 addSub, 내 오답 수정 updateMySub, 취소 cancelMySub,
+          //   삭제 delSub, 반 addClass/delClass, 교재·단원 renameBook/addBook/updateBook/delBook)가 끝났을 때
+          //   공용 "저장 됐습니다." 확인 팝업을 띄운다. (단순 완료 체크 토글은 이 경로로 오지 않는다.)
+          try {
+            if (payload.action && typeof window.showSavedModal === "function") window.showSavedModal("저장 됐습니다.");
+          } catch (eSavedPopup) {}
           if (payload.action === "addSub" || payload.action === "cancelMySub") { postToGoogleSheets(payload); return; }
           postTeacherAction(payload);
         }
@@ -22005,6 +22066,8 @@
               if (phEl) phEl.value = "";
               showToast("✅ " + name + " 학생을 등록했습니다.");
               loadPvStudents();
+              // ver.4.69: 수강생 추가 성공 → 공용 "저장 됐습니다." 확인 팝업
+              try { window.showSavedModal("저장 됐습니다."); } catch (eSavedAddStu) {}
             } else if (res.error === "duplicate") {
               pvSetStudentFormError("이미 같은 이름·뒷4자리로 등록된 학생이 있습니다.");
             } else if (res.error === "forbidden" || res.error === "unauthorized") {
@@ -22036,6 +22099,8 @@
               if (res && res.ok === true) {
                 showToast("📱 " + s.name + " 학생의 전화번호를 저장했습니다.");
                 loadPvStudents();
+                // ver.4.69: 전화번호 수정 성공 → 공용 "저장 됐습니다." 확인 팝업
+                try { window.showSavedModal("저장 됐습니다."); } catch (eSavedUpStu) {}
               } else {
                 showToast("전화번호를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
               }
@@ -22050,6 +22115,8 @@
               if (res && res.ok === true) {
                 showToast(next === "차단" ? ("🔒 " + s.name + " 학생을 차단했습니다.") : ("🔓 " + s.name + " 학생을 다시 열었습니다."));
                 loadPvStudents();
+                // ver.4.69: 수강생 상태 변경 성공 → 공용 "저장 됐습니다." 확인 팝업
+                try { window.showSavedModal("저장 됐습니다."); } catch (eSavedStStu) {}
               } else {
                 showToast("상태를 바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.");
               }
@@ -22060,6 +22127,8 @@
               if (res && res.ok === true) {
                 showToast("🗑 " + s.name + " 학생을 삭제했습니다.");
                 loadPvStudents();
+                // ver.4.69: 수강생 삭제 성공 → 공용 "저장 됐습니다." 확인 팝업
+                try { window.showSavedModal("저장 됐습니다."); } catch (eSavedDelStu) {}
               } else {
                 showToast("삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.");
               }
@@ -22282,6 +22351,8 @@
             sendTeacherAlert("🚨 새 영상 오류 제보가 도착했어요.", ["warning", "movie_camera"]);
 
             showToast("✅ 선생님께 영상 오류 제보를 보냈습니다. 고마워요!");
+            // ver.4.69: 오류 제보 제출 성공 → 공용 "저장 됐습니다." 확인 팝업
+            try { window.showSavedModal("저장 됐습니다."); } catch (eSavedRep) {}
           });
         }
 
@@ -22329,6 +22400,8 @@
               broadcastPvReport({ action: "delVideoReport", id: did });
               renderPvReportList();
               showToast("🗑️ 제보를 삭제했습니다.");
+              // ver.4.69: 오류 제보 삭제 성공 → 공용 "저장 됐습니다." 확인 팝업
+              try { window.showSavedModal("저장 됐습니다."); } catch (eSavedDelRep) {}
             }
           });
         }
@@ -23404,6 +23477,8 @@
               aclRender();
               aclResetForm();
               showToast("✅ 일정을 구글 시트에 저장했습니다.");
+              // ver.4.69: (응답 유실 뒤 확인된) 일정 저장 성공 → 공용 팝업
+              try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCalVerify) {}
             } else {
               aclEvents = before;
               aclSaveLocal();
@@ -23433,6 +23508,8 @@
             if (same) {
               aclResetForm();
               showToast("✅ 일정을 수정했습니다. 학생 폰에도 반영됩니다.");
+              // ver.4.69: (응답 유실 뒤 확인된) 일정 수정 성공 → 공용 팝업
+              try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCalVerifyEdit) {}
             } else {
               showToast("⚠️ 구글 시트에 수정이 반영되지 않았습니다. 선생님 인증을 확인해 주세요.");
             }
@@ -23491,6 +23568,8 @@
               aclRender();
               aclResetForm();
               showToast(editingId ? "✅ 일정을 수정했습니다. 학생 폰에도 반영됩니다." : "✅ 일정을 저장했습니다. 학생 폰에도 반영됩니다.");
+              // ver.4.69: 학사일정 저장·수정 성공 → 공용 "저장 됐습니다." 확인 팝업
+              try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCal) {}
               return;
             }
             if (res && res.ok === false) {
@@ -23526,6 +23605,8 @@
             aclSaveInFlight--;
             if (res && res.ok === true) {
               showToast("🗑️ 일정을 삭제했습니다.");
+              // ver.4.69: 학사일정 삭제 성공 → 공용 "저장 됐습니다." 확인 팝업
+              try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCalDel) {}
               return;
             }
             if (res && res.ok === false) {
@@ -23551,6 +23632,8 @@
                 aclSaveLocal();
                 aclRender();
                 showToast(still ? "⚠️ 시트에서 삭제되지 않았습니다." : "🗑️ 일정을 삭제했습니다.");
+                // ver.4.69: (응답 유실 뒤 확인된) 일정 삭제 성공 → 공용 팝업
+                if (!still) { try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCalDelVerify) {} }
               });
             }, 1500);
           });
@@ -23758,6 +23841,10 @@
   function hideFlash() {
     var bar = $("surveyFlashBar");
     if (bar) bar.classList.add("hidden");
+  }
+  // ver.4.69: 설문 저장·제출·마감·삭제가 끝나면 어떤 모달 위에서든 공용 "저장 됐습니다." 확인 팝업을 띄운다.
+  function savedPopup(msg) {
+    try { if (typeof window.showSavedModal === "function") window.showSavedModal(msg || "저장 됐습니다."); } catch (e) {}
   }
 
   function apiGet(params) {
@@ -24005,6 +24092,7 @@
       if (res && res.ok) {
         state.result = "응답이 저장됐어요. 참여해 주셔서 고마워요!";
         renderForm();
+        savedPopup("저장 됐습니다.");
       } else {
         fail(res, "제출하지 못했어요. 잠시 뒤 다시 시도해 주세요.");
       }
@@ -24245,6 +24333,7 @@
       if (res && res.ok) {
         toast("저장 됐습니다.");
         flashSaved("✅ 저장 됐습니다.");
+        savedPopup("저장 됐습니다.");
         refreshAdmin();
       } else {
         fail(res, "저장하지 못했어요.");
@@ -24266,7 +24355,7 @@
 
   function toggleSurvey(id, nextStatus) {
     apiPost({ action: "surveyToggle", pin: state.pin, id: id, status: nextStatus }).then(function (res) {
-      if (res && res.ok) { toast("저장 됐습니다."); flashSaved("✅ 저장 됐습니다."); refreshAdmin(); }
+      if (res && res.ok) { toast("저장 됐습니다."); flashSaved("✅ 저장 됐습니다."); savedPopup("저장 됐습니다."); refreshAdmin(); }
       else fail(res, "변경하지 못했어요.");
     }).catch(function () { toast("인터넷 연결을 확인해 주세요."); });
   }
@@ -24274,7 +24363,7 @@
   function deleteSurvey(id) {
     if (!window.confirm("이 설문을 목록에서 삭제할까요?\n(이미 받은 응답 기록은 지워지지 않습니다.)")) return;
     apiPost({ action: "surveyDelete", pin: state.pin, id: id }).then(function (res) {
-      if (res && res.ok) { toast("저장 됐습니다."); flashSaved("✅ 저장 됐습니다."); refreshAdmin(); }
+      if (res && res.ok) { toast("저장 됐습니다."); flashSaved("✅ 저장 됐습니다."); savedPopup("저장 됐습니다."); refreshAdmin(); }
       else fail(res, "삭제하지 못했어요.");
     }).catch(function () { toast("인터넷 연결을 확인해 주세요."); });
   }
@@ -24286,6 +24375,7 @@
         state.responses = state.responses.filter(function (r) { return r.id !== id; });
         renderResponses();
         toast("응답을 삭제했어요.");
+        savedPopup("저장 됐습니다.");
       } else fail(res, "삭제하지 못했어요.");
     }).catch(function () { toast("인터넷 연결을 확인해 주세요."); });
   }
@@ -24494,12 +24584,6 @@
         var submitBtn = document.getElementById("consentSubmitBtn");
         var clearBtn = document.getElementById("consentClearBtn");
         var closeBtn = document.getElementById("closeConsentModalBtn");
-        var doneModal = document.getElementById("consentDoneModal");
-        var doneDetailEl = document.getElementById("consentDoneDetail");
-        var doneOkBtn = document.getElementById("consentDoneOkBtn");
-        if (doneOkBtn && doneModal) {
-          doneOkBtn.addEventListener("click", function () { doneModal.classList.add("hidden"); });
-        }
 
         var drawing = false;
         var hasInk = false;
@@ -24686,9 +24770,8 @@
             notifyConsentPush(savedName, className, savedAt);
             closeConsent();
             closePrivacy();
-            if (doneDetailEl) doneDetailEl.textContent = savedName + " · " + savedAt;
-            if (doneModal) doneModal.classList.remove("hidden");
-            try { showToast("✅ 제출이 완료됐습니다."); } catch (err) {}
+            // ver.4.69: 문구를 "저장 됐습니다."로 통일하고, 어떤 모달 위에서든 뜨는 공용 최상단 확인 팝업으로 띄운다.
+            try { window.showSavedModal("저장 됐습니다.", savedName + " · " + savedAt); } catch (err) {}
           }
           function finishFail(msg) {
             resetButton();
