@@ -1423,13 +1423,13 @@
   <div id="globalSavedModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm" style="display:none;z-index:2147483600;align-items:center;justify-content:center;padding:1rem;" role="dialog" aria-modal="true" aria-labelledby="globalSavedModalTitle">
     <div class="bg-white rounded-3xl max-w-[19rem] w-full p-6 shadow-2xl border border-emerald-200 text-center space-y-3">
       <div class="mx-auto w-12 h-12 rounded-full bg-emerald-100 flex items-center justify-center text-2xl">✅</div>
-      <h3 id="globalSavedModalTitle" class="text-base font-black text-slate-900">저장 됐습니다.</h3>
+      <h3 id="globalSavedModalTitle" class="text-base font-black text-slate-900">저장되었습니다.</h3>
       <p id="globalSavedModalDetail" class="hidden text-xs font-bold text-slate-500 leading-relaxed"></p>
       <button id="globalSavedModalOkBtn" type="button" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-black py-2.5 shadow-sm active:scale-[0.99] transition">확인</button>
     </div>
   </div>
   <script>
-    /* ver.4.69: 공용 "저장 됐습니다." 확인 팝업 — 어떤 모달보다 위(z-index 2147483600)에 뜨고 [확인]을 눌러야 닫힌다. */
+    /* ver.4.69: 공용 "저장되었습니다." 확인 팝업 — 어떤 모달보다 위(z-index 2147483600)에 뜨고 [확인]을 눌러야 닫힌다. */
     (function () {
       function gsmEl(id) { return document.getElementById(id); }
       window.showSavedModal = function (msg, detail) {
@@ -1437,7 +1437,7 @@
         if (!m) return;
         var t = gsmEl("globalSavedModalTitle");
         var d = gsmEl("globalSavedModalDetail");
-        if (t) t.textContent = msg || "저장 됐습니다.";
+        if (t) t.textContent = msg || "저장되었습니다.";
         if (d) {
           if (detail) { d.textContent = detail; d.style.display = "block"; }
           else { d.textContent = ""; d.style.display = "none"; }
@@ -1595,7 +1595,7 @@
            PC에서는 소개영상 오른쪽 2×2 바둑판(상담번호 / PGA NEO 학원 / 와이파이 / 매쓰홀릭)으로 배치된다.
            ver.4.60: 상단 2칸은 버튼을 빼고 아이콘·제목·번호만 가운데 정렬했다. -->
       <div id="pcPhoneTile" class="pc-only pc-tile">
-        <a class="pc-tile-center" href="tel:010-5608-3301" aria-label="상담번호 010-5608-3301로 전화 걸기">
+        <a class="pc-tile-center" href="tel:010-5608-3301" data-copy-phone="010-5608-3301" aria-label="상담번호 010-5608-3301 복사하기 (누르면 클립보드에 복사)">
           <span class="pc-tile-ico" style="background:#d1fae5;color:#059669" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
           </span>
@@ -1605,7 +1605,7 @@
       </div>
 
       <div id="pcContactTile" class="pc-only pc-tile">
-        <a class="pc-tile-center" href="tel:02-2646-8767" aria-label="PGA NEO 학원 02-2646-8767로 전화 걸기">
+        <a class="pc-tile-center" href="tel:02-2646-8767" data-copy-phone="02-2646-8767" aria-label="PGA NEO 학원 02-2646-8767 복사하기 (누르면 클립보드에 복사)">
           <span class="pc-tile-ico" style="background:#fef3c7;color:#b45309" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6.4 10a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0zM10.9 10a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0zM15.4 10a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0z"/></svg>
           </span>
@@ -2041,7 +2041,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.78</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.79</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -2513,7 +2513,7 @@
     </div>
   </div>
 
-  <!-- MODAL: CONSENT SUBMISSION DONE — ver.4.69: 공용 #globalSavedModal("저장 됐습니다.")로 통합, 옛 팝업은 제거 -->
+  <!-- MODAL: CONSENT SUBMISSION DONE — ver.4.69: 공용 #globalSavedModal("저장되었습니다.")로 통합, 옛 팝업은 제거 -->
 
   <!-- MODAL 1: NAVER BAND CLASS LINK CONFIGURATION -->
   <div id="bandModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
@@ -3366,7 +3366,7 @@
           <div id="wnMySubsSection" class="hidden rounded-2xl p-3 bg-purple-50/70 border border-purple-200 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <h5 class="text-[11px] font-black text-purple-950">📋 내가 제출한 질문 문항</h5>
-              <span class="text-[10px] font-bold text-slate-400">수정·취소 가능</span>
+              <span class="text-[10px] font-bold text-slate-400">수정·삭제 가능</span>
             </div>
             <div id="wnMySubsListContainer" class="space-y-1.5 max-h-36 overflow-y-auto"></div>
           </div>
@@ -4200,6 +4200,57 @@
         }, 2600);
       }
 
+      /* ver.4.79: PC 버전 전화번호 타일(#pcPhoneTile·#pcContactTile)은 전화 앱을 열지 않고 번호를 클립보드에 복사한다.
+         모바일 화면 하단 연락처(tel:)는 그대로 둔다. */
+      function pcCopyText(text) {
+        function legacyCopy() {
+          try {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.top = "-1000px";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            ta.setSelectionRange(0, ta.value.length);
+            var ok = document.execCommand("copy");
+            document.body.removeChild(ta);
+            return ok;
+          } catch (e) {
+            return false;
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext !== false) {
+          return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(); });
+        }
+        return Promise.resolve(legacyCopy());
+      }
+
+      (function () {
+        function bindPcPhoneTiles() {
+          var tiles = document.querySelectorAll("[data-copy-phone]");
+          for (var i = 0; i < tiles.length; i++) {
+            (function (tile) {
+              function handleCopy(e) {
+                var num = tile.getAttribute("data-copy-phone") || "";
+                if (!num) return;
+                e.preventDefault();
+                e.stopPropagation();
+                pcCopyText(num).then(function (ok) {
+                  if (ok) showToast("📋 전화번호가 복사되었습니다: " + num);
+                  else showToast("📋 전화번호: " + num + " (길게 눌러 복사해 주세요)");
+                });
+              }
+              tile.addEventListener("click", handleCopy);
+              tile.addEventListener("auxclick", handleCopy);
+            })(tiles[i]);
+          }
+        }
+        if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bindPcPhoneTiles);
+        else bindPcPhoneTiles();
+      })();
+
 
       function renderTheme() {
         var body = document.getElementById("appBody");
@@ -4995,8 +5046,8 @@
           }
           sendNtfyPush(stu || "학생", content, false);
           showToast("✅ 질문이 등록되어 선생님 폰으로 실시간 알림이 발송되었습니다!");
-          // ver.4.69: 질문 등록 성공 → 공용 "저장 됐습니다." 확인 팝업
-          try { window.showSavedModal("저장 됐습니다."); } catch (eSavedMemo) {}
+          // ver.4.69: 질문 등록 성공 → 공용 "저장되었습니다." 확인 팝업
+          try { window.showSavedModal("저장되었습니다."); } catch (eSavedMemo) {}
         });
 
         document.getElementById("testNtfyPushBtn").addEventListener("click", function () {
@@ -5057,8 +5108,8 @@
             }
             renderMemos();
             showToast("🗑️ 질문 항목을 삭제했습니다.");
-            // ver.4.69: 선생님 질문 삭제 성공 → 공용 "저장 됐습니다." 확인 팝업
-            try { window.showSavedModal("저장 됐습니다."); } catch (eSavedDelMemo) {}
+            // ver.4.79: 선생님 질문 삭제 성공 → 공용 "삭제되었습니다." 확인 팝업
+            try { window.showSavedModal("삭제되었습니다."); } catch (eSavedDelMemo) {}
           }
         });
 
@@ -5604,8 +5655,8 @@
           }
           renderCounselings();
           showToast("🗑️ 상담 내역을 삭제했습니다.");
-          // ver.4.69: 선생님 상담 삭제 성공 → 공용 "저장 됐습니다." 확인 팝업
-          try { window.showSavedModal("저장 됐습니다."); } catch (eSavedDelCounsel) {}
+          // ver.4.79: 선생님 상담 삭제 성공 → 공용 "삭제되었습니다." 확인 팝업
+          try { window.showSavedModal("삭제되었습니다."); } catch (eSavedDelCounsel) {}
         });
 
         function renderCounselTypeButtons() {
@@ -5768,8 +5819,8 @@
           renderCounselings();
           renderMyCounselings();
           showToast("✅ 상담 신청이 완료되었습니다! 확정 시간 연락드리겠습니다.");
-          // ver.4.69: 상담 신청 성공 → 공용 "저장 됐습니다." 확인 팝업
-          try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCounsel) {}
+          // ver.4.69: 상담 신청 성공 → 공용 "저장되었습니다." 확인 팝업
+          try { window.showSavedModal("저장되었습니다."); } catch (eSavedCounsel) {}
         });
         document.getElementById("editNoticeBtn").addEventListener("click", openNoticeEditor);
         document.getElementById("jumpToEditNoticeFromPopupBtn").addEventListener("click", openNoticeEditor);
@@ -5853,8 +5904,8 @@
             } else {
               showToast("🗑️ 공지가 비워졌습니다! 모든 학생 화면에서 공지 없음으로 반영됩니다.");
             }
-            // ver.4.69: 공지 저장 성공 → 공용 "저장 됐습니다." 확인 팝업
-            try { window.showSavedModal("저장 됐습니다."); } catch (eSavedNotice) {}
+            // ver.4.69: 공지 저장 성공 → 공용 "저장되었습니다." 확인 팝업
+            try { window.showSavedModal("저장되었습니다."); } catch (eSavedNotice) {}
           });
         });
 
@@ -5868,8 +5919,8 @@
           saveNoticeToSheet(true);
           broadcastNoticeToNtfy().then(function () {
             showToast("🗑️ 공지가 비워졌습니다! 새 공지를 언제든 작성하실 수 있습니다.");
-            // ver.4.69: 공지 비우기 성공 → 공용 "저장 됐습니다." 확인 팝업
-            try { window.showSavedModal("저장 됐습니다."); } catch (eSavedClearNotice) {}
+            // ver.4.79: 공지 비우기 성공 → 공용 "삭제되었습니다." 확인 팝업
+            try { window.showSavedModal("삭제되었습니다."); } catch (eSavedClearNotice) {}
           });
         });
 
@@ -7966,8 +8017,8 @@
           renderMakeups();
           renderMyMakeups();
           showToast("✅ 보충 신청이 완료되었습니다!");
-          // ver.4.69: 보충 신청 성공 → 공용 "저장 됐습니다." 확인 팝업
-          try { window.showSavedModal("저장 됐습니다."); } catch (eSavedMakeup) {}
+          // ver.4.69: 보충 신청 성공 → 공용 "저장되었습니다." 확인 팝업
+          try { window.showSavedModal("저장되었습니다."); } catch (eSavedMakeup) {}
         });
 
         // === ver.4.15: 수업 일정 변경 신청 (보충 신청 탭 안쪽 보조·접힘) ===
@@ -8065,8 +8116,8 @@
             renderMakeups();
             renderMyMakeups();
             showToast("✅ 수업 일정 변경 신청이 접수되었습니다!");
-            // ver.4.69: 일정 변경 신청 성공 → 공용 "저장 됐습니다." 확인 팝업
-            try { window.showSavedModal("저장 됐습니다."); } catch (eSavedSch) {}
+            // ver.4.69: 일정 변경 신청 성공 → 공용 "저장되었습니다." 확인 팝업
+            try { window.showSavedModal("저장되었습니다."); } catch (eSavedSch) {}
           });
         }
 
@@ -8101,8 +8152,8 @@
             sendTeacherAlert(isChangeTarget ? "❌ 일정 변경 신청이 취소되었어요." : "❌ 보충 신청이 취소되었어요.", ["x", "books"]);
           }
           showToast(isChangeTarget ? "수업 일정 변경 신청이 취소되었습니다." : "보충 신청이 취소되었습니다.");
-          // ver.4.69: 보충·일정 변경 신청 취소(제출) 성공 → 공용 "저장 됐습니다." 확인 팝업
-          try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCancelMakeup) {}
+          // ver.4.79: 보충·일정 변경 신청 취소(제출) 성공 → 신청이 목록에서 빠지므로 "삭제되었습니다." 확인 팝업
+          try { window.showSavedModal("삭제되었습니다."); } catch (eSavedCancelMakeup) {}
         });
 
         document.getElementById("makeupLockToggleBtn").addEventListener("click", function () {
@@ -8170,8 +8221,8 @@
             }
             renderMakeups();
             showToast("🗑️ 보충 신청 내역을 삭제했습니다.");
-            // ver.4.69: 선생님 보충 삭제 성공 → 공용 "저장 됐습니다." 확인 팝업
-            try { window.showSavedModal("저장 됐습니다."); } catch (eSavedDelMakeup) {}
+            // ver.4.79: 선생님 보충 삭제 성공 → 공용 "삭제되었습니다." 확인 팝업
+            try { window.showSavedModal("삭제되었습니다."); } catch (eSavedDelMakeup) {}
           }
         });
 
@@ -9419,9 +9470,12 @@
           if (!payload) return;
           // ver.4.69: 오답노트의 저장·제출·수정·삭제(문제 저장 addSub, 내 오답 수정 updateMySub, 취소 cancelMySub,
           //   삭제 delSub, 반 addClass/delClass, 교재·단원 renameBook/addBook/updateBook/delBook)가 끝났을 때
-          //   공용 "저장 됐습니다." 확인 팝업을 띄운다. (단순 완료 체크 토글은 이 경로로 오지 않는다.)
+          //   저장·제출·수정은 "저장되었습니다.", 삭제는 "삭제되었습니다." 확인 팝업을 띄운다. (단순 완료 체크 토글은 이 경로로 오지 않는다.)
           try {
-            if (payload.action && typeof window.showSavedModal === "function") window.showSavedModal("저장 됐습니다.");
+            if (payload.action && typeof window.showSavedModal === "function") {
+              var isDeleteAction = (payload.action === "cancelMySub" || payload.action === "delSub" || payload.action === "delClass" || payload.action === "delBook");
+              window.showSavedModal(isDeleteAction ? "삭제되었습니다." : "저장되었습니다.");
+            }
           } catch (eSavedPopup) {}
           if (payload.action === "addSub" || payload.action === "cancelMySub") { postToGoogleSheets(payload); return; }
           postTeacherAction(payload);
@@ -9902,7 +9956,7 @@
               '</div>' +
               '<div class="flex items-center gap-1 flex-shrink-0">' +
                 '<button type="button" data-wn-edit-my-sub="' + escapeHtml(ms.id) + '" class="px-2 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white text-[10px] font-extrabold whitespace-nowrap transition">✏️ 수정</button>' +
-                '<button type="button" data-wn-cancel-my-sub="' + escapeHtml(ms.id) + '" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-extrabold whitespace-nowrap transition">취소</button>' +
+                '<button type="button" data-wn-cancel-my-sub="' + escapeHtml(ms.id) + '" aria-label="제출한 질문 문항 삭제" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-[10px] font-extrabold whitespace-nowrap transition">삭제</button>' +
               '</div>' +
             '</div>';
           }
@@ -10017,7 +10071,7 @@
           broadcastWnData({ action: "cancelMySub", id: sid, student: mySubStudent });
           renderWnMySubmissions();
           renderWnStatsView();
-          showToast("🗑️ 제출한 질문 문항이 취소되었습니다. 다시 선택해 올려주세요!");
+          showToast("🗑️ 제출한 질문 문항을 삭제했습니다. 다시 선택해 올려주세요!");
         });
 
         document.getElementById("wnSubmitBtn").addEventListener("click", function () {
@@ -25987,8 +26041,8 @@
               if (phEl) phEl.value = "";
               showToast("✅ " + name + " 학생을 등록했습니다.");
               loadPvStudents();
-              // ver.4.69: 수강생 추가 성공 → 공용 "저장 됐습니다." 확인 팝업
-              try { window.showSavedModal("저장 됐습니다."); } catch (eSavedAddStu) {}
+              // ver.4.69: 수강생 추가 성공 → 공용 "저장되었습니다." 확인 팝업
+              try { window.showSavedModal("저장되었습니다."); } catch (eSavedAddStu) {}
             } else if (res.error === "duplicate") {
               pvSetStudentFormError("이미 같은 이름·뒷4자리로 등록된 학생이 있습니다.");
             } else if (res.error === "forbidden" || res.error === "unauthorized") {
@@ -26020,8 +26074,8 @@
               if (res && res.ok === true) {
                 showToast("📱 " + s.name + " 학생의 전화번호를 저장했습니다.");
                 loadPvStudents();
-                // ver.4.69: 전화번호 수정 성공 → 공용 "저장 됐습니다." 확인 팝업
-                try { window.showSavedModal("저장 됐습니다."); } catch (eSavedUpStu) {}
+                // ver.4.69: 전화번호 수정 성공 → 공용 "저장되었습니다." 확인 팝업
+                try { window.showSavedModal("저장되었습니다."); } catch (eSavedUpStu) {}
               } else {
                 showToast("전화번호를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
               }
@@ -26036,8 +26090,8 @@
               if (res && res.ok === true) {
                 showToast(next === "차단" ? ("🔒 " + s.name + " 학생을 차단했습니다.") : ("🔓 " + s.name + " 학생을 다시 열었습니다."));
                 loadPvStudents();
-                // ver.4.69: 수강생 상태 변경 성공 → 공용 "저장 됐습니다." 확인 팝업
-                try { window.showSavedModal("저장 됐습니다."); } catch (eSavedStStu) {}
+                // ver.4.69: 수강생 상태 변경 성공 → 공용 "저장되었습니다." 확인 팝업
+                try { window.showSavedModal("저장되었습니다."); } catch (eSavedStStu) {}
               } else {
                 showToast("상태를 바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.");
               }
@@ -26048,8 +26102,8 @@
               if (res && res.ok === true) {
                 showToast("🗑 " + s.name + " 학생을 삭제했습니다.");
                 loadPvStudents();
-                // ver.4.69: 수강생 삭제 성공 → 공용 "저장 됐습니다." 확인 팝업
-                try { window.showSavedModal("저장 됐습니다."); } catch (eSavedDelStu) {}
+                // ver.4.79: 수강생 삭제 성공 → 공용 "삭제되었습니다." 확인 팝업
+                try { window.showSavedModal("삭제되었습니다."); } catch (eSavedDelStu) {}
               } else {
                 showToast("삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.");
               }
@@ -26272,8 +26326,8 @@
             sendTeacherAlert("🚨 새 영상 오류 제보가 도착했어요.", ["warning", "movie_camera"]);
 
             showToast("✅ 선생님께 영상 오류 제보를 보냈습니다. 고마워요!");
-            // ver.4.69: 오류 제보 제출 성공 → 공용 "저장 됐습니다." 확인 팝업
-            try { window.showSavedModal("저장 됐습니다."); } catch (eSavedRep) {}
+            // ver.4.69: 오류 제보 제출 성공 → 공용 "저장되었습니다." 확인 팝업
+            try { window.showSavedModal("저장되었습니다."); } catch (eSavedRep) {}
           });
         }
 
@@ -26321,8 +26375,8 @@
               broadcastPvReport({ action: "delVideoReport", id: did });
               renderPvReportList();
               showToast("🗑️ 제보를 삭제했습니다.");
-              // ver.4.69: 오류 제보 삭제 성공 → 공용 "저장 됐습니다." 확인 팝업
-              try { window.showSavedModal("저장 됐습니다."); } catch (eSavedDelRep) {}
+              // ver.4.79: 오류 제보 삭제 성공 → 공용 "삭제되었습니다." 확인 팝업
+              try { window.showSavedModal("삭제되었습니다."); } catch (eSavedDelRep) {}
             }
           });
         }
@@ -27399,7 +27453,7 @@
               aclResetForm();
               showToast("✅ 일정을 구글 시트에 저장했습니다.");
               // ver.4.69: (응답 유실 뒤 확인된) 일정 저장 성공 → 공용 팝업
-              try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCalVerify) {}
+              try { window.showSavedModal("저장되었습니다."); } catch (eSavedCalVerify) {}
             } else {
               aclEvents = before;
               aclSaveLocal();
@@ -27430,7 +27484,7 @@
               aclResetForm();
               showToast("✅ 일정을 수정했습니다. 학생 폰에도 반영됩니다.");
               // ver.4.69: (응답 유실 뒤 확인된) 일정 수정 성공 → 공용 팝업
-              try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCalVerifyEdit) {}
+              try { window.showSavedModal("저장되었습니다."); } catch (eSavedCalVerifyEdit) {}
             } else {
               showToast("⚠️ 구글 시트에 수정이 반영되지 않았습니다. 선생님 인증을 확인해 주세요.");
             }
@@ -27489,8 +27543,8 @@
               aclRender();
               aclResetForm();
               showToast(editingId ? "✅ 일정을 수정했습니다. 학생 폰에도 반영됩니다." : "✅ 일정을 저장했습니다. 학생 폰에도 반영됩니다.");
-              // ver.4.69: 학사일정 저장·수정 성공 → 공용 "저장 됐습니다." 확인 팝업
-              try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCal) {}
+              // ver.4.69: 학사일정 저장·수정 성공 → 공용 "저장되었습니다." 확인 팝업
+              try { window.showSavedModal("저장되었습니다."); } catch (eSavedCal) {}
               return;
             }
             if (res && res.ok === false) {
@@ -27526,8 +27580,8 @@
             aclSaveInFlight--;
             if (res && res.ok === true) {
               showToast("🗑️ 일정을 삭제했습니다.");
-              // ver.4.69: 학사일정 삭제 성공 → 공용 "저장 됐습니다." 확인 팝업
-              try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCalDel) {}
+              // ver.4.79: 학사일정 삭제 성공 → 공용 "삭제되었습니다." 확인 팝업
+              try { window.showSavedModal("삭제되었습니다."); } catch (eSavedCalDel) {}
               return;
             }
             if (res && res.ok === false) {
@@ -27553,8 +27607,8 @@
                 aclSaveLocal();
                 aclRender();
                 showToast(still ? "⚠️ 시트에서 삭제되지 않았습니다." : "🗑️ 일정을 삭제했습니다.");
-                // ver.4.69: (응답 유실 뒤 확인된) 일정 삭제 성공 → 공용 팝업
-                if (!still) { try { window.showSavedModal("저장 됐습니다."); } catch (eSavedCalDelVerify) {} }
+                // ver.4.79: (응답 유실 뒤 확인된) 일정 삭제 성공 → 공용 "삭제되었습니다." 팝업
+                if (!still) { try { window.showSavedModal("삭제되었습니다."); } catch (eSavedCalDelVerify) {} }
               });
             }, 1500);
           });
@@ -27702,7 +27756,7 @@
       <button id="closeSurveyBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <!-- ver.4.67: 설문 저장·수정·삭제·재개가 끝나면 모달 안에서 바로 확인되게 띄우는 완료 배너 -->
-    <div id="surveyFlashBar" class="hidden px-4 py-2.5 bg-emerald-500 text-white text-[12px] font-black text-center flex-shrink-0">✅ 저장 됐습니다.</div>
+    <div id="surveyFlashBar" class="hidden px-4 py-2.5 bg-emerald-500 text-white text-[12px] font-black text-center flex-shrink-0">✅ 저장되었습니다.</div>
     <div id="surveyBody" class="p-4 overflow-y-auto flex-1 bg-slate-50/70"></div>
     <div class="p-3 bg-white border-t border-slate-200 flex items-center justify-between gap-2 flex-shrink-0">
       <button id="surveyTeacherBtn" type="button" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 text-[11px] font-extrabold hover:bg-slate-100 transition">🔐 선생님</button>
@@ -27754,7 +27808,7 @@
   function flashSaved(msg) {
     var bar = $("surveyFlashBar");
     if (!bar) return;
-    bar.textContent = msg || "✅ 저장 됐습니다.";
+    bar.textContent = msg || "✅ 저장되었습니다.";
     bar.classList.remove("hidden");
     clearTimeout(flashSaved._t);
     flashSaved._t = setTimeout(function () { bar.classList.add("hidden"); }, 2600);
@@ -27763,9 +27817,9 @@
     var bar = $("surveyFlashBar");
     if (bar) bar.classList.add("hidden");
   }
-  // ver.4.69: 설문 저장·제출·마감·삭제가 끝나면 어떤 모달 위에서든 공용 "저장 됐습니다." 확인 팝업을 띄운다.
+  // ver.4.79: 설문 저장·제출·마감은 "저장되었습니다.", 삭제는 "삭제되었습니다." 확인 팝업을 띄운다.
   function savedPopup(msg) {
-    try { if (typeof window.showSavedModal === "function") window.showSavedModal(msg || "저장 됐습니다."); } catch (e) {}
+    try { if (typeof window.showSavedModal === "function") window.showSavedModal(msg || "저장되었습니다."); } catch (e) {}
   }
 
   function apiGet(params) {
@@ -28013,7 +28067,7 @@
       if (res && res.ok) {
         state.result = "응답이 저장됐어요. 참여해 주셔서 고마워요!";
         renderForm();
-        savedPopup("저장 됐습니다.");
+        savedPopup("저장되었습니다.");
       } else {
         fail(res, "제출하지 못했어요. 잠시 뒤 다시 시도해 주세요.");
       }
@@ -28252,9 +28306,9 @@
     }).then(function (res) {
       state.busy = false;
       if (res && res.ok) {
-        toast("저장 됐습니다.");
-        flashSaved("✅ 저장 됐습니다.");
-        savedPopup("저장 됐습니다.");
+        toast("저장되었습니다.");
+        flashSaved("✅ 저장되었습니다.");
+        savedPopup("저장되었습니다.");
         refreshAdmin();
       } else {
         fail(res, "저장하지 못했어요.");
@@ -28276,7 +28330,7 @@
 
   function toggleSurvey(id, nextStatus) {
     apiPost({ action: "surveyToggle", pin: state.pin, id: id, status: nextStatus }).then(function (res) {
-      if (res && res.ok) { toast("저장 됐습니다."); flashSaved("✅ 저장 됐습니다."); savedPopup("저장 됐습니다."); refreshAdmin(); }
+      if (res && res.ok) { toast("저장되었습니다."); flashSaved("✅ 저장되었습니다."); savedPopup("저장되었습니다."); refreshAdmin(); }
       else fail(res, "변경하지 못했어요.");
     }).catch(function () { toast("인터넷 연결을 확인해 주세요."); });
   }
@@ -28284,7 +28338,7 @@
   function deleteSurvey(id) {
     if (!window.confirm("이 설문을 목록에서 삭제할까요?\n(이미 받은 응답 기록은 지워지지 않습니다.)")) return;
     apiPost({ action: "surveyDelete", pin: state.pin, id: id }).then(function (res) {
-      if (res && res.ok) { toast("저장 됐습니다."); flashSaved("✅ 저장 됐습니다."); savedPopup("저장 됐습니다."); refreshAdmin(); }
+      if (res && res.ok) { toast("삭제되었습니다."); flashSaved("✅ 삭제되었습니다."); savedPopup("삭제되었습니다."); refreshAdmin(); }
       else fail(res, "삭제하지 못했어요.");
     }).catch(function () { toast("인터넷 연결을 확인해 주세요."); });
   }
@@ -28296,7 +28350,7 @@
         state.responses = state.responses.filter(function (r) { return r.id !== id; });
         renderResponses();
         toast("응답을 삭제했어요.");
-        savedPopup("저장 됐습니다.");
+        savedPopup("삭제되었습니다.");
       } else fail(res, "삭제하지 못했어요.");
     }).catch(function () { toast("인터넷 연결을 확인해 주세요."); });
   }
@@ -28691,8 +28745,8 @@
             notifyConsentPush(savedName, className, savedAt);
             closeConsent();
             closePrivacy();
-            // ver.4.69: 문구를 "저장 됐습니다."로 통일하고, 어떤 모달 위에서든 뜨는 공용 최상단 확인 팝업으로 띄운다.
-            try { window.showSavedModal("저장 됐습니다.", savedName + " · " + savedAt); } catch (err) {}
+            // ver.4.79: 문구를 "저장되었습니다."로 통일하고, 어떤 모달 위에서든 뜨는 공용 최상단 확인 팝업으로 띄운다.
+            try { window.showSavedModal("저장되었습니다.", savedName + " · " + savedAt); } catch (err) {}
           }
           function finishFail(msg) {
             resetButton();
