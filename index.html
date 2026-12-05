@@ -2041,7 +2041,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.79</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.80</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3756,6 +3756,29 @@
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 13-B: 복수 풀이영상 선택 (같은 번호에 영상 2개 이상) -->
+  <div id="pvVideoPickModal" class="fixed inset-0 z-[75] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl border border-orange-200">
+      <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 px-4 py-3 text-white flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-base">🎬</span>
+          <div class="min-w-0">
+            <h3 id="pvPickTitle" class="text-sm font-black leading-tight truncate">93번 풀이 영상 선택</h3>
+            <p id="pvPickSubTitle" class="text-[10px] text-amber-100 font-bold truncate">📘 쎈B 공통수학1 · 02.나머지 정리와 인수분해</p>
+          </div>
+        </div>
+        <button id="closePvVideoPickBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="p-3 bg-slate-50 space-y-2">
+        <p id="pvPickHint" class="text-[10px] font-bold text-slate-500 px-1 leading-snug">이 번호는 영상이 2개예요. 볼 영상을 골라 주세요.</p>
+        <div id="pvPickList" class="space-y-2 max-h-[52vh] overflow-y-auto pr-0.5"></div>
+      </div>
+      <div class="px-3 py-2.5 bg-white border-t border-slate-200">
+        <button id="pvPickCloseFootBtn" type="button" class="w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">닫기</button>
       </div>
     </div>
   </div>
@@ -25575,6 +25598,7 @@
           var combined = getCombinedPvBooks();
           var unitObj = combined.filter(function (item) { return normalizeBookKey(item.book) === normalizeBookKey(curBook) && normalizeBookKey(item.unit) === normalizeBookKey(curUnit); })[0];
 
+          // ver.4.80: 한 번호에 영상이 여러 개일 수 있으므로 num -> [영상, 영상, ...] 로 모은다.
           var videoMap = {};
           var videoCount = 0;
           for (var i = 0; i < pvVideos.length; i++) {
@@ -25582,8 +25606,8 @@
             if (normalizeBookKey(v.book) === normalizeBookKey(curBook) && normalizeBookKey(v.unit) === normalizeBookKey(curUnit)) {
               var num = Number(v.num) || 0;
               if (num > 0 && v.url) {
-                if (!videoMap[num]) videoCount++;
-                videoMap[num] = v;
+                if (!videoMap[num]) { videoMap[num] = []; videoCount++; }
+                videoMap[num].push(v);
               }
             }
           }
@@ -25637,27 +25661,35 @@
           var rendered = 0;
 
           for (var n = start; n <= end; n++) {
-            var vItem = videoMap[n];
-            if (pvOnlyVideoMode && !vItem) continue;
+            var vItems = videoMap[n];
+            if (pvOnlyVideoMode && (!vItems || !vItems.length)) continue;
             rendered++;
 
-            if (vItem) {
+            if (vItems && vItems.length) {
+              var vItem = vItems[0];
+              var multi = vItems.length > 1;
               var linkEl = document.createElement("a");
               linkEl.href = buildProblemVideoUrl(vItem.url, vItem.startSec);
               linkEl.target = "_blank";
               linkEl.rel = "noopener noreferrer";
-              linkEl.title = vItem.memo ? (n + "번 풀이 영상 · " + vItem.memo) : (n + "번 풀이 영상 바로보기");
-              linkEl.className = "py-2 px-1 rounded-xl border border-red-400 bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 text-white text-xs font-black shadow-sm hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-0.5 text-center";
-              linkEl.innerHTML = '<span class="text-[9px] leading-none">▶</span><span>' + n + '</span>';
+              linkEl.title = multi
+                ? (n + "번 풀이 영상 " + vItems.length + "개 · 골라서 보기")
+                : (vItem.memo ? (n + "번 풀이 영상 · " + vItem.memo) : (n + "번 풀이 영상 바로보기"));
+              linkEl.className = (multi ? "relative " : "") + "py-2 px-1 rounded-xl border border-red-400 bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 text-white text-xs font-black shadow-sm hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-0.5 text-center";
+              linkEl.innerHTML = '<span class="text-[9px] leading-none">▶</span><span>' + n + '</span>' +
+                (multi
+                  ? '<span class="absolute -top-1.5 -right-1.5 min-w-[17px] h-[17px] px-0.5 rounded-full bg-white text-orange-600 text-[9px] font-black border border-orange-400 shadow leading-none flex items-center justify-center">×' + vItems.length + '</span>'
+                  : "");
               bindPvImageLongPress(linkEl, n, imgSet);
-              (function (el, clickedNum) {
+              (function (el, clickedNum, items) {
                 el.addEventListener("click", function (e) {
                   if (pvTapSuppressed(el)) { e.preventDefault(); e.stopPropagation(); return; }
+                  if (items.length > 1) { e.preventDefault(); openPvVideoPicker(clickedNum, items); }
                   pvLastClickedNum = clickedNum;
                   var rSel = document.getElementById("pvReportNumSelect");
                   if (rSel) rSel.value = String(clickedNum);
                 });
-              })(linkEl, n);
+              })(linkEl, n, vItems);
               frag.appendChild(linkEl);
             } else {
               var btn = document.createElement("button");
@@ -25681,6 +25713,48 @@
             grid.appendChild(frag);
           }
           populatePvReportNumSelect();
+        }
+
+        // ===== ver.4.80: 복수 풀이영상 선택 팝업 =====
+        function pvPickMmSs(secVal) {
+          var s = parseStartSeconds(secVal);
+          var m = Math.floor(s / 60), r = s % 60;
+          return (m < 10 ? "0" : "") + m + ":" + (r < 10 ? "0" : "") + r;
+        }
+
+        function openPvVideoPicker(num, items) {
+          var modal = document.getElementById("pvVideoPickModal");
+          if (!modal || !items || !items.length) return;
+          var bookSel = document.getElementById("pvBookSelect");
+          var unitSel = document.getElementById("pvUnitSelect");
+          var book = bookSel ? String(bookSel.value || "") : "";
+          var unit = unitSel ? String(unitSel.value || "") : "";
+          var titleEl = document.getElementById("pvPickTitle");
+          var subEl = document.getElementById("pvPickSubTitle");
+          var hintEl = document.getElementById("pvPickHint");
+          var listEl = document.getElementById("pvPickList");
+          if (titleEl) titleEl.textContent = num + "번 풀이 영상 선택";
+          if (subEl) subEl.textContent = "📘 " + book + " · " + unit;
+          if (hintEl) hintEl.textContent = "이 번호는 영상이 " + items.length + "개예요. 볼 영상을 골라 주세요.";
+          var html = "";
+          for (var i = 0; i < items.length; i++) {
+            var it = items[i];
+            html += '<a href="' + escapeAttr(buildProblemVideoUrl(it.url, it.startSec)) + '" target="_blank" rel="noopener noreferrer" data-pv-pick="' + i + '"' +
+              ' class="flex items-center gap-2.5 rounded-2xl bg-white border border-orange-200 px-3 py-2.5 shadow-sm hover:bg-orange-50 active:scale-[0.99] transition">' +
+              '<span class="w-8 h-8 flex-shrink-0 rounded-xl bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 text-white flex items-center justify-center text-[11px] font-black">▶</span>' +
+              '<span class="min-w-0 flex-1">' +
+                '<span class="block text-xs font-black text-slate-900 truncate">' + escapeHtml("영상 " + (i + 1)) + '</span>' +
+                '<span class="block text-[10px] font-extrabold text-orange-600">' + pvPickMmSs(it.startSec) + ' 부터 재생</span>' +
+              '</span>' +
+              '<span class="text-orange-400 text-sm font-black flex-shrink-0">›</span></a>';
+          }
+          if (listEl) { listEl.innerHTML = html; try { listEl.scrollTo({ top: 0 }); } catch (e) {} }
+          modal.classList.remove("hidden");
+        }
+
+        function closePvVideoPicker() {
+          var modal = document.getElementById("pvVideoPickModal");
+          if (modal) modal.classList.add("hidden");
         }
 
         function populatePvReportNumSelect() {
@@ -26429,6 +26503,28 @@
             if (e.target === problemVideoModal) problemVideoModal.classList.add("hidden");
           });
         }
+
+        // ver.4.80: 복수 풀이영상 선택 팝업 연결 — 바깥 클릭·X·닫기 버튼·Escape로 닫기, 영상 선택 시 새 탭으로 열고 목록 복귀
+        var pvPickModalEl = document.getElementById("pvVideoPickModal");
+        if (pvPickModalEl) {
+          pvPickModalEl.addEventListener("click", function (e) { if (e.target === pvPickModalEl) closePvVideoPicker(); });
+          var pvPickListEl = document.getElementById("pvPickList");
+          if (pvPickListEl) {
+            pvPickListEl.addEventListener("click", function (e) {
+              var a = e.target && e.target.closest ? e.target.closest("a[data-pv-pick]") : null;
+              if (a) closePvVideoPicker();
+            });
+          }
+        }
+        var pvPickCloseBtn = document.getElementById("closePvVideoPickBtn");
+        if (pvPickCloseBtn) pvPickCloseBtn.addEventListener("click", closePvVideoPicker);
+        var pvPickCloseFootBtn = document.getElementById("pvPickCloseFootBtn");
+        if (pvPickCloseFootBtn) pvPickCloseFootBtn.addEventListener("click", closePvVideoPicker);
+        document.addEventListener("keydown", function (e) {
+          if (e.key !== "Escape" && e.key !== "Esc") return;
+          var m = document.getElementById("pvVideoPickModal");
+          if (m && !m.classList.contains("hidden")) closePvVideoPicker();
+        });
 
         var pvOnlyBtn = document.getElementById("pvOnlyVideoToggleBtn");
         if (pvOnlyBtn) {
