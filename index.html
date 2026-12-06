@@ -690,6 +690,151 @@
     #surveyActiveTitle.survey-live { animation: surveyTitlePulse 2.4s ease-in-out infinite; }
   </style>
 
+  <!-- ===== ver.4.86: 홈 카드 게임별 랭킹 자동 회전 + 명예의 전당 게임별 탭 =====
+       · 카드의 TOP 3 미리보기가 5종(전체·암산·OX·2048·스도쿠) 랭킹을 3.5초마다 부드럽게 넘긴다.
+       · 색·여백은 기존 다크 카드(bg-white/10)에 맞추고, 클래스 이름은 gr- 접두사로만 쓴다. -->
+  <style id="gameRankRotateStyle">
+    #gameFlipViewport {
+      perspective: 700px;
+      overflow: hidden;
+      margin-top: 7px;
+      transition: height 0.24s cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+    #gameFlipCard {
+      transform-origin: 50% 100%;
+      transition: transform 0.26s cubic-bezier(0.2, 0.75, 0.25, 1), opacity 0.22s ease;
+      will-change: transform;
+      backface-visibility: hidden;
+    }
+    #gameFlipCard.gr-out { transform: rotateX(-76deg) scale(0.985); opacity: 0; }
+    #gameFlipCard.gr-in { transition: none; transform: rotateX(76deg) scale(0.985); opacity: 0; }
+
+    .gr-now-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 10.5px;
+      font-weight: 900;
+      color: #0f172a;
+      background: linear-gradient(135deg, #fde68a, #fbbf24);
+      padding: 2.5px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(251, 191, 36, 0.22);
+    }
+    .gr-now-badge .ic { font-size: 10.5px; line-height: 1; }
+
+    .gr-progress-track {
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .gr-progress-track > i {
+      display: block;
+      height: 100%;
+      width: 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #fbbf24, #fb923c);
+    }
+    .gr-progress-track > i.run { animation: grProgressFill 3500ms linear forwards; animation-play-state: paused; }
+    .gr-progress-track > i.run.playing { animation-play-state: running; }
+    @keyframes grProgressFill { from { width: 0; } to { width: 100%; } }
+
+    .gr-chips {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      min-width: 0;
+      flex: 1;
+      padding: 1px;
+      scrollbar-width: none;
+    }
+    .gr-chips::-webkit-scrollbar { display: none; }
+    .gr-chip {
+      flex-shrink: 0;
+      font-family: inherit;
+      cursor: pointer;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: #c7d2fe;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background 0.18s, color 0.18s, transform 0.12s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gr-chip:active { transform: scale(0.96); }
+    .gr-chip[aria-current="true"] {
+      color: #0f172a;
+      background: linear-gradient(135deg, #fde68a, #fbbf24);
+      border-color: rgba(251, 191, 36, 0.7);
+      box-shadow: 0 3px 8px rgba(251, 191, 36, 0.28);
+    }
+    .gr-pause-btn {
+      flex-shrink: 0;
+      width: 28px;
+      height: 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 10px;
+      line-height: 1;
+      color: #fcd34d;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gr-pause-btn.is-paused { color: #a5f3fc; border-color: rgba(103, 232, 249, 0.45); }
+
+    /* 명예의 전당 모달 — 게임별 탭 (흰 모달 위) */
+    .gr-mtabs {
+      flex-shrink: 0;
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      min-width: 0;
+      padding: 9px 12px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      scrollbar-width: none;
+    }
+    .gr-mtabs::-webkit-scrollbar { display: none; }
+    .gr-mtab {
+      flex-shrink: 0;
+      cursor: pointer;
+      font-family: inherit;
+      white-space: nowrap;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 10px;
+      border-radius: 999px;
+      color: #475569;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      transition: background 0.16s, color 0.16s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gr-mtab[aria-selected="true"] {
+      color: #fff;
+      background: linear-gradient(135deg, #6366f1, #4f46e5);
+      border-color: #4f46e5;
+      box-shadow: 0 3px 8px rgba(79, 70, 229, 0.28);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #gameFlipCard { transition: none !important; }
+      .gr-progress-track > i.run { animation-duration: 1ms; }
+    }
+  </style>
+
   <!-- ===== ver.4.57: PC(1024px+) 반응형 레이아웃 =====
        모바일(~1023px)은 이 블록의 영향을 받지 않는다(미디어 쿼리 안에서만 적용). -->
   <style id="pcResponsiveStyle">
@@ -1878,14 +2023,29 @@
             </div>
           </div>
 
-          <!-- Top 3 Compact Preview -->
-          <div id="gameTop3Preview" class="rounded-2xl p-2.5 bg-white/10 border border-white/10 space-y-1.5">
-            <div class="flex items-center justify-between text-[10px] font-extrabold text-amber-300 px-0.5">
-              <span>🔥 실시간 누적 TOP 3</span>
-              <span id="gameTotalPlayersText" class="text-indigo-200 font-bold">참여자 0명</span>
+          <!-- Top 3 Compact Preview — ver.4.86: 5종 게임 랭킹을 3.5초마다 회전 -->
+          <div id="gameTop3Preview" class="rounded-2xl p-2.5 bg-white/10 border border-white/10">
+            <div class="flex items-center justify-between gap-2 px-0.5">
+              <span class="text-[10px] font-extrabold text-amber-300 whitespace-nowrap">🔥 실시간 누적 TOP 3</span>
+              <span class="flex items-center gap-1.5 flex-shrink-0">
+                <span id="gameRankCounter" class="text-[9.5px] font-extrabold text-indigo-200 whitespace-nowrap" style="font-variant-numeric:tabular-nums">1 / 5</span>
+                <button type="button" id="gameRankPauseBtn" class="gr-pause-btn" aria-pressed="false" aria-label="자동 회전 일시정지" title="자동 회전 일시정지">⏸</button>
+              </span>
             </div>
-            <div id="gameTop3List" class="space-y-1 text-[11px]">
-              <p class="text-center text-indigo-200/80 py-1 font-medium">아직 등록된 기록이 없어요. 첫 1위에 도전해 보세요!</p>
+            <div id="gameFlipViewport">
+              <div id="gameFlipCard">
+                <div class="flex items-center justify-between gap-2 h-5">
+                  <span class="gr-now-badge"><span class="ic" id="gameRankNowIcon">🏆</span><span id="gameRankNowLabel">전체 종합</span></span>
+                  <span id="gameTotalPlayersText" class="text-[9.5px] font-extrabold text-indigo-200 whitespace-nowrap">참여자 0명</span>
+                </div>
+                <div id="gameTop3List" class="mt-1.5 space-y-1 text-[11px]">
+                  <p class="text-center text-indigo-200/80 py-1 font-medium">아직 등록된 기록이 없어요. 첫 1위에 도전해 보세요!</p>
+                </div>
+              </div>
+            </div>
+            <div class="gr-progress-track" aria-hidden="true"><i id="gameRankProgress"></i></div>
+            <div id="gameRankChipsRow" class="flex items-center gap-1.5 mt-2.5">
+              <div id="gameRankChips" class="gr-chips" role="tablist" aria-label="게임별 랭킹 선택"></div>
             </div>
           </div>
 
@@ -2048,7 +2208,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.85</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.86</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3221,6 +3381,9 @@
         </div>
         <button id="closeMathRankModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       </div>
+
+      <!-- ver.4.86: 게임별 랭킹 탭 -->
+      <div id="mathRankGameTabs" class="gr-mtabs" role="tablist" aria-label="게임별 순위"></div>
 
       <!-- Sort Toggle -->
       <div class="p-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 flex-shrink-0">
@@ -6031,11 +6194,47 @@
           return "#" + String(pinHash || "0000").slice(0, 4);
         }
 
-        function computeRankings() {
+        // ===== ver.4.86: 게임별 랭킹(5종) · 이름 O 마스킹 · 홈 카드 자동 회전 =====
+        // 게임 구분은 기록(gameEvents[i].mode)의 값과 그대로 맞춘다: speed / ox / 2048 / sudoku
+        var GAME_RANK_ORDER = ["all", "speed", "ox", "2048", "sudoku"];
+        var GAME_RANK_META = {
+          all:    { icon: "🏆", label: "전체 종합",    short: "전체" },
+          speed:  { icon: "⚡", label: "암산 · 특수각", short: "암산" },
+          ox:     { icon: "📐", label: "수능 공식 OX",  short: "OX" },
+          "2048": { icon: "🔢", label: "2048 수학",    short: "2048" },
+          sudoku: { icon: "🧩", label: "9×9 스도쿠",   short: "스도쿠" }
+        };
+        var GAME_RANK_ROTATE_MS = 3500;
+        var gameRankView = "all";        // 홈 카드가 지금 보여 주는 게임
+        var gameRankModalGame = "all";  // 명예의 전당 모달에서 고른 게임 탭
+        var gameRankPaused = false;
+        var gameRankTimerId = null;
+        var gameRankFlipSeq = 0;
+        var gameRankModalRanks = [];     // 모달에 그려진 목록(본인인증 idx의 기준)
+        var gameRankBuilt = false;
+        var gameRankReduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+        function gameRankMeta(key) { return GAME_RANK_META[key] || GAME_RANK_META.all; }
+
+        /* 랭킹 화면에 보이는 이름만 가린다. 시트에 저장된 원본 닉네임은 건드리지 않는다.
+           1자 이하: 그대로 / 2자: 첫글자+O (JK→JO) / 3자 이상: 첫글자+O…+마지막글자 (최시열→최O열) */
+        function maskRankName(name) {
+          var chars = Array.from(String(name == null ? "" : name));
+          if (chars.length <= 1) return chars.join("");
+          if (chars.length === 2) return chars[0] + "O";
+          var mid = "";
+          for (var i = 1; i < chars.length - 1; i++) mid += "O";
+          return chars[0] + mid + chars[chars.length - 1];
+        }
+
+        function computeRankings(modeFilter, sortOverride) {
+          var sortMode = sortOverride || rankSortMode;
+          var gameKey = modeFilter || "all";
           var byPlayer = {};
           for (var i = 0; i < gameEvents.length; i++) {
             var ev = gameEvents[i];
             if (!ev || !ev.nick || !ev.pinHash || typeof ev.score !== "number") continue;
+            if (gameKey !== "all" && (ev.mode || "speed") !== gameKey) continue;
             var key = ev.nick + "|" + ev.pinHash;
             if (!byPlayer[key]) {
               byPlayer[key] = {
@@ -6056,7 +6255,7 @@
           }
           var arr = Object.keys(byPlayer).map(function (k) { return byPlayer[k]; });
           arr.sort(function (a, b) {
-            if (rankSortMode === "best") {
+            if (sortMode === "best") {
               if (b.bestScore !== a.bestScore) return b.bestScore - a.bestScore;
               return b.totalScore - a.totalScore;
             }
@@ -6066,11 +6265,195 @@
           return arr;
         }
 
+        /* ---------- 홈 카드: 게임별 TOP 3 자동 회전 ---------- */
+        function clearGameRankTimer() {
+          if (gameRankTimerId) { clearTimeout(gameRankTimerId); gameRankTimerId = null; }
+        }
+
+        function updateGameRankChips() {
+          var box = document.getElementById("gameRankChips");
+          if (!box) return;
+          var nodes = box.querySelectorAll(".gr-chip");
+          for (var i = 0; i < nodes.length; i++) {
+            nodes[i].setAttribute("aria-current", nodes[i].getAttribute("data-gr-key") === gameRankView ? "true" : "false");
+          }
+        }
+
+        function restartGameRankProgress() {
+          var bar = document.getElementById("gameRankProgress");
+          if (!bar) return;
+          bar.classList.remove("run", "playing");
+          void bar.offsetWidth;
+          bar.classList.add("run");
+          if (!gameRankPaused) bar.classList.add("playing");
+        }
+
+        function paintGameRankView() {
+          var meta = gameRankMeta(gameRankView);
+          var iconEl = document.getElementById("gameRankNowIcon");
+          var labelEl = document.getElementById("gameRankNowLabel");
+          var counterEl = document.getElementById("gameRankCounter");
+          var playersEl = document.getElementById("gameTotalPlayersText");
+          var listEl = document.getElementById("gameTop3List");
+          if (iconEl) iconEl.textContent = meta.icon;
+          if (labelEl) labelEl.textContent = meta.label;
+          if (counterEl) counterEl.textContent = (GAME_RANK_ORDER.indexOf(gameRankView) + 1) + " / " + GAME_RANK_ORDER.length;
+
+          var ranks = computeRankings(gameRankView, "total");
+          if (playersEl) playersEl.textContent = "참여자 " + ranks.length + "명";
+          if (!listEl) return;
+
+          if (!ranks.length) {
+            listEl.innerHTML = '<p class="text-center text-indigo-200/80 py-1 font-medium">아직 ' + escapeHtml(meta.short) + ' 기록이 없어요.<br/>첫 1위에 도전해 보세요!</p>';
+            return;
+          }
+          var myKey = (gameProfile.nick && gameProfile.pinHash) ? (gameProfile.nick + "|" + gameProfile.pinHash) : "";
+          var medals = ["🥇", "🥈", "🥉"];
+          var html = "";
+          var limit = Math.min(3, ranks.length);
+          for (var t = 0; t < limit; t++) {
+            var r = ranks[t];
+            var isMe = r.key === myKey;
+            html += '<div class="flex items-center justify-between gap-2 px-2 py-1 rounded-xl ' + (isMe ? 'bg-amber-400/20 border border-amber-300/40' : 'bg-black/20') + '">' +
+              '<div class="flex items-center gap-1.5 min-w-0">' +
+                '<span>' + medals[t] + '</span>' +
+                '<span class="font-extrabold truncate text-white">' + escapeHtml(maskRankName(r.nick)) + '</span>' +
+                '<span class="text-[9px] font-bold text-indigo-200/80">' + escapeHtml(r.tag) + '</span>' +
+              '</div>' +
+              '<span class="font-black text-amber-300 whitespace-nowrap">' + r.totalScore.toLocaleString() + '점</span>' +
+            '</div>';
+          }
+          listEl.innerHTML = html;
+        }
+
+        function switchGameRankView(key) {
+          if (!GAME_RANK_META[key]) return;
+          var changed = key !== gameRankView;
+          gameRankView = key;
+          updateGameRankChips();
+          var counterEl = document.getElementById("gameRankCounter");
+          if (counterEl) counterEl.textContent = (GAME_RANK_ORDER.indexOf(key) + 1) + " / " + GAME_RANK_ORDER.length;
+
+          if (!changed || gameRankReduced) { paintGameRankView(); return; }
+          var card = document.getElementById("gameFlipCard");
+          var viewport = document.getElementById("gameFlipViewport");
+          if (!card || !viewport) { paintGameRankView(); return; }
+
+          var seq = ++gameRankFlipSeq;
+          viewport.style.height = card.offsetHeight + "px";
+          card.classList.add("gr-out");
+          window.setTimeout(function () {
+            if (seq !== gameRankFlipSeq) return;
+            paintGameRankView();
+            card.classList.remove("gr-out");
+            card.classList.add("gr-in");
+            viewport.style.height = card.scrollHeight + "px";
+            requestAnimationFrame(function () {
+              requestAnimationFrame(function () { card.classList.remove("gr-in"); });
+            });
+          }, 200);
+          window.setTimeout(function () {
+            if (seq === gameRankFlipSeq) viewport.style.height = "auto";
+          }, 520);
+        }
+
+        function startGameRankRotation() {
+          clearGameRankTimer();
+          if (gameRankPaused) return;
+          restartGameRankProgress();
+          gameRankTimerId = window.setTimeout(function () {
+            gameRankTimerId = null;
+            var idx = GAME_RANK_ORDER.indexOf(gameRankView);
+            if (idx < 0) idx = 0;
+            switchGameRankView(GAME_RANK_ORDER[(idx + 1) % GAME_RANK_ORDER.length]);
+            startGameRankRotation();
+          }, GAME_RANK_ROTATE_MS);
+        }
+
+        function setGameRankPaused(next) {
+          gameRankPaused = !!next;
+          var btn = document.getElementById("gameRankPauseBtn");
+          var bar = document.getElementById("gameRankProgress");
+          if (btn) {
+            btn.textContent = gameRankPaused ? "▶" : "⏸";
+            btn.classList.toggle("is-paused", gameRankPaused);
+            btn.setAttribute("aria-pressed", gameRankPaused ? "true" : "false");
+            btn.setAttribute("aria-label", gameRankPaused ? "자동 회전 다시 시작" : "자동 회전 일시정지");
+            btn.title = gameRankPaused ? "자동 회전 다시 시작" : "자동 회전 일시정지";
+          }
+          if (gameRankPaused) {
+            clearGameRankTimer();
+            if (bar) bar.classList.remove("playing");
+          } else {
+            startGameRankRotation();
+          }
+        }
+
+        /* 칩·일시정지는 한 번만 만든다(렌더가 여러 번 불려도 중복 생성되지 않게). */
+        function ensureGameRankRotator() {
+          var chips = document.getElementById("gameRankChips");
+          if (chips && !gameRankBuilt) {
+            var html = "";
+            for (var i = 0; i < GAME_RANK_ORDER.length; i++) {
+              var k = GAME_RANK_ORDER[i];
+              var meta = GAME_RANK_META[k];
+              html += '<button type="button" class="gr-chip" role="tab" data-gr-key="' + k + '" aria-current="false">' + meta.icon + ' ' + escapeHtml(meta.short) + '</button>';
+            }
+            chips.innerHTML = html;
+            chips.addEventListener("click", function (e) {
+              var btn = e.target && e.target.closest ? e.target.closest(".gr-chip") : null;
+              if (!btn) return;
+              switchGameRankView(btn.getAttribute("data-gr-key"));
+              if (!gameRankPaused) startGameRankRotation();
+            });
+            var pauseBtn = document.getElementById("gameRankPauseBtn");
+            if (pauseBtn) pauseBtn.addEventListener("click", function () { setGameRankPaused(!gameRankPaused); });
+            gameRankBuilt = true;
+          }
+          updateGameRankChips();
+        }
+
+        /* ---------- 명예의 전당 모달: 게임별 탭 ---------- */
+        function updateGameRankModalTabs() {
+          var box = document.getElementById("mathRankGameTabs");
+          if (!box) return;
+          var nodes = box.querySelectorAll(".gr-mtab");
+          for (var i = 0; i < nodes.length; i++) {
+            nodes[i].setAttribute("aria-selected", nodes[i].getAttribute("data-gr-key") === gameRankModalGame ? "true" : "false");
+          }
+        }
+
+        function ensureGameRankModalTabs() {
+          var box = document.getElementById("mathRankGameTabs");
+          if (!box) return;
+          if (!box.getAttribute("data-built")) {
+            var html = "";
+            for (var i = 0; i < GAME_RANK_ORDER.length; i++) {
+              var k = GAME_RANK_ORDER[i];
+              var meta = GAME_RANK_META[k];
+              html += '<button type="button" class="gr-mtab" role="tab" data-gr-key="' + k + '" aria-selected="false">' + meta.icon + ' ' + escapeHtml(meta.short) + '</button>';
+            }
+            box.innerHTML = html;
+            box.addEventListener("click", function (e) {
+              var btn = e.target && e.target.closest ? e.target.closest(".gr-mtab") : null;
+              if (!btn) return;
+              gameRankModalGame = btn.getAttribute("data-gr-key");
+              updateGameRankModalTabs();
+              renderRankingModalList();
+            });
+            box.setAttribute("data-built", "1");
+          }
+          updateGameRankModalTabs();
+        }
+
+        /* 모달을 열 때는 지금 회전 중인 게임이 기본 선택되게 맞춘다. */
+        function setGameRankModalGame(key) {
+          gameRankModalGame = GAME_RANK_META[key] ? key : "all";
+          updateGameRankModalTabs();
+        }
+
         function renderGameLauncherSummary() {
-          var prevSort = rankSortMode;
-          rankSortMode = "total";
-          var ranks = computeRankings();
-          rankSortMode = prevSort;
+          var ranks = computeRankings("all", "total");
 
           var myKey = (gameProfile.nick && gameProfile.pinHash) ? (gameProfile.nick + "|" + gameProfile.pinHash) : "";
           var myEntry = null;
@@ -6099,36 +6482,20 @@
           if (modalScoreEl) modalScoreEl.textContent = (myEntry ? myEntry.totalScore : 0).toLocaleString() + "점";
           if (modalNickEl) modalNickEl.textContent = gameProfile.nick ? (gameProfile.nick + " (" + gameProfile.tag + ")") : "미설정";
 
-          var playersText = document.getElementById("gameTotalPlayersText");
-          if (playersText) playersText.textContent = "참여자 " + ranks.length + "명";
-
-          var top3El = document.getElementById("gameTop3List");
-          if (top3El) {
-            if (ranks.length === 0) {
-              top3El.innerHTML = '<p class="text-center text-indigo-200/80 py-1 font-medium">아직 등록된 기록이 없어요. 첫 1위에 도전해 보세요!</p>';
-            } else {
-              var medals = ["🥇", "🥈", "🥉"];
-              var topHtml = "";
-              var limit = Math.min(3, ranks.length);
-              for (var t = 0; t < limit; t++) {
-                var r = ranks[t];
-                var isMe = r.key === myKey;
-                topHtml += '<div class="flex items-center justify-between gap-2 px-2 py-1 rounded-xl ' + (isMe ? 'bg-amber-400/20 border border-amber-300/40' : 'bg-black/20') + '">' +
-                  '<div class="flex items-center gap-1.5 min-w-0">' +
-                    '<span>' + medals[t] + '</span>' +
-                    '<span class="font-extrabold truncate text-white">' + escapeHtml(r.nick) + '</span>' +
-                    '<span class="text-[9px] font-bold text-indigo-200/80">' + escapeHtml(r.tag) + '</span>' +
-                  '</div>' +
-                  '<span class="font-black text-amber-300 whitespace-nowrap">' + r.totalScore.toLocaleString() + '점</span>' +
-                '</div>';
-              }
-              top3El.innerHTML = topHtml;
-            }
-          }
+          // ver.4.86: 카드의 TOP 3는 게임별 회전 뷰가 그린다.
+          // 이 함수는 시트 동기화 등에서 여러 번 다시 불리므로,
+          // 타이머가 이미 돌고 있으면 건드리지 않고(중복 생성 금지) 화면만 다시 맞춘다.
+          ensureGameRankRotator();
+          paintGameRankView();
+          if (!gameRankPaused && !gameRankTimerId) startGameRankRotation();
         }
 
         function renderRankingModalList() {
-          var ranks = computeRankings();
+          ensureGameRankModalTabs();
+          updateGameRankModalTabs();
+          var meta = gameRankMeta(gameRankModalGame);
+          var ranks = computeRankings(gameRankModalGame, rankSortMode);
+          gameRankModalRanks = ranks; // data-verify-rank-idx 는 이 목록의 순서를 가리킨다.
           var listEl = document.getElementById("mathRankListContainer");
           var sumBar = document.getElementById("myRankSummaryBar");
           var sumText = document.getElementById("myRankSummaryText");
@@ -6152,7 +6519,9 @@
 
           if (!listEl) return;
           if (ranks.length === 0) {
-            listEl.innerHTML = '<div class="rounded-2xl p-6 text-center text-xs text-slate-500 font-bold">아직 등록된 랭킹이 없습니다.<br/>첫 번째 기록의 주인공이 되어 보세요!</div>';
+            listEl.innerHTML = '<div class="rounded-2xl p-6 text-center text-xs text-slate-500 font-bold">' +
+              (gameRankModalGame === "all" ? "아직 등록된 랭킹이 없습니다." : "아직 " + escapeHtml(meta.short) + " 기록이 없습니다.") +
+              '<br/>첫 번째 기록의 주인공이 되어 보세요!</div>';
             return;
           }
 
@@ -6171,7 +6540,7 @@
                 '<div class="w-8 h-8 rounded-xl ' + (j < 3 ? 'bg-amber-100 text-base' : 'bg-slate-100 text-xs text-slate-700') + ' flex items-center justify-center font-black flex-shrink-0">' + rankBadge + '</div>' +
                 '<div class="min-w-0 flex-1">' +
                   '<div class="flex items-center gap-1 flex-wrap">' +
-                    '<span class="text-xs font-black text-slate-900 truncate">' + escapeHtml(item.nick) + '</span>' +
+                    '<span class="text-xs font-black text-slate-900 truncate">' + escapeHtml(maskRankName(item.nick)) + '</span>' +
                     '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[9px] font-extrabold">' + escapeHtml(item.tag) + '</span>' +
                     (isMeRow ? '<span class="px-1.5 py-0.5 rounded bg-indigo-600 text-white text-[9px] font-black">나</span>' : '') +
                   '</div>' +
@@ -7158,6 +7527,7 @@
         });
         document.getElementById("viewRankFromResultBtn").addEventListener("click", function () {
           mathGameModal.classList.add("hidden");
+          setGameRankModalGame(gameRankView);
           renderRankingModalList();
           mathRankModal.classList.remove("hidden");
           syncRemoteRankingsFromNtfy();
@@ -7219,6 +7589,7 @@
         });
 
         document.getElementById("openMathRankBtn").addEventListener("click", function () {
+          setGameRankModalGame(gameRankView);
           renderRankingModalList();
           mathRankModal.classList.remove("hidden");
           syncRemoteRankingsFromNtfy();
@@ -7268,12 +7639,12 @@
           var btn = e.target.closest("[data-verify-rank-idx]");
           if (!btn) return;
           var idx = parseInt(btn.getAttribute("data-verify-rank-idx"), 10);
-          var ranks = computeRankings();
-          var target = ranks[idx];
+          // ver.4.86: 화면에 그려진 게임 탭 목록(gameRankModalRanks)의 같은 순서로 찾는다.
+          var target = gameRankModalRanks[idx] || computeRankings(gameRankModalGame, rankSortMode)[idx];
           if (!target) return;
           verifyTargetEntry = target;
           document.getElementById("verifyPlayerIcon").textContent = "🔐";
-          document.getElementById("verifyPlayerTitle").textContent = target.nick + " (" + target.tag + ") 본인 증명";
+          document.getElementById("verifyPlayerTitle").textContent = maskRankName(target.nick) + " (" + target.tag + ") 본인 증명";
           document.getElementById("verifyPlayerDesc").textContent = "누적 " + target.totalScore.toLocaleString() + "점 · 최고 " + target.bestScore.toLocaleString() + "점 기록의 본인 확인 코드 4자리를 입력하세요.";
           document.getElementById("verifyPlayerPinInput").value = "";
           document.getElementById("verifyPlayerErrorText").classList.add("hidden");
