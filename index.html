@@ -691,7 +691,7 @@
   </style>
 
   <!-- ===== ver.4.86: 홈 카드 게임별 랭킹 자동 회전 + 명예의 전당 게임별 탭 =====
-       · 카드의 TOP 3 미리보기가 5종(전체·암산·OX·2048·스도쿠) 랭킹을 3.5초마다 부드럽게 넘긴다.
+       · 카드의 TOP 3 미리보기가 7종(전체·암산·OX·2048·스도쿠·숫자 조합·지뢰찾기) 랭킹을 3.5초마다 부드럽게 넘긴다.
        · 색·여백은 기존 다크 카드(bg-white/10)에 맞추고, 클래스 이름은 gr- 접두사로만 쓴다. -->
   <style id="gameRankRotateStyle">
     #gameFlipViewport {
@@ -1569,6 +1569,67 @@
       }
   }
 
+  /* ===== ver.4.87: 새 미니게임 2종 — 숫자 조합 퍼즐(🎯) · 클래식 지뢰찾기(💣) =====
+     클래스 이름은 m24- / ms- 접두사로만 써서 기존 화면·Tailwind 클래스와 부딪히지 않게 한다. */
+  #gameStageMake24 .m24-qbox{position:relative; display:flex; align-items:center; gap:13px; padding:10px 13px; border-radius:16px; color:#fff; overflow:hidden; background:linear-gradient(135deg,#0b1224 0%,#1e1b4b 60%,#2e1065 100%); border:1px solid rgba(251,191,36,.3);}
+  #gameStageMake24 .m24-qbox-l{flex-shrink:0; text-align:center;}
+  #gameStageMake24 .m24-qbox-l span{display:block; font-size:9px; font-weight:900; color:#fcd34d; letter-spacing:.06em;}
+  #gameStageMake24 .m24-qbox-l b{display:block; font-size:34px; line-height:.95; color:#fbbf24; font-weight:900; letter-spacing:-.02em;}
+  #gameStageMake24 .m24-qbox-r{min-width:0; flex:1;}
+  #gameStageMake24 .m24-ask{margin:0; font-size:11.5px; font-weight:700; line-height:1.35; color:#e0e7ff; word-break:keep-all;}
+  #gameStageMake24 .m24-ask b{color:#fde68a;}
+  #gameStageMake24 .m24-qhint{margin:3px 0 0; font-size:10px; font-weight:600; color:rgba(199,210,254,.8); line-height:1.3; word-break:keep-all;}
+  #gameStageMake24 .m24-flashlane{position:relative; height:22px;}
+  #gameStageMake24 .m24-flash{position:absolute; left:50%; top:0; transform:translate(-50%,0); font-size:13px; font-weight:900; color:#fff; opacity:0; pointer-events:none; white-space:nowrap; padding:2px 10px; border-radius:999px; background:linear-gradient(135deg,#10b981,#059669);}
+  #gameStageMake24 .m24-flash.on{animation:m24FlashUp .85s cubic-bezier(.2,.8,.3,1) forwards;}
+  @keyframes m24FlashUp{0%{opacity:0; transform:translate(-50%,6px) scale(.82);} 22%{opacity:1; transform:translate(-50%,-2px) scale(1.05);} 72%{opacity:1; transform:translate(-50%,-4px) scale(1);} 100%{opacity:0; transform:translate(-50%,-11px) scale(.98);}}
+  #gameStageMake24 .m24-cards{display:flex; gap:6px; justify-content:center; align-items:stretch;}
+  #gameStageMake24 .m24-card{position:relative; flex:1 1 0; max-width:104px; min-width:0; min-height:102px; border-radius:14px; background:#fff; border:1px solid #dde4f0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:7px 3px 6px; box-shadow:0 8px 16px -14px rgba(15,23,42,.55); transition:transform .12s ease, box-shadow .16s ease, border-color .16s ease, background .16s ease;}
+  #gameStageMake24 .m24-card:active{transform:translateY(1px) scale(.985);}
+  #gameStageMake24 .m24-card.is-sel{border-color:#4f46e5; background:linear-gradient(180deg,rgba(79,70,229,.1),#fff); box-shadow:0 0 0 2px rgba(79,70,229,.35); transform:translateY(-2px);}
+  #gameStageMake24 .m24-card.is-new{animation:m24CardPop .34s cubic-bezier(.2,.9,.3,1);}
+  @keyframes m24CardPop{0%{transform:scale(.82); opacity:.4;} 60%{transform:scale(1.05);} 100%{transform:scale(1);}}
+  #gameStageMake24 .m24-val{font-size:26px; line-height:1; font-weight:900; color:#0f172a; letter-spacing:-.02em; max-width:100%; overflow:hidden;}
+  #gameStageMake24 .m24-val.small{font-size:19px;}
+  #gameStageMake24 .m24-expr{max-width:100%; font-size:8px; font-weight:700; color:#8b95a8; line-height:1.15; text-align:center; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; word-break:break-all; min-height:9px;}
+  #gameStageMake24 .m24-frac{display:inline-flex; flex-direction:column; align-items:center; line-height:1; vertical-align:middle; font-size:.86em;}
+  #gameStageMake24 .m24-frac i{font-style:normal; padding:0 2px;}
+  #gameStageMake24 .m24-frac u{text-decoration:none; display:block; width:100%; height:2px; background:currentColor; margin:2px 0; border-radius:2px; opacity:.85;}
+  #gameStageMake24 .m24-ops{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px;}
+  #gameStageMake24 .m24-ops button{height:50px; border-radius:13px; font-size:22px; font-weight:900; line-height:1; background:#f2f5fb; border:1px solid #e4e9f2; color:#0f172a; box-shadow:inset 0 -2px 0 rgba(148,163,184,.28); transition:transform .1s ease, background .15s ease, color .15s ease;}
+  #gameStageMake24 .m24-ops button:active{transform:translateY(1px) scale(.97);}
+  #gameStageMake24 .m24-ops button.is-on{background:linear-gradient(160deg,#4f46e5,#7c3aed); color:#fff; border-color:transparent; box-shadow:0 10px 20px -12px rgba(79,70,229,.8);}
+  #gameStageMake24 .m24-ops.m24-shake{animation:m24Shake .3s;}
+  @keyframes m24Shake{0%,100%{transform:translateX(0);} 25%{transform:translateX(-4px);} 75%{transform:translateX(4px);}}
+  #gameStageMake24 .m24-foot{margin:0; font-size:10px; font-weight:700; color:#64748b; text-align:center; word-break:keep-all;}
+
+  #gameStageMsDiff .ms-diff-row{display:flex; align-items:center; gap:10px; width:100%; text-align:left; padding:11px 12px; border-radius:15px; background:#fff; border:1px solid #e4e9f2; box-shadow:0 6px 14px -12px rgba(15,23,42,.45);}
+  #gameStageMsDiff .ms-diff-row:active{transform:scale(.99);}
+  #gameStageMsDiff .ms-diff-ic{width:36px; height:36px; border-radius:11px; flex-shrink:0; font-size:18px; display:flex; align-items:center; justify-content:center; background:#f2f5fb; border:1px solid #e4e9f2;}
+  #gameStageMsDiff .ms-diff-tx{flex:1; min-width:0; display:flex; flex-direction:column;}
+  #gameStageMsDiff .ms-diff-tx b{font-size:13px; font-weight:900; color:#0f172a; line-height:1.3;}
+  #gameStageMsDiff .ms-diff-tx i{font-style:normal; font-size:10px; font-weight:700; color:#8b95a8;}
+
+  #gameStageMinesweeper .ms-modeseg{display:grid; grid-template-columns:1fr 1fr; gap:5px; padding:3px; border-radius:14px; background:#e8edf7;}
+  #gameStageMinesweeper .ms-modeseg button{padding:7px 4px; border-radius:10px; font-size:11.5px; font-weight:800; color:#5a6478;}
+  #gameStageMinesweeper .ms-modeseg button.on{background:#fff; color:#0f172a; font-weight:900; box-shadow:0 4px 10px -6px rgba(15,23,42,.4);}
+  #gameStageMinesweeper .ms-modeseg button.on[data-ms-mode="flag"]{color:#b91c1c;}
+  #gameStageMinesweeper .ms-board{display:grid; gap:3px; padding:5px; border-radius:14px; background:#b8c5d8; border:1px solid rgba(15,23,42,.18); box-shadow:inset 0 2px 6px rgba(15,23,42,.22); touch-action:manipulation; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
+  #gameStageMinesweeper .ms-cell{aspect-ratio:1/1; min-width:0; border-radius:5px; padding:0; line-height:1; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:12px; color:#64748b; background:linear-gradient(180deg,#d3ddec 0%,#b2c0d6 100%); box-shadow:inset 0 -2.5px 0 rgba(100,116,139,.62), inset 0 1.5px 0 rgba(255,255,255,.95); transition:background .1s ease;}
+  #gameStageMinesweeper .ms-cell.open{background:#fbfcff; box-shadow:inset 0 0 0 1px rgba(15,23,42,.06); font-size:13px;}
+  #gameStageMinesweeper .ms-cell.open.zero{color:transparent;}
+  #gameStageMinesweeper .ms-cell.flag{color:#dc2626;}
+  #gameStageMinesweeper .ms-cell.mine{background:linear-gradient(180deg,#fee2e2,#fecaca); color:#7f1d1d; box-shadow:none;}
+  #gameStageMinesweeper .ms-cell.boom{background:linear-gradient(180deg,#fb7185,#e11d48); color:#fff; box-shadow:0 0 0 2px rgba(225,29,72,.35);}
+  #gameStageMinesweeper .ms-cell.wrong{background:linear-gradient(180deg,#fef3c7,#fde68a); color:#92400e; box-shadow:none;}
+  #gameStageMinesweeper .ms-cell.n1{color:#1d4ed8;}
+  #gameStageMinesweeper .ms-cell.n2{color:#047857;}
+  #gameStageMinesweeper .ms-cell.n3{color:#dc2626;}
+  #gameStageMinesweeper .ms-cell.n4{color:#6d28d9;}
+  #gameStageMinesweeper .ms-cell.n5{color:#9a3412;}
+  #gameStageMinesweeper .ms-cell.n6{color:#0f766e;}
+  #gameStageMinesweeper .ms-cell.n7{color:#111827;}
+  #gameStageMinesweeper .ms-cell.n8{color:#6b7280;}
   </style>
 </head>
 <body id="appBody" class="bg-mesh-colorful text-slate-900 min-h-screen pb-24 transition-colors duration-300">
@@ -2023,12 +2084,12 @@
             </div>
           </div>
 
-          <!-- Top 3 Compact Preview — ver.4.86: 5종 게임 랭킹을 3.5초마다 회전 -->
+          <!-- Top 3 Compact Preview — ver.4.87: 7종 게임 랭킹을 3.5초마다 회전 -->
           <div id="gameTop3Preview" class="rounded-2xl p-2.5 bg-white/10 border border-white/10">
             <div class="flex items-center justify-between gap-2 px-0.5">
               <span class="text-[10px] font-extrabold text-amber-300 whitespace-nowrap">🔥 실시간 누적 TOP 3</span>
               <span class="flex items-center gap-1.5 flex-shrink-0">
-                <span id="gameRankCounter" class="text-[9.5px] font-extrabold text-indigo-200 whitespace-nowrap" style="font-variant-numeric:tabular-nums">1 / 5</span>
+                <span id="gameRankCounter" class="text-[9.5px] font-extrabold text-indigo-200 whitespace-nowrap" style="font-variant-numeric:tabular-nums">1 / 7</span>
                 <button type="button" id="gameRankPauseBtn" class="gr-pause-btn" aria-pressed="false" aria-label="자동 회전 일시정지" title="자동 회전 일시정지">⏸</button>
               </span>
             </div>
@@ -2208,7 +2269,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.86</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.87</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3181,6 +3242,28 @@
               </div>
               <span class="text-xs font-black text-white/80 flex-shrink-0">시작 ›</span>
             </button>
+
+            <button id="startMake24Btn" type="button" class="w-full text-left rounded-2xl px-3.5 py-3 bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white shadow-sm hover:opacity-95 active:scale-[0.99] transition flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-xl flex-shrink-0">🎯</span>
+                <div class="min-w-0">
+                  <h4 class="text-sm font-black leading-tight truncate">숫자 조합 퍼즐 <span class="px-1.5 py-0.5 rounded-full bg-amber-300 text-amber-950 text-[9px] font-black align-middle">NEW</span></h4>
+                  <p class="text-[11px] text-indigo-100 font-medium leading-tight mt-0.5 truncate">90초 타임어택 · 4장으로 24 만들기</p>
+                </div>
+              </div>
+              <span class="text-xs font-black text-white/80 flex-shrink-0">시작 ›</span>
+            </button>
+
+            <button id="startMinesweeperBtn" type="button" class="w-full text-left rounded-2xl px-3.5 py-3 bg-gradient-to-r from-amber-500 via-orange-600 to-rose-600 text-white shadow-sm hover:opacity-95 active:scale-[0.99] transition flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-xl flex-shrink-0">💣</span>
+                <div class="min-w-0">
+                  <h4 class="text-sm font-black leading-tight truncate">클래식 지뢰찾기 <span class="px-1.5 py-0.5 rounded-full bg-amber-300 text-amber-950 text-[9px] font-black align-middle">NEW</span></h4>
+                  <p class="text-[11px] text-amber-50 font-medium leading-tight mt-0.5 truncate">8×8 · 10×10 · 12×12 난이도별</p>
+                </div>
+              </div>
+              <span class="text-xs font-black text-white/80 flex-shrink-0">선택 ›</span>
+            </button>
           </div>
         </div>
 
@@ -3327,12 +3410,143 @@
           </div>
         </div>
 
+
+        <!-- Stage B4: 지뢰찾기 난이도 선택 (ver.4.87) -->
+        <div id="gameStageMsDiff" class="hidden space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded-full bg-orange-600 text-white text-[10px] font-extrabold">💣 클래식 지뢰찾기</span>
+              <h4 class="text-base font-black text-slate-900 mt-1">🎚️ 난이도를 고르세요</h4>
+            </div>
+            <span id="msBestChip" class="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[11px] font-black whitespace-nowrap">기록 없음</span>
+          </div>
+          <p class="text-[11px] font-bold text-slate-600 leading-snug">첫 번째로 누른 칸과 그 주변 8칸에는 지뢰가 놓이지 않아요. 마음 놓고 첫 칸을 누르세요.</p>
+          <div class="space-y-2">
+            <button type="button" data-ms-diff="easy" class="ms-diff-row">
+              <span class="ms-diff-ic">🌱</span>
+              <span class="ms-diff-tx"><b>쉬움</b><i>8 × 8 · 지뢰 10개 · 기본 300점</i></span>
+              <span id="msBestEasy" class="text-[10px] font-black text-indigo-600 text-right leading-tight">기록 없음</span>
+            </button>
+            <button type="button" data-ms-diff="normal" class="ms-diff-row">
+              <span class="ms-diff-ic">🔥</span>
+              <span class="ms-diff-tx"><b>보통</b><i>10 × 10 · 지뢰 18개 · 기본 600점</i></span>
+              <span id="msBestNormal" class="text-[10px] font-black text-indigo-600 text-right leading-tight">기록 없음</span>
+            </button>
+            <button type="button" data-ms-diff="hard" class="ms-diff-row">
+              <span class="ms-diff-ic">💀</span>
+              <span class="ms-diff-tx"><b>어려움</b><i>12 × 12 · 지뢰 28개 · 기본 1000점</i></span>
+              <span id="msBestHard" class="text-[10px] font-black text-indigo-600 text-right leading-tight">기록 없음</span>
+            </button>
+          </div>
+          <p class="text-[10.5px] font-bold text-slate-500 leading-snug">📱 폰은 <b>길게 누르기</b>, 🖱️ PC는 <b>오른쪽 클릭</b>으로 🚩 깃발을 꽂아요. 클리어하면 기본점 + 빠른 시간 보너스가 랭킹 점수가 됩니다.</p>
+          <button id="msDiffBackBtn" type="button" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-extrabold transition">← 게임 목록으로 돌아가기</button>
+        </div>
+
+        <!-- Stage B5: 숫자 조합 퍼즐 (ver.4.87) -->
+        <div id="gameStageMake24" class="hidden space-y-1.5">
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl p-2 bg-indigo-50 border border-indigo-200">
+              <p class="text-[10px] font-bold text-indigo-700">남은 시간</p>
+              <p id="m24TimeText" class="text-base font-black text-slate-900" style="font-variant-numeric:tabular-nums">1:30</p>
+            </div>
+            <div class="rounded-xl p-2 bg-amber-50 border border-amber-200">
+              <p class="text-[10px] font-bold text-amber-700">점수</p>
+              <p id="m24ScoreText" class="text-base font-black text-slate-900" style="font-variant-numeric:tabular-nums">0</p>
+            </div>
+            <div class="rounded-xl p-2 bg-emerald-50 border border-emerald-200">
+              <p class="text-[10px] font-bold text-emerald-700">연속 콤보</p>
+              <p id="m24ComboText" class="text-base font-black text-slate-900">0🔥</p>
+            </div>
+          </div>
+          <div class="h-2 rounded-full bg-slate-100 overflow-hidden">
+            <div id="m24TimeBar" class="h-full bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 transition-all duration-200" style="width:100%"></div>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span id="m24LvChip" class="px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-black">기본</span>
+            <span id="m24FootText" class="text-[9.5px] font-bold text-slate-500 text-right leading-tight">숫자 4개를 모두 써서 24 만들기</span>
+          </div>
+
+          <div class="m24-qbox">
+            <div class="m24-qbox-l"><span>목표</span><b>24</b></div>
+            <div class="m24-qbox-r">
+              <p class="m24-ask" id="m24AskText">숫자 카드 → 연산자 → 숫자 카드 순서로 누르세요.</p>
+              <p class="m24-qhint" id="m24HintText">1장이 남아 24가 되면 정답!</p>
+            </div>
+          </div>
+
+          <div class="m24-flashlane"><span class="m24-flash" id="m24Flash"></span></div>
+          <div class="m24-cards" id="m24Cards"></div>
+
+          <div class="m24-ops" id="m24Ops">
+            <button type="button" data-m24-op="+" aria-label="더하기">＋</button>
+            <button type="button" data-m24-op="−" aria-label="빼기">−</button>
+            <button type="button" data-m24-op="×" aria-label="곱하기">×</button>
+            <button type="button" data-m24-op="÷" aria-label="나누기">÷</button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-0.5">
+            <button id="m24UndoBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-[11px] font-extrabold transition">↩️ 되돌리기</button>
+            <button id="m24ResetBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 text-[11px] font-extrabold transition">🔄 초기화</button>
+            <button id="m24PassBtn" type="button" class="py-2 rounded-xl bg-amber-50 border border-amber-200 hover:bg-amber-100 text-amber-800 text-[11px] font-extrabold transition">⏭️ 패스</button>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="m24QuitBtn" type="button" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold transition">그만하고 결과 보기</button>
+            <button id="m24LobbyBtn" type="button" class="py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-[11px] font-extrabold transition">🎮 게임 목록</button>
+          </div>
+          <p class="m24-foot">카드 → 연산자 → 카드 순서로 누르면 괄호가 자동으로 생깁니다. 중간에 분수가 나와도 정확히 계산돼요.</p>
+        </div>
+
+        <!-- Stage B6: 클래식 지뢰찾기 플레이 (ver.4.87) -->
+        <div id="gameStageMinesweeper" class="hidden space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <p id="msDiffLabel" class="text-[11px] font-black text-slate-700">쉬움 · 8 × 8 · 지뢰 10</p>
+            <span id="msStateChip" class="px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-black">진행 중</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="rounded-xl p-2 bg-slate-100">
+              <p class="text-[10px] font-bold text-slate-500">남은 지뢰</p>
+              <p id="msMinesText" class="text-base font-black text-rose-600">10</p>
+            </div>
+            <div class="rounded-xl p-2 bg-slate-100">
+              <p class="text-[10px] font-bold text-slate-500">경과 시간</p>
+              <p id="msTimeText" class="text-base font-black text-slate-900" style="font-variant-numeric:tabular-nums">0:00</p>
+            </div>
+            <div class="rounded-xl p-2 bg-slate-100">
+              <p class="text-[10px] font-bold text-slate-500">깃발</p>
+              <p id="msFlagsText" class="text-base font-black text-amber-600">0</p>
+            </div>
+          </div>
+
+          <div class="ms-modeseg" id="msModeSeg">
+            <button type="button" data-ms-mode="dig" class="on">⛏️ 파기</button>
+            <button type="button" data-ms-mode="flag">🚩 깃발</button>
+          </div>
+
+          <div id="msBoard" class="ms-board" role="grid" aria-label="지뢰찾기 보드"></div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button id="msRestartBtn" type="button" class="py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold transition">🔄 이 난이도로 새 판</button>
+            <button id="msDiffBtn" type="button" class="py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-[11px] font-extrabold transition">🎚️ 난이도 선택</button>
+          </div>
+          <p class="text-[9.5px] font-bold text-slate-400 text-center leading-tight">길게 누르면 🚩 · 열린 숫자를 누르면 주변 자동 열기 · 지뢰를 밟으면 그 판은 끝나요</p>
+        </div>
+
         <!-- Stage C: Result & Score Submission (with Identity Verification Code) -->
         <div id="gameStageResult" class="hidden space-y-3.5">
           <div class="rounded-2xl p-4 bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 border-2 border-amber-300 text-center space-y-1.5">
             <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[10px] font-black">GAME OVER</span>
             <h4 class="text-2xl font-black text-slate-900">+<span id="gameFinalScoreText">0</span>점 획득!</h4>
             <p id="gameFinalDetailText" class="text-xs font-bold text-slate-600">정답 0개 · 최대 0콤보</p>
+          </div>
+
+          <!-- ver.4.87: 숫자 조합 퍼즐은 마지막 문제의 숫자·해답을 결과 화면에 보여 준다 -->
+          <div id="gameFinalSolutionBox" class="hidden rounded-2xl p-3 bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[10px] font-black text-slate-500">마지막 문제</p>
+              <p class="text-[10px] font-black text-indigo-600">해답</p>
+            </div>
+            <div id="gameFinalSolutionNums" class="flex gap-1.5 flex-wrap"></div>
+            <p id="gameFinalSolutionEq" class="text-xs font-extrabold text-slate-800 break-words"></p>
           </div>
 
           <div class="rounded-2xl p-3.5 bg-slate-50 border border-slate-200 space-y-2.5">
@@ -6194,15 +6408,17 @@
           return "#" + String(pinHash || "0000").slice(0, 4);
         }
 
-        // ===== ver.4.86: 게임별 랭킹(5종) · 이름 O 마스킹 · 홈 카드 자동 회전 =====
-        // 게임 구분은 기록(gameEvents[i].mode)의 값과 그대로 맞춘다: speed / ox / 2048 / sudoku
-        var GAME_RANK_ORDER = ["all", "speed", "ox", "2048", "sudoku"];
+        // ===== ver.4.86~4.87: 게임별 랭킹(7종) · 이름 O 마스킹 · 홈 카드 자동 회전 =====
+        // 게임 구분은 기록(gameEvents[i].mode)의 값과 그대로 맞춘다: speed / ox / 2048 / sudoku / make24 / minesweeper
+        var GAME_RANK_ORDER = ["all", "speed", "ox", "2048", "sudoku", "make24", "minesweeper"];
         var GAME_RANK_META = {
           all:    { icon: "🏆", label: "전체 종합",    short: "전체" },
           speed:  { icon: "⚡", label: "암산 · 특수각", short: "암산" },
           ox:     { icon: "📐", label: "수능 공식 OX",  short: "OX" },
           "2048": { icon: "🔢", label: "2048 수학",    short: "2048" },
-          sudoku: { icon: "🧩", label: "9×9 스도쿠",   short: "스도쿠" }
+          sudoku: { icon: "🧩", label: "9×9 스도쿠",   short: "스도쿠" },
+          make24: { icon: "🎯", label: "숫자 조합 퍼즐", short: "숫자 조합" },
+          minesweeper: { icon: "💣", label: "클래식 지뢰찾기", short: "지뢰찾기" }
         };
         var GAME_RANK_ROTATE_MS = 3500;
         var gameRankView = "all";        // 홈 카드가 지금 보여 주는 게임
@@ -7361,6 +7577,9 @@
           document.getElementById("gameStagePlay").classList.toggle("hidden", stage !== "play");
           document.getElementById("gameStage2048").classList.toggle("hidden", stage !== "2048");
           document.getElementById("gameStageSudoku").classList.toggle("hidden", stage !== "sudoku");
+          document.getElementById("gameStageMsDiff").classList.toggle("hidden", stage !== "msDiff");
+          document.getElementById("gameStageMake24").classList.toggle("hidden", stage !== "make24");
+          document.getElementById("gameStageMinesweeper").classList.toggle("hidden", stage !== "minesweeper");
           document.getElementById("gameStageResult").classList.toggle("hidden", stage !== "result");
         }
 
@@ -7499,6 +7718,8 @@
         document.getElementById("closeMathGameModalBtn").addEventListener("click", function () {
           stopGameTimer();
           stopSudokuTimer();
+          stopMake24Run();
+          stopMsRun();
           gameRunning = false;
           g2048Active = false;
           sudokuActive = false;
@@ -7523,6 +7744,8 @@
         document.getElementById("replayGameBtn").addEventListener("click", function () {
           if (activeGameMode === "2048") start2048Game();
           else if (activeGameMode === "sudoku") startSudokuGame(sudokuDiff);
+          else if (activeGameMode === "make24") startMake24Game();
+          else if (activeGameMode === "minesweeper") startMsRun(msDiffKey);
           else startMathGame(activeGameMode);
         });
         document.getElementById("viewRankFromResultBtn").addEventListener("click", function () {
@@ -8179,6 +8402,805 @@
           }
         });
 
+
+        /* ══════════════════════════════════════════════════════════════════
+           ver.4.87: 새 미니게임 2종 — 🎯 숫자 조합 퍼즐 / 💣 클래식 지뢰찾기
+           시연용 미니앱(work/new_games_demo_miniapp)에서 검증한 로직을 그대로 옮기고,
+           점수 등록은 기존 결과 화면(gameStageResult → saveGameScoreBtn)을 그대로 쓴다.
+           게임 구분(gameEvents[i].mode)은 "make24" / "minesweeper".
+           ══════════════════════════════════════════════════════════════════ */
+
+        /* ---------- 정확한 분수 계산(부동소수 오차 없음) ---------- */
+        function m24Gcd(a, b) {
+          a = Math.abs(a); b = Math.abs(b);
+          while (b) { var t = a % b; a = b; b = t; }
+          return a || 1;
+        }
+        function m24R(n, d) {
+          if (d === undefined) d = 1;
+          if (d < 0) { n = -n; d = -d; }
+          var g = m24Gcd(n, d);
+          return { n: n / g, d: d / g };
+        }
+        function m24Add(a, b) { return m24R(a.n * b.d + b.n * a.d, a.d * b.d); }
+        function m24Sub(a, b) { return m24R(a.n * b.d - b.n * a.d, a.d * b.d); }
+        function m24Mul(a, b) { return m24R(a.n * b.n, a.d * b.d); }
+        function m24Div(a, b) { return b.n === 0 ? null : m24R(a.n * b.d, a.d * b.n); }
+        function m24IsInt(a) { return a.d === 1; }
+        function m24EqInt(a, v) { return a.n === v * a.d; }
+        function m24Text(a) { return a.d === 1 ? String(a.n) : (a.n + "/" + a.d); }
+        function m24Html(a) {
+          if (a.d === 1) return String(a.n).replace("-", "−");
+          return '<span class="m24-frac"><i>' + String(a.n).replace("-", "−") + '</i><u></u><i>' + a.d + '</i></span>';
+        }
+        function m24Len(a) { return m24Text(a).length; }
+
+        /* 해답 문자열을 정확한 분수로 계산 */
+        function m24EvalExpr(str) {
+          var toks = String(str).match(/\d+|[+\-−×÷()]/g) || [];
+          var i = 0;
+          function expr() {
+            var v = term();
+            while (i < toks.length && (toks[i] === "+" || toks[i] === "−" || toks[i] === "-")) {
+              var op = toks[i++]; var r = term();
+              v = (op === "+") ? m24Add(v, r) : m24Sub(v, r);
+            }
+            return v;
+          }
+          function term() {
+            var v = factor();
+            while (i < toks.length && (toks[i] === "×" || toks[i] === "÷")) {
+              var op = toks[i++]; var r = factor();
+              v = (op === "×") ? m24Mul(v, r) : m24Div(v, r);
+              if (!v) throw new Error("div0");
+            }
+            return v;
+          }
+          function factor() {
+            var t = toks[i++];
+            if (t === "(") { var v = expr(); i++; return v; }
+            return m24R(parseInt(t, 10));
+          }
+          var out = expr();
+          if (i !== toks.length) throw new Error("bad expr");
+          return out;
+        }
+
+        function m24StripOuter(e) {
+          if (e.charAt(0) !== "(" || e.charAt(e.length - 1) !== ")") return e;
+          var depth = 0;
+          for (var i = 0; i < e.length; i++) {
+            if (e.charAt(i) === "(") depth++;
+            else if (e.charAt(i) === ")") {
+              depth--;
+              if (depth === 0 && i !== e.length - 1) return e;
+            }
+          }
+          return e.slice(1, -1);
+        }
+
+        /* 꼭 필요한 괄호만 남기는 식 결합 */
+        function m24ExprJoin(a, op, b) {
+          var p = (op === "+" || op === "−") ? 1 : 2;
+          var left = (a.p < p) ? "(" + a.e + ")" : a.e;
+          var needRight = (b.p < p) || (b.p === p && (op === "−" || op === "÷"));
+          var right = needRight ? "(" + b.e + ")" : b.e;
+          return { e: left + " " + op + " " + right, p: p };
+        }
+
+        /* ---------- 문제 풀 (사이트에서 검증 후 사용) ---------- */
+  var M24_POOL_RAW = [{"n":[3,4,10,13],"lv":"e","s":"4 − 3 + 10 + 13"},{"n":[1,1,2,8],"lv":"e","s":"8 × (2 + 1 × 1)"},{"n":[5,8,9,12],"lv":"e","s":"8 − 5 + 9 + 12"},{"n":[1,2,4,8],"lv":"e","s":"1 × 2 × (4 + 8)"},{"n":[1,5,6,12],"lv":"e","s":"1 + 5 + 6 + 12"},{"n":[4,8,9,11],"lv":"e","s":"8 − 4 + 9 + 11"},{"n":[7,9,13,13],"lv":"e","s":"7 − 9 + 13 + 13"},{"n":[1,6,7,12],"lv":"e","s":"6 − 1 + 7 + 12"},{"n":[2,2,4,7],"lv":"e","s":"4 × 7 − 2 × 2"},{"n":[6,6,6,9],"lv":"e","s":"6 − 6 × (6 − 9)"},{"n":[2,7,9,10],"lv":"e","s":"7 − 2 + 9 + 10"},{"n":[11,12,12,13],"lv":"e","s":"11 + 12 + 13 − 12"},{"n":[1,5,10,10],"lv":"e","s":"5 − 1 + 10 + 10"},{"n":[2,3,6,9],"lv":"e","s":"2 × 6 + 3 + 9"},{"n":[2,6,6,12],"lv":"e","s":"2 × 12 + 6 − 6"},{"n":[2,6,7,9],"lv":"e","s":"2 + 6 + 7 + 9"},{"n":[3,6,9,13],"lv":"e","s":"3 × 13 − 6 − 9"},{"n":[1,4,9,10],"lv":"e","s":"1 + 4 + 9 + 10"},{"n":[5,5,8,10],"lv":"e","s":"8 × (5 + 10) ÷ 5"},{"n":[3,3,9,10],"lv":"e","s":"3 − 9 + 3 × 10"},{"n":[2,3,11,12],"lv":"e","s":"3 − 2 + 11 + 12"},{"n":[1,2,12,13],"lv":"e","s":"1 − 2 + 12 + 13"},{"n":[1,3,6,7],"lv":"e","s":"7 − 1 + 3 × 6"},{"n":[2,3,12,12],"lv":"e","s":"12 − 12 × (2 − 3)"},{"n":[1,4,4,12],"lv":"e","s":"12 − 4 × (1 − 4)"},{"n":[7,7,12,12],"lv":"e","s":"7 − 7 + 12 + 12"},{"n":[2,8,9,12],"lv":"e","s":"2 × 12 × (9 − 8)"},{"n":[3,7,8,8],"lv":"e","s":"8 × (7 − 3) − 8"},{"n":[2,2,8,8],"lv":"e","s":"8 × 2 × 2 − 8"},{"n":[2,4,6,9],"lv":"e","s":"4 × 9 − 2 × 6"},{"n":[4,6,8,12],"lv":"e","s":"12 × (4 + 6 − 8)"},{"n":[4,6,8,9],"lv":"e","s":"4 × 6 × (9 − 8)"},{"n":[1,3,4,9],"lv":"e","s":"1 − 4 + 3 × 9"},{"n":[3,5,6,8],"lv":"e","s":"3 × 8 × (6 − 5)"},{"n":[1,4,7,13],"lv":"e","s":"1 × 4 + 7 + 13"},{"n":[2,6,6,6],"lv":"e","s":"2 × 6 + 6 + 6"},{"n":[1,3,6,8],"lv":"e","s":"8 × (6 − 1 × 3)"},{"n":[4,8,10,10],"lv":"e","s":"8 − 4 + 10 + 10"},{"n":[3,8,9,10],"lv":"e","s":"8 − 3 + 9 + 10"},{"n":[4,7,8,13],"lv":"e","s":"7 − 4 + 8 + 13"},{"n":[4,4,4,5],"lv":"m","s":"4 × (5 + 4 ÷ 4)"},{"n":[3,4,6,13],"lv":"m","s":"6 × (3 + 13) ÷ 4"},{"n":[2,8,8,11],"lv":"m","s":"2 × (11 + 8 ÷ 8)"},{"n":[7,12,12,13],"lv":"m","s":"12 × 12 ÷ (13 − 7)"},{"n":[3,7,7,12],"lv":"m","s":"12 × (3 − 7 ÷ 7)"},{"n":[4,8,8,11],"lv":"m","s":"(8 + 8 × 11) ÷ 4"},{"n":[4,6,7,9],"lv":"m","s":"6 × (7 + 9) ÷ 4"},{"n":[4,5,5,7],"lv":"m","s":"4 × (7 − 5 ÷ 5)"},{"n":[2,6,12,13],"lv":"m","s":"2 × 13 − 12 ÷ 6"},{"n":[9,9,10,13],"lv":"m","s":"9 ÷ 9 + 10 + 13"},{"n":[3,8,8,12],"lv":"m","s":"8 × 12 ÷ 3 − 8"},{"n":[3,4,8,13],"lv":"m","s":"8 × (13 − 4) ÷ 3"},{"n":[1,3,7,12],"lv":"m","s":"(7 − 1) × 12 ÷ 3"},{"n":[1,5,12,12],"lv":"m","s":"12 × 12 ÷ (1 + 5)"},{"n":[5,11,12,12],"lv":"m","s":"12 × 12 ÷ (11 − 5)"},{"n":[3,3,6,6],"lv":"m","s":"3 × (6 + 6 ÷ 3)"},{"n":[6,12,13,13],"lv":"m","s":"13 + 13 − 12 ÷ 6"},{"n":[5,7,10,10],"lv":"m","s":"10 + 7 × 10 ÷ 5"},{"n":[1,7,7,12],"lv":"m","s":"12 × (1 + 7 ÷ 7)"},{"n":[8,8,11,12],"lv":"m","s":"8 ÷ 8 + 11 + 12"},{"n":[6,12,12,13],"lv":"m","s":"(12 × 13 − 12) ÷ 6"},{"n":[7,10,12,13],"lv":"m","s":"12 × (7 + 13) ÷ 10"},{"n":[2,7,7,13],"lv":"m","s":"2 × (13 − 7 ÷ 7)"},{"n":[9,11,12,13],"lv":"m","s":"12 × (9 + 13) ÷ 11"},{"n":[6,8,9,11],"lv":"m","s":"6 × 8 ÷ (11 − 9)"},{"n":[5,5,13,13],"lv":"m","s":"5 × 5 − 13 ÷ 13"},{"n":[5,10,10,11],"lv":"m","s":"(10 + 10 × 11) ÷ 5"},{"n":[3,7,11,11],"lv":"m","s":"3 × (7 + 11 ÷ 11)"},{"n":[4,5,10,10],"lv":"m","s":"4 + 10 × 10 ÷ 5"},{"n":[3,6,13,13],"lv":"m","s":"13 + 13 − 6 ÷ 3"},{"n":[1,4,7,11],"lv":"m","s":"7 × (1 + 4) − 11"},{"n":[2,5,8,11],"lv":"m","s":"2 × (5 + 11) − 8"},{"n":[1,4,5,12],"lv":"m","s":"12 × (5 + 1 − 4)"},{"n":[4,7,9,10],"lv":"m","s":"4 × 10 − 7 − 9"},{"n":[3,7,12,12],"lv":"m","s":"12 × (12 − 3 − 7)"},{"n":[3,8,11,12],"lv":"m","s":"3 × 8 × (12 − 11)"},{"n":[2,4,10,13],"lv":"m","s":"2 × 4 × (13 − 10)"},{"n":[4,10,10,11],"lv":"m","s":"4 × 11 − 10 − 10"},{"n":[3,6,6,13],"lv":"m","s":"6 × (13 − 3 − 6)"},{"n":[1,1,4,10],"lv":"m","s":"4 + 10 × (1 + 1)"},{"n":[1,3,4,6],"lv":"h","s":"6 ÷ (1 − 3 ÷ 4)"},{"n":[2,4,10,10],"lv":"h","s":"10 × (2 + 4 ÷ 10)"},{"n":[5,7,7,11],"lv":"h","s":"7 × (5 − 11 ÷ 7)"},{"n":[2,2,13,13],"lv":"h","s":"13 × (2 − 2 ÷ 13)"},{"n":[2,2,11,11],"lv":"h","s":"11 × (2 + 2 ÷ 11)"},{"n":[1,5,5,5],"lv":"h","s":"5 × (5 − 1 ÷ 5)"},{"n":[2,5,5,10],"lv":"h","s":"5 × (5 − 2 ÷ 10)"},{"n":[3,3,8,8],"lv":"h","s":"8 ÷ (3 − 8 ÷ 3)"},{"n":[2,7,7,10],"lv":"h","s":"7 × (2 + 10 ÷ 7)"},{"n":[1,6,6,8],"lv":"h","s":"6 ÷ (1 − 6 ÷ 8)"},{"n":[4,4,7,7],"lv":"h","s":"7 × (4 − 4 ÷ 7)"},{"n":[5,5,7,11],"lv":"h","s":"5 × (7 − 11 ÷ 5)"},{"n":[1,8,12,12],"lv":"h","s":"12 ÷ (12 ÷ 8 − 1)"},{"n":[1,4,5,6],"lv":"h","s":"6 ÷ (5 ÷ 4 − 1)"},{"n":[2,3,5,12],"lv":"h","s":"12 ÷ (3 − 5 ÷ 2)"},{"n":[3,3,7,7],"lv":"h","s":"7 × (3 + 3 ÷ 7)"}];
+        var M24_TIME_MS = 90 * 1000;
+        var M24_POOL = [];
+        var M24_POOL_DROPPED = [];
+        (function () {
+          for (var i = 0; i < M24_POOL_RAW.length; i++) {
+            var p = M24_POOL_RAW[i];
+            var ok = false;
+            try {
+              var v = m24EvalExpr(p.s);
+              var wantNums = p.n.slice().sort().join(",");
+              var usedNums = (String(p.s).match(/\d+/g) || []).map(function (x) { return parseInt(x, 10); }).sort().join(",");
+              ok = m24EqInt(v, 24) && usedNums === wantNums;
+            } catch (ePool) { ok = false; }
+            if (!ok) { M24_POOL_DROPPED.push(p); continue; }
+            M24_POOL.push({ n: p.n, lv: p.lv, s: m24StripOuter(p.s) });
+          }
+        })();
+
+        var M24_BASE = { e: 100, m: 130, h: 180 };
+        var m24Run = null;
+        var m24TimerId = null;
+        var m24CardSeq = 0;
+        var m24Playlist = [];
+        var m24PlaylistIdx = 0;
+
+        function m24BuildPlaylist() {
+          var W = { e: 0.85, m: 2.4, h: 0.95 };
+          var scored = M24_POOL.map(function (p) {
+            return { p: p, k: Math.pow(Math.random(), 1 / (W[p.lv] || 1)) };
+          });
+          scored.sort(function (a, b) { return b.k - a.k; });
+          var list = scored.map(function (x) { return x.p; });
+          for (var i = 0; i < list.length; i++) {
+            if (list[i].lv === "e") {
+              var first = list.splice(i, 1)[0];
+              list.unshift(first);
+              break;
+            }
+          }
+          return list;
+        }
+
+        function m24FindCard(id) {
+          if (!m24Run) return null;
+          for (var i = 0; i < m24Run.cards.length; i++) if (m24Run.cards[i].id === id) return m24Run.cards[i];
+          return null;
+        }
+
+        function m24NextPuzzle() {
+          if (!m24Run) return;
+          if (m24PlaylistIdx >= m24Playlist.length) { m24Playlist = m24BuildPlaylist(); m24PlaylistIdx = 0; }
+          var p = m24Playlist[m24PlaylistIdx++];
+          m24Run.puzzle = p;
+          m24Run.lastPuzzle = p;
+          m24Run.cards = p.n.map(function (v, i) {
+            return { id: "mc" + (++m24CardSeq), r: m24R(v), expr: String(v), p: 3, slot: i };
+          });
+          m24Run.hist = [];
+          m24Run.sel = null;
+          m24Run.op = null;
+          m24Run.locked = false;
+          m24Run.newId = null;
+          m24Run.msg = "";
+          m24Render();
+        }
+
+        function m24RenderTime() {
+          if (!m24Run) return;
+          var left = m24Run.timeLeft;
+          var tEl = document.getElementById("m24TimeText");
+          if (tEl) {
+            tEl.textContent = Math.floor(Math.ceil(left / 1000) / 60) + ":" + ("0" + (Math.ceil(left / 1000) % 60)).slice(-2);
+            tEl.className = "text-base font-black " + (left <= 15000 ? "text-rose-600" : "text-slate-900");
+          }
+          var bar = document.getElementById("m24TimeBar");
+          if (bar) bar.style.width = Math.max(0, Math.min(100, left / M24_TIME_MS * 100)) + "%";
+        }
+
+        function m24CardHtml(c) {
+          var cls = "m24-card";
+          if (m24Run.sel === c.id) cls += " is-sel";
+          if (m24Run.newId === c.id) cls += " is-new";
+          var vcls = "m24-val" + (m24Len(c.r) > 4 ? " small" : "");
+          var expr = (c.p < 3) ? c.expr : "";
+          return '<button type="button" class="' + cls + '" data-m24-card="' + c.id + '" aria-label="' + m24Text(c.r) + ' 카드">' +
+            '<span class="' + vcls + '">' + m24Html(c.r) + '</span>' +
+            '<span class="m24-expr">' + (expr || "&nbsp;") + '</span>' +
+            '</button>';
+        }
+
+        function m24Render() {
+          if (!m24Run) return;
+          document.getElementById("m24ScoreText").textContent = m24Run.score.toLocaleString();
+          document.getElementById("m24ComboText").textContent = m24Run.combo + "🔥";
+          var lvEl = document.getElementById("m24LvChip");
+          var lv = m24Run.puzzle ? m24Run.puzzle.lv : "m";
+          lvEl.textContent = lv === "h" ? "🔥 어려움" : (lv === "m" ? "보통" : "기본");
+
+          var wrap = document.getElementById("m24Cards");
+          var html = "";
+          m24Run.cards.forEach(function (c) { html += m24CardHtml(c); });
+          wrap.innerHTML = html;
+          m24Run.newId = null;
+
+          var ops = document.getElementById("m24Ops").children;
+          for (var i = 0; i < ops.length; i++) {
+            ops[i].classList.toggle("is-on", ops[i].getAttribute("data-m24-op") === m24Run.op);
+          }
+
+          var ask = document.getElementById("m24AskText");
+          if (m24Run.msg) {
+            ask.innerHTML = m24Run.msg;
+          } else if (m24Run.sel && m24Run.op) {
+            var selC = m24FindCard(m24Run.sel);
+            ask.innerHTML = "<b>" + (selC ? m24Text(selC.r) : "") + " " + m24Run.op + " ?</b> 두 번째 카드를 누르세요";
+          } else if (m24Run.sel) {
+            var selC2 = m24FindCard(m24Run.sel);
+            ask.innerHTML = "<b>" + (selC2 ? m24Text(selC2.r) : "") + "</b> 선택됨 · 연산자를 고르세요";
+          } else {
+            ask.innerHTML = "숫자 카드 → 연산자 → 숫자 카드 순서로 누르세요.";
+          }
+
+          var leftCards = m24Run.cards.length;
+          document.getElementById("m24HintText").textContent = m24Run.locked
+            ? "잠시만요, 다음 문제를 준비하고 있어요"
+            : (leftCards > 1 ? ("카드 " + leftCards + "장 남음 · 1장이 남아 24가 되면 정답") : "1장 남았어요! 24가 안 되면 되돌리기");
+
+          document.getElementById("m24FootText").textContent = "이번 판 정답 " + m24Run.solved + "개 · 최대 " + m24Run.bestCombo + "콤보 · 점수 " + m24Run.score.toLocaleString();
+        }
+
+        function m24SetMsg(msg) {
+          if (!m24Run) return;
+          m24Run.msg = msg;
+          m24Render();
+        }
+
+        function m24TapCard(id) {
+          if (!m24Run || !m24Run.running || m24Run.locked) return;
+          var card = m24FindCard(id);
+          if (!card) return;
+          if (m24Run.sel === id) {
+            m24Run.sel = null; m24Run.op = null; m24Run.msg = ""; m24Render(); return;
+          }
+          if (!m24Run.sel) {
+            m24Run.sel = id; m24Run.op = null; m24Run.msg = ""; m24Render(); return;
+          }
+          if (!m24Run.op) {
+            m24Run.sel = id; m24Run.msg = ""; m24Render(); return;
+          }
+          var a = m24FindCard(m24Run.sel), b = card;
+          var val = null;
+          if (m24Run.op === "+") val = m24Add(a.r, b.r);
+          else if (m24Run.op === "−") val = m24Sub(a.r, b.r);
+          else if (m24Run.op === "×") val = m24Mul(a.r, b.r);
+          else if (m24Run.op === "÷") {
+            if (b.r.n === 0) {
+              m24Run.op = null;
+              m24SetMsg("0으로는 나눌 수 없어요. 다른 카드를 고르세요.");
+              return;
+            }
+            val = m24Div(a.r, b.r);
+          }
+          if (!val) return;
+
+          m24Run.hist.push(m24Run.cards.map(function (c) { return { id: c.id, r: c.r, expr: c.expr, p: c.p, slot: c.slot }; }));
+          var joined = m24ExprJoin({ e: a.expr, p: a.p }, m24Run.op, { e: b.expr, p: b.p });
+          var newCard = { id: "mc" + (++m24CardSeq), r: val, expr: joined.e, p: joined.p, slot: Math.min(a.slot, b.slot) };
+          m24Run.cards = m24Run.cards.filter(function (c) { return c.id !== a.id && c.id !== b.id; });
+          m24Run.cards.push(newCard);
+          m24Run.cards.sort(function (x, y) { return x.slot - y.slot; });
+          m24Run.newId = newCard.id;
+          m24Run.sel = null; m24Run.op = null; m24Run.msg = "";
+
+          if (m24Run.cards.length === 1) {
+            if (m24EqInt(val, 24)) m24SolvePuzzle();
+            else m24Run.msg = "1장이 남았는데 <b>24가 아니에요</b> — 되돌리기로 한 단계만 취소해 보세요.";
+          }
+          m24Render();
+        }
+
+        function m24TapOp(op) {
+          if (!m24Run || !m24Run.running || m24Run.locked) return;
+          if (!m24Run.sel) {
+            var opsEl = document.getElementById("m24Ops");
+            opsEl.classList.add("m24-shake");
+            setTimeout(function () { opsEl.classList.remove("m24-shake"); }, 320);
+            m24SetMsg("먼저 숫자 카드를 한 장 골라주세요.");
+            return;
+          }
+          m24Run.op = (m24Run.op === op) ? null : op;
+          m24Run.msg = "";
+          m24Render();
+        }
+
+        function m24SolvePuzzle() {
+          if (!m24Run) return;
+          var lv = m24Run.puzzle.lv;
+          m24Run.solved++;
+          m24Run.combo++;
+          m24Run.bestCombo = Math.max(m24Run.bestCombo, m24Run.combo);
+          var bonus = Math.min(120, 30 * (m24Run.combo - 1));
+          var gain = (M24_BASE[lv] || 130) + bonus;
+          m24Run.score += gain;
+          m24Run.locked = true;
+          m24Run.msg = "<b>정답!</b> " + (bonus ? ("콤보 +" + bonus + " 보너스까지! ") : "") + "24를 완성했어요.";
+          var flash = document.getElementById("m24Flash");
+          if (flash) {
+            flash.textContent = "정답 +" + gain;
+            flash.classList.remove("on");
+            void flash.offsetWidth;
+            flash.classList.add("on");
+            setTimeout(function () { flash.classList.remove("on"); }, 800);
+          }
+          m24Render();
+          setTimeout(function () {
+            if (!m24Run || !m24Run.running) return;
+            m24NextPuzzle();
+          }, 620);
+        }
+
+        function m24Undo() {
+          if (!m24Run || !m24Run.running || m24Run.locked) return;
+          if (!m24Run.hist.length) { m24SetMsg("되돌릴 단계가 없어요."); return; }
+          m24Run.cards = m24Run.hist.pop();
+          m24Run.sel = null; m24Run.op = null; m24Run.msg = ""; m24Run.newId = null;
+          m24Render();
+        }
+
+        function m24Reset() {
+          if (!m24Run || !m24Run.running || m24Run.locked || !m24Run.puzzle) return;
+          m24Run.cards = m24Run.puzzle.n.map(function (v, i) {
+            return { id: "mc" + (++m24CardSeq), r: m24R(v), expr: String(v), p: 3, slot: i };
+          });
+          m24Run.hist = []; m24Run.sel = null; m24Run.op = null; m24Run.msg = ""; m24Run.newId = null;
+          m24Render();
+        }
+
+        function m24Pass() {
+          if (!m24Run || !m24Run.running || m24Run.locked) return;
+          m24Run.passes++;
+          m24Run.combo = 0;
+          m24Run.sel = null; m24Run.op = null; m24Run.msg = "";
+          m24NextPuzzle();
+        }
+
+        /* 결과 화면에 '마지막 문제 해답'을 그린다 */
+        function m24RenderSolution(p) {
+          var box = document.getElementById("gameFinalSolutionBox");
+          var numsEl = document.getElementById("gameFinalSolutionNums");
+          var eqEl = document.getElementById("gameFinalSolutionEq");
+          if (!box || !numsEl || !eqEl) return;
+          if (!p) { box.classList.add("hidden"); return; }
+          var chips = "";
+          for (var i = 0; i < p.n.length; i++) {
+            chips += '<span class="w-8 h-9 rounded-lg bg-white border border-slate-300 flex items-center justify-center text-sm font-black text-slate-900">' + p.n[i] + '</span>';
+          }
+          numsEl.innerHTML = chips;
+          var eq = p.s ? (p.s.replace(/÷/g, " ÷ ").replace(/×/g, " × ").replace(/−/g, " − ").replace(/\s+/g, " ").trim() + " = 24") : "해답을 찾지 못했어요";
+          eqEl.textContent = eq;
+          box.classList.remove("hidden");
+        }
+
+        function stopMake24Run() {
+          if (m24TimerId) { clearInterval(m24TimerId); m24TimerId = null; }
+          if (m24Run) m24Run.running = false;
+          m24Run = null;
+        }
+
+        function startMake24Game() {
+          stopGameTimer();
+          stopSudokuTimer();
+          stopMsRun();
+          gameRunning = false;
+          g2048Active = false;
+          sudokuActive = false;
+          activeGameMode = "make24";
+          m24Playlist = m24BuildPlaylist();
+          m24PlaylistIdx = 0;
+          m24Run = {
+            score: 0, combo: 0, bestCombo: 0, solved: 0, passes: 0,
+            running: true, endsAt: Date.now() + M24_TIME_MS, timeLeft: M24_TIME_MS,
+            cards: [], hist: [], sel: null, op: null, locked: false,
+            puzzle: null, lastPuzzle: null, newId: null, msg: ""
+          };
+          setGameStage("make24");
+          m24NextPuzzle();
+          m24RenderTime();
+          if (m24TimerId) clearInterval(m24TimerId);
+          m24TimerId = setInterval(function () {
+            if (!m24Run || !m24Run.running) { if (m24TimerId) { clearInterval(m24TimerId); m24TimerId = null; } return; }
+            m24Run.timeLeft = Math.max(0, m24Run.endsAt - Date.now());
+            m24RenderTime();
+            if (m24Run.timeLeft <= 0) endMake24Run("time");
+          }, 200);
+        }
+
+        function endMake24Run(reason) {
+          if (!m24Run) return;
+          var run = m24Run;
+          run.running = false;
+          if (m24TimerId) { clearInterval(m24TimerId); m24TimerId = null; }
+          var rawScore = Math.max(0, Math.round(run.score));
+          var bestBefore = Number(loadStorage("lsh_m24_best_v1", 0)) || 0;
+          if (rawScore > bestBefore) saveStorage("lsh_m24_best_v1", rawScore);
+
+          activeGameMode = "make24";
+          gameScore = Math.min(5000, rawScore); // 랭킹(시트) 점수 상한 5000과 맞춘다
+          scoreSavedForRun = false;
+          document.getElementById("gameFinalScoreText").textContent = String(gameScore);
+          var detail = "숫자 조합 퍼즐(" + (reason === "time" ? "90초 종료" : "직접 종료") + ") · 정답 " + run.solved + "개 · 최대 " + run.bestCombo + "콤보" +
+            (run.passes ? " · 패스 " + run.passes + "회" : "");
+          document.getElementById("gameFinalDetailText").textContent = detail;
+          m24RenderSolution(run.lastPuzzle);
+          var nickInput = document.getElementById("gameNickInput");
+          var pinInput = document.getElementById("gamePinInput");
+          if (nickInput && gameProfile.nick) nickInput.value = gameProfile.nick;
+          if (pinInput) pinInput.value = "";
+          var saveBtn = document.getElementById("saveGameScoreBtn");
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "🏆 점수 누적하고 랭킹 올리기";
+          }
+          setGameStage("result");
+          m24Run = null;
+          showToast("🎯 숫자 조합 퍼즐 " + gameScore + "점! 결과 화면에서 랭킹에 올려 보세요.");
+        }
+
+        /* ══════════════ 클래식 지뢰찾기 ══════════════ */
+        var MS_DIFF = {
+          easy:   { n: 8,  mines: 10, base: 300,  par: 75,  label: "쉬움" },
+          normal: { n: 10, mines: 18, base: 600,  par: 140, label: "보통" },
+          hard:   { n: 12, mines: 28, base: 1000, par: 210, label: "어려움" }
+        };
+        var msDiffKey = "easy";
+        var msRun = null;
+        var msTimerId = null;
+        var msCellEls = [];
+
+        function msBestGet(diff) {
+          var all = loadStorage("lsh_ms_best_v1", {}) || {};
+          var b = all[diff];
+          return (b && typeof b.score === "number") ? b : null;
+        }
+        function msBestSet(diff, score, time) {
+          var all = loadStorage("lsh_ms_best_v1", {}) || {};
+          all[diff] = { score: score, time: time };
+          saveStorage("lsh_ms_best_v1", all);
+        }
+        function msRefreshBestLabels() {
+          var keys = ["easy", "normal", "hard"];
+          var bestTop = null;
+          for (var i = 0; i < keys.length; i++) {
+            var b = msBestGet(keys[i]);
+            var el = document.getElementById("msBest" + keys[i].charAt(0).toUpperCase() + keys[i].slice(1));
+            if (el) {
+              if (b) el.innerHTML = b.score.toLocaleString() + "점<br>" + b.time + "초";
+              else el.textContent = "기록 없음";
+            }
+            if (b && (!bestTop || b.score > bestTop.b.score)) bestTop = { k: keys[i], b: b };
+          }
+          var chip = document.getElementById("msBestChip");
+          if (chip) chip.textContent = bestTop ? (MS_DIFF[bestTop.k].label + " " + bestTop.b.score.toLocaleString() + "점") : "기록 없음";
+        }
+
+        function stopMsRun() {
+          if (msTimerId) { clearInterval(msTimerId); msTimerId = null; }
+          if (msRun) msRun.over = true;
+          msRun = null;
+        }
+
+        function msNeighbors(i) {
+          var r = Math.floor(i / msRun.n), c = i % msRun.n, out = [];
+          for (var dr = -1; dr <= 1; dr++) {
+            for (var dc = -1; dc <= 1; dc++) {
+              if (!dr && !dc) continue;
+              var rr = r + dr, cc = c + dc;
+              if (rr < 0 || cc < 0 || rr >= msRun.n || cc >= msRun.n) continue;
+              out.push(rr * msRun.n + cc);
+            }
+          }
+          return out;
+        }
+
+        function msPlaceMines(safe) {
+          var size = msRun.n * msRun.n;
+          var banned = {};
+          banned[safe] = true;
+          msNeighbors(safe).forEach(function (i) { banned[i] = true; });
+          var spots = [];
+          for (var i = 0; i < size; i++) if (!banned[i]) spots.push(i);
+          spots = shuffleArr(spots);
+          var take = Math.min(msRun.mines, spots.length);
+          for (var k = 0; k < take; k++) msRun.mine[spots[k]] = 1;
+          msRun.mines = take;
+          for (var j = 0; j < size; j++) {
+            if (msRun.mine[j]) continue;
+            var c = 0;
+            msNeighbors(j).forEach(function (x) { if (msRun.mine[x]) c++; });
+            msRun.num[j] = c;
+          }
+        }
+
+        function msStartTimer() {
+          if (!msRun || msRun.t0) return;
+          msRun.t0 = Date.now();
+          if (msTimerId) clearInterval(msTimerId);
+          msTimerId = setInterval(function () {
+            if (!msRun || msRun.over) { if (msTimerId) { clearInterval(msTimerId); msTimerId = null; } return; }
+            msRun.elapsed = Math.floor((Date.now() - msRun.t0) / 1000);
+            var t = document.getElementById("msTimeText");
+            if (t) t.textContent = Math.floor(msRun.elapsed / 60) + ":" + ("0" + (msRun.elapsed % 60)).slice(-2);
+          }, 250);
+        }
+
+        function msOpenCell(i) {
+          if (!msRun || msRun.over) return;
+          if (msRun.flag[i] || msRun.open[i]) return;
+          if (!msRun.placed) {
+            msPlaceMines(i);
+            msRun.placed = true;
+            msStartTimer();
+          }
+          if (msRun.mine[i]) { msBoom(i); return; }
+          var stack = [i];
+          while (stack.length) {
+            var idx = stack.pop();
+            if (msRun.open[idx] || msRun.flag[idx]) continue;
+            if (msRun.mine[idx]) continue;
+            msRun.open[idx] = 1;
+            msRun.opened++;
+            if (msRun.num[idx] === 0) {
+              msNeighbors(idx).forEach(function (j) {
+                if (!msRun.open[j] && !msRun.flag[j] && !msRun.mine[j]) stack.push(j);
+              });
+            }
+          }
+          msRender();
+          msCheckWin();
+        }
+
+        function msToggleFlag(i) {
+          if (!msRun || msRun.over || msRun.open[i]) return;
+          msRun.flag[i] = msRun.flag[i] ? 0 : 1;
+          msRun.flags += msRun.flag[i] ? 1 : -1;
+          msRender();
+        }
+
+        function msChord(i) {
+          if (!msRun || msRun.over || !msRun.open[i]) return;
+          var num = msRun.num[i];
+          if (!num) return;
+          var nb = msNeighbors(i);
+          var flagged = 0;
+          nb.forEach(function (j) { if (msRun.flag[j]) flagged++; });
+          if (flagged !== num) return;
+          var targets = nb.filter(function (j) { return !msRun.flag[j] && !msRun.open[j]; });
+          for (var k = 0; k < targets.length; k++) {
+            if (!msRun || msRun.over) break;
+            msOpenCell(targets[k]);
+          }
+        }
+
+        function msSetChip(text, tone) {
+          var chip = document.getElementById("msStateChip");
+          if (!chip) return;
+          chip.textContent = text;
+          if (tone === "bad") {
+            chip.className = "px-2 py-0.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-[10px] font-black";
+          } else if (tone === "good") {
+            chip.className = "px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-black";
+          } else {
+            chip.className = "px-2 py-0.5 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[10px] font-black";
+          }
+        }
+
+        function msBoom(i) {
+          if (!msRun) return;
+          msRun.over = true;
+          msRun.won = false;
+          if (msTimerId) { clearInterval(msTimerId); msTimerId = null; }
+          msRun.boomAt = i;
+          msRun.elapsed = msRun.t0 ? Math.floor((Date.now() - msRun.t0) / 1000) : 0;
+          msRender();
+          msSetChip("지뢰 폭발", "bad");
+          showToast("💥 지뢰를 밟았어요! 같은 난이도로 다시 도전해 보세요.");
+        }
+
+        function msCheckWin() {
+          if (!msRun || msRun.over) return;
+          if (msRun.opened === msRun.n * msRun.n - msRun.mines) {
+            msRun.over = true;
+            msRun.won = true;
+            if (msTimerId) { clearInterval(msTimerId); msTimerId = null; }
+            msRun.elapsed = msRun.t0 ? Math.floor((Date.now() - msRun.t0) / 1000) : 0;
+            msRender();
+            msSetChip("클리어!", "good");
+            msFinishClear();
+          }
+        }
+
+        function msFinishClear() {
+          if (!msRun) return;
+          var d = MS_DIFF[msRun.diff] || MS_DIFF.easy;
+          var bonus = Math.max(0, Math.round(d.base * 0.9 * (d.par - msRun.elapsed) / d.par));
+          var score = d.base + bonus;
+          var prev = msBestGet(msRun.diff);
+          if (!prev || score > prev.score || (score === prev.score && msRun.elapsed < prev.time)) {
+            msBestSet(msRun.diff, score, msRun.elapsed);
+          }
+          msRefreshBestLabels();
+
+          activeGameMode = "minesweeper";
+          gameScore = Math.min(5000, score);
+          scoreSavedForRun = false;
+          document.getElementById("gameFinalScoreText").textContent = String(gameScore);
+          document.getElementById("gameFinalDetailText").textContent =
+            "지뢰찾기(" + d.label + " " + msRun.n + "×" + msRun.n + ") 클리어 · " + msRun.elapsed + "초 · 기본 " + d.base + "점 + 시간 보너스 " + bonus + "점";
+          var solBox = document.getElementById("gameFinalSolutionBox");
+          if (solBox) solBox.classList.add("hidden");
+          var nickInput = document.getElementById("gameNickInput");
+          var pinInput = document.getElementById("gamePinInput");
+          if (nickInput && gameProfile.nick) nickInput.value = gameProfile.nick;
+          if (pinInput) pinInput.value = "";
+          var saveBtn = document.getElementById("saveGameScoreBtn");
+          if (saveBtn) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "🏆 점수 누적하고 랭킹 올리기";
+          }
+          setGameStage("result");
+          showToast("🎉 지뢰밭 클리어! " + gameScore + "점을 획득했어요.");
+        }
+
+        function msRender() {
+          if (!msRun) return;
+          var size = msRun.n * msRun.n;
+          for (var i = 0; i < size; i++) {
+            var el = msCellEls[i];
+            if (!el) continue;
+            var cls = "ms-cell";
+            var txt = "";
+            if (msRun.open[i]) {
+              cls += " open";
+              if (msRun.num[i] > 0) { cls += " n" + msRun.num[i]; txt = String(msRun.num[i]); }
+              else cls += " zero";
+            } else if (msRun.flag[i]) {
+              cls += " flag";
+              txt = "🚩";
+            }
+            if (msRun.over && msRun.mine[i] && !msRun.open[i]) {
+              if (msRun.won) { cls += " flag"; txt = "🚩"; }
+              else { cls += (i === msRun.boomAt) ? " boom" : " mine"; txt = "💣"; }
+            }
+            if (msRun.over && !msRun.won && !msRun.mine[i] && msRun.flag[i]) {
+              cls += " wrong";
+              txt = "✕";
+            }
+            if (el.className !== cls) el.className = cls;
+            if (el.textContent !== txt) el.textContent = txt;
+          }
+          document.getElementById("msMinesText").textContent = String(msRun.mines - msRun.flags);
+          document.getElementById("msFlagsText").textContent = String(msRun.flags);
+          document.getElementById("msTimeText").textContent = Math.floor(msRun.elapsed / 60) + ":" + ("0" + (msRun.elapsed % 60)).slice(-2);
+        }
+
+        function msSetMode(mode) {
+          if (!msRun) return;
+          msRun.mode = mode;
+          var btns = document.querySelectorAll("#msModeSeg button");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle("on", btns[i].getAttribute("data-ms-mode") === mode);
+          }
+        }
+
+        function msBuildBoard() {
+          var board = document.getElementById("msBoard");
+          if (!board) return;
+          board.style.gridTemplateColumns = "repeat(" + msRun.n + ", minmax(0, 1fr))";
+          var html = "";
+          for (var i = 0; i < msRun.n * msRun.n; i++) {
+            html += '<button type="button" class="ms-cell" data-ms-cell="' + i + '" role="gridcell" aria-label="' + (Math.floor(i / msRun.n) + 1) + '행 ' + (i % msRun.n + 1) + '열"></button>';
+          }
+          board.innerHTML = html;
+          msCellEls = Array.prototype.slice.call(board.querySelectorAll(".ms-cell"));
+        }
+
+        function startMsRun(diffKey) {
+          stopGameTimer();
+          stopSudokuTimer();
+          stopMake24Run();
+          gameRunning = false;
+          g2048Active = false;
+          sudokuActive = false;
+          var d = MS_DIFF[diffKey] ? MS_DIFF[diffKey] : MS_DIFF.easy;
+          msDiffKey = MS_DIFF[diffKey] ? diffKey : "easy";
+          if (msTimerId) { clearInterval(msTimerId); msTimerId = null; }
+          var size = d.n * d.n;
+          msRun = {
+            diff: msDiffKey, n: d.n, mines: d.mines, base: d.base, par: d.par,
+            mine: new Uint8Array(size),
+            num: new Uint8Array(size),
+            open: new Uint8Array(size),
+            flag: new Uint8Array(size),
+            placed: false, over: false, won: false,
+            opened: 0, flags: 0, t0: 0, elapsed: 0, mode: "dig", boomAt: -1
+          };
+          document.getElementById("msDiffLabel").textContent = d.label + " · " + d.n + " × " + d.n + " · 지뢰 " + d.mines;
+          msSetChip("진행 중", "on");
+          msBuildBoard();
+          msSetMode("dig");
+          msRender();
+          setGameStage("minesweeper");
+        }
+
+        /* 보드 조작: 왼쪽 클릭 = 열기, 오른쪽 클릭/길게 누르기 = 깃발, 열린 숫자 클릭 = 주변 자동 열기 */
+        (function () {
+          var boardEl = document.getElementById("msBoard");
+          if (!boardEl) return;
+          var pressTimer = null, pressFired = false, pressStart = null, pressIndex = -1;
+
+          function cellIndex(ev) {
+            var el = ev.target && ev.target.closest ? ev.target.closest(".ms-cell") : null;
+            return el ? parseInt(el.getAttribute("data-ms-cell"), 10) : -1;
+          }
+          function cancelPress() {
+            if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+          }
+
+          boardEl.addEventListener("pointerdown", function (ev) {
+            if (!msRun || msRun.over) return;
+            if (ev.pointerType === "mouse" && ev.button === 2) return;
+            var i = cellIndex(ev);
+            if (i < 0) return;
+            cancelPress();
+            pressFired = false;
+            pressIndex = i;
+            pressStart = { x: ev.clientX, y: ev.clientY };
+            pressTimer = setTimeout(function () {
+              pressTimer = null;
+              if (!msRun || msRun.over || pressIndex !== i) return;
+              pressFired = true;
+              msToggleFlag(i);
+              try { if (navigator.vibrate) navigator.vibrate(12); } catch (eVib) {}
+            }, 420);
+          });
+          boardEl.addEventListener("pointermove", function (ev) {
+            if (!pressTimer || !pressStart) return;
+            if (Math.abs(ev.clientX - pressStart.x) > 10 || Math.abs(ev.clientY - pressStart.y) > 10) {
+              cancelPress();
+              pressFired = false;
+            }
+          });
+          boardEl.addEventListener("pointerup", cancelPress);
+          boardEl.addEventListener("pointercancel", function () { cancelPress(); pressFired = false; });
+          boardEl.addEventListener("pointerleave", cancelPress);
+
+          boardEl.addEventListener("click", function (ev) {
+            if (!msRun || msRun.over) return;
+            var i = cellIndex(ev);
+            if (i < 0) return;
+            if (pressFired) { pressFired = false; return; }
+            if (msRun.open[i]) { msChord(i); return; }
+            if (msRun.mode === "flag") { msToggleFlag(i); return; }
+            msOpenCell(i);
+          });
+          boardEl.addEventListener("contextmenu", function (ev) {
+            ev.preventDefault();
+            if (!msRun || msRun.over) return;
+            var i = cellIndex(ev);
+            if (i < 0 || msRun.open[i]) return;
+            msToggleFlag(i);
+          });
+        })();
+
+        /* ---------- 새 게임 2종 화면 연결 ---------- */
+        document.getElementById("startMake24Btn").addEventListener("click", function () { startMake24Game(); });
+        document.getElementById("startMinesweeperBtn").addEventListener("click", function () {
+          msRefreshBestLabels();
+          setGameStage("msDiff");
+        });
+        document.getElementById("msDiffBackBtn").addEventListener("click", function () { setGameStage("select"); });
+        document.getElementById("gameStageMsDiff").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-ms-diff]");
+          if (!btn) return;
+          startMsRun(btn.getAttribute("data-ms-diff"));
+        });
+        document.getElementById("msModeSeg").addEventListener("click", function (e) {
+          var btn = e.target.closest("[data-ms-mode]");
+          if (!btn) return;
+          msSetMode(btn.getAttribute("data-ms-mode"));
+        });
+        document.getElementById("msRestartBtn").addEventListener("click", function () { startMsRun(msDiffKey); });
+        document.getElementById("msDiffBtn").addEventListener("click", function () {
+          stopMsRun();
+          msRefreshBestLabels();
+          setGameStage("msDiff");
+        });
+        document.getElementById("gameStageMake24").addEventListener("click", function (e) {
+          var cardBtn = e.target.closest("[data-m24-card]");
+          if (cardBtn) { m24TapCard(cardBtn.getAttribute("data-m24-card")); return; }
+          var opBtn = e.target.closest("[data-m24-op]");
+          if (opBtn) { m24TapOp(opBtn.getAttribute("data-m24-op")); return; }
+        });
+        document.getElementById("m24UndoBtn").addEventListener("click", function () { m24Undo(); });
+        document.getElementById("m24ResetBtn").addEventListener("click", function () { m24Reset(); });
+        document.getElementById("m24PassBtn").addEventListener("click", function () { m24Pass(); });
+        document.getElementById("m24QuitBtn").addEventListener("click", function () { endMake24Run("quit"); });
+        document.getElementById("m24LobbyBtn").addEventListener("click", function () {
+          stopMake24Run();
+          setGameStage("select");
+        });
+        msRefreshBestLabels();
 
         // === WI-FI 안내 (서버 확인 후 표시 — 비밀번호는 index.html에 없음) ===
         var wifiUnlocked = false;
