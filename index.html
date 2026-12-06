@@ -2269,7 +2269,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.87</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.88</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -11176,8 +11176,35 @@
         }
 
 
+        /* ══════════════════════════════════════════════════════════════════
+           ver.4.88: 질문·상담·보충 신청을 시트와 1:1로 맞춘다.
+           - 시트가 0건([])을 돌려주면 로컬에 남은 옛 신청도 비워 배지가 0이 되게 한다.
+           - 시트에 없는(삭제됐거나 옛 테스트) 로컬 항목은 지운다.
+           - 다른 기기·시트에서 확인(done) 처리된 값이 항상 반영되어 배지가 즉시 줄어든다.
+           - 방금 이 기기에서 제출한 항목만 15초 유예한다(getAll 응답 타이밍과 겹쳐도 사라지지 않게).
+           ══════════════════════════════════════════════════════════════════ */
+        var REQ_LOCAL_GRACE_MS = 15000;
+        // 이 기기에서 만든 신청은 id 가 "m_"+"c_"+"mk_" + Date.now() 형태다. 그 시각을 읽는다.
+        function reqLocalCreatedAtMs(item) {
+          if (!item) return 0;
+          var c = Number(item.createdAtMs);
+          if (isFinite(c) && c > 1000000000000) return c;
+          var m = /_(\d{12,13})$/.exec(String(item.id == null ? "" : item.id));
+          if (m) {
+            var n = Number(m[1]);
+            if (isFinite(n) && n > 1000000000000) return n;
+          }
+          return 0;
+        }
+        function isFreshLocalRequest(item) {
+          var at = reqLocalCreatedAtMs(item);
+          if (!at) return false;
+          var age = Date.now() - at;
+          return age >= 0 && age < REQ_LOCAL_GRACE_MS;
+        }
+
         function mergeSheetRequests(remoteList, localArr, deletedMap, doneMap, storageKey, renderFn) {
-          if (!Array.isArray(remoteList) || remoteList.length === 0) return;
+          if (!Array.isArray(remoteList)) return;
           var byId = {};
           var byKey = {};
           for (var i = 0; i < localArr.length; i++) {
@@ -11188,9 +11215,15 @@
             if (lk && !byKey[lk]) byKey[lk] = lv;
           }
           var changed = false;
+          var remoteIds = {};
+          var remoteKeys = {};
           for (var j = 0; j < remoteList.length; j++) {
             var r = remoteList[j];
-            if (!r || !r.id || deletedMap[r.id]) continue;
+            if (!r || !r.id) continue;
+            if (deletedMap[r.id]) continue; // 이 기기에서 지운 건은 시트에 남아 있어도 다시 넣지 않는다.
+            remoteIds[String(r.id)] = true;
+            var rKey = reqDedupeKey(r);
+            if (rKey) remoteKeys[rKey] = true;
             r.time = formatReqTime(r.time);
             var sheetDone = reqDoneBool(r.done);
             var existing = byId[r.id];
@@ -11247,7 +11280,23 @@
               }
             }
           }
+          // ver.4.88: 시트에 없는 로컬 항목은 지운다(시트에서 삭제된 건·옛 테스트 건이 배지에 남던 문제).
+          //  방금 이 기기에서 제출한 건은 id 의 시각으로 15초만 유예한다.
+          var keptArr = [];
+          for (var m = 0; m < localArr.length; m++) {
+            var it = localArr[m];
+            if (!it) { changed = true; continue; }
+            var iid = String(it.id == null ? "" : it.id);
+            if (remoteIds[iid]) { keptArr.push(it); continue; }
+            var iKey = reqDedupeKey(it);
+            if (iKey && remoteKeys[iKey]) { keptArr.push(it); continue; }
+            if (isFreshLocalRequest(it)) { keptArr.push(it); continue; }
+            changed = true;
+            if (doneMap && Object.prototype.hasOwnProperty.call(doneMap, iid)) delete doneMap[iid];
+          }
           if (changed) {
+            localArr.length = 0;
+            for (var n = 0; n < keptArr.length; n++) localArr.push(keptArr[n]);
             saveStorage(storageKey, localArr);
             if (typeof renderFn === "function") renderFn();
           }
