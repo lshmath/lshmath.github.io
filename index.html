@@ -2048,7 +2048,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.84</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.85</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -8639,6 +8639,29 @@
           }
         }
 
+        // ver.4.85: 고3(모의고사) 교재 선택 목록은 최근 시행분이 위로 오도록 정렬한다.
+        //  연도 내림차순 → 같은 연도 안에서는 수능(11월) > 10월 > 09월 > 07월 > 06월 > 05월 > 03월,
+        //  강대K처럼 회차로 부르는 교재는 회차 내림차순(34회 → 33회 → … → 01회).
+        //  이름에 연도가 없는 교재(예: '강대K 모의고사 12회')는 formatMockRoundLabel처럼 2026년으로 본다.
+        function parseMockSortKey(bookName) {
+          var name = String(bookName || "");
+          var series = mockSeriesOfBook(name);
+          var ym = name.match(/(20\d{2})/);
+          var year = ym ? parseInt(ym[1], 10) : 0;
+          if (!year && series && series.key === "kangk") year = 2026;
+          var score = 0;
+          var rm = name.match(/(\d+)\s*회/);
+          if (rm) {
+            score = parseInt(rm[1], 10);
+          } else if (/수능/.test(name)) {
+            score = 11.5; // 수능은 11월 시행이라 10월보다 위에 둔다
+          } else {
+            var mm = name.match(/(\d+)\s*월/);
+            if (mm) score = parseInt(mm[1], 10);
+          }
+          return { year: year, score: score };
+        }
+
         function buildBookOptionEntries(names, subject, unitCounter) {
           var entries = [];
           var seenKey = {};
@@ -8659,6 +8682,19 @@
               }
             }
             entries.push({ value: name, label: label });
+          }
+          // ver.4.85: 모의고사만 최신순(연도 → 시행 시기/회차 내림차순)으로 다시 늘어놓는다. 같으면 원래 순서 유지.
+          if (subject === MOCK_SUBJECT && entries.length > 1) {
+            var ordered = entries.map(function (e, idx) {
+              var k = parseMockSortKey(e.value);
+              return { e: e, y: k.year, s: k.score, i: idx };
+            });
+            ordered.sort(function (a, b) {
+              if (b.y !== a.y) return b.y - a.y;
+              if (b.s !== a.s) return b.s - a.s;
+              return a.i - b.i;
+            });
+            entries = ordered.map(function (x) { return x.e; });
           }
           var labelCount = {};
           for (var j = 0; j < entries.length; j++) {
