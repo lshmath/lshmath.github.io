@@ -53,6 +53,7 @@
     .katex { font-size: 1.08em; }
     #gameQuestionText .katex { color: inherit; }
     /* ver.4.90: 질문 통계 — 풀이영상이 이미 등록된 번호를 질문 우선순위·인쇄 통계표에서 빼는 토글 */
+    /* ver.4.92: 질문 통계 — 제외한 문항 수를 순위 목록 위 한 줄로 안내(전체 날짜·날짜별 공통, 0개면 숨김)하고 인쇄 통계표 머리글에도 '영상 제외: N개' 추가 */
     /* ver.4.91: 질문 통계 — 풀이영상이 이미 등록된 문항을 제외하는 스위치를 시안대로 한 줄 전체 폭으로(왼쪽 라벨 "영상 있는 문항 제외"·오른쪽 켜짐/꺼짐+스위치, 켜면 보라) */
     /* ver.4.89: 날짜·시간 입력칸 — 갤럭시(Android Chrome)·아이폰(iOS Safari)·PC 모두
        가로 가운데 정렬 + 다른 입력칸과 같은 높이(36px)·같은 세로 중앙으로 통일 */
@@ -2334,7 +2335,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.91</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.92</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3893,6 +3894,7 @@
 
             <div id="wnStatsRankBlock" class="space-y-1.5">
               <h5 class="text-[11px] font-black text-slate-700">🔥 질문 우선순위 (많이 틀린 문항순)</h5>
+              <p id="wnStatsVideoExcludedNote" class="hidden text-[11px] font-extrabold text-purple-600"></p>
               <div id="wnStatsRankContainer" class="space-y-1.5 max-h-56 overflow-y-auto pr-0.5"></div>
             </div>
 
@@ -10938,6 +10940,18 @@
             }
           }
 
+          // ver.4.92: 제외한 문항이 있으면 순위 목록 위에 한 줄로 알린다(전체 날짜·날짜별 공통, 0개면 숨김)
+          var exNote = document.getElementById("wnStatsVideoExcludedNote");
+          if (exNote) {
+            if (res.removedByVideo > 0) {
+              exNote.textContent = "🎬 영상 있는 문항 " + res.removedByVideo + "개는 제외했습니다";
+              exNote.classList.remove("hidden");
+            } else {
+              exNote.textContent = "";
+              exNote.classList.add("hidden");
+            }
+          }
+
           var rankBox = document.getElementById("wnStatsRankContainer");
           if (rankBox) {
             if (res.ranked.length === 0) {
@@ -12347,7 +12361,8 @@
           }
           return '<div class="wnp-body">' +
             '<h1 class="wnp-title">LSH수능수학연구소 · 질문 문항 통계표</h1>' +
-            '<p class="wnp-meta"><strong>교재:</strong> ' + escapeHtml(formatBookShortName(res.bookName)) + ' &nbsp;|&nbsp; <strong>단원:</strong> ' + escapeHtml(res.unitName) + ' &nbsp;|&nbsp; <strong>반:</strong> ' + escapeHtml(res.classNameFilter || "전체 반") + ' &nbsp;|&nbsp; <strong>조회일:</strong> ' + escapeHtml(res.dateFilter || "전체 날짜") + ' &nbsp;|&nbsp; <strong>제출:</strong> ' + res.subs.length + '건</p>' +
+            '<p class="wnp-meta"><strong>교재:</strong> ' + escapeHtml(formatBookShortName(res.bookName)) + ' &nbsp;|&nbsp; <strong>단원:</strong> ' + escapeHtml(res.unitName) + ' &nbsp;|&nbsp; <strong>반:</strong> ' + escapeHtml(res.classNameFilter || "전체 반") + ' &nbsp;|&nbsp; <strong>조회일:</strong> ' + escapeHtml(res.dateFilter || "전체 날짜") + ' &nbsp;|&nbsp; <strong>제출:</strong> ' + res.subs.length + '건' +
+              (res.removedByVideo > 0 ? ' &nbsp;|&nbsp; <strong>영상 제외:</strong> ' + res.removedByVideo + '개' : '') + '</p>' +
             '<h2 class="wnp-h2">1. 질문 우선순위 (많이 질문한 문항순)</h2>' +
             '<table class="wnp-table wnp-table-1">' +
               '<colgroup><col style="width:8mm;"><col style="width:15mm;"><col style="width:12mm;"><col></colgroup>' +
