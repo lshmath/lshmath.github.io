@@ -52,6 +52,7 @@
   <style>
     .katex { font-size: 1.08em; }
     #gameQuestionText .katex { color: inherit; }
+    /* ver.4.90: 질문 통계 — 풀이영상이 이미 등록된 번호를 질문 우선순위·인쇄 통계표에서 빼는 토글 */
     /* ver.4.89: 날짜·시간 입력칸 — 갤럭시(Android Chrome)·아이폰(iOS Safari)·PC 모두
        가로 가운데 정렬 + 다른 입력칸과 같은 높이(36px)·같은 세로 중앙으로 통일 */
     input[type="date"], input[type="time"] {
@@ -2328,7 +2329,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.89</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.4.90</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3866,6 +3867,8 @@
               <div class="flex items-center gap-1">
                 <button id="wnStatsTodayBtn" type="button" class="px-2 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-800 text-[10px] font-extrabold transition">오늘</button>
                 <button id="wnStatsAllDateBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold transition">전체 날짜</button>
+                <!-- ver.4.90: 풀이영상이 이미 등록된 문항은 질문 우선순위에서 빼고 본다 -->
+                <button id="wnStatsHideVideoBtn" type="button" title="풀이영상이 이미 등록된 번호는 질문 순위·인쇄 통계표에서 빼고 봅니다" class="px-2 py-1 rounded-lg bg-white border border-slate-300 text-slate-600 text-[10px] font-extrabold hover:bg-slate-100 transition whitespace-nowrap">🎬 영상 있는 번호 빼기</button>
               </div>
               <div class="flex items-center gap-1.5">
                 <button id="wnRefreshStatsBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold transition">🔄 새로고침</button>
@@ -10775,6 +10778,37 @@
           return ranked;
         }
 
+        // ===== ver.4.90: 질문 통계 — 풀이영상이 이미 있는 번호 제외 =====
+        var WN_STATS_HIDE_VIDEO_KEY = "lsh_wn_stats_hide_video_v1";
+        var wnStatsHideVideo = false;
+        try { wnStatsHideVideo = localStorage.getItem(WN_STATS_HIDE_VIDEO_KEY) === "1"; } catch (e) { wnStatsHideVideo = false; }
+
+        // 현재 보고 있는 교재·단원에서 풀이영상이 등록된 번호 집합. 데이터는 이미 불러 둔 pvVideos만 읽는다.
+        function wnStatsVideoNumSet(bookName, unitName) {
+          var set = {};
+          if (typeof pvVideos === "undefined" || !Array.isArray(pvVideos)) return set;
+          var bk = bookName ? normalizeBookKey(bookName) : "";
+          var un = unitName ? normalizeBookKey(unitName) : "";
+          for (var i = 0; i < pvVideos.length; i++) {
+            var v = pvVideos[i];
+            if (!v) continue;
+            if (bk && normalizeBookKey(v.book) !== bk) continue;
+            if (un && normalizeBookKey(v.unit) !== un) continue;
+            var n = Number(v.num);
+            if (n > 0) set[n] = true;
+          }
+          return set;
+        }
+
+        function renderWnStatsHideVideoBtn() {
+          var b = document.getElementById("wnStatsHideVideoBtn");
+          if (!b) return;
+          b.textContent = wnStatsHideVideo ? "🎬 영상 있는 번호 뺌" : "🎬 영상 있는 번호 빼기";
+          b.className = wnStatsHideVideo
+            ? "px-2 py-1 rounded-lg bg-purple-600 border border-purple-600 text-white text-[10px] font-extrabold transition whitespace-nowrap"
+            : "px-2 py-1 rounded-lg bg-white border border-slate-300 text-slate-600 text-[10px] font-extrabold hover:bg-slate-100 transition whitespace-nowrap";
+        }
+
         function getFilteredWnStats() {
           var bookSel = document.getElementById("wnStatsBookSelect");
           var unitSel = document.getElementById("wnStatsUnitSelect");
@@ -10803,9 +10837,22 @@
 
           var rows = dateFilter ? buildWnDateRows(subs) : buildWnCumulativeRows(subs);
           var ranked = buildWnStatsRank(rows);
+          // ver.4.90: 토글이 켜져 있으면 풀이영상이 이미 등록된 번호를 순위·인쇄 통계표에서 뺀다.
+          // 학생별 제출 현황(rows·subs)은 그대로 두어 누가 무엇을 냈는지는 사라지지 않는다.
+          var removedByVideo = 0;
+          if (wnStatsHideVideo && ranked.length) {
+            var vset = wnStatsVideoNumSet(bookName, unitName);
+            var keptRanked = [];
+            for (var vi = 0; vi < ranked.length; vi++) {
+              if (vset[Number(ranked[vi].num)]) { removedByVideo++; continue; }
+              keptRanked.push(ranked[vi]);
+            }
+            if (removedByVideo) ranked = keptRanked;
+          }
           return {
             bookName: bookName, unitName: unitName, classNameFilter: classNameFilter,
             dateFilter: dateFilter, search: search, subs: subs, rows: rows, ranked: ranked,
+            removedByVideo: removedByVideo,
             cumulative: !dateFilter
           };
         }
@@ -10855,7 +10902,8 @@
                 ? who.replace(/ · $/, "")
                 : ("학생 " + res.rows.length + "명 · 누적 " + totalNums + "문항");
             } else {
-              cntEl.textContent = "제출 " + res.subs.length + "건 · 질문 문항 " + res.ranked.length + "개";
+              cntEl.textContent = "제출 " + res.subs.length + "건 · 질문 문항 " + res.ranked.length + "개" +
+                (res.removedByVideo ? " (영상 있는 " + res.removedByVideo + "개 제외)" : "");
             }
           }
 
@@ -11903,6 +11951,21 @@
           document.getElementById("wnStatsDateInput").value = "";
           renderWnStatsView();
         });
+        // ver.4.90: 영상 있는 번호 빼기 토글 — 상태를 기기에 저장하고, 영상 목록이 비어 있으면 한 번 받아 온다.
+        (function () {
+          var hvBtn = document.getElementById("wnStatsHideVideoBtn");
+          if (!hvBtn) return;
+          renderWnStatsHideVideoBtn();
+          hvBtn.addEventListener("click", function () {
+            wnStatsHideVideo = !wnStatsHideVideo;
+            try { localStorage.setItem(WN_STATS_HIDE_VIDEO_KEY, wnStatsHideVideo ? "1" : "0"); } catch (e) {}
+            renderWnStatsHideVideoBtn();
+            renderWnStatsView();
+            if (wnStatsHideVideo && (!Array.isArray(pvVideos) || pvVideos.length === 0) && typeof pvRecheck === "function" && pvStudent) {
+              pvRecheck().then(function () { renderWnStatsView(); })['catch'](function () {});
+            }
+          });
+        })();
 
         document.getElementById("wnAddClassBtn").addEventListener("click", function () {
           var inp = document.getElementById("wnAddClassInput");
