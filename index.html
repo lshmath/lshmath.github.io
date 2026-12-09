@@ -14930,12 +14930,14 @@
                 saveSession("lsh_pv_videos_v1", pvVideos);
               }
               var n = Number(res.updated) || 0;
+              var pvWord = body.hidden ? "숨김" : "공개";
+              var pvParticle = body.hidden ? "으로" : "로";
               if (n === 0) {
                 pvSetVisibilityStatus("바꿀 영상이 없습니다.");
                 showToast("이 단원에 해당하는 등록 영상이 없습니다.");
               } else {
-                pvSetVisibilityStatus(n + "개 문항을 " + (body.hidden ? "숨김" : "공개") + "으로 저장했습니다.");
-                showToast((body.hidden ? "🙈 " : "👁 ") + n + "개 문항을 " + (body.hidden ? "숨김" : "공개") + "으로 바꿨습니다.");
+                pvSetVisibilityStatus(n + "개 문항을 " + pvWord + pvParticle + " 저장했습니다.");
+                showToast((body.hidden ? "🙈 " : "👁 ") + n + "개 문항을 " + pvWord + pvParticle + " 바꿨습니다.");
               }
               renderPvNumberGrid();
               return true;
