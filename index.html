@@ -52,6 +52,7 @@
   <style>
     .katex { font-size: 1.08em; }
     #gameQuestionText .katex { color: inherit; }
+    /* ver.5.13: 문항별 풀이영상 공개/숨김 관리(선생님 공개 관리 박스, 단원·구간·문항 전환) + 오류 제보 폼 자동 스크롤 */
     /* ver.5.12: GROWELL 확률과 통계 7단원 1~424번(424장) 업로드 — 수업자료용 PDF(139쪽)를 문항별로 잘라 Drive `GROWELL 확률과 통계` 폴더(1puvxOl80Rs4tNH0DIzWv_HLtmY0F47tJ)에 올리고 pv-image-sets.json에 7세트·빠른 정답 424개 추가(anyone/reader·lh3 =w1600 424/424 HTTP 200 확인). 단원 표기가 PDF에 없어 Exercise 배너 7묶음과 쪽 경계 문항 주제로 01.여러 가지 순열 1~70 / 02.중복조합과 이항정리 71~132 / 03.확률의 뜻 133~198 / 04.조건부확률 199~260 / 05.이산확률분포 261~309 / 06.연속확률분포 310~364 / 07.통계적 추정 365~424 */
     /* ver.5.11: 수학의 정석 대수 16.수학적 귀납법 3세트(기본문제 10·유제 17·연습문제 21, 96장) 업로드 — 16단원 전권 완결 */
     /* ver.5.10: 수학의 정석 대수 15.수열의 합 3세트(기본문제 9·유제 16·연습문제 27, 104장) 업로드·pv-image-sets.json 추가 */
@@ -2355,7 +2356,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.12</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.13</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -4049,7 +4050,7 @@
         </button>
       </div>
 
-      <div class="p-3 overflow-y-auto flex-1 space-y-2.5">
+      <div id="pvModalBody" class="p-3 overflow-y-auto flex-1 space-y-2.5">
         <!-- VIEW 0: STUDENT LOCK (이름 + 휴대폰 뒷4자리 → 이 탭에만 보관, 열 때마다 서버 재확인) -->
         <div id="pvLockView" class="hidden rounded-2xl p-6 bg-gradient-to-b from-amber-50 via-orange-50 to-white border border-orange-200 text-center space-y-3">
           <div class="text-4xl leading-none">🔐</div>
@@ -4109,6 +4110,29 @@
           </div>
         </div>
 
+        <!-- ver.5.13: 선생님 공개 관리 (선생님으로 로그인했을 때만 보임) -->
+        <div id="pvVisibilityPanel" class="hidden rounded-2xl p-2.5 bg-violet-50 border border-violet-300 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[11px] font-black text-violet-900 leading-tight">🎛 선생님 공개 관리</p>
+              <p class="text-[10px] font-bold text-violet-600 leading-tight">편집을 켜면 번호를 눌러 공개 ↔ 숨김</p>
+            </div>
+            <button id="pvEditToggleBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white border border-violet-300 text-violet-700 text-[11px] font-black whitespace-nowrap shadow-sm transition">편집 꺼짐 OFF</button>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button id="pvUnitShowBtn" type="button" class="py-1.5 rounded-xl bg-emerald-500 text-white text-[10px] font-black shadow-sm active:scale-95 transition">단원 전체 공개</button>
+            <button id="pvUnitHideBtn" type="button" class="py-1.5 rounded-xl bg-violet-600 text-white text-[10px] font-black shadow-sm active:scale-95 transition">단원 전체 숨김</button>
+          </div>
+          <div class="flex items-center gap-1">
+            <input id="pvRangeStartInput" type="text" inputmode="numeric" maxlength="3" placeholder="시작" class="w-12 rounded-lg border border-violet-300 bg-white px-1 py-1.5 text-center text-[11px] font-black text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+            <span class="text-[10px] font-black text-violet-500">~</span>
+            <input id="pvRangeEndInput" type="text" inputmode="numeric" maxlength="3" placeholder="끝" class="w-12 rounded-lg border border-violet-300 bg-white px-1 py-1.5 text-center text-[11px] font-black text-slate-800 focus:outline-none focus:ring-2 focus:ring-violet-500" />
+            <button id="pvRangeShowBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-700 text-[10px] font-black active:scale-95 transition">구간 공개</button>
+            <button id="pvRangeHideBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-white border border-violet-300 text-violet-700 text-[10px] font-black active:scale-95 transition">구간 숨김</button>
+          </div>
+          <p id="pvVisibilityStatus" class="hidden text-[10px] font-bold text-violet-700 leading-snug"></p>
+        </div>
+
         <!-- Number Pad Grid -->
         <div id="pvNumberGrid" class="grid grid-cols-5 gap-1.5 max-h-72 overflow-y-auto p-1.5 bg-slate-50 rounded-2xl border border-slate-200"></div>
 
@@ -4116,6 +4140,7 @@
         <div class="flex items-center justify-between gap-2 px-1 text-[10px] font-bold text-slate-500">
           <div class="flex items-center gap-2">
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-gradient-to-br from-amber-500 to-red-500 inline-block"></span> ▶ 영상 있음</span>
+            <span id="pvLegendHiddenItem" class="hidden inline-flex items-center gap-1"><span class="w-3 h-3 rounded border border-dashed border-violet-500 bg-violet-100 inline-block"></span> 숨김</span>
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span> 미등록</span>
           </div>
           <span class="text-slate-400">구글 시트 [풀이영상] 연동</span>
@@ -14640,6 +14665,7 @@
           }
           if (lockEl) lockEl.classList.toggle("hidden", !(locked && pvActiveTab === "videos"));
           if (vView) vView.classList.toggle("hidden", pvActiveTab !== "videos" || locked);
+          updatePvVisibilityPanel();
           updatePvCardBadge();
         }
 
@@ -14845,6 +14871,90 @@
           fillPvUnits();
         }
 
+        // ===== ver.5.13: 선생님 공개 관리 (공개 ↔ 숨김) =====
+        var pvEditMode = false;
+        function isPvTeacher() { return !!(pvStudent && pvStudent.teacher === true); }
+
+        function updatePvVisibilityPanel() {
+          var panel = document.getElementById("pvVisibilityPanel");
+          if (!panel) return;
+          var show = isPvTeacher() && pvActiveTab === "videos";
+          panel.classList.toggle("hidden", !show);
+          var legend = document.getElementById("pvLegendHiddenItem");
+          if (legend) legend.classList.toggle("hidden", !isPvTeacher());
+          var btn = document.getElementById("pvEditToggleBtn");
+          if (btn) {
+            btn.textContent = pvEditMode ? "편집 켜짐 ON" : "편집 꺼짐 OFF";
+            btn.className = pvEditMode
+              ? "px-2.5 py-1.5 rounded-xl bg-violet-600 text-white text-[11px] font-black whitespace-nowrap shadow-sm transition"
+              : "px-2.5 py-1.5 rounded-xl bg-white border border-violet-300 text-violet-700 text-[11px] font-black whitespace-nowrap shadow-sm transition";
+          }
+          if (!show && pvEditMode) { pvEditMode = false; }
+        }
+
+        function pvSetVisibilityStatus(msg) {
+          var el = document.getElementById("pvVisibilityStatus");
+          if (!el) return;
+          el.textContent = msg || "";
+          el.classList.toggle("hidden", !msg);
+        }
+
+        // 서버 setVideoVisibility 호출 — 선생님 코드(pin)를 함께 보낸다. 성공하면 최신 목록을 돌려받아 다시 그린다.
+        function pvSetVideoVisibility(opts) {
+          var o = opts || {};
+          var base = pvApiBaseOk();
+          var pin = getTeacherPin();
+          if (!isPvTeacher()) return Promise.resolve(false);
+          if (!base) { pvSetVisibilityStatus("구글 시트 연결을 확인해 주세요."); return Promise.resolve(false); }
+          if (!pin) {
+            pvSetVisibilityStatus("선생님 코드가 만료됐습니다. 다시 로그인해 주세요.");
+            lockPvVideos();
+            return Promise.resolve(false);
+          }
+          var bookSel = document.getElementById("pvBookSelect");
+          var unitSel = document.getElementById("pvUnitSelect");
+          var book = bookSel ? String(bookSel.value || "") : "";
+          var unit = unitSel ? String(unitSel.value || "") : "";
+          if (!book || !unit) { showToast("교재·단원을 먼저 선택해 주세요."); return Promise.resolve(false); }
+          var mode = String(o.mode || "item");
+          var body = { action: "setVideoVisibility", pin: pin, book: book, unit: unit, mode: mode, hidden: !!o.hidden };
+          if (mode === "item") body.num = Number(o.num) || 0;
+          if (mode === "range") { body.startNum = Number(o.startNum) || 0; body.endNum = Number(o.endNum) || 0; }
+          if (mode === "item" && !body.num) return Promise.resolve(false);
+          if (mode === "range" && (!body.startNum || !body.endNum)) return Promise.resolve(false);
+          pvSetVisibilityStatus("저장 중…");
+          return pvJson(base, body).then(function (res) {
+            if (res && res.ok === true) {
+              if (Array.isArray(res.videos)) {
+                pvVideos = res.videos;
+                saveSession("lsh_pv_videos_v1", pvVideos);
+              }
+              var n = Number(res.updated) || 0;
+              if (n === 0) {
+                pvSetVisibilityStatus("바꿀 영상이 없습니다.");
+                showToast("이 단원에 해당하는 등록 영상이 없습니다.");
+              } else {
+                pvSetVisibilityStatus(n + "개 문항을 " + (body.hidden ? "숨김" : "공개") + "으로 저장했습니다.");
+                showToast((body.hidden ? "🙈 " : "👁 ") + n + "개 문항을 " + (body.hidden ? "숨김" : "공개") + "으로 바꿨습니다.");
+              }
+              renderPvNumberGrid();
+              return true;
+            }
+            if (res && (res.error === "unauthorized" || res.error === "forbidden")) {
+              pvSetVisibilityStatus("선생님 코드가 맞지 않습니다. 다시 로그인해 주세요.");
+              lockPvVideos();
+            } else if (res && (res.error === "locked" || res.error === "rate_limited")) {
+              pvSetVisibilityStatus("잠시 후 다시 시도해 주세요.");
+            } else {
+              pvSetVisibilityStatus("저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+            }
+            return false;
+          }).catch(function () {
+            pvSetVisibilityStatus("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.");
+            return false;
+          });
+        }
+
         function renderPvNumberGrid() {
           var bookSel = document.getElementById("pvBookSelect");
           var unitSel = document.getElementById("pvUnitSelect");
@@ -14857,12 +14967,15 @@
           var unitObj = combined.filter(function (item) { return normalizeBookKey(item.book) === normalizeBookKey(curBook) && normalizeBookKey(item.unit) === normalizeBookKey(curUnit); })[0];
 
           // ver.4.80: 한 번호에 영상이 여러 개일 수 있으므로 num -> [영상, 영상, ...] 로 모은다.
+          // ver.5.13: 숨김(hidden) 영상은 선생님 화면에만 보이고, 학생 화면에서는 아예 그리지 않는다(서버에서도 제외).
+          var teacherView = isPvTeacher();
           var videoMap = {};
           var videoCount = 0;
           for (var i = 0; i < pvVideos.length; i++) {
             var v = pvVideos[i];
             if (normalizeBookKey(v.book) === normalizeBookKey(curBook) && normalizeBookKey(v.unit) === normalizeBookKey(curUnit)) {
               var num = Number(v.num) || 0;
+              if (v.hidden === true && !teacherView) continue;
               if (num > 0 && v.url) {
                 if (!videoMap[num]) { videoMap[num] = []; videoCount++; }
                 videoMap[num].push(v);
@@ -14926,22 +15039,37 @@
             if (vItems && vItems.length) {
               var vItem = vItems[0];
               var multi = vItems.length > 1;
+              var allHidden = vItems.every(function (x) { return x.hidden === true; });
               var linkEl = document.createElement("a");
               linkEl.href = buildProblemVideoUrl(vItem.url, vItem.startSec);
               linkEl.target = "_blank";
               linkEl.rel = "noopener noreferrer";
-              linkEl.title = multi
-                ? (n + "번 풀이 영상 " + vItems.length + "개 · 골라서 보기")
-                : (vItem.memo ? (n + "번 풀이 영상 · " + vItem.memo) : (n + "번 풀이 영상 바로보기"));
-              linkEl.className = (multi ? "relative " : "") + "py-2 px-1 rounded-xl border border-red-400 bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 text-white text-xs font-black shadow-sm hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-0.5 text-center";
+              linkEl.title = allHidden
+                ? (n + "번 풀이 영상 · 학생에게 숨김")
+                : (multi
+                  ? (n + "번 풀이 영상 " + vItems.length + "개 · 골라서 보기")
+                  : (vItem.memo ? (n + "번 풀이 영상 · " + vItem.memo) : (n + "번 풀이 영상 바로보기")));
+              linkEl.className = (multi || allHidden ? "relative " : "") + (allHidden
+                ? "py-2 px-1 rounded-xl border-2 border-dashed border-violet-400 bg-violet-100 text-violet-700 text-xs font-black shadow-sm hover:bg-violet-200 active:scale-95 transition flex items-center justify-center gap-0.5 text-center"
+                : "py-2 px-1 rounded-xl border border-red-400 bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 text-white text-xs font-black shadow-sm hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-0.5 text-center");
               linkEl.innerHTML = '<span class="text-[9px] leading-none">▶</span><span>' + n + '</span>' +
-                (multi
-                  ? '<span class="absolute -top-1.5 -right-1.5 min-w-[17px] h-[17px] px-0.5 rounded-full bg-white text-orange-600 text-[9px] font-black border border-orange-400 shadow leading-none flex items-center justify-center">×' + vItems.length + '</span>'
-                  : "");
+                (allHidden
+                  ? '<span class="absolute -top-1.5 -right-1.5 px-1 h-[16px] rounded-full bg-violet-600 text-white text-[9px] font-black border border-white shadow leading-none flex items-center justify-center">숨김</span>'
+                  : (multi
+                    ? '<span class="absolute -top-1.5 -right-1.5 min-w-[17px] h-[17px] px-0.5 rounded-full bg-white text-orange-600 text-[9px] font-black border border-orange-400 shadow leading-none flex items-center justify-center">×' + vItems.length + '</span>'
+                    : ""));
               bindPvImageLongPress(linkEl, n, imgSet);
               (function (el, clickedNum, items) {
                 el.addEventListener("click", function (e) {
                   if (pvTapSuppressed(el)) { e.preventDefault(); e.stopPropagation(); return; }
+                  // ver.5.13: 선생님 + 편집 켜짐 → 유튜브 대신 공개 ↔ 숨김 전환
+                  if (isPvTeacher() && pvEditMode) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    var allH = items.every(function (x) { return x.hidden === true; });
+                    pvSetVideoVisibility({ mode: "item", num: clickedNum, hidden: !allH });
+                    return;
+                  }
                   if (items.length > 1) { e.preventDefault(); openPvVideoPicker(clickedNum, items); }
                   pvLastClickedNum = clickedNum;
                   var rSel = document.getElementById("pvReportNumSelect");
@@ -15616,9 +15744,59 @@
         if (pvToggleRepBtn && pvRepFormBox) {
           pvToggleRepBtn.addEventListener("click", function () {
             populatePvReportNumSelect();
+            var opening = pvRepFormBox.classList.contains("hidden");
             pvRepFormBox.classList.toggle("hidden");
+            // ver.5.13: 폼을 열면 모달 본문을 부드럽게 내려 입력창이 바로 보이게 한다.
+            if (!opening) return;
+            requestAnimationFrame(function () {
+              var body = document.getElementById("pvModalBody");
+              if (!body) { try { pvRepFormBox.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (eScroll) {} return; }
+              var bodyRect = body.getBoundingClientRect();
+              var boxRect = pvRepFormBox.getBoundingClientRect();
+              var target = body.scrollTop + (boxRect.top - bodyRect.top) - 8;
+              if (target < 0) target = 0;
+              try { body.scrollTo({ top: target, behavior: "smooth" }); } catch (eScroll2) { body.scrollTop = target; }
+            });
           });
         }
+
+        // ver.5.13: 선생님 공개 관리 버튼들
+        var pvEditToggleBtn = document.getElementById("pvEditToggleBtn");
+        if (pvEditToggleBtn) {
+          pvEditToggleBtn.addEventListener("click", function () {
+            pvEditMode = !pvEditMode;
+            updatePvVisibilityPanel();
+            showToast(pvEditMode ? "🎛 편집 켜짐 — 번호를 누르면 공개 ↔ 숨김" : "편집을 껐습니다.");
+          });
+        }
+        var pvUnitShowBtn = document.getElementById("pvUnitShowBtn");
+        if (pvUnitShowBtn) pvUnitShowBtn.addEventListener("click", function () {
+          if (!isPvTeacher()) return;
+          if (!window.confirm("이 단원에 등록된 영상을 모두 공개할까요?")) return;
+          pvSetVideoVisibility({ mode: "unit", hidden: false });
+        });
+        var pvUnitHideBtn = document.getElementById("pvUnitHideBtn");
+        if (pvUnitHideBtn) pvUnitHideBtn.addEventListener("click", function () {
+          if (!isPvTeacher()) return;
+          if (!window.confirm("이 단원에 등록된 영상을 모두 숨길까요?\n학생 화면에서는 보이지 않습니다.")) return;
+          pvSetVideoVisibility({ mode: "unit", hidden: true });
+        });
+        function pvRangeValue(id) {
+          var el = document.getElementById(id);
+          return el ? (parseInt(String(el.value || "").replace(/[^0-9]/g, ""), 10) || 0) : 0;
+        }
+        function pvRangeSubmit(hidden) {
+          if (!isPvTeacher()) return;
+          var s = pvRangeValue("pvRangeStartInput");
+          var e = pvRangeValue("pvRangeEndInput");
+          if (!s || !e) { showToast("시작 번호와 끝 번호를 입력해 주세요."); return; }
+          if (s > e) { var t = s; s = e; e = t; }
+          pvSetVideoVisibility({ mode: "range", startNum: s, endNum: e, hidden: hidden });
+        }
+        var pvRangeShowBtn = document.getElementById("pvRangeShowBtn");
+        if (pvRangeShowBtn) pvRangeShowBtn.addEventListener("click", function () { pvRangeSubmit(false); });
+        var pvRangeHideBtn = document.getElementById("pvRangeHideBtn");
+        if (pvRangeHideBtn) pvRangeHideBtn.addEventListener("click", function () { pvRangeSubmit(true); });
 
         var pvSubmitRepBtn = document.getElementById("pvSubmitReportBtn");
         if (pvSubmitRepBtn) {
