@@ -53,6 +53,8 @@
     .katex { font-size: 1.08em; }
     #gameQuestionText .katex { color: inherit; }
     /* ver.5.13: 문항별 풀이영상 공개/숨김 관리(선생님 공개 관리 박스, 단원·구간·문항 전환) + 오류 제보 폼 자동 스크롤 */
+    /* ver.5.14: 2026 수능특강 대수 01.지수와 로그 4세트(유제 10 · Level 1 10 · Level 2 8 · Level 3 3, 62장) 업로드·pv-image-sets.json 추가·교재목록 A247:E250.
+       고3(교재)에 '교재 종류'(GROWELL · GROW UP / 수능특강)와 '년도 선택'(교재명 20XX 자동 추출) 드롭다운을 오답 체크·풀이 영상 보기 두 곳에 추가 */
     /* ver.5.12: GROWELL 확률과 통계 7단원 1~424번(424장) 업로드 — 수업자료용 PDF(139쪽)를 문항별로 잘라 Drive `GROWELL 확률과 통계` 폴더(1puvxOl80Rs4tNH0DIzWv_HLtmY0F47tJ)에 올리고 pv-image-sets.json에 7세트·빠른 정답 424개 추가(anyone/reader·lh3 =w1600 424/424 HTTP 200 확인). 단원 표기가 PDF에 없어 Exercise 배너 7묶음과 쪽 경계 문항 주제로 01.여러 가지 순열 1~70 / 02.중복조합과 이항정리 71~132 / 03.확률의 뜻 133~198 / 04.조건부확률 199~260 / 05.이산확률분포 261~309 / 06.연속확률분포 310~364 / 07.통계적 추정 365~424 */
     /* ver.5.11: 수학의 정석 대수 16.수학적 귀납법 3세트(기본문제 10·유제 17·연습문제 21, 96장) 업로드 — 16단원 전권 완결 */
     /* ver.5.10: 수학의 정석 대수 15.수열의 합 3세트(기본문제 9·유제 16·연습문제 27, 104장) 업로드·pv-image-sets.json 추가 */
@@ -2356,7 +2358,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.13</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.14</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3778,6 +3780,16 @@
                 <label for="wnExamTypeSelect" class="block text-[11px] font-extrabold text-purple-700 mb-1">모의고사 종류</label>
                 <select id="wnExamTypeSelect" class="w-full rounded-xl border border-purple-300 bg-purple-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
               </div>
+              <!-- ver.5.14: 1. 과목이 '고3(교재)'일 때만 나타나는 교재 종류(GROWELL · GROW UP / 수능특강) -->
+              <div id="wnKindWrap" class="min-w-0 hidden">
+                <label for="wnKindSelect" class="block text-[11px] font-extrabold text-purple-700 mb-1">교재 종류</label>
+                <select id="wnKindSelect" class="w-full rounded-xl border border-purple-300 bg-purple-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
+              </div>
+              <!-- ver.5.14: 교재 종류가 '수능특강'일 때만 나타나는 년도 선택(교재명 앞 20XX에서 자동 추출) -->
+              <div id="wnYearWrap" class="min-w-0 hidden">
+                <label for="wnYearSelect" class="block text-[11px] font-extrabold text-purple-700 mb-1">년도 선택</label>
+                <select id="wnYearSelect" class="w-full rounded-xl border border-purple-300 bg-purple-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
+              </div>
               <div class="min-w-0">
                 <label for="wnBookSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">2. 교재 선택</label>
                 <select id="wnBookSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
@@ -4089,6 +4101,16 @@
             <div id="pvExamTypeWrap" class="min-w-0 hidden">
               <label for="pvExamTypeSelect" class="block text-[11px] font-extrabold text-orange-700 mb-1">모의고사 종류</label>
               <select id="pvExamTypeSelect" class="w-full rounded-xl border border-orange-300 bg-orange-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
+            </div>
+            <!-- ver.5.14: 1. 과목이 '고3(교재)'일 때만 나타나는 교재 종류(GROWELL · GROW UP / 수능특강) -->
+            <div id="pvKindWrap" class="min-w-0 hidden">
+              <label for="pvKindSelect" class="block text-[11px] font-extrabold text-orange-700 mb-1">교재 종류</label>
+              <select id="pvKindSelect" class="w-full rounded-xl border border-orange-300 bg-orange-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
+            </div>
+            <!-- ver.5.14: 교재 종류가 '수능특강'일 때만 나타나는 년도 선택(교재명 앞 20XX에서 자동 추출) -->
+            <div id="pvYearWrap" class="min-w-0 hidden">
+              <label for="pvYearSelect" class="block text-[11px] font-extrabold text-orange-700 mb-1">년도 선택</label>
+              <select id="pvYearSelect" class="w-full rounded-xl border border-orange-300 bg-orange-50 px-2 py-1.5 text-[11px] font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500"></select>
             </div>
             <div class="min-w-0">
               <label for="pvBookSelect" class="block text-[11px] font-extrabold text-slate-600 mb-1">2. 교재 선택</label>
@@ -10176,6 +10198,142 @@
           }
         }
 
+        // ===== ver.5.14: 고3(교재) '교재 종류' + '년도 선택' 분류 =====
+        // 고3(교재)를 고르면 GROWELL · GROW UP / 수능특강 으로 한 번 더 나누고, 수능특강은 교재명 앞 20XX를 읽어 년도로 다시 나눈다.
+        // 새 수능특강이 들어오면(예: 2027 수능특강 대수) 교재목록/PV_IMAGE_SETS에만 올리면 년도 항목이 자동으로 늘어난다.
+        var TEXTBOOK_SUBJECT = "고3(교재)";
+        var TEXTBOOK_KINDS = [
+          { key: "growell", label: "GROWELL · GROW UP", test: /GROWELL|GROW\s*UP/i },
+          { key: "suneung", label: "수능특강", test: /수능특강/, byYear: true }
+        ];
+        var TEXTBOOK_TYPE_UI = {
+          wnBookSelect: { kindSelect: "wnKindSelect", kindWrap: "wnKindWrap", yearSelect: "wnYearSelect", yearWrap: "wnYearWrap" },
+          pvBookSelect: { kindSelect: "pvKindSelect", kindWrap: "pvKindWrap", yearSelect: "pvYearSelect", yearWrap: "pvYearWrap" }
+        };
+
+        // 이 교재가 속한 교재 종류 (어디에도 안 걸리면 첫 항목 = GROWELL · GROW UP)
+        function textbookKindOfBook(bookName) {
+          var name = String(bookName || "");
+          for (var i = 0; i < TEXTBOOK_KINDS.length; i++) {
+            var k = TEXTBOOK_KINDS[i];
+            if (k.test && k.test.test(name)) return k;
+          }
+          return TEXTBOOK_KINDS[0];
+        }
+
+        function getTextbookKindByKey(key) {
+          for (var i = 0; i < TEXTBOOK_KINDS.length; i++) {
+            if (TEXTBOOK_KINDS[i].key === key) return TEXTBOOK_KINDS[i];
+          }
+          return null;
+        }
+
+        // 교재명에 든 연도(2030년 등 20XX). 없으면 "".
+        function getBookYear(bookName) {
+          var m = String(bookName || "").match(/(20\d{2})/);
+          return m ? m[1] : "";
+        }
+
+        // 그 교재 종류에 실제로 있는 연도 목록(최신년도 위)
+        function getTextbookYears(names, kind) {
+          var out = [];
+          if (!kind || !kind.byYear) return out;
+          names = names || [];
+          for (var i = 0; i < names.length; i++) {
+            if (textbookKindOfBook(names[i]).key !== kind.key) continue;
+            var y = getBookYear(names[i]);
+            if (y && out.indexOf(y) === -1) out.push(y);
+          }
+          out.sort(function (a, b) { return parseInt(b, 10) - parseInt(a, 10); });
+          return out;
+        }
+
+        // select 에 들어갈 연도 항목 라벨 ("2026년")
+        function textbookYearLabel(year) {
+          return String(year || "") + "년";
+        }
+
+        // 교재 종류/년도로 교재 목록을 줄인다.
+        function filterBooksByTextbookKind(names, kindKey, year) {
+          var out = [];
+          names = names || [];
+          var kind = getTextbookKindByKey(kindKey);
+          if (!kind) return out;
+          for (var i = 0; i < names.length; i++) {
+            var name = names[i];
+            if (textbookKindOfBook(name).key !== kind.key) continue;
+            if (kind.byYear && year && getBookYear(name) !== String(year)) continue;
+            out.push(name);
+          }
+          return out;
+        }
+
+        // 교재 종류/년도 드롭다운을 보이거나 숨기고 항목을 다시 채운다.
+        // 반환값 { kind: 선택된 종류 key, year: 선택된 연도(수능특강이 아니면 "") }
+        function syncTextbookTypeSelect(bookSelId, subject, names) {
+          var ui = TEXTBOOK_TYPE_UI[bookSelId];
+          var res = { kind: "", year: "" };
+          if (!ui) return res;
+          var kindSel = document.getElementById(ui.kindSelect);
+          var kindWrap = document.getElementById(ui.kindWrap);
+          var yearSel = document.getElementById(ui.yearSelect);
+          var yearWrap = document.getElementById(ui.yearWrap);
+          var isTextbook = (subject === TEXTBOOK_SUBJECT);
+          if (kindWrap) {
+            if (isTextbook) kindWrap.classList.remove("hidden");
+            else kindWrap.classList.add("hidden");
+          }
+          if (yearWrap) yearWrap.classList.add("hidden");
+          if (!isTextbook) return res;
+
+          var entries = TEXTBOOK_KINDS.map(function (k) { return { value: k.key, label: k.label }; });
+          var prevKind = String((kindSel && kindSel.value) || "");
+          var want = getTextbookKindByKey(prevKind) ? prevKind : TEXTBOOK_KINDS[0].key;
+          if (kindSel) res.kind = setSelectOptions(kindSel, entries, want, "");
+          else res.kind = want;
+
+          var kind = getTextbookKindByKey(res.kind) || TEXTBOOK_KINDS[0];
+          if (kind.byYear && yearSel && yearWrap) {
+            var years = getTextbookYears(names, kind);
+            if (years.length) {
+              var yEntries = years.map(function (y) { return { value: y, label: textbookYearLabel(y) }; });
+              var prevYear = String(yearSel.value || "");
+              var keepYear = years.indexOf(prevYear) !== -1 ? prevYear : years[0];
+              res.year = setSelectOptions(yearSel, yEntries, keepYear, "");
+              yearWrap.classList.remove("hidden");
+            }
+          }
+          return res;
+        }
+
+        // 저장된 오답노트를 불러올 때: 그 교재가 속한 교재 종류/년도로 드롭다운을 먼저 맞춘다.
+        function setTextbookTypeForBook(bookSelId, bookName) {
+          if (!bookName) return;
+          var ui = TEXTBOOK_TYPE_UI[bookSelId];
+          if (!ui) return;
+          var names = getBookNamesForSubject(TEXTBOOK_SUBJECT);
+          var res = syncTextbookTypeSelect(bookSelId, TEXTBOOK_SUBJECT, names);
+          var kind = textbookKindOfBook(bookName);
+          var kindSel = document.getElementById(ui.kindSelect);
+          if (kindSel && kind) {
+            for (var i = 0; i < kindSel.options.length; i++) {
+              if (kindSel.options[i].value === kind.key) { kindSel.value = kind.key; break; }
+            }
+            res.kind = kindSel.value;
+          }
+          var yearSel = document.getElementById(ui.yearSelect);
+          var year = getBookYear(bookName);
+          if (yearSel && year) {
+            var years = getTextbookYears(names, getTextbookKindByKey(res.kind) || kind);
+            var yEntries = years.map(function (y) { return { value: y, label: textbookYearLabel(y) }; });
+            if (yEntries.length) {
+              setSelectOptions(yearSel, yEntries, (years.indexOf(year) !== -1 ? year : years[0]), "");
+              var wrap = document.getElementById(ui.yearWrap);
+              if (wrap) wrap.classList.remove("hidden");
+            }
+          }
+        }
+
         // ver.4.85: 고3(모의고사) 교재 선택 목록은 최근 시행분이 위로 오도록 정렬한다.
         //  연도 내림차순 → 같은 연도 안에서는 수능(11월) > 10월 > 09월 > 07월 > 06월 > 05월 > 03월,
         //  강대K처럼 회차로 부르는 교재는 회차 내림차순(34회 → 33회 → … → 01회).
@@ -10217,6 +10375,11 @@
                 var mockLabel = mockSeries.bookLabel(name);
                 if (mockLabel) label = mockLabel;
               }
+            }
+            // ver.5.14: 수능특강 교재는 앞의 '2026 수능특강 '을 빼고 '대수'처럼 짧게 보여 준다(값은 시트 그대로).
+            if (subject === TEXTBOOK_SUBJECT) {
+              var tbName = String(name).match(/^\s*20\d{2}\s*수능특강\s*(.+)$/);
+              if (tbName && cleanBookLabel(tbName[1])) label = cleanBookLabel(tbName[1]);
             }
             entries.push({ value: name, label: label });
           }
@@ -10472,6 +10635,12 @@
           if (typeUi) {
             var seriesKey = syncMockSeriesSelect(typeUi.select, typeUi.wrap, subject, names);
             if (subject === MOCK_SUBJECT) names = filterMockBooksByName(names, seriesKey);
+          }
+          // ver.5.14: 고3(교재)면 '교재 종류'(GROWELL · GROW UP / 수능특강) → '년도 선택'으로 한 번 더 나눈다.
+          var tbUi = TEXTBOOK_TYPE_UI[bookSelId];
+          if (tbUi) {
+            var tbSel = syncTextbookTypeSelect(bookSelId, subject, names);
+            if (subject === TEXTBOOK_SUBJECT) names = filterBooksByTextbookKind(names, tbSel.kind, tbSel.year);
           }
           var bookEntries = buildBookOptionEntries(names, subject, function (n) { return getUnitsForBook(n).length; });
           var keepBook = (prevBook && names.indexOf(prevBook) !== -1) ? prevBook : "";
@@ -11665,6 +11834,8 @@
           populateBookUnitSelects("wnBookSelect", "wnUnitSelect", null, "wnSubjectSelect");
           // ver.4.73: 저장된 오답노트의 교재가 '강대K' 같은 사설 모의고사면 모의고사 종류를 먼저 그쪽으로 맞춘다.
           setMockSeriesForBook("wnBookSelect", wantBook);
+          // ver.5.14: 고3(교재) 교재면 교재 종류(수능특강)·년도도 먼저 맞춘다.
+          setTextbookTypeForBook("wnBookSelect", wantBook);
           // 종류가 바뀌었을 수 있으니 교재 목록을 그 종류로 다시 채운 뒤에 교재를 찾는다.
           populateBookUnitSelects("wnBookSelect", "wnUnitSelect", null, "wnSubjectSelect");
           var bSel = document.getElementById("wnBookSelect");
@@ -11815,6 +11986,16 @@
           wnPickedSet = {};
           wnNoQuestion = false;
           populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
+        });
+        // ver.5.14: 고3(교재) 교재 종류·년도를 바꾸면 교재·단원 목록을 다시 채운다.
+        ["wnKindSelect", "wnYearSelect"].forEach(function (tbSelId) {
+          var tbSelEl = document.getElementById(tbSelId);
+          if (!tbSelEl) return;
+          tbSelEl.addEventListener("change", function () {
+            wnPickedSet = {};
+            wnNoQuestion = false;
+            populateBookUnitSelects("wnBookSelect", "wnUnitSelect", renderWnNumberGrid, "wnSubjectSelect");
+          });
         });
         document.getElementById("wnUnitSelect").addEventListener("change", function () {
           wnPickedSet = {};
@@ -14821,6 +15002,9 @@
             // ver.4.73: 고3(모의고사)면 '모의고사 종류'(교육청 · 평가원 / 강대K …)로 한 번 더 나눈다.
             var pvSeriesKey = syncMockSeriesSelect("pvExamTypeSelect", "pvExamTypeWrap", subjectName, list);
             if (subjectName === MOCK_SUBJECT) list = filterMockBooksByName(list, pvSeriesKey);
+            // ver.5.14: 고3(교재)면 치토 종류/년도로 한 번 더 나눈다.
+            var pvTbSel = syncTextbookTypeSelect("pvBookSelect", subjectName, list);
+            if (subjectName === TEXTBOOK_SUBJECT) list = filterBooksByTextbookKind(list, pvTbSel.kind, pvTbSel.year);
             var keep = (desiredBook && list.indexOf(desiredBook) !== -1) ? desiredBook : "";
             setSelectOptions(bookSel, buildBookOptionEntries(list, subjectName, function (n) {
               var cnt = 0;
@@ -14856,6 +15040,23 @@
           if (pvExamTypeSel) {
             // ver.4.73: 모의고사 종류를 바꾸면 교재·단원 목록을 그 종류만 다시 채운다.
             pvExamTypeSel.onchange = function () {
+              prevUnit = "";
+              fillPvBooks("");
+              fillPvUnits();
+            };
+          }
+          // ver.5.14: 고3(교재) 교재 종류/년도를 바꾸면 교재·단원 목록을 다시 채운다.
+          var pvKindSel = document.getElementById("pvKindSelect");
+          if (pvKindSel) {
+            pvKindSel.onchange = function () {
+              prevUnit = "";
+              fillPvBooks("");
+              fillPvUnits();
+            };
+          }
+          var pvYearSel = document.getElementById("pvYearSelect");
+          if (pvYearSel) {
+            pvYearSel.onchange = function () {
               prevUnit = "";
               fillPvBooks("");
               fillPvUnits();
