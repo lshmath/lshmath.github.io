@@ -53,6 +53,7 @@
     .katex { font-size: 1.08em; }
     #gameQuestionText .katex { color: inherit; }
     /* ver.5.38: 2028학년도 평가원 예시문항(고3(모의고사)·교육청 · 평가원·전문항 1~30번, 문제·해설 60장) 업로드·pv-image-sets.json·교재목록 교재목록!A327:E327. '모의고사' 글자가 없는 '2028학년도 평가원 예시문항'도 고3(모의고사)로 분류되도록 normalizeSubjectName에 평가원·예시문항 규칙 추가 */
+    /* ver.5.41: 오답 질문 우선순위(많이 틀린 문항순) 목록에서 1~3위만 빨간색으로 구분하던 것을 없애고 모든 순위를 보라색 배지·보라색 바로 통일 */
     /* ver.5.40: 수능완성 실전모의고사 교재가 이름의 '모의고사' 때문에 고3(모의고사)로 분류되던 것을 고3(교재)로 바로잡음(normalizeSubjectName) */
     /* ver.5.39: 2026 수능완성 추가 — '교재 종류'에 수능완성(연도 분류), 교재 라벨에서 '2026 수능완성 ' 접두어 제거, pv-image-sets.json 의 labels(필1·1·2·3·필2…)로 번호 버튼 표시(내부 번호는 그대로). 유형편 12단원 + 실전모의고사 미적분·확률과 통계 각 5회 */
     /* ver.5.37: 고3(교재) '교재 종류' 순서를 GROW UP → GROWELL → 수능특강 으로 변경(오답 체크·풀이 영상 보기 공통 TEXTBOOK_KINDS 순서). 분류가 안 되는 교재의 기본 분류는 예전처럼 GROWELL */
@@ -2384,7 +2385,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.40</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.41</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -11240,13 +11241,13 @@
                 rHtml += '<div class="rounded-2xl p-2.5 bg-white border border-slate-200 space-y-1">' +
                   '<div class="flex items-center justify-between gap-2">' +
                     '<div class="flex items-center gap-1.5">' +
-                      '<span class="px-2 py-0.5 rounded-lg ' + (i < 3 ? 'bg-rose-500 text-white' : 'bg-purple-100 text-purple-800') + ' text-[11px] font-black">' + item.num + '번</span>' +
+                      '<span class="px-2 py-0.5 rounded-lg bg-purple-100 text-purple-800 text-[11px] font-black">' + item.num + '번</span>' +
                       '<span class="text-xs font-black text-slate-900">' + item.count + '명 질문</span>' +
                     '</div>' +
                     '<span class="text-[10px] font-bold text-slate-500 truncate max-w-[170px]">' + escapeHtml(item.students.join(", ")) + '</span>' +
                   '</div>' +
                   '<div class="w-full h-1.5 rounded-full bg-slate-100 overflow-hidden">' +
-                    '<div class="h-full rounded-full ' + (i < 3 ? 'bg-gradient-to-r from-rose-500 to-amber-500' : 'bg-purple-500') + '" style="width:' + pct + '%"></div>' +
+                    '<div class="h-full rounded-full bg-purple-500" style="width:' + pct + '%"></div>' +
                   '</div>' +
                 '</div>';
               }
