@@ -1260,7 +1260,8 @@
     html.view-pc #wnStatsUnitSelect,
     html.view-pc #wnStatsClassSelect,
     html.view-pc #wnStatsDateInput,
-    html.view-pc #wnStatsStudentSearch { height: 36px !important; font-size: 12px !important;
+    html.view-pc #wnStatsStudentSearch,
+    html.view-pc #wnStatsStudentSelect { height: 36px !important; font-size: 12px !important;
     }
     html.view-pc #wnStatsRankContainer,
     html.view-pc #wnStatsStudentsContainer { max-height: 430px !important;
@@ -1628,7 +1629,8 @@
       html:not(.view-mobile) #wnStatsUnitSelect,
       html:not(.view-mobile) #wnStatsClassSelect,
       html:not(.view-mobile) #wnStatsDateInput,
-      html:not(.view-mobile) #wnStatsStudentSearch { height: 36px !important; font-size: 12px !important;
+      html:not(.view-mobile) #wnStatsStudentSearch,
+      html:not(.view-mobile) #wnStatsStudentSelect { height: 36px !important; font-size: 12px !important;
       }
       html:not(.view-mobile) #wnStatsRankContainer,
       html:not(.view-mobile) #wnStatsStudentsContainer { max-height: 430px !important;
@@ -2403,7 +2405,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.45</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.46</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3853,9 +3855,8 @@
             </div>
             <div class="min-w-0">
               <label for="wnStudentNameInput" class="block text-[11px] font-extrabold text-slate-600 mb-1">5. 학생 이름</label>
+              <!-- ver.5.46: 학생 화면은 이름 직접 입력칸만 — 다른 학생 이름이 보이지 않게 드롭다운을 두지 않는다 -->
               <input id="wnStudentNameInput" type="text" maxlength="20" placeholder="이름 입력 (예: 이승환)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" />
-              <!-- ver.5.42: 그 반 명단이 있으면 이름을 드롭다운으로 바로 고른다(맨 아래 '✏️ 직접 입력…') -->
-              <select id="wnStudentNameSelect" aria-label="학생 이름 선택" class="hidden w-full rounded-xl border border-purple-300 bg-purple-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
             </div>
           </div>
 
@@ -3945,6 +3946,8 @@
               <div class="relative flex-1 min-w-0">
                 <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] leading-none select-none">👤</span>
                 <input id="wnStatsStudentSearch" type="text" autocomplete="off" maxlength="20" placeholder="학생 검색 (이름 또는 반)" class="w-full rounded-xl border border-slate-300 bg-white pl-7 pr-8 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+                <!-- ver.5.46: 선생님 통계 — 반을 고르면 그 반 `수강생` 시트 재원생 명단 드롭다운(반 명단을 받아 왔을 때만) -->
+                <select id="wnStatsStudentSelect" aria-label="학생 이름 선택" class="hidden w-full rounded-xl border border-purple-300 bg-purple-50 py-2 pr-7 pl-7 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
                 <button id="wnStatsStudentSearchClear" type="button" aria-label="학생 검색 지우기" class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-600 text-[10px] font-black leading-none">✕</button>
               </div>
             </div>
@@ -6057,11 +6060,11 @@
             var k = normStudentKey(s.name);
             if (k && p && !adminPhoneMap[k]) adminPhoneMap[k] = p;
           }
-          // ver.5.42: 학생 이름 드롭다운용 명단에도 반 + 이름을 합친다(전화번호는 쓰지 않는다)
+          // ver.5.46: `수강생` 시트 반 + 이름 명단은 선생님 통계 화면의 학생 드롭다운에만 쓴다(전화번호는 쓰지 않는다)
           try {
             if (typeof wnRosterFromStudents === "function") {
               wnRosterFromStudents(adminPhoneList);
-              if (typeof renderWnStudentNameSelect === "function") renderWnStudentNameSelect();
+              if (typeof wnStatsStudentPickRefresh === "function") wnStatsStudentPickRefresh();
             }
           } catch (eRoster) {}
         }
@@ -10824,25 +10827,15 @@
             statSel.innerHTML = fHtml;
             if (prevF && wnClasses.some(function (c) { return c.name === prevF; })) statSel.value = prevF;
           }
-          renderWnStudentNameSelect();
+          wnStudentNameEnsureInput();
         }
 
-        /* ── ver.5.42: 5. 학생 이름 — 그 반 명단이 있으면 드롭다운으로 바로 고르기 ──
-           명단 출처(전화번호는 절대 받지 않는다):
-             1) Apps Script 공개 액션(getPublicStudents / getRoster) — `수강생` 시트의 반 + 이름만 주는 공개 명단
-             2) 아직 공개 액션이 없을 때: 이미 공개로 받아 오는 오답노트 제출 기록(getAll)의 반 + 이름
-             3) 선생님 코드로 잠금 해제했을 때: getStudents 로 받은 반 + 이름
-           ver.5.45부터는 1) `수강생` 시트 명단을 받아 오면 그 명단만 쓴다(2)·3)을 섞지 않는다).
-           통신이 안 돼 1)을 못 받았을 때만 2)·3)로 임시로 채운다.
-           목록 맨 아래 '✏️ 직접 입력…'을 고르면 기존 글자 입력창으로 돌아간다.
-           실제 값은 지금처럼 wnStudentNameInput 이 가지고 있어(제출·수정·내 제출 목록 로직 그대로). */
-        var WN_ROSTER_MANUAL = "__wn_manual__";
-        // ver.5.45: 예전에 공개 명단 시도를 실패로 캐시해 둔 브라우저도 새로 시도하게 키를 올린다
-        var WN_ROSTER_TRY_KEY = "lsh_wn_roster_tried_v3";
+        /* ── ver.5.46: `5. 학생 이름`(학생 화면)은 이름 직접 입력칸만 쓴다 ──
+           다른 학생 이름이 보이지 않도록 학생 화면에는 반 명단 드롭다운을 두지 않는다.
+           `수강생` 시트의 반 + 이름 명단은 선생님 통계 화면의 학생 드롭다운(wnStatsStudentSelect)에서만
+           쓴다 — 선생님 코드로 잠금을 풀었을 때 getStudents 로 받은 재원생 명단이다(전화번호는 쓰지 않는다). */
         var wnRosterByClass = {};      // { "PH-9(M)": ["강은서", …] } — 수강생 시트는 괄호가 붙어 있다
-        var wnRosterSource = "";       // "public" | "subs" | "teacher" (안내용)
-        var wnRosterShownCls = "";     // 마지막으로 드롭다운을 그린 반
-        var wnStudentNameManual = false; // 사용자가 '✏️ 직접 입력…'을 골랐을 때만 true
+        var wnRosterSource = "";       // "teacher" = `수강생` 시트 명단을 받아 둔 상태
 
         function wnRosterAddNames(cls, names) {
           var key = String(cls || "").trim();
@@ -10862,27 +10855,13 @@
           }
         }
 
-        // 이미 공개로 받아 오는 제출 기록의 반 + 이름
-        function wnRosterFromSubmissions() {
-          // ver.5.45: 수강생 시트 명단을 이미 받아 왔으면 옛 제출 기록 이름을 섞지 않는다
-          if (wnRosterSource === "public" || wnRosterSource === "teacher") return;
-          var by = {};
-          for (var i = 0; i < (wnSubmissions || []).length; i++) {
-            var s = wnSubmissions[i];
-            if (!s || !s.className || !s.student) continue;
-            var k = String(s.className).trim();
-            if (!k) continue;
-            (by[k] || (by[k] = [])).push(s.student);
-          }
-          for (var c in by) if (Object.prototype.hasOwnProperty.call(by, c)) wnRosterAddNames(c, by[c]);
-          wnRosterSortAll();
-        }
-
-        // 선생님 잠금 해제 때 받은 학생 목록(반 + 이름만 쓴다)
+        // 선생님 잠금 해제 때 받은 `수강생` 시트 목록 — 반 + 이름만, 재원생만 쓴다
         function wnRosterFromStudents(list) {
           var by = {};
           for (var i = 0; i < (list || []).length; i++) {
             var s = list[i] || {};
+            var st = String(s.status || "").trim();
+            if (st && st !== "재원") continue;   // 차단·휴원은 현재 수강생 명단에서 뺀다
             var cls = String(s.className || s["반"] || "").trim();
             var nm = String(s.name || "").trim();
             if (!cls || !nm) continue;
@@ -10891,57 +10870,24 @@
           var added = false;
           for (var ck in by) if (Object.prototype.hasOwnProperty.call(by, ck)) added = true;
           if (!added) return;
-          // ver.5.45: 공개 명단(수강생 시트)을 이미 받았으면 그 명단이 기준 — 섞지 않는다
-          if (wnRosterSource === "public") return;
-          // ver.5.45: 옛 제출 기록만 있던 상태면 지우고 수강생 시트 명단으로 갈아 끼운다
-          wnRosterByClass = {};
+          wnRosterByClass = {};   // 수강생 시트 명단으로 갈아 끼운다
           for (var c in by) if (Object.prototype.hasOwnProperty.call(by, c)) wnRosterAddNames(c, by[c]);
           wnRosterSource = "teacher";
           wnRosterSortAll();
         }
 
-        // 공개 명단 액션이 서버에 있는지 한 번 시도한다(없으면 조용히 실패하고 다른 출처로 채운다)
-        function wnFetchPublicRoster() {
-          var base = (typeof pvApiBaseOk === "function") ? pvApiBaseOk() : "";
-          if (!base) return Promise.resolve(false);
-          var tried = "";
-          try { tried = sessionStorage.getItem(WN_ROSTER_TRY_KEY) || ""; } catch (eTry) { tried = ""; }
-          if (tried === "1") return Promise.resolve(false);
-          // ver.5.45: 성공은 캐시하지 않는다 — 실패했을 때만 '시도함'을 남겨 두고, 다음에 열 때는 다시
-          //           수강생 시트 명단을 받아 온다(새로 고침 뒤 옛 제출 기록으로 되돌아가지 않게)
-          function ask(action) {
-            return wnApiPost(base, { action: action }).then(function (data) {
-              if (!data || data.ok !== true || !Array.isArray(data.students)) return false;
-              var by = {};
-              for (var i = 0; i < data.students.length; i++) {
-                var s = data.students[i] || {};
-                var cls = String(s.className || s["반"] || s.class || "").trim();
-                var nm = String(s.name || "").trim();
-                if (!nm || !cls) continue;
-                (by[cls] || (by[cls] = [])).push(nm);
-              }
-              var added = false;
-              for (var ck in by) if (Object.prototype.hasOwnProperty.call(by, ck)) added = true;
-              if (!added) return false;
-              // ver.5.45: 수강생 시트 명단을 받아 왔으면 옛 제출 기록·선생님 명단을 섞지 않고
-              //           이 시트의 재원생 명단만 드롭다운에 쓴다
-              wnRosterByClass = {};
-              for (var c in by) if (Object.prototype.hasOwnProperty.call(by, c)) wnRosterAddNames(c, by[c]);
-              wnRosterSource = "public";
-              wnRosterSortAll();
-              return true;
-            })["catch"](function () { return false; });
+        // 선생님 코드로 잠금이 풀리면 `수강생` 시트 명단을 한 번 받아 온다(선생님 화면 전용)
+        function ensureWnRosterLoaded() {
+          if (wnRosterSource === "teacher") {
+            try { wnStatsStudentPickRefresh(); } catch (ePick) {}
+            return Promise.resolve(true);
           }
-          return ask("getPublicStudents").then(function (ok) { return ok ? true : ask("getRoster"); })
-            .then(function (ok) {
-              try {
-                if (ok) sessionStorage.removeItem(WN_ROSTER_TRY_KEY);
-                else sessionStorage.setItem(WN_ROSTER_TRY_KEY, "1");
-              } catch (eFlag) {}
-              if (ok) renderWnStudentNameSelect();
-              return ok;
-            })["catch"](function () { return false; });
+          return loadAdminPhoneMap().then(function (ok) {
+            try { renderWnStatsView(); } catch (eRender) {}
+            return ok;
+          })["catch"](function () { return false; });
         }
+        window.ensureWnRosterLoaded = ensureWnRosterLoaded;
 
         // ver.5.44: 수강생 시트의 반 이름은 "PH-10(T)"·"PH-3(M)"·"PH-9(M)"처럼 괄호가 붙고
         //           반목록(드롭다운)은 "PH-10"·"PH-3"·"PH-9"이라 괄호 앞부분으로 맞춰 준다.
@@ -10967,72 +10913,87 @@
           return out;
         }
 
-        // 이름 입력창/드롭다운 중 하나만 보이게
-        function wnStudentNameManualMode(on) {
-          wnStudentNameManual = !!on;
+        function wnRosterAllNames() {
+          var out = [];
+          for (var k in wnRosterByClass) {
+            if (!Object.prototype.hasOwnProperty.call(wnRosterByClass, k)) continue;
+            var arr = wnRosterByClass[k] || [];
+            for (var i = 0; i < arr.length; i++) {
+              var nm = String(arr[i] || "").trim();
+              if (nm && out.indexOf(nm) === -1) out.push(nm);
+            }
+          }
+          out.sort(function (a, b) { return String(a).localeCompare(String(b), "ko"); });
+          return out;
+        }
+
+        // 학생 화면: 이름은 언제나 직접 입력칸(반 명단 드롭다운 없음)
+        function wnStudentNameEnsureInput() {
           var selEl = document.getElementById("wnStudentNameSelect");
           var inpEl = document.getElementById("wnStudentNameInput");
           if (selEl) selEl.classList.add("hidden");
           if (inpEl) inpEl.classList.remove("hidden");
-          if (on && inpEl) { try { inpEl.focus(); } catch (eFocus) {} }
         }
 
-        /* ver.5.44: 반을 고르면 그 반 재원생 명단이 항상 드롭다운으로 뜬다.
-           예전에 저장해 둔 이름이 그 반 명단에 없더라도(다른 반 이름·오타) 직접 입력칸으로
-           빠지지 않고 '이름 선택' 빈 드롭다운을 보여 준다.
-           예외는 두 가지뿐 — ① 수정 모드에서 불러온 옛 이름이 그 반 명단에 없을 때,
-           ② 사용자가 '✏️ 직접 입력…'을 직접 골랐을 때. */
-        function renderWnStudentNameSelect() {
-          var selEl = document.getElementById("wnStudentNameSelect");
-          var inpEl = document.getElementById("wnStudentNameInput");
-          var clsEl = document.getElementById("wnClassSelect");
+        /* ── ver.5.46: 선생님 통계 · 관리 — 반을 고르면 그 반 `수강생` 시트 재원생 명단이 드롭다운으로 뜬다 ──
+           '전체 반'이면 모든 반 재원생을 가나다로 모아 보여 준다. 고른 이름은 기존 학생 검색칸
+           (wnStatsStudentSearch) 값으로 들어가 통계·질문 순위·학생별 제출 현황이 함께 걸러진다.
+           맨 아래 '✏️ 직접 입력…'을 고르면 예전처럼 글자로 찾는다(부분 검색·옛 이름). */
+        var WN_STATS_STUDENT_MANUAL = "__wn_stats_manual__";
+        var wnStatsStudentManual = false;
+
+        function wnStatsStudentPickNames() {
+          var clsSel = document.getElementById("wnStatsClassSelect");
+          var cls = clsSel ? String(clsSel.value || "").trim() : "";
+          return cls ? wnRosterNamesFor(cls) : wnRosterAllNames();
+        }
+
+        // 지금 반 명단으로 드롭다운을 다시 그린다(명단이 없으면 기존 검색칸 그대로)
+        function wnStatsStudentPickRefresh() {
+          var selEl = document.getElementById("wnStatsStudentSelect");
+          var inpEl = document.getElementById("wnStatsStudentSearch");
+          var clrEl = document.getElementById("wnStatsStudentSearchClear");
           if (!selEl || !inpEl) return;
-          wnRosterFromSubmissions();   // 공개 제출 기록에 있는 반 + 이름(이미 공개된 정보)
-          var cls = clsEl ? String(clsEl.value || "").trim() : "";
-          var names = wnRosterNamesFor(cls);
-          var prev = String(inpEl.value || "").trim();
-          // 반이 바뀌면 '직접 입력'은 풀고 새 반 명단 드롭다운부터 보여 준다
-          if (cls !== wnRosterShownCls) { wnStudentNameManual = false; wnRosterShownCls = cls; }
-          // 그 반 명단을 아직 못 받았으면 지금처럼 직접 입력
-          if (!names.length) { wnStudentNameManualMode(false); return; }
-          // ① 수정 모드: 불러온 옛 이름이 명단에 없으면 그 이름 그대로 직접 입력 유지
-          if (wnEditingSubId && prev && names.indexOf(prev) === -1) { wnStudentNameManualMode(false); return; }
-          // ② 사용자가 '✏️ 직접 입력…'을 고른 상태면 그대로 둔다
-          if (wnStudentNameManual) return;
-          // ③ 그 밖에는 항상 드롭다운 — 명단에 없는 예전 이름은 비우고 '이름 선택'으로
-          var sel = (prev && names.indexOf(prev) !== -1) ? prev : "";
-          if (!sel && prev) inpEl.value = "";   // 남아 있는 예전 이름이 그대로 제출되지 않게
-          var html = '<option value="">이름 선택</option>';
+          var names = wnStatsStudentPickNames();
+          if (!names.length) {
+            selEl.classList.add("hidden");
+            inpEl.classList.remove("hidden");
+            if (clrEl && String(inpEl.value || "").length) clrEl.classList.remove("hidden");
+            return;
+          }
+          var clsSel = document.getElementById("wnStatsClassSelect");
+          var cls = clsSel ? String(clsSel.value || "").trim() : "";
+          var cur = String(inpEl.value || "").trim();
+          var sel = (cur && names.indexOf(cur) !== -1) ? cur : "";
+          var head = (cls || "전체 반") + " · 전체 학생";
+          var html = '<option value="">' + escapeHtml(head) + " (" + names.length + '명)</option>';
           for (var i = 0; i < names.length; i++) {
             html += '<option value="' + escapeAttr(names[i]) + '"' + (sel === names[i] ? ' selected' : '') + '>' + escapeHtml(names[i]) + '</option>';
           }
-          html += '<option value="' + WN_ROSTER_MANUAL + '">✏️ 직접 입력…</option>';
+          html += '<option value="' + WN_STATS_STUDENT_MANUAL + '">✏️ 직접 입력…</option>';
           selEl.innerHTML = html;
           selEl.value = sel;
+          if (wnStatsStudentManual) {
+            selEl.classList.add("hidden");
+            inpEl.classList.remove("hidden");
+            return;
+          }
           selEl.classList.remove("hidden");
           inpEl.classList.add("hidden");
+          if (clrEl) clrEl.classList.add("hidden");
         }
-        window.renderWnStudentNameSelect = renderWnStudentNameSelect;
-        window.wnFetchPublicRoster = wnFetchPublicRoster;
-        window.wnRosterNamesFor = wnRosterNamesFor;
 
-        (function bindWnStudentNameSelect() {
-          var selEl = document.getElementById("wnStudentNameSelect");
-          var inpEl = document.getElementById("wnStudentNameInput");
-          var clsEl = document.getElementById("wnClassSelect");
-          if (!selEl || !inpEl) return;
-          selEl.addEventListener("change", function () {
-            var v = String(selEl.value || "");
-            if (v === WN_ROSTER_MANUAL) { wnStudentNameManualMode(true); return; }
-            inpEl.value = v;   // 기존 제출·수정 로직은 계속 wnStudentNameInput 값을 읽는다
-          });
-          inpEl.addEventListener("input", function () {
-            var v = String(inpEl.value || "").trim();
-            var names = wnRosterNamesFor(clsEl ? clsEl.value : "");
-            if (v && names.indexOf(v) !== -1 && selEl.value !== v) selEl.value = v;
-          });
-          if (clsEl) clsEl.addEventListener("change", function () { renderWnStudentNameSelect(); });
-        })();
+        // 반을 바꾸면 그 반 명단으로 새로 연다('직접 입력'은 풀고 이전 학생 이름도 지운다)
+        function wnStatsStudentPickReset() {
+          wnStatsStudentManual = false;
+          var inpEl = document.getElementById("wnStatsStudentSearch");
+          if (inpEl) {
+            inpEl.value = "";
+            inpEl.classList.remove("hidden");
+          }
+          wnStatsStudentPickRefresh();
+          renderWnStatsView();
+        }
 
         function renderWnClassManagerList() {
           var box = document.getElementById("wnClassListContainer");
@@ -11425,6 +11386,7 @@
         }
 
         function renderWnStatsView() {
+          try { wnStatsStudentPickRefresh(); } catch (ePickRefresh) {}
           var res = getFilteredWnStats();
           wnStatsRows = res.rows;
           var cntEl = document.getElementById("wnStatsCountsText");
@@ -12185,10 +12147,8 @@
               if (clsEl.options[c].value === String(sub.className)) { clsEl.value = String(sub.className); break; }
             }
           }
-          // ver.5.44: 반을 먼저 맞춘 뒤 그 반 명단으로 이름 드롭다운을 그린다
-          wnStudentNameManual = false;
-          wnRosterShownCls = "";
-          renderWnStudentNameSelect();
+          // ver.5.46: 학생 화면은 이름 직접 입력만 — 불러온 이름도 입력칸에 그대로 둔다
+          wnStudentNameEnsureInput();
           wnSetBookUnitSelection(sub.book, sub.unit);
           renderWnNumberGrid();
           updateWnEditModeBanner();
@@ -12242,12 +12202,8 @@
           var savedStu = loadStorage("lsh_wn_student_name", "");
           var stuEl = document.getElementById("wnStudentNameInput");
           if (stuEl && savedStu && !stuEl.value) stuEl.value = savedStu;
-          // ver.5.42: 반 명단이 있으면 5. 학생 이름을 드롭다운으로 — 공개 명단 액션이 있는지도 한 번 확인한다
-          // ver.5.44: 열 때마다 '직접 입력'은 풀고 그 반 명단 드롭다운부터 보여 준다
-          wnStudentNameManual = false;
-          wnRosterShownCls = "";
-          renderWnStudentNameSelect();
-          try { wnFetchPublicRoster(); } catch (eRosterTry) {}
+          // ver.5.46: 학생 화면은 이름 직접 입력만 — 반 명단(다른 학생 이름)은 학생 화면에 절대 띄우지 않는다
+          wnStudentNameEnsureInput();
           updateWnSyncBadges();
           setWnMainTab(startTab || "student");
           wrongNoteModal.classList.remove("hidden");
@@ -12365,9 +12321,7 @@
           var nums = Object.keys(wnPickedSet).map(Number).sort(function (a, b) { return a - b; });
           if (!student) {
             showToast("✏️ 학생 이름을 입력해 주세요!");
-            var nameSel = document.getElementById("wnStudentNameSelect");
-            if (nameSel && !nameSel.classList.contains("hidden")) { try { nameSel.focus(); } catch (eFocusSel) {} }
-            else { try { document.getElementById("wnStudentNameInput").focus(); } catch (eFocusInp) {} }
+            try { document.getElementById("wnStudentNameInput").focus(); } catch (eFocusInp) {}
             return;
           }
           if (!unitObj) {
@@ -12504,6 +12458,8 @@
             setWnMainTab("teacher");
             setWnTeacherSubTab("stats");
             syncWrongNoteAll();
+            // ver.5.46: 선생님 통계 학생 드롭다운용 `수강생` 시트 명단을 받아 온다
+            try { ensureWnRosterLoaded(); } catch (eRosterLoad) {}
             showToast("🔓 선생님 통계 · 관리 화면이 열렸습니다!");
           });
         }
@@ -12526,7 +12482,8 @@
           populateBookUnitSelects("wnStatsBookSelect", "wnStatsUnitSelect", renderWnStatsView, "wnStatsSubjectSelect");
         });
         document.getElementById("wnStatsUnitSelect").addEventListener("change", renderWnStatsView);
-        document.getElementById("wnStatsClassSelect").addEventListener("change", renderWnStatsView);
+        // ver.5.46: 반을 바꾸면 그 반 재원생 명단으로 학생 드롭다운을 새로 연다
+        document.getElementById("wnStatsClassSelect").addEventListener("change", function () { wnStatsStudentPickReset(); });
         document.getElementById("wnStatsDateInput").addEventListener("change", renderWnStatsView);
         document.getElementById("wnStatsTodayBtn").addEventListener("click", function () {
           document.getElementById("wnStatsDateInput").value = getKstDateKey();
@@ -12839,6 +12796,34 @@
           renderWnMySubmissions();
           showToast("✅ 제출 문항을 수정했습니다. (" + changed + "건)");
         });
+
+        // ver.5.46: 선생님 통계 학생 이름 드롭다운 — 고른 이름을 기존 검색칸 값으로 넣어 통계를 거른다.
+        (function bindWnStatsStudentPick() {
+          var selEl = document.getElementById("wnStatsStudentSelect");
+          var inpEl = document.getElementById("wnStatsStudentSearch");
+          if (!selEl || !inpEl) return;
+          selEl.addEventListener("change", function () {
+            var v = String(selEl.value || "");
+            if (v === WN_STATS_STUDENT_MANUAL) {
+              wnStatsStudentManual = true;
+              selEl.classList.add("hidden");
+              inpEl.classList.remove("hidden");
+              inpEl.value = "";
+              try { inpEl.focus(); } catch (eFocus) {}
+              renderWnStatsView();
+              return;
+            }
+            wnStatsStudentManual = false;
+            inpEl.value = v;   // 통계 필터는 지금처럼 wnStatsStudentSearch 값을 읽는다
+            renderWnStatsView();
+          });
+          inpEl.addEventListener("input", function () {
+            var v = String(inpEl.value || "").trim();
+            var names = wnStatsStudentPickNames();
+            var next = (v && names.indexOf(v) !== -1) ? v : "";
+            if (String(selEl.value || "") !== next) selEl.value = next;
+          });
+        })();
 
         // ver.4.56: 학생 검색칸 — 입력하는 대로 바로 거른다.
         (function bindWnStatsSearch() {
