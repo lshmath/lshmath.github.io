@@ -218,6 +218,19 @@
       /* 학생 이름은 통째로, 날짜만 다음 줄로 넘어가게 */
       #wrongNotePrintArea .wnp-name strong { white-space: nowrap; }
       #wrongNotePrintArea .wnp-date { font-weight: 400; color: #64748b; font-size: 6.8pt; }
+      /* ver.5.50: 흑백 — 통계표 본문(1. 순위 / 2. 학생별)의 제목·표 헤더·강조도 고대비 흑백(검정/짙은 회색) */
+      #wrongNotePrintArea .wnp-bw .wnp-title,
+      #wrongNotePrintArea .wnp-bw .wnp-h2 { color: #000000 !important; }
+      #wrongNotePrintArea .wnp-bw .wnp-h2 { border-bottom: 0.5mm solid #000000; padding-bottom: 1.2mm; }
+      #wrongNotePrintArea .wnp-bw .wnp-table { border: 1.2px solid #000000 !important; }
+      #wrongNotePrintArea .wnp-bw .wnp-table th,
+      #wrongNotePrintArea .wnp-bw .wnp-table td { border: 0.75px solid #333333 !important; color: #000000 !important; }
+      #wrongNotePrintArea .wnp-bw .wnp-table thead tr { background: #000000 !important; border-bottom: 1.2px solid #000000 !important; }
+      #wrongNotePrintArea .wnp-bw .wnp-table th { color: #ffffff !important; }
+      #wrongNotePrintArea .wnp-bw .wnp-table tbody tr:nth-child(odd) { background: #ffffff !important; }
+      #wrongNotePrintArea .wnp-bw .wnp-table tbody tr:nth-child(even) { background: #ededed !important; }
+      #wrongNotePrintArea .wnp-bw .wnp-date { color: #333333 !important; }
+      #wrongNotePrintArea .wnp-bw .wnp-meta { color: #222222 !important; }
       #wrongNotePrintArea .wnp-break { page-break-before: always; break-before: page; }
       #wrongNotePrintArea .wnp-bar { display: none !important; }
       /* ver.5.42: 통계+문제 / 통계+문제+해설 — 통계표 뒤 새 페이지부터 A4 2단 */
@@ -245,6 +258,16 @@
     #wnPrintPreviewBody .wnp-table col { width: auto !important; }
     #wnPrintPreviewBody .wnp-table .wnp-tight { white-space: nowrap; padding-left: 3px; padding-right: 3px; }
     #wnPrintPreviewBody .wnp-date { color: #64748b; font-size: 9px; }
+    /* ver.5.50: 흑백 — 미리보기 통계표도 같은 고대비 흑백 */
+    #wnPrintPreviewBody .wnp-bw .wnp-title,
+    #wnPrintPreviewBody .wnp-bw .wnp-h2 { color: #000000 !important; }
+    #wnPrintPreviewBody .wnp-bw .wnp-h2 { border-bottom: 2px solid #000000; padding-bottom: 3px; }
+    #wnPrintPreviewBody .wnp-bw .wnp-table th,
+    #wnPrintPreviewBody .wnp-bw .wnp-table td { border-color: #333333 !important; color: #000000 !important; }
+    #wnPrintPreviewBody .wnp-bw .wnp-table th { background: #000000 !important; color: #ffffff !important; }
+    #wnPrintPreviewBody .wnp-bw .wnp-table tbody tr:nth-child(even) { background: #ededed !important; }
+    #wnPrintPreviewBody .wnp-bw .wnp-date,
+    #wnPrintPreviewBody .wnp-bw .wnp-meta { color: #333333 !important; }
     /* 가로 A4 미리보기는 화면에서도 넓게 보여 준다 */
     #wnPrintPreviewModal.wn-orient-landscape > div { max-width: 62rem; }
     @media (min-width: 768px) {
@@ -282,15 +305,25 @@
     #wnPrintPreviewBody .odn-page {
       width: 100%; max-width: 210mm; box-sizing: border-box;
       background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px;
-      padding: 12px 14px 10px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10);
+      /* ver.5.50: 헤더가 위에 붙어 보이지 않게 상단 여백 12px → 18px */
+      padding: 18px 14px 10px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10);
       display: flex; flex-direction: column; justify-content: space-between;
     }
-    .odn-hdr { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding-bottom: 5px; border-bottom: 3px solid #6b21a8; margin-bottom: 9px; }
-    .odn-logo { height: 26px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; display: block; }
-    .odn-unit { background: #e2e8f0; border: 1.5px solid #334155; box-shadow: 2px 2px 0 #475569; padding: 4px 20px; min-width: 170px; text-align: center; font-size: 12px; font-weight: 900; color: #0f172a; letter-spacing: 0.2px; white-space: nowrap; }
-    .odn-meta { text-align: right; font-size: 10px; font-weight: 800; color: #0f172a; line-height: 1.32; white-space: nowrap; }
+    /* ver.5.50: 헤더 밸런스 — 로고·단원명 상자를 키우고 구분선 간격을 넓힌다 */
+    .odn-hdr { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding-bottom: 9px; border-bottom: 3px solid #6b21a8; margin-bottom: 12px; }
+    .odn-logo { height: 32px; width: auto; max-width: 100%; object-fit: contain; object-position: left center; display: block; }
+    .odn-unit { background: #e2e8f0; border: 1.5px solid #334155; box-shadow: 2px 2px 0 #475569; padding: 6px 24px; min-width: 190px; text-align: center; font-size: 13.5px; font-weight: 900; color: #0f172a; letter-spacing: 0.2px; white-space: nowrap; }
+    .odn-meta { text-align: right; font-size: 11px; font-weight: 800; color: #0f172a; line-height: 1.32; white-space: nowrap; }
     /* ver.4.56: 전체 날짜 누적 출력은 `누적 오답 다시보기 (12/02 · 12/04)` 처럼 길어서 두 줄까지 허용 */
     .odn-meta.odn-meta-wide { white-space: normal; }
+    /* ver.5.50: 아이폰처럼 미리보기 페이지가 좁을 때는 단원명 상자를 줄이고 메타를 두 줄까지 허용한다
+       (인쇄·PDF는 위의 mm 값 그대로 — 화면 미리보기만 좁은 폭에 맞춤) */
+    @media screen and (max-width: 720px) {
+      .odn-hdr { gap: 6px; }
+      .odn-logo { height: 30px; }
+      .odn-unit { padding: 6px 14px; min-width: 150px; font-size: 13px; }
+      .odn-meta { white-space: normal; font-size: 10.5px; line-height: 1.28; text-wrap: balance; }
+    }
     .odn-body { display: grid; grid-template-columns: 1fr 1fr; flex: 1; align-items: stretch; }
     .odn-col { display: flex; flex-direction: column; gap: 10px; padding: 0 10px; min-width: 0; }
     .odn-col.odn-left { border-right: 1px solid #94a3b8; padding-left: 0; }
@@ -310,25 +343,27 @@
       #wrongNotePrintArea .odn-doc { display: block; }
       #wrongNotePrintArea .odn-page {
         width: auto; max-width: none; margin: 0; border: none; border-radius: 0; box-shadow: none;
-        padding: 10mm 11mm; height: 292mm; overflow: hidden;
+        /* ver.5.50: 헤더가 위에 붙지 않게 상단 여백 10mm → 13mm */
+        padding: 13mm 11mm 10mm; height: 292mm; overflow: hidden;
         display: flex; flex-direction: column; justify-content: space-between;
         page-break-after: always; break-after: page; page-break-inside: avoid;
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
       }
       #wrongNotePrintArea .odn-page:last-child { page-break-after: auto; break-after: auto; }
-      #wrongNotePrintArea .odn-doc.odn-landscape .odn-page { height: 205mm; padding: 8mm 10mm; }
-      #wrongNotePrintArea .odn-hdr { border-bottom-width: 0.95mm; padding-bottom: 1.6mm; margin-bottom: 3.2mm; gap: 2.5mm; }
-      #wrongNotePrintArea .odn-logo { height: 8.5mm; }
-      #wrongNotePrintArea .odn-unit { font-size: 11pt; padding: 1.5mm 7mm; min-width: 60mm; border-width: 0.4mm; box-shadow: 0.75mm 0.75mm 0 #475569; letter-spacing: 0.4pt; }
-      #wrongNotePrintArea .odn-meta { font-size: 9pt; line-height: 1.35; }
+      #wrongNotePrintArea .odn-doc.odn-landscape .odn-page { height: 205mm; padding: 10mm 10mm; }
+      /* ver.5.50: 헤더 밸런스 — 구분선 간격 확대 · 로고·단원명 상자 확대 · 메타 글자 소폭 확대 */
+      #wrongNotePrintArea .odn-hdr { border-bottom-width: 0.95mm; padding-bottom: 2.2mm; margin-bottom: 3.5mm; gap: 2.5mm; }
+      #wrongNotePrintArea .odn-logo { height: 10.5mm; }
+      #wrongNotePrintArea .odn-unit { font-size: 12pt; padding: 2mm 8mm; min-width: 70mm; border-width: 0.4mm; box-shadow: 0.75mm 0.75mm 0 #475569; letter-spacing: 0.4pt; }
+      #wrongNotePrintArea .odn-meta { font-size: 9.5pt; line-height: 1.35; }
       #wrongNotePrintArea .odn-col { padding: 0 3.5mm; gap: 3.5mm; }
       #wrongNotePrintArea .odn-col.odn-left { border-right-width: 0.3mm; }
-      #wrongNotePrintArea .odn-img { max-height: 118mm; }
+      #wrongNotePrintArea .odn-img { max-height: 114mm; }
       #wrongNotePrintArea .odn-doc.odn-landscape .odn-img { max-height: 60mm; }
       #wrongNotePrintArea .odn-sol-banner { font-size: 10pt; padding: 1.3mm 3mm; border-radius: 0.8mm; letter-spacing: 2pt; }
       #wrongNotePrintArea .odn-sol-label { font-size: 8.5pt; }
       #wrongNotePrintArea .odn-sol-badge { font-size: 7pt; padding: 0.2mm 1mm; border-radius: 0.6mm; }
-      #wrongNotePrintArea .odn-sol-img { max-height: 76mm; }
+      #wrongNotePrintArea .odn-sol-img { max-height: 73mm; }
       #wrongNotePrintArea .odn-doc.odn-landscape .odn-sol-img { max-height: 42mm; }
       #wrongNotePrintArea .odn-missing { font-size: 8pt; padding: 2.5mm 2mm; }
       #wrongNotePrintArea .odn-ftr { border-top-width: 0.95mm; margin-top: 2.5mm; padding-top: 1.2mm; font-size: 8pt; }
@@ -1235,7 +1270,10 @@
     html.view-pc #wnStatsSearchRow,
     html.view-pc #wnStatsFilterRow2 > div { display: contents !important;
     }
-    html.view-pc #wnStatsToolbarRow { grid-column: 9 / 25; grid-row: 1; justify-content: flex-end !important; flex-wrap: nowrap !important;
+    html.view-pc #wnStatsToolbarRow { grid-column: 9 / 25; grid-row: 1; justify-content: flex-end !important; flex-wrap: wrap !important;
+    }
+    /* ver.5.50: 인쇄 선택은 툴바 아래 자기 줄에 — PC에서도 겹치지 않게 */
+    html.view-pc #wnStatsPrintRow2 { width: 100%; justify-content: flex-end;
     }
     html.view-pc #wnStatsSubjectSelect { grid-column: 1 / 5; grid-row: 2;
     }
@@ -1604,7 +1642,9 @@
       html:not(.view-mobile) #wnStatsSearchRow,
       html:not(.view-mobile) #wnStatsFilterRow2 > div { display: contents !important;
       }
-      html:not(.view-mobile) #wnStatsToolbarRow { grid-column: 9 / 25; grid-row: 1; justify-content: flex-end !important; flex-wrap: nowrap !important;
+      html:not(.view-mobile) #wnStatsToolbarRow { grid-column: 9 / 25; grid-row: 1; justify-content: flex-end !important; flex-wrap: wrap !important;
+      }
+      html:not(.view-mobile) #wnStatsPrintRow2 { width: 100%; justify-content: flex-end;
       }
       html:not(.view-mobile) #wnStatsSubjectSelect { grid-column: 1 / 5; grid-row: 2;
       }
@@ -2410,7 +2450,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.49</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.50</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3957,25 +3997,30 @@
               </div>
             </div>
 
+            <!-- ver.5.50: 1줄 — 왼쪽 [오늘 날짜][전체 날짜], 오른쪽 [🔄 새로고침] -->
             <div id="wnStatsToolbarRow" class="flex items-center justify-between gap-1.5 flex-wrap">
               <div class="flex items-center gap-1">
-                <button id="wnStatsTodayBtn" type="button" class="px-2 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-800 text-[10px] font-extrabold transition">오늘</button>
-                <button id="wnStatsAllDateBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold transition">전체 날짜</button>
+                <button id="wnStatsTodayBtn" type="button" class="px-2 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-800 text-[10px] font-extrabold transition whitespace-nowrap">오늘 날짜</button>
+                <button id="wnStatsAllDateBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold transition whitespace-nowrap">전체 날짜</button>
               </div>
-              <div class="flex items-center gap-1.5">
-                <button id="wnRefreshStatsBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold transition">🔄 새로고침</button>
-                <!-- ver.5.42: 통계표 인쇄 범위 — 통계표만 / 통계+문제 / 통계+문제+해설 (기본: 통계표만) -->
-                <select id="wnStatsPrintRangeSelect" title="인쇄 범위 (통계표만 / 통계+문제 / 통계+문제+해설)" aria-label="통계표 인쇄 범위" class="h-8 shrink-0 rounded-xl border border-slate-300 bg-white px-1 text-[10px] font-extrabold text-slate-800 leading-none">
-                  <option value="stats" selected>통계표만</option>
-                  <option value="stats_problems">통계+문제</option>
-                  <option value="stats_both">통계+문제+해설</option>
+              <button id="wnRefreshStatsBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold transition whitespace-nowrap shrink-0">🔄 새로고침</button>
+              <!-- ver.5.50: 2줄 — 단계별 선택 · 1단계 표 항목(1.순위 / 2.학생별) · 2단계 문항 단계(표만 / 문제 / 문제+해설) · 색상 · 바로 출력 -->
+              <div id="wnStatsPrintRow2" class="w-full flex items-center gap-1.5 flex-wrap">
+                <div class="flex items-center gap-1 shrink-0" role="group" aria-label="인쇄할 표 항목">
+                  <button id="wnStatsTbl1Chip" type="button" aria-pressed="true" title="1. 질문 우선순위 표도 인쇄에 넣습니다" class="h-8 px-2 inline-flex items-center justify-center rounded-lg border text-[10px] leading-none font-extrabold transition whitespace-nowrap bg-purple-600 border-purple-600 text-white shadow-sm">1.순위</button>
+                  <button id="wnStatsTbl2Chip" type="button" aria-pressed="false" title="2. 학생별 제출 문항 표도 인쇄에 넣습니다" class="h-8 px-2 inline-flex items-center justify-center rounded-lg border text-[10px] leading-none font-extrabold transition whitespace-nowrap bg-white border-slate-300 text-slate-500">2.학생별</button>
+                </div>
+                <select id="wnStatsPrintRangeSelect" title="문항 단계 (표만 / 문제 / 문제+해설)" aria-label="문항 단계" class="h-8 shrink-0 rounded-xl border border-slate-300 bg-white px-1 text-[10px] font-extrabold text-slate-800 leading-none">
+                  <option value="stats">표만</option>
+                  <option value="stats_problems">문제</option>
+                  <option value="stats_both" selected>문제+해설</option>
                 </select>
                 <!-- ver.5.47: 인쇄 색상 — 흑백(진하게) / 컬러 (기본 흑백, 기억됨) -->
                 <select id="wnStatsPrintColorSelect" title="인쇄 색상 — 흑백(진하게) / 컬러" aria-label="인쇄 색상" class="h-8 shrink-0 rounded-xl border border-slate-300 bg-white px-1 text-[10px] font-extrabold text-slate-800 leading-none">
                   <option value="bw" selected>흑백</option>
                   <option value="color">컬러</option>
                 </select>
-                <button id="wnPrintStatsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-[11px] font-black shadow-sm transition">🖨️ 바로 출력</button>
+                <button id="wnPrintStatsBtn" type="button" class="h-8 px-3 inline-flex items-center justify-center rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-[11px] leading-none font-black shadow-sm transition">🖨️ 바로 출력</button>
               </div>
             </div>
 
@@ -4477,22 +4522,33 @@
         </div>
       </div>
 
-      <!-- ver.5.42: 통계표 모드에서만 보이는 인쇄 범위 선택기 — 통계표만 / 통계+문제 / 통계+문제+해설 -->
+      <!-- ver.5.50: 통계표 모드에서만 보이는 인쇄 선택 — 1단계 표 항목(1.순위 / 2.학생별) · 2단계 문항 단계(표만 / 문제 / 문제+해설) -->
       <div id="wnPrintRangeBar" class="px-3.5 py-2 bg-white border-b border-slate-200 flex items-center gap-2 flex-wrap flex-shrink-0 hidden">
-        <span class="text-[10px] font-extrabold text-slate-500 whitespace-nowrap">출력 범위</span>
-        <select id="wnPrintRangeSelect" title="인쇄 범위 (통계표만 / 통계+문제 / 통계+문제+해설)" aria-label="인쇄 범위 선택" class="w-full min-w-0 rounded-xl border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-extrabold text-slate-800">
-          <option value="stats" selected>통계표만</option>
-          <option value="stats_problems">통계 + 문제 (질문 우선순위순 · A4 2단)</option>
-          <option value="stats_both">통계 + 문제 + 해설 (문항마다 세트 · A4 2단)</option>
+        <span class="text-[10px] font-extrabold text-slate-500 whitespace-nowrap">표 항목</span>
+        <div class="flex items-center gap-1 shrink-0" role="group" aria-label="인쇄할 표 항목">
+          <button id="wnPrintTbl1Chip" type="button" aria-pressed="true" title="1. 질문 우선순위 표도 인쇄에 넣습니다" class="h-8 px-2.5 inline-flex items-center justify-center rounded-lg border text-[10px] leading-none font-extrabold transition whitespace-nowrap bg-purple-600 border-purple-600 text-white shadow-sm">1.순위</button>
+          <button id="wnPrintTbl2Chip" type="button" aria-pressed="false" title="2. 학생별 제출 문항 표도 인쇄에 넣습니다" class="h-8 px-2.5 inline-flex items-center justify-center rounded-lg border text-[10px] leading-none font-extrabold transition whitespace-nowrap bg-white border-slate-300 text-slate-500">2.학생별</button>
+        </div>
+        <span class="text-[10px] font-extrabold text-slate-500 whitespace-nowrap ml-1">문항</span>
+        <select id="wnPrintRangeSelect" title="문항 단계 (표만 / 문제 / 문제+해설)" aria-label="문항 단계 선택" class="h-8 min-w-0 rounded-xl border border-slate-300 bg-white px-2 py-0 text-[11px] leading-none font-extrabold text-slate-800">
+          <option value="stats">표만</option>
+          <option value="stats_problems">문제</option>
+          <option value="stats_both" selected>문제+해설</option>
         </select>
       </div>
 
       <!-- ver.5.49: 인쇄 색상 — 흑백(진하게) / 컬러 (기본 흑백). 통계표·오답노트 미리보기 두 곳 모두에서 쓴다 -->
       <div id="wnPrintColorBar" class="px-3.5 py-2 bg-white border-b border-slate-200 flex items-center gap-2 flex-wrap flex-shrink-0">
         <span class="text-[10px] font-extrabold text-slate-500 whitespace-nowrap">인쇄 색상</span>
-        <select id="wnPrintColorSelect" title="인쇄 색상 — 흑백(진하게) / 컬러" aria-label="인쇄 색상 선택" class="shrink-0 rounded-lg border border-slate-300 bg-white px-1.5 py-1 text-[10px] font-extrabold text-slate-800 leading-none">
-          <option value="bw" selected>🖤 흑백 진하게</option>
-          <option value="color">🎨 컬러</option>
+        <!-- ver.5.50: 필름 토글 — 흑백은 실제 흑백 필름처럼(grayscale), 컬러는 원본 컬러 필름 그대로.
+             값은 아래 hidden select 한 곳에서 관리해 기존 JS(wnPrintColorGet/Sync/IsBw/SetEnabled)와 그대로 맞물린다. -->
+        <div class="flex items-center gap-1 shrink-0" role="group" aria-label="인쇄 색상">
+          <button id="wnPrintColorBwChip" type="button" aria-pressed="true" title="흑백 — 복사기에서도 진하게 나옵니다" class="h-8 px-2.5 inline-flex items-center justify-center gap-1 rounded-lg border text-[10px] leading-none font-extrabold transition whitespace-nowrap bg-purple-600 border-purple-600 text-white shadow-sm"><svg width="18" height="14" viewBox="0 0 36 28" aria-hidden="true" class="shrink-0"><rect x="0.5" y="0.5" width="35" height="27" rx="2.5" fill="#111827" stroke="#ffffff" stroke-width="1" stroke-opacity="0.9"/><g fill="#f3f4f6"><rect x="3" y="2.5" width="3" height="3" rx="0.5"/><rect x="8" y="2.5" width="3" height="3" rx="0.5"/><rect x="13" y="2.5" width="3" height="3" rx="0.5"/><rect x="18" y="2.5" width="3" height="3" rx="0.5"/><rect x="23" y="2.5" width="3" height="3" rx="0.5"/><rect x="28" y="2.5" width="3" height="3" rx="0.5"/><rect x="3" y="22.5" width="3" height="3" rx="0.5"/><rect x="8" y="22.5" width="3" height="3" rx="0.5"/><rect x="13" y="22.5" width="3" height="3" rx="0.5"/><rect x="18" y="22.5" width="3" height="3" rx="0.5"/><rect x="23" y="22.5" width="3" height="3" rx="0.5"/><rect x="28" y="22.5" width="3" height="3" rx="0.5"/></g><rect x="3" y="7.5" width="3.6" height="13" fill="#000000"/><rect x="8" y="7.5" width="3.6" height="13" fill="#1f2937"/><rect x="13" y="7.5" width="3.6" height="13" fill="#4b5563"/><rect x="18" y="7.5" width="3.6" height="13" fill="#9ca3af"/><rect x="23" y="7.5" width="3.6" height="13" fill="#d1d5db"/><rect x="28" y="7.5" width="3.6" height="13" fill="#ffffff"/></svg>흑백</button>
+          <button id="wnPrintColorChip" type="button" aria-pressed="false" title="컬러 — 원본 색 그대로 인쇄합니다" class="h-8 px-2.5 inline-flex items-center justify-center gap-1 rounded-lg border text-[10px] leading-none font-extrabold transition whitespace-nowrap bg-white border-slate-300 text-slate-500"><svg width="18" height="14" viewBox="0 0 36 28" aria-hidden="true" class="shrink-0"><rect x="0.5" y="0.5" width="35" height="27" rx="2.5" fill="#111827" stroke="#ffffff" stroke-width="1" stroke-opacity="0.9"/><g fill="#f3f4f6"><rect x="3" y="2.5" width="3" height="3" rx="0.5"/><rect x="8" y="2.5" width="3" height="3" rx="0.5"/><rect x="13" y="2.5" width="3" height="3" rx="0.5"/><rect x="18" y="2.5" width="3" height="3" rx="0.5"/><rect x="23" y="2.5" width="3" height="3" rx="0.5"/><rect x="28" y="2.5" width="3" height="3" rx="0.5"/><rect x="3" y="22.5" width="3" height="3" rx="0.5"/><rect x="8" y="22.5" width="3" height="3" rx="0.5"/><rect x="13" y="22.5" width="3" height="3" rx="0.5"/><rect x="18" y="22.5" width="3" height="3" rx="0.5"/><rect x="23" y="22.5" width="3" height="3" rx="0.5"/><rect x="28" y="22.5" width="3" height="3" rx="0.5"/></g><rect x="3" y="7.5" width="3.6" height="13" fill="#ef4444"/><rect x="8" y="7.5" width="3.6" height="13" fill="#f97316"/><rect x="13" y="7.5" width="3.6" height="13" fill="#facc15"/><rect x="18" y="7.5" width="3.6" height="13" fill="#22c55e"/><rect x="23" y="7.5" width="3.6" height="13" fill="#3b82f6"/><rect x="28" y="7.5" width="3.6" height="13" fill="#a855f7"/></svg>컬러</button>
+        </div>
+        <select id="wnPrintColorSelect" class="hidden" aria-hidden="true" tabindex="-1">
+          <option value="bw" selected>흑백</option>
+          <option value="color">컬러</option>
         </select>
         <span class="text-[10px] font-bold text-slate-400">흑백은 복사기에서도 진하게 나옵니다</span>
       </div>
@@ -12892,6 +12948,10 @@
         //   @media print 규칙이 그 영역만 A4로 그린다.
         // 인쇄 본문(표 2개) — #wrongNotePrintArea 에 그대로 넣는다.
         function buildWnStatsPrintBodyHtml(res) {
+          // ver.5.50: 인쇄할 표 항목 — 1.질문 우선순위 / 2.학생별 제출 문항을 따로 켜고 끈다
+          var wantT1 = wnStatsPrintTbl1 !== false;
+          var wantT2 = wnStatsPrintTbl2 === true;
+          var bwCls = wnPrintColorIsBw() ? " wnp-bw" : "";
           var rowsHtml = "";
           if (res.ranked.length === 0) {
             rowsHtml = '<tr><td class="wnp-c" colspan="4">제출된 질문 문항이 없습니다.</td></tr>';
@@ -12922,23 +12982,38 @@
               '<td class="wnp-left">' + numsHtml + '</td>' +
             '</tr>';
           }
-          return '<div class="wnp-body">' +
-            '<h1 class="wnp-title">LSH수능수학연구소 · 질문 문항 통계표</h1>' +
+          var headHtml = '<h1 class="wnp-title">LSH수능수학연구소 · 질문 문항 통계표</h1>' +
             '<p class="wnp-meta"><strong>교재:</strong> ' + escapeHtml(formatBookShortName(res.bookName)) + ' &nbsp;|&nbsp; <strong>단원:</strong> ' + escapeHtml(res.unitName) + ' &nbsp;|&nbsp; <strong>반:</strong> ' + escapeHtml(res.classNameFilter || "전체 반") + ' &nbsp;|&nbsp; <strong>조회일:</strong> ' + escapeHtml(res.dateFilter || "전체 날짜") + ' &nbsp;|&nbsp; <strong>제출:</strong> ' + res.subs.length + '건' +
-              (res.removedByVideo > 0 ? ' &nbsp;|&nbsp; <strong>영상 제외:</strong> ' + res.removedByVideo + '개' : '') + '</p>' +
-            '<h2 class="wnp-h2">1. 질문 우선순위 (많이 질문한 문항순)</h2>' +
-            '<table class="wnp-table wnp-table-1">' +
-              '<colgroup><col style="width:8mm;"><col style="width:15mm;"><col style="width:12mm;"><col></colgroup>' +
-              '<thead><tr><th class="wnp-c wnp-tight">순위</th><th class="wnp-c wnp-tight">문항번호</th><th class="wnp-c wnp-tight">질문수</th><th class="wnp-c">질문 학생</th></tr></thead>' +
-              '<tbody>' + rowsHtml + '</tbody>' +
-            '</table>' +
-            '<h2 class="wnp-h2 wnp-break" style="page-break-before: always; break-before: page; margin: 0 0 8px; padding-top: 10mm;">2. 학생별 제출 문항</h2>' +
-            '<table class="wnp-table wnp-table-2">' +
-              '<colgroup><col style="width:55mm;"><col></colgroup>' +
-              '<thead><tr><th style="text-align:left;">학생 이름</th><th style="text-align:left;">제출 문항 번호</th></tr></thead>' +
-              '<tbody>' + (stuRows || '<tr><td class="wnp-c" colspan="2">제출 내역 없음</td></tr>') + '</tbody>' +
-            '</table>' +
-          '</div>';
+              (res.removedByVideo > 0 ? ' &nbsp;|&nbsp; <strong>영상 제외:</strong> ' + res.removedByVideo + '개' : '') + '</p>';
+          var t1Html = "";
+          if (wantT1) {
+            t1Html = '<h2 class="wnp-h2">1. 질문 우선순위 (많이 질문한 문항순)</h2>' +
+              '<table class="wnp-table wnp-table-1">' +
+                '<colgroup><col style="width:8mm;"><col style="width:15mm;"><col style="width:12mm;"><col></colgroup>' +
+                '<thead><tr><th class="wnp-c wnp-tight">순위</th><th class="wnp-c wnp-tight">문항번호</th><th class="wnp-c wnp-tight">질문수</th><th class="wnp-c">질문 학생</th></tr></thead>' +
+                '<tbody>' + rowsHtml + '</tbody>' +
+              '</table>';
+          }
+          var t2Html = "";
+          if (wantT2) {
+            // 1번 표를 넣었을 때만 새 페이지에서 시작한다(1번을 끄면 2번이 첫 표로 깔끔하게)
+            t2Html = '<h2 class="wnp-h2' + (wantT1 ? ' wnp-break' : '') + '" style="' +
+                (wantT1 ? 'page-break-before: always; break-before: page; margin: 0 0 8px; padding-top: 10mm;' : 'margin: 0 0 8px;') +
+              '">2. 학생별 제출 문항</h2>' +
+              '<table class="wnp-table wnp-table-2">' +
+                '<colgroup><col style="width:55mm;"><col></colgroup>' +
+                '<thead><tr><th style="text-align:left;">학생 이름</th><th style="text-align:left;">제출 문항 번호</th></tr></thead>' +
+                '<tbody>' + (stuRows || '<tr><td class="wnp-c" colspan="2">제출 내역 없음</td></tr>') + '</tbody>' +
+              '</table>';
+          }
+          var emptyHtml = "";
+          if (!wantT1 && !wantT2) {
+            // 표를 다 끌면 — 표만 단계면 안내를 보여 주고, 문제·해설 단계면 표 없이 문제·해설만 뽑는다
+            if (wnStatsPrintScopeGet() !== "stats") return "";
+            emptyHtml = '<p class="wnp-empty" style="font-size:13px;font-weight:800;color:#334155;margin:8px 0 0;line-height:1.5;">' +
+              '표 항목이 선택되지 않았습니다 — [1.순위] 또는 [2.학생별]을 하나 이상 켜 주세요.<br>문제·해설만 뽑으려면 문항 단계를 [문제] 또는 [문제+해설]로 고르세요.</p>';
+          }
+          return '<div class="wnp-body' + bwCls + '">' + headHtml + t1Html + t2Html + emptyHtml + '</div>';
         }
 
         var wnPrintSeq = 0;
@@ -12947,6 +13022,11 @@
         function printWnStatsNow() {
           var res = wnPrintPreviewRes || getFilteredWnStats();
           var scope = wnStatsPrintScopeGet();
+          // ver.5.50: 표를 다 끈 채 표만 단계면 인쇄할 것이 없다
+          if (scope === "stats" && wnStatsPrintTbl1 === false && wnStatsPrintTbl2 === false) {
+            showToast("표 항목을 하나 이상 켜 주세요 — 문제·해설만 뽑으려면 문항 단계를 [문제]로 고르세요.");
+            return;
+          }
           applyWnPrintOrientation(wnPrintOrientation, { persist: false }); // @page 방향을 먼저 맞춘다
           var printArea = document.getElementById("wrongNotePrintArea");
           if (!printArea) { showToast("⚠️ 인쇄 영역을 찾지 못했어요."); return; }
@@ -12965,7 +13045,7 @@
             // ver.5.47: 흑백 변환이 아직 안 끝난 그림이 있으면 잠깐 기다린다(흐린 원본으로 찍히지 않게)
             if (wnPrintColorIsBw() && printArea.querySelector("img.wnq-bw-wait")) {
               try { renderWnStatsPrintPreview(res, false); } catch (eBwWait) {}
-              showToast("🖤 흑백으로 바꾸는 중입니다. 잠시 뒤 다시 눌러 주세요.");
+              showToast("🎞️ 흑백으로 바꾸는 중입니다. 잠시 뒤 다시 눌러 주세요.");
               return;
             }
           } else {
@@ -13088,18 +13168,39 @@
           if (a && a.value !== c) a.value = c;
           var b = document.getElementById("wnPrintColorSelect");
           if (b && b.value !== c) b.value = c;
+          wnPrintColorChipSync(c);
           return c;
         }
 
-        // '통계표만' 은 문제·해설 이미지가 없어 색상 선택이 하는 일이 없다 → 비활성
-        function wnPrintColorSetEnabled(on) {
+        // ver.5.50: 미리보기 색상은 필름 토글 버튼 두 개 — hidden select와 같은 값을 입는다
+        function wnPrintColorChipSync(c) {
+          var pairs = [["wnPrintColorBwChip", "bw"], ["wnPrintColorChip", "color"]];
+          for (var i = 0; i < pairs.length; i++) {
+            var el = document.getElementById(pairs[i][0]);
+            if (!el) continue;
+            var on = pairs[i][1] === c;
+            el.setAttribute("aria-pressed", on ? "true" : "false");
+            el.classList.toggle("bg-purple-600", on);
+            el.classList.toggle("border-purple-600", on);
+            el.classList.toggle("text-white", on);
+            el.classList.toggle("shadow-sm", on);
+            el.classList.toggle("bg-white", !on);
+            el.classList.toggle("border-slate-300", !on);
+            el.classList.toggle("text-slate-500", !on);
+          }
+        }
+
+        // ver.5.50: 통계표만 골라도 색상 선택은 항상 살아 있게 둔다 —
+        //   흑백을 고르면 통계표 본문(1.순위 / 2.학생별)의 제목·표 헤더·강조까지 고대비 흑백으로 나간다.
+        //   (호출부는 그대로 두고 여기서 항상 활성화한다)
+        function wnPrintColorSetEnabled() {
           var ids = ["wnStatsPrintColorSelect", "wnPrintColorSelect"];
           for (var i = 0; i < ids.length; i++) {
             var el = document.getElementById(ids[i]);
             if (!el) continue;
-            el.disabled = !on;
-            el.classList.toggle("opacity-40", !on);
-            el.title = on ? "인쇄 색상 — 흑백(진하게) / 컬러" : "통계표만 출력에는 문제·해설 이미지가 없어 색상 선택이 필요 없습니다";
+            el.disabled = false;
+            el.classList.remove("opacity-40");
+            el.title = "인쇄 색상 — 흑백(진하게) / 컬러";
           }
         }
 
@@ -13253,7 +13354,7 @@
               else renderWnStatsPrintPreview(res, true);
               return;
             }
-            if (stEl && !stEl.textContent) stEl.textContent = "🖤 흑백으로 바꾸는 중… 잠시만요.";
+            if (stEl && !stEl.textContent) stEl.textContent = "🎞️ 흑백으로 바꾸는 중… 잠시만요.";
             if (Date.now() - started > 60000) { clearInterval(wnBwPollTimer); wnBwPollTimer = null; }
           }, 200);
         }
@@ -13378,6 +13479,17 @@
           var pages = [];
           var g = null;
           var y = 0;
+          // ver.5.50: 흑백이면 통계표도 고대비 흑백 — 보라색 강조바·슬레이트 헤더를 검정/짙은 회색으로
+          var PAL = wnPrintColorIsBw()
+            ? { accent: "#000000", head: "#000000", headInk: "#ffffff", headRule: "#333333",
+                zebra: "#ededed", ink: "#000000", rule: "#333333", title: "#000000", sub: "#222222",
+                metaBg: "#f0f0f0", metaInk: "#111111", footRule: "#bbbbbb", footInk: "#333333" }
+            : { accent: "#7c3aed", head: "#1e293b", headInk: "#ffffff", headRule: "#64748b",
+                zebra: "#f1f5f9", ink: "#111827", rule: "#94a3b8", title: "#0f172a", sub: "#475569",
+                metaBg: "#f1f5f9", metaInk: "#334155", footRule: "#e2e8f0", footInk: "#94a3b8" };
+          // ver.5.50: 인쇄할 표 항목 — 1.질문 우선순위 / 2.학생별 제출 문항
+          var wantT1 = wnStatsPrintTbl1 !== false;
+          var wantT2 = wnStatsPrintTbl2 === true;
 
           function newPage(first) {
             var canvas = document.createElement("canvas");
@@ -13391,11 +13503,11 @@
             g = ctx;
             y = 62;
             if (!first) {
-              ctx.fillStyle = "#64748b";
+              ctx.fillStyle = PAL.sub;
               ctx.font = wnPdfFont("700", 21);
               ctx.textAlign = "left";
               ctx.fillText("LSH수능수학연구소 · 질문 문항 통계표 (이어서)", MX, y + 18);
-              ctx.strokeStyle = "#cbd5e1";
+              ctx.strokeStyle = PAL.footRule;
               ctx.lineWidth = 2;
               ctx.beginPath();
               ctx.moveTo(MX, y + 32);
@@ -13408,12 +13520,12 @@
           // 표 머리글 (페이지가 넘어가면 다시 그린다)
           function tableHead(cols) {
             var hh = 54;
-            g.fillStyle = "#1e293b";
+            g.fillStyle = PAL.head;
             g.fillRect(MX, y, CW, hh);
-            g.strokeStyle = "#1e293b";
+            g.strokeStyle = PAL.head;
             g.lineWidth = 2;
             g.strokeRect(MX, y, CW, hh);
-            g.fillStyle = "#ffffff";
+            g.fillStyle = PAL.headInk;
             var headFont = wnPdfFont("800", 22);
             g.font = headFont;
             var x = MX;
@@ -13427,7 +13539,7 @@
               g.textAlign = headAlign === "center" ? "center" : "left";
               g.fillText(c.label, headAlign === "center" ? x + c.w / 2 : x + (c.padX || 12), headBase);
               if (i > 0) {
-                g.strokeStyle = "#64748b";
+                g.strokeStyle = PAL.headRule;
                 g.lineWidth = 1.5;
                 g.beginPath();
                 g.moveTo(x, y + 6);
@@ -13466,10 +13578,10 @@
               tableHead(cols);
             }
             if (opts.zebra) {
-              g.fillStyle = "#f1f5f9";
+              g.fillStyle = PAL.zebra;
               g.fillRect(MX, y, CW, rowH);
             }
-            g.fillStyle = "#111827";
+            g.fillStyle = PAL.ink;
             var x = MX;
             for (i = 0; i < cols.length; i++) {
               var c = cols[i];
@@ -13486,7 +13598,7 @@
               }
               x += c.w;
             }
-            g.strokeStyle = "#94a3b8";
+            g.strokeStyle = PAL.rule;
             g.lineWidth = 1.2;
             g.strokeRect(MX, y, CW, rowH);
             x = MX;
@@ -13502,9 +13614,9 @@
 
           function sectionTitle(title) {
             if (y + 76 > BOTTOM) newPage(false);
-            g.fillStyle = "#7c3aed";
+            g.fillStyle = PAL.accent;
             g.fillRect(MX, y + 4, 8, 30);
-            g.fillStyle = "#0f172a";
+            g.fillStyle = PAL.ink;
             g.font = wnPdfFont("900", 28);
             g.textAlign = "left";
             g.fillText(title, MX + 20, y + 31);
@@ -13513,14 +13625,14 @@
 
           // ── 1쪽: 머리 제목 + 조회 조건 ──
           newPage(true);
-          g.fillStyle = "#1e293b";
+          g.fillStyle = PAL.head;
           g.fillRect(MX, y, CW, 10);
           y += 44;
-          g.fillStyle = "#0f172a";
+          g.fillStyle = PAL.title;
           g.font = wnPdfFont("900", 44);
           g.textAlign = "left";
           g.fillText("질문 문항 통계표", MX, y + 40);
-          g.fillStyle = "#475569";
+          g.fillStyle = PAL.sub;
           g.font = wnPdfFont("800", 22);
           g.textAlign = "right";
           g.fillText("LSH수능수학연구소", MX + CW, y + 38);
@@ -13535,13 +13647,20 @@
           g.textAlign = "left";
           var metaLines = wnWrapCanvasText(g, metaText, CW - 32);
           var metaH = metaLines.length * 32 + 26;
-          g.fillStyle = "#f1f5f9";
+          g.fillStyle = PAL.metaBg;
           g.fillRect(MX, y, CW, metaH);
-          g.fillStyle = "#334155";
+          g.fillStyle = PAL.metaInk;
           for (var mi = 0; mi < metaLines.length; mi++) {
             g.fillText(metaLines[mi], MX + 16, y + 35 + mi * 32);
           }
           y += metaH + 34;
+          if (!wantT1 && !wantT2) {
+            g.fillStyle = PAL.ink;
+            g.font = wnPdfFont("800", 24);
+            g.textAlign = "left";
+            g.fillText("표 항목이 선택되지 않았습니다 (1.순위 / 2.학생별)", MX, y + 30);
+            y += 60;
+          }
 
           // ── 표 1: 질문 우선순위 ──
           // 순위·문항번호·질문수는 머리글/값 글자 폭에 딱 맞춰 최소로 줄이고, 남는 폭은 질문 학생 열로
@@ -13554,6 +13673,7 @@
             }
             return Math.ceil(w) + padX * 2 + 2;
           }
+          if (wantT1) {
           var rankVals = [], numVals = [], cntVals = [];
           for (var vr = 0; vr < res.ranked.length; vr++) {
             rankVals.push(String(vr + 1));
@@ -13584,9 +13704,11 @@
             }
           }
           y += 8;
+          }
 
-          // ── 표 2: 학생별 제출 문항 (새 쪽에서 시작) ──
-          newPage(false);
+          // ── 표 2: 학생별 제출 문항 — 1번 표를 넣었을 때만 새 쪽에서 시작 ──
+          if (wantT2) {
+          if (wantT1) newPage(false);
           var wName2 = Math.round(CW * 0.36);   // "[반] 이름  (날짜)"가 한 줄에 들어가는 폭
           var cols2 = [
             { label: "학생 이름", w: wName2, align: "left", wrap: "name", padX: 12 },
@@ -13604,19 +13726,20 @@
               tableRow(cols2, [nameTxt, numsTxt], { zebra: si % 2 === 1 });
             }
           }
+          }
 
           // 바닥글 (쪽번호 포함)은 모든 쪽을 만든 뒤 한 번에
           // ver.5.42: 통계+문제(·해설)로 이어지는 문서는 전체 쪽수(opts.footerTotal)로 번호를 매긴다
           var footerTotal = Number(opts.footerTotal) || pages.length;
           for (var pi = 0; pi < pages.length; pi++) {
             var fg = pages[pi].getContext("2d");
-            fg.strokeStyle = "#e2e8f0";
+            fg.strokeStyle = PAL.footRule;
             fg.lineWidth = 1.5;
             fg.beginPath();
             fg.moveTo(MX, H - 66);
             fg.lineTo(MX + CW, H - 66);
             fg.stroke();
-            fg.fillStyle = "#94a3b8";
+            fg.fillStyle = PAL.footInk;
             fg.font = wnPdfFont("600", 18);
             fg.textAlign = "left";
             fg.fillText("LSH수능수학연구소 · 질문 문항 통계표", MX, H - 40);
@@ -13767,6 +13890,12 @@
           var scope = wnStatsPrintScopeGet();
           var statusEl = document.getElementById("wnPrintPreviewStatus");
           function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+          // ver.5.50: 표를 다 끈 채 표만 단계면 PDF로 만들 것이 없다
+          if (scope === "stats" && wnStatsPrintTbl1 === false && wnStatsPrintTbl2 === false) {
+            setStatus("표 항목을 하나 이상 켜 주세요.");
+            showToast("표 항목을 하나 이상 켜 주세요 — 문제·해설만 뽑으려면 문항 단계를 [문제]로 고르세요.");
+            return;
+          }
           var fileName = wnStatsPdfFileName(res, scope);
 
           // 문제·해설까지 넣으면 이미지가 필요하다 — 아직이면 다 받은 뒤에 만든다(공유 시트는 손가락 동작이 필요해 건너뛴다)
@@ -13872,7 +14001,9 @@
           var statsHtml = buildWnStatsPrintBodyHtml(res);
           if (scope === "stats") {
             if (bodyEl) bodyEl.innerHTML = statsHtml;
-            if (sumEl) sumEl.textContent = "제출 " + res.subs.length + "건 · 질문 문항 " + res.ranked.length + "개";
+            if (sumEl) sumEl.textContent = (wnStatsPrintTbl1 === false && wnStatsPrintTbl2 === false)
+              ? "표 항목을 하나 이상 켜 주세요"
+              : "제출 " + res.subs.length + "건 · 질문 문항 " + res.ranked.length + "개 · " + WN_STATS_SCOPE_LABEL[scope];
             return;
           }
           var doc = wnStatsPrintDocHtml(res, scope, { orient: wnPrintOrientation, startNo: 1, preview: true });
@@ -13944,8 +14075,51 @@
            var 가 아직 undefined 인 채로 읽혀 TypeError 가 나고 메인 스크립트 전체가 중단됐다
            (질문 번호 체크·문항별 풀이 영상 버튼이 무응답이 된 원인). 선언을 사용 지점 위로 옮긴다. */
         var WN_STATS_PRINT_SCOPES = ["stats", "stats_problems", "stats_both"];
-        var WN_STATS_SCOPE_LABEL = { stats: "통계표만", stats_problems: "통계+문제", stats_both: "통계+문제+해설" };
-        var wnStatsPrintScope = "stats";
+        var WN_STATS_SCOPE_LABEL = { stats: "표만", stats_problems: "문제", stats_both: "문제+해설" };
+        var wnStatsPrintScope = "stats_both";
+        /* ver.5.50: 1단계 — 인쇄할 표 항목 (기본 1.순위 ON · 2.학생별 OFF) */
+        var wnStatsPrintTbl1 = true;
+        var wnStatsPrintTbl2 = false;
+
+        // 작은 칩 버튼 켜짐/꺼짐 모양
+        function wnStatsPrintChipPaint(el, on) {
+          if (!el) return;
+          el.setAttribute("aria-pressed", on ? "true" : "false");
+          el.classList.toggle("bg-purple-600", on);
+          el.classList.toggle("border-purple-600", on);
+          el.classList.toggle("text-white", on);
+          el.classList.toggle("shadow-sm", on);
+          el.classList.toggle("bg-white", !on);
+          el.classList.toggle("border-slate-300", !on);
+          el.classList.toggle("text-slate-500", !on);
+        }
+
+        // 통계 화면·미리보기 두 곳의 칩을 같은 값으로 묶는다
+        function wnStatsPrintTablesSync(t1, t2) {
+          wnStatsPrintTbl1 = t1 !== false;
+          wnStatsPrintTbl2 = t2 === true;
+          wnStatsPrintChipPaint(document.getElementById("wnStatsTbl1Chip"), wnStatsPrintTbl1);
+          wnStatsPrintChipPaint(document.getElementById("wnStatsTbl2Chip"), wnStatsPrintTbl2);
+          wnStatsPrintChipPaint(document.getElementById("wnPrintTbl1Chip"), wnStatsPrintTbl1);
+          wnStatsPrintChipPaint(document.getElementById("wnPrintTbl2Chip"), wnStatsPrintTbl2);
+          return { t1: wnStatsPrintTbl1, t2: wnStatsPrintTbl2 };
+        }
+
+        // 미리보기가 떠 있으면 같은 대상으로 바로 다시 그린다
+        function wnStatsPrintRefreshIfOpen() {
+          var modal = document.getElementById("wnPrintPreviewModal");
+          if (!modal || modal.classList.contains("hidden") || wnNoteMode) return;
+          renderWnStatsPrintPreview(wnPrintPreviewRes || getFilteredWnStats(), false);
+        }
+
+        function wnStatsPrintToggleTable(n) {
+          if (n === 2) wnStatsPrintTablesSync(wnStatsPrintTbl1, !wnStatsPrintTbl2);
+          else wnStatsPrintTablesSync(!wnStatsPrintTbl1, wnStatsPrintTbl2);
+          if (!wnStatsPrintTbl1 && !wnStatsPrintTbl2 && wnStatsPrintScopeGet() === "stats") {
+            showToast("표 항목을 하나 이상 켜 주세요 — 문제·해설만 뽑으려면 문항 단계를 [문제]로 고르세요.");
+          }
+          wnStatsPrintRefreshIfOpen();
+        }
 
         // ver.5.42: 통계표 인쇄 범위 — 도구줄 선택기와 미리보기 상단 선택기를 같은 값으로 묶는다
         (function bindWnStatsPrintRange() {
@@ -13963,7 +14137,17 @@
             if (wnNoteMode) return;
             renderWnStatsPrintPreview(wnPrintPreviewRes || getFilteredWnStats(), false);
           });
+          // ver.5.50: 1단계 — 표 항목 칩 (통계 화면·미리보기 두 곳)
+          var chipPairs = [["wnStatsTbl1Chip", 1], ["wnPrintTbl1Chip", 1], ["wnStatsTbl2Chip", 2], ["wnPrintTbl2Chip", 2]];
+          for (var ci = 0; ci < chipPairs.length; ci++) {
+            (function (id, n) {
+              var el = document.getElementById(id);
+              if (!el) return;
+              el.addEventListener("click", function () { wnStatsPrintToggleTable(n); });
+            })(chipPairs[ci][0], chipPairs[ci][1]);
+          }
           wnStatsPrintScopeSync(wnStatsPrintScopeGet());
+          wnStatsPrintTablesSync(true, false);
         })();
 
         // ver.5.47: 인쇄 색상 — 흑백(기본) / 컬러. 통계 화면·미리보기 두 선택기를 같이 움직이고 기억한다
@@ -13985,6 +14169,11 @@
           if (a) a.addEventListener("change", function () { onChange(a.value); });
           var b = document.getElementById("wnPrintColorSelect");
           if (b) b.addEventListener("change", function () { onChange(b.value); });
+          // ver.5.50: 필름 토글 버튼 — 누르면 hidden select 값을 바꾸고 같은 onChange로 흘려보낸다
+          var chipBw = document.getElementById("wnPrintColorBwChip");
+          if (chipBw) chipBw.addEventListener("click", function () { onChange("bw"); });
+          var chipColor = document.getElementById("wnPrintColorChip");
+          if (chipColor) chipColor.addEventListener("click", function () { onChange("color"); });
           wnPrintColorSync(loadStorage(WN_PRINT_COLOR_KEY, "bw"));
         })();
 
@@ -14563,7 +14752,7 @@
           // ver.5.49: 흑백 변환이 아직 안 끝난 그림이 있으면 잠깐 기다린다(흰 배경에 흐린 원본으로 찍히지 않게)
           if (wnPrintColorIsBw() && printArea.querySelector("img.wnq-bw-wait")) {
             try { wnNoteRefreshPreview(); } catch (eBwWait) {}
-            showToast("🖤 흑백으로 바꾸는 중입니다. 잠시 뒤 다시 눌러 주세요.");
+            showToast("🎞️ 흑백으로 바꾸는 중입니다. 잠시 뒤 다시 눌러 주세요.");
             return;
           }
           var seq = ++wnPrintSeq;
@@ -14639,8 +14828,8 @@
           var K = wnNotePxPerMm(land);
           function px(mm) { return mm * K; }
           var mx = px(land ? 10 : 11);
-          var my = px(land ? 8 : 10);
-          var hdrBottom = px(land ? 20 : 26);
+          var my = px(land ? 10 : 13);      // ver.5.50: 헤더가 위에 붙지 않게 10mm → 13mm (가로 8mm → 10mm)
+          var hdrBottom = px(land ? 25 : 31); // ver.5.50: 구분선 간격 26mm → 31mm (가로 20mm → 25mm)
           var bodyTop = hdrBottom + px(3);
           var ftrY = px(land ? 190 : 282);
           var bodyBottom = ftrY - px(3);
@@ -14648,8 +14837,9 @@
           var colGap = px(3.5);
           var leftX = mx, leftW = cx - colGap - mx;
           var rightX = cx + colGap, rightW = W - mx - rightX;
-          var probMax = px(land ? 62 : 118);
-          var solMax = px(land ? 40 : 72);
+          // ver.5.50: 헤더가 커진 만큼 본문 이미지 최대 높이를 조금 줄인다(페이지를 넘기지 않게)
+          var probMax = px(land ? 60 : 114);
+          var solMax = px(land ? 38 : 69);
           var plan = wnNotePlan(entries, scope);
           var canvases = [];
 
@@ -14664,13 +14854,26 @@
             g.fillStyle = "#ffffff";
             g.fillRect(0, 0, W, H);
 
-            // 머리글 — 왼쪽 로고
+            // 가운데 단원명 박스 — 크기를 먼저 정해 로고가 겹치지 않게 한다
+            var unitTxt = en.unit || en.bookLabel || "오답 다시보기";
+            var unitFont = wnPdfFont("900", Math.round(px(4.3)));   // ver.5.50: 3.9mm → 4.3mm
+            g.font = unitFont;
+            var tw = g.measureText(unitTxt).width;
+            var boxW = Math.max(px(land ? 78 : 70), tw + px(14));   // ver.5.50: 70/62 → 78/70
+            var boxH = px(11.5);   // ver.5.50: 9mm → 11.5mm
+            var boxX = cx - boxW / 2;
+            var logoH = px(10.5);   // ver.5.50: 로고 8.5mm → 10.5mm
+            var boxY = my + (logoH - boxH) / 2;
+
+            // 머리글 — 왼쪽 로고 (단원명 박스와 겹치지 않게 폭을 제한)
             var logoRec = wnNoteLoadImage(WN_NOTE_LOGO_SRC);
-            var logoH = px(8.5);
             var logoDrawn = false;
             if (logoRec && logoRec.done && logoRec.ok) {
+              var logoMaxW = Math.max(px(26), boxX - mx - px(2.5));
               var lw = logoRec.img.naturalWidth * (logoH / logoRec.img.naturalHeight);
-              g.drawImage(logoRec.img, mx, my, lw, logoH);
+              var lh = logoH;
+              if (lw > logoMaxW) { lh = logoH * (logoMaxW / lw); lw = logoMaxW; }
+              g.drawImage(logoRec.img, mx, my + (logoH - lh) / 2, lw, lh);
               logoDrawn = true;
             }
             if (!logoDrawn) {
@@ -14680,15 +14883,6 @@
               g.fillText("LSH수능수학연구소", mx, my + logoH / 2);
             }
 
-            // 가운데 단원명 박스
-            var unitTxt = en.unit || en.bookLabel || "오답 다시보기";
-            var unitFont = wnPdfFont("900", Math.round(px(3.9)));
-            g.font = unitFont;
-            var tw = g.measureText(unitTxt).width;
-            var boxW = Math.max(px(land ? 70 : 62), tw + px(14));
-            var boxH = px(9);
-            var boxX = cx - boxW / 2;
-            var boxY = my + (logoH - boxH) / 2;
             g.fillStyle = "#475569";
             g.fillRect(boxX + px(0.75), boxY + px(0.75), boxW, boxH);
             g.fillStyle = "#e2e8f0";
@@ -14702,7 +14896,7 @@
             g.fillText(unitTxt, cx, boxY + boxH / 2 + px(0.3));
 
             // 오른쪽 — 날짜 · 이름
-            var metaFont = wnPdfFont("800", Math.round(px(3.2)));
+            var metaFont = wnPdfFont("800", Math.round(px(3.5)));   // ver.5.50: 3.2mm → 3.5mm
             g.font = metaFont;
             g.textAlign = "right";
             g.fillStyle = "#0f172a";
@@ -15177,6 +15371,8 @@
         }
 
         window.wnStatsPrintPlan = wnStatsPrintPlan;
+        window.wnStatsPrintTablesSync = wnStatsPrintTablesSync;   // ver.5.50: 검증용(표 항목 켜기/끄기)
+        window.buildWnStatsPrintBodyHtml = buildWnStatsPrintBodyHtml;   // ver.5.50: 검증용
         window.wnNoteImgTrim = wnNoteImgTrim;
         window.wnStatsPrintDocHtml = wnStatsPrintDocHtml;
         window.wnStatsPrintItems = wnStatsPrintItems;
