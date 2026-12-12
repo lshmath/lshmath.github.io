@@ -2403,7 +2403,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.44</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.45</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -10829,14 +10829,16 @@
 
         /* ── ver.5.42: 5. 학생 이름 — 그 반 명단이 있으면 드롭다운으로 바로 고르기 ──
            명단 출처(전화번호는 절대 받지 않는다):
-             1) Apps Script 공개 액션(getPublicStudents / getRoster) — 반 + 이름만 주는 공개 명단
+             1) Apps Script 공개 액션(getPublicStudents / getRoster) — `수강생` 시트의 반 + 이름만 주는 공개 명단
              2) 아직 공개 액션이 없을 때: 이미 공개로 받아 오는 오답노트 제출 기록(getAll)의 반 + 이름
              3) 선생님 코드로 잠금 해제했을 때: getStudents 로 받은 반 + 이름
+           ver.5.45부터는 1) `수강생` 시트 명단을 받아 오면 그 명단만 쓴다(2)·3)을 섞지 않는다).
+           통신이 안 돼 1)을 못 받았을 때만 2)·3)로 임시로 채운다.
            목록 맨 아래 '✏️ 직접 입력…'을 고르면 기존 글자 입력창으로 돌아간다.
            실제 값은 지금처럼 wnStudentNameInput 이 가지고 있어(제출·수정·내 제출 목록 로직 그대로). */
         var WN_ROSTER_MANUAL = "__wn_manual__";
-        // ver.5.44: 예전에 공개 명단 시도를 실패로 캐시해 둔 브라우저도 새로 시도하게 키를 올린다
-        var WN_ROSTER_TRY_KEY = "lsh_wn_roster_tried_v2";
+        // ver.5.45: 예전에 공개 명단 시도를 실패로 캐시해 둔 브라우저도 새로 시도하게 키를 올린다
+        var WN_ROSTER_TRY_KEY = "lsh_wn_roster_tried_v3";
         var wnRosterByClass = {};      // { "PH-9(M)": ["강은서", …] } — 수강생 시트는 괄호가 붙어 있다
         var wnRosterSource = "";       // "public" | "subs" | "teacher" (안내용)
         var wnRosterShownCls = "";     // 마지막으로 드롭다운을 그린 반
@@ -10862,6 +10864,8 @@
 
         // 이미 공개로 받아 오는 제출 기록의 반 + 이름
         function wnRosterFromSubmissions() {
+          // ver.5.45: 수강생 시트 명단을 이미 받아 왔으면 옛 제출 기록 이름을 섞지 않는다
+          if (wnRosterSource === "public" || wnRosterSource === "teacher") return;
           var by = {};
           for (var i = 0; i < (wnSubmissions || []).length; i++) {
             var s = wnSubmissions[i];
@@ -10884,7 +10888,15 @@
             if (!cls || !nm) continue;
             (by[cls] || (by[cls] = [])).push(nm);
           }
+          var added = false;
+          for (var ck in by) if (Object.prototype.hasOwnProperty.call(by, ck)) added = true;
+          if (!added) return;
+          // ver.5.45: 공개 명단(수강생 시트)을 이미 받았으면 그 명단이 기준 — 섞지 않는다
+          if (wnRosterSource === "public") return;
+          // ver.5.45: 옛 제출 기록만 있던 상태면 지우고 수강생 시트 명단으로 갈아 끼운다
+          wnRosterByClass = {};
           for (var c in by) if (Object.prototype.hasOwnProperty.call(by, c)) wnRosterAddNames(c, by[c]);
+          wnRosterSource = "teacher";
           wnRosterSortAll();
         }
 
@@ -10895,7 +10907,8 @@
           var tried = "";
           try { tried = sessionStorage.getItem(WN_ROSTER_TRY_KEY) || ""; } catch (eTry) { tried = ""; }
           if (tried === "1") return Promise.resolve(false);
-          try { sessionStorage.setItem(WN_ROSTER_TRY_KEY, "1"); } catch (eSet) {}
+          // ver.5.45: 성공은 캐시하지 않는다 — 실패했을 때만 '시도함'을 남겨 두고, 다음에 열 때는 다시
+          //           수강생 시트 명단을 받아 온다(새로 고침 뒤 옛 제출 기록으로 되돌아가지 않게)
           function ask(action) {
             return wnApiPost(base, { action: action }).then(function (data) {
               if (!data || data.ok !== true || !Array.isArray(data.students)) return false;
@@ -10908,13 +10921,23 @@
                 (by[cls] || (by[cls] = [])).push(nm);
               }
               var added = false;
-              for (var c in by) if (Object.prototype.hasOwnProperty.call(by, c)) { wnRosterAddNames(c, by[c]); added = true; }
-              if (added) { wnRosterSource = "public"; wnRosterSortAll(); }
-              return added;
+              for (var ck in by) if (Object.prototype.hasOwnProperty.call(by, ck)) added = true;
+              if (!added) return false;
+              // ver.5.45: 수강생 시트 명단을 받아 왔으면 옛 제출 기록·선생님 명단을 섞지 않고
+              //           이 시트의 재원생 명단만 드롭다운에 쓴다
+              wnRosterByClass = {};
+              for (var c in by) if (Object.prototype.hasOwnProperty.call(by, c)) wnRosterAddNames(c, by[c]);
+              wnRosterSource = "public";
+              wnRosterSortAll();
+              return true;
             })["catch"](function () { return false; });
           }
           return ask("getPublicStudents").then(function (ok) { return ok ? true : ask("getRoster"); })
             .then(function (ok) {
+              try {
+                if (ok) sessionStorage.removeItem(WN_ROSTER_TRY_KEY);
+                else sessionStorage.setItem(WN_ROSTER_TRY_KEY, "1");
+              } catch (eFlag) {}
               if (ok) renderWnStudentNameSelect();
               return ok;
             })["catch"](function () { return false; });
