@@ -2403,7 +2403,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.42</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.43</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -13650,6 +13650,14 @@
           openWnPrintPreview(); // 바로 인쇄하지 않고 미리보기부터 — iOS PWA·인앱 브라우저에서 print()가 먹통인 문제 회피
         });
 
+        /* ver.5.43 핫픽스: 통계표 인쇄 범위 값(아래)은 이 IIFE가 즉시 읽는다.
+           ver.5.42에서는 14,5xx행(wnStatsPrintScopeGet 아래)에서 선언해 두었기 때문에, 여기서
+           var 가 아직 undefined 인 채로 읽혀 TypeError 가 나고 메인 스크립트 전체가 중단됐다
+           (질문 번호 체크·문항별 풀이 영상 버튼이 무응답이 된 원인). 선언을 사용 지점 위로 옮긴다. */
+        var WN_STATS_PRINT_SCOPES = ["stats", "stats_problems", "stats_both"];
+        var WN_STATS_SCOPE_LABEL = { stats: "통계표만", stats_problems: "통계+문제", stats_both: "통계+문제+해설" };
+        var wnStatsPrintScope = "stats";
+
         // ver.5.42: 통계표 인쇄 범위 — 도구줄 선택기와 미리보기 상단 선택기를 같은 값으로 묶는다
         (function bindWnStatsPrintRange() {
           var toolbarSel = document.getElementById("wnStatsPrintRangeSelect");
@@ -14531,9 +14539,8 @@
                잘리는 일이 없다.
              · 브라우저 인쇄(#wrongNotePrintArea)·[📄 프린트 / PDF 저장](canvas→PDF)이 같은 계획을 쓴다.
            ═══════════════════════════════════════════════════════════════════ */
-        var WN_STATS_PRINT_SCOPES = ["stats", "stats_problems", "stats_both"];
-        var WN_STATS_SCOPE_LABEL = { stats: "통계표만", stats_problems: "통계+문제", stats_both: "통계+문제+해설" };
-        var wnStatsPrintScope = "stats";
+        // (WN_STATS_PRINT_SCOPES · WN_STATS_SCOPE_LABEL · wnStatsPrintScope 선언은
+        //  bindWnStatsPrintRange() 바로 위로 옮겼다 — ver.5.43 핫픽스, 아래 중복 선언 제거)
 
         function wnStatsPrintScopeGet() {
           var sel = document.getElementById("wnStatsPrintRangeSelect");
