@@ -264,6 +264,8 @@
     .wnq-img { display: block; object-fit: contain; object-position: left top; }
     /* ver.5.47: 흑백 변환이 끝나기 전(잠깐) 보여 주는 근사 흑백 — 실제 인쇄 전에는 정식 변환본으로 바뀐다 */
     .wnq-img.wnq-bw-wait { filter: grayscale(1) contrast(1.5) brightness(0.9); }
+    /* ver.5.49: 오답노트(문제·해설)도 흑백 변환이 끝나기 전에는 같은 근사 흑백으로 보여 준다 */
+    .odn-img.wnq-bw-wait, .odn-sol-img.wnq-bw-wait { filter: grayscale(1) contrast(1.5) brightness(0.9); }
     .wnq-missing { border: 0.3mm dashed #cbd5e1; color: #64748b; display: flex; align-items: center; justify-content: center; font-weight: 700; text-align: center; }
 
     /* ── ver.4.54: 학생별「오답 다시보기」 출력물 (문제 1단 1문제 · 2단 · 정답과 해설) ── */
@@ -2408,7 +2410,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.48</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.49</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -4483,11 +4485,16 @@
           <option value="stats_problems">통계 + 문제 (질문 우선순위순 · A4 2단)</option>
           <option value="stats_both">통계 + 문제 + 해설 (문항마다 세트 · A4 2단)</option>
         </select>
-        <!-- ver.5.47: 인쇄 색상 — 흑백(진하게) / 컬러 (기본 흑백) -->
+      </div>
+
+      <!-- ver.5.49: 인쇄 색상 — 흑백(진하게) / 컬러 (기본 흑백). 통계표·오답노트 미리보기 두 곳 모두에서 쓴다 -->
+      <div id="wnPrintColorBar" class="px-3.5 py-2 bg-white border-b border-slate-200 flex items-center gap-2 flex-wrap flex-shrink-0">
+        <span class="text-[10px] font-extrabold text-slate-500 whitespace-nowrap">인쇄 색상</span>
         <select id="wnPrintColorSelect" title="인쇄 색상 — 흑백(진하게) / 컬러" aria-label="인쇄 색상 선택" class="shrink-0 rounded-lg border border-slate-300 bg-white px-1.5 py-1 text-[10px] font-extrabold text-slate-800 leading-none">
           <option value="bw" selected>🖤 흑백 진하게</option>
           <option value="color">🎨 컬러</option>
         </select>
+        <span class="text-[10px] font-bold text-slate-400">흑백은 복사기에서도 진하게 나옵니다</span>
       </div>
 
       <div class="px-3.5 py-2 bg-amber-50 border-b border-amber-200 flex-shrink-0">
@@ -13214,21 +13221,25 @@
         }
 
         // 미리보기 문서에 들어가는 이미지를 모두 변환하고, 다 되면 한 번 더 그린다
-        function wnBwPreparePreview(urls, res) {
+        //   mode: 없음(기본) = 질문 통계표 미리보기, "note" = 학생별 「오답 다시보기」 미리보기
+        function wnBwPreparePreview(urls, res, mode) {
           if (!urls || !urls.length) return;
+          var isNote = mode === "note";
           var need = 0;
           for (var i = 0; i < urls.length; i++) {
             if (wnBwState(urls[i]) !== "pending") continue;
             wnBwSchedule(urls[i]);
             need += 1;
           }
-          // 이미 다 변환된 그림으로 그리고 있다면 다시 그리지 않는다(무한 재렌더·화면 멈춤 방지)
+          // 이미 다 바꾼 그림으로 그리고 있다면 다시 그리지 않는다(무한 재렌더·화면 멈춤 방지)
           if (!need) return;
           if (wnBwPollTimer) { clearInterval(wnBwPollTimer); wnBwPollTimer = null; }
           var stEl = document.getElementById("wnPrintPreviewStatus");
           var started = Date.now();
           wnBwPollTimer = setInterval(function () {
-            if (!wnPrintColorIsBw() || wnNoteMode !== null) { clearInterval(wnBwPollTimer); wnBwPollTimer = null; return; }
+            // 흑백이 아니게 되었거나, 보고 있던 화면(통계표 ↔ 오답노트)이 바뀌었으면 멈춘다
+            var modeChanged = isNote ? (wnNoteMode === null) : (wnNoteMode !== null);
+            if (!wnPrintColorIsBw() || modeChanged) { clearInterval(wnBwPollTimer); wnBwPollTimer = null; return; }
             var left = 0;
             for (var k = 0; k < urls.length; k++) {
               var st = wnBwState(urls[k]);
@@ -13238,7 +13249,8 @@
               clearInterval(wnBwPollTimer);
               wnBwPollTimer = null;
               if (stEl && stEl.textContent.indexOf("흑백으로 바꾸는 중") >= 0) stEl.textContent = "";
-              renderWnStatsPrintPreview(res, true);
+              if (isNote) wnNoteRefreshPreview();
+              else renderWnStatsPrintPreview(res, true);
               return;
             }
             if (stEl && !stEl.textContent) stEl.textContent = "🖤 흑백으로 바꾸는 중… 잠시만요.";
@@ -13918,6 +13930,8 @@
           var pa = document.getElementById("wrongNotePrintArea");
           if (pa && (pa.querySelector(".odn-page") || pa.querySelector(".wnq-page"))) { try { pa.innerHTML = ""; } catch (eClearNote) {} }
           wnNoteMode = null;   // ver.4.54: 다음에 열 때 통계표/오답노트가 섞이지 않게
+          // ver.5.49: 오답노트에서 켜 두었던 색상 선택기를 통계표 범위에 맞게 되돌린다
+          try { wnPrintColorSetEnabled(wnStatsPrintScopeGet() !== "stats"); } catch (eColorOff) {}
         }
         window.openWnPrintPreview = openWnPrintPreview;
 
@@ -13958,7 +13972,13 @@
             wnPrintColorSync(v);
             saveStorage(WN_PRINT_COLOR_KEY, wnPrintColor);
             var modal = document.getElementById("wnPrintPreviewModal");
-            if (!modal || modal.classList.contains("hidden") || wnNoteMode) return;
+            if (!modal || modal.classList.contains("hidden")) return;
+            // ver.5.49: 오답노트 미리보기도 같은 색을 따른다(흑백으로 바꾸면 그 자리에서 변환을 걸어 다시 그린다)
+            if (wnNoteMode) {
+              wnNoteRefreshPreview();
+              if (wnPrintColorIsBw()) wnBwPreparePreview(wnNoteBwUrls(wnNoteMode.entries), null, "note");
+              return;
+            }
             renderWnStatsPrintPreview(wnPrintPreviewRes || getFilteredWnStats(), false);
           }
           var a = document.getElementById("wnStatsPrintColorSelect");
@@ -14195,19 +14215,63 @@
           '</div>';
         }
 
+        /* ── ver.5.49: 학생별 「오답 다시보기」도 흑백(진하게)/컬러 ──
+           통계표 인쇄에만 있던 고대비 흑백 변환(wnBwBuild)을 오답노트 문제·해설 이미지에도 쓴다.
+           미리보기·브라우저 인쇄(DOM)는 변환한 dataURL, PDF(canvas)는 변환한 canvas 를 쓴다. */
+        function wnNoteImgSrc(url) {
+          if (!url) return { src: "", wait: false };
+          if (!wnPrintColorIsBw()) return { src: url, wait: false };
+          var st = wnBwState(url);
+          if (st === "ready") return { src: wnBwCache[url].dataUrl, wait: false };
+          return { src: url, wait: st === "pending" };   // 아직이면 원본 + 근사 흑백 필터로 먼저 보여 준다
+        }
+
+        // 오답노트 문서에 쓰는 문제·해설 이미지 주소(로고 제외) — 흑백 변환 대상
+        function wnNoteBwUrls(entries) {
+          var all = wnNoteImageUrls(entries);
+          var out = [];
+          for (var i = 0; i < all.length; i++) {
+            var u = all[i];
+            if (!u || u === WN_NOTE_LOGO_SRC) continue;
+            if (out.indexOf(u) === -1) out.push(u);
+          }
+          return out;
+        }
+
+        // 지금 보고 있는 오답노트 문서를 다시 그린다(흑백 변환 완료·색상 선택 변경) — 스크롤 위치는 지킨다
+        function wnNoteRefreshPreview() {
+          if (!wnNoteMode) return;
+          var doc = wnNoteDocHtml(wnNoteMode.entries, wnPrintOrientation, wnNoteMode.scope);
+          var bodyEl = document.getElementById("wnPrintPreviewBody");
+          if (bodyEl) {
+            var sc = 0;
+            try { sc = bodyEl.scrollTop || 0; } catch (eSc) {}
+            bodyEl.innerHTML = doc.html;
+            try { bodyEl.scrollTop = sc; } catch (eSc2) {}
+          }
+          // 인쇄 영역도 같은 문서로 맞춰 둔다 — 다음에 누를 때 흑백 변환본이 그대로 찍힌다
+          var pa = document.getElementById("wrongNotePrintArea");
+          if (pa) pa.innerHTML = doc.html;
+        }
+
         function wnNoteProblemHtml(item, en) {
           if (!item) return "";
           if (!item.q) {
             return '<div class="odn-missing">' + escapeHtml(String(item.num)) + '번 문제 이미지가 등록되어 있지 않습니다.</div>';
           }
-          return '<img class="odn-img" src="' + escapeAttr(item.q) + '" alt="' + escapeAttr(en.student + " " + item.num + "번 문제") + '" />';
+          var bw = wnNoteImgSrc(item.q);
+          return '<img class="odn-img' + (bw.wait ? " wnq-bw-wait" : "") + '" src="' + escapeAttr(bw.src) + '" alt="' + escapeAttr(en.student + " " + item.num + "번 문제") + '" />';
         }
 
         function wnNoteSolutionHtml(item) {
           var head = '<div class="odn-sol-label">' + escapeHtml(String(item.num)) + '. <span class="odn-sol-badge">해설</span></div>';
-          var body = item.a
-            ? '<img class="odn-sol-img" src="' + escapeAttr(item.a) + '" alt="' + escapeAttr(item.num + "번 해설") + '" />'
-            : '<div class="odn-missing">' + escapeHtml(String(item.num)) + '번 해설 이미지가 등록되어 있지 않습니다.</div>';
+          var body;
+          if (item.a) {
+            var bw = wnNoteImgSrc(item.a);
+            body = '<img class="odn-sol-img' + (bw.wait ? " wnq-bw-wait" : "") + '" src="' + escapeAttr(bw.src) + '" alt="' + escapeAttr(item.num + "번 해설") + '" />';
+          } else {
+            body = '<div class="odn-missing">' + escapeHtml(String(item.num)) + '번 해설 이미지가 등록되어 있지 않습니다.</div>';
+          }
           return '<div class="odn-sol-item">' + head + body + '</div>';
         }
 
@@ -14452,6 +14516,9 @@
           var bodyBox = document.getElementById("wnPrintPreviewBody");
           if (bodyBox) { try { bodyBox.scrollTop = 0; } catch (eScroll) {} }
           wnNotePreload(entries);
+          // ver.5.49: 오답노트도 흑백(진하게)/컬러 — 색상 선택기를 켜 두고, 흑백이면 문제·해설을 진한 흑백으로 바꿔 둔다
+          try { wnPrintColorSetEnabled(true); } catch (eColorOn) {}
+          if (wnPrintColorIsBw()) wnBwPreparePreview(wnNoteBwUrls(entries), null, "note");
         }
         window.openWnNotePreview = openWnNotePreview;
 
@@ -14493,6 +14560,12 @@
           if (!printArea.querySelector(".odn-page")) {
             printArea.innerHTML = wnNoteDocHtml(wnNoteMode.entries, wnPrintOrientation, wnNoteMode.scope).html;
           }
+          // ver.5.49: 흑백 변환이 아직 안 끝난 그림이 있으면 잠깐 기다린다(흰 배경에 흐린 원본으로 찍히지 않게)
+          if (wnPrintColorIsBw() && printArea.querySelector("img.wnq-bw-wait")) {
+            try { wnNoteRefreshPreview(); } catch (eBwWait) {}
+            showToast("🖤 흑백으로 바꾸는 중입니다. 잠시 뒤 다시 눌러 주세요.");
+            return;
+          }
           var seq = ++wnPrintSeq;
           var startedAt = Date.now();
           var relock = null;
@@ -14522,6 +14595,25 @@
           if (!iw || !ih) return 0;
           var s = Math.min(maxW / iw, maxH / ih);
           var w = iw * s, h = ih * s;
+          g.drawImage(img, x, y, w, h);
+          return h;
+        }
+
+        // ver.5.49: 오답노트 PDF — 흑백 모드면 칸 크기로 변환한 고대비 흑백 canvas 를 그린다(질문 통계표 PDF와 같은 변환)
+        function wnNoteDrawImgContain(g, url, img, x, y, maxW, maxH) {
+          var iw = img.naturalWidth || img.width || 0, ih = img.naturalHeight || img.height || 0;
+          if (!iw || !ih) return 0;
+          var s = Math.min(maxW / iw, maxH / ih);
+          var w = iw * s, h = ih * s;
+          if (wnPrintColorIsBw()) {
+            var bwCv = wnBwDrawCanvas(url, null, w, h);
+            if (bwCv) {
+              g.drawImage(bwCv, 0, 0, bwCv.width, bwCv.height, x, y, w, h);
+              bwCv.width = 0;
+              bwCv.height = 0;
+              return h;
+            }
+          }
           g.drawImage(img, x, y, w, h);
           return h;
         }
@@ -14648,7 +14740,7 @@
                   wnNoteDrawMissing(g, x0, bodyTop, w0, probMax, it.num + "번 문제 이미지가 없습니다.", K);
                 } else {
                   var rec = wnNoteLoadImage(it.q);
-                  if (rec && rec.done && rec.ok) wnNoteDrawContain(g, rec.img, x0, bodyTop, w0, probMax);
+                  if (rec && rec.done && rec.ok) wnNoteDrawImgContain(g, it.q, rec.img, x0, bodyTop, w0, probMax);
                   else wnNoteDrawMissing(g, x0, bodyTop, w0, probMax, it.num + "번 문제 이미지를 불러오지 못했습니다.", K);
                 }
               }
@@ -14692,7 +14784,7 @@
                     drawH = capH;
                   } else {
                     var rec2 = wnNoteLoadImage(sol.a);
-                    if (rec2 && rec2.done && rec2.ok) drawH = wnNoteDrawContain(g, rec2.img, col.x, iy, col.w, capH);
+                    if (rec2 && rec2.done && rec2.ok) drawH = wnNoteDrawImgContain(g, sol.a, rec2.img, col.x, iy, col.w, capH);
                     if (!drawH) {
                       wnNoteDrawMissing(g, col.x, iy, col.w, capH, sol.num + "번 해설 이미지를 불러오지 못했습니다.", K);
                       drawH = capH;
@@ -14898,7 +14990,7 @@
         }
 
         var WNQ_NUM_H = 5.2;      // 번호 줄 높이(mm)
-        var WNQ_GAP_QS = 1.4;     // 문제 → 해설 라벨 사이(mm)
+        var WNQ_GAP_QS = 6.4;     // 문제 → 해설 라벨 사이(mm) — ver.5.49: '문제 1줄'만큼(기존 1.4 → 6.4) 벌린다
         var WNQ_SOL_LABEL_H = 4.4; // 해설 라벨 높이(mm)
         var WNQ_ITEM_GAP = 4.2;   // 세트 사이 여백(mm)
 
