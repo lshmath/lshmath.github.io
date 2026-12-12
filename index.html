@@ -219,6 +219,12 @@
       #wrongNotePrintArea .wnp-date { font-weight: 400; color: #64748b; font-size: 6.8pt; }
       #wrongNotePrintArea .wnp-break { page-break-before: always; break-before: page; }
       #wrongNotePrintArea .wnp-bar { display: none !important; }
+      /* ver.5.42: 통계+문제 / 통계+문제+해설 — 통계표 뒤 새 페이지부터 A4 2단 */
+      #wrongNotePrintArea .wnq-doc { page-break-before: always; break-before: page; }
+      #wrongNotePrintArea .wnq-page { page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid; }
+      #wrongNotePrintArea .wnq-page:last-child { page-break-after: auto; break-after: auto; }
+      #wrongNotePrintArea .wnq-sheet { border: none !important; border-radius: 0 !important; box-shadow: none !important; width: auto !important; height: auto !important; overflow: visible !important; }
+      #wrongNotePrintArea .wnq-img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     }
     /* ver.4.42: 인쇄 미리보기 모달(화면) — 인쇄용 .wnp-* 표를 화면에서도 읽기 좋게 보여 준다 */
     #wnPrintPreviewBody .wnp-body { background: #ffffff; border-radius: 14px; padding: 14px 13px 16px; }
@@ -244,6 +250,18 @@
       #wnPrintPreviewBody.wn-orient-landscape .wnp-body { padding: 16px 18px 18px; }
     }
     #wnPrintPreviewBody .wnp-break { padding-top: 14px !important; margin-top: 16px !important; border-top: 1px dashed #cbd5e1; }
+
+    /* ── ver.5.42: 통계+문제 / 통계+문제+해설 출력물 (A4 2단 · 세트 단위로 넘김) ── */
+    @media screen {
+      #wnPrintPreviewBody .wnq-doc { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+      #wnPrintPreviewBody .wnq-sheet { position: relative; overflow: hidden; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10); flex-shrink: 0; }
+    }
+    .wnq-page { position: relative; overflow: hidden; box-sizing: border-box; background: #ffffff; color: #0f172a; text-align: left; }
+    .wnq-col { position: absolute; overflow: hidden; text-align: left; }
+    .wnq-item { position: absolute; left: 0; overflow: hidden; text-align: left; }
+    .wnq-num { font-weight: 900; color: #0f172a; }
+    .wnq-img { display: block; object-fit: contain; object-position: left top; }
+    .wnq-missing { border: 0.3mm dashed #cbd5e1; color: #64748b; display: flex; align-items: center; justify-content: center; font-weight: 700; text-align: center; }
 
     /* ── ver.4.54: 학생별「오답 다시보기」 출력물 (문제 1단 1문제 · 2단 · 정답과 해설) ── */
     /* 인쇄 영역은 화면에서는 보이지 않게 화면 밖에 두되 display:none 은 쓰지 않는다.
@@ -2385,7 +2403,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.41</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.42</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3836,6 +3854,8 @@
             <div class="min-w-0">
               <label for="wnStudentNameInput" class="block text-[11px] font-extrabold text-slate-600 mb-1">5. 학생 이름</label>
               <input id="wnStudentNameInput" type="text" maxlength="20" placeholder="이름 입력 (예: 이승환)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500" />
+              <!-- ver.5.42: 그 반 명단이 있으면 이름을 드롭다운으로 바로 고른다(맨 아래 '✏️ 직접 입력…') -->
+              <select id="wnStudentNameSelect" aria-label="학생 이름 선택" class="hidden w-full rounded-xl border border-purple-300 bg-purple-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
             </div>
           </div>
 
@@ -3936,6 +3956,12 @@
               </div>
               <div class="flex items-center gap-1.5">
                 <button id="wnRefreshStatsBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold transition">🔄 새로고침</button>
+                <!-- ver.5.42: 통계표 인쇄 범위 — 통계표만 / 통계+문제 / 통계+문제+해설 (기본: 통계표만) -->
+                <select id="wnStatsPrintRangeSelect" title="인쇄 범위 (통계표만 / 통계+문제 / 통계+문제+해설)" aria-label="통계표 인쇄 범위" class="h-8 shrink-0 rounded-xl border border-slate-300 bg-white px-1 text-[10px] font-extrabold text-slate-800 leading-none">
+                  <option value="stats" selected>통계표만</option>
+                  <option value="stats_problems">통계+문제</option>
+                  <option value="stats_both">통계+문제+해설</option>
+                </select>
                 <button id="wnPrintStatsBtn" type="button" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-[11px] font-black shadow-sm transition">🖨️ 바로 출력</button>
               </div>
             </div>
@@ -4436,6 +4462,16 @@
           <button id="wnPrintOrientPortrait" type="button" aria-pressed="true" class="px-3 py-1.5 rounded-lg text-[11px] font-black transition text-slate-500">세로 A4</button>
           <button id="wnPrintOrientLandscape" type="button" aria-pressed="false" class="px-3 py-1.5 rounded-lg text-[11px] font-black transition text-slate-500">가로 A4</button>
         </div>
+      </div>
+
+      <!-- ver.5.42: 통계표 모드에서만 보이는 인쇄 범위 선택기 — 통계표만 / 통계+문제 / 통계+문제+해설 -->
+      <div id="wnPrintRangeBar" class="px-3.5 py-2 bg-white border-b border-slate-200 flex items-center gap-2 flex-shrink-0 hidden">
+        <span class="text-[10px] font-extrabold text-slate-500 whitespace-nowrap">출력 범위</span>
+        <select id="wnPrintRangeSelect" title="인쇄 범위 (통계표만 / 통계+문제 / 통계+문제+해설)" aria-label="인쇄 범위 선택" class="w-full min-w-0 rounded-xl border border-slate-300 bg-white px-2 py-1.5 text-[11px] font-extrabold text-slate-800">
+          <option value="stats" selected>통계표만</option>
+          <option value="stats_problems">통계 + 문제 (질문 우선순위순 · A4 2단)</option>
+          <option value="stats_both">통계 + 문제 + 해설 (문항마다 세트 · A4 2단)</option>
+        </select>
       </div>
 
       <div class="px-3.5 py-2 bg-amber-50 border-b border-amber-200 flex-shrink-0">
@@ -6021,6 +6057,13 @@
             var k = normStudentKey(s.name);
             if (k && p && !adminPhoneMap[k]) adminPhoneMap[k] = p;
           }
+          // ver.5.42: 학생 이름 드롭다운용 명단에도 반 + 이름을 합친다(전화번호는 쓰지 않는다)
+          try {
+            if (typeof wnRosterFromStudents === "function") {
+              wnRosterFromStudents(adminPhoneList);
+              if (typeof renderWnStudentNameSelect === "function") renderWnStudentNameSelect();
+            }
+          } catch (eRoster) {}
         }
 
         function loadAdminPhoneMap() {
@@ -10781,7 +10824,157 @@
             statSel.innerHTML = fHtml;
             if (prevF && wnClasses.some(function (c) { return c.name === prevF; })) statSel.value = prevF;
           }
+          renderWnStudentNameSelect();
         }
+
+        /* ── ver.5.42: 5. 학생 이름 — 그 반 명단이 있으면 드롭다운으로 바로 고르기 ──
+           명단 출처(전화번호는 절대 받지 않는다):
+             1) Apps Script 공개 액션(getPublicStudents / getRoster) — 반 + 이름만 주는 공개 명단
+             2) 아직 공개 액션이 없을 때: 이미 공개로 받아 오는 오답노트 제출 기록(getAll)의 반 + 이름
+             3) 선생님 코드로 잠금 해제했을 때: getStudents 로 받은 반 + 이름
+           목록 맨 아래 '✏️ 직접 입력…'을 고르면 기존 글자 입력창으로 돌아간다.
+           실제 값은 지금처럼 wnStudentNameInput 이 가지고 있어(제출·수정·내 제출 목록 로직 그대로). */
+        var WN_ROSTER_MANUAL = "__wn_manual__";
+        var WN_ROSTER_TRY_KEY = "lsh_wn_public_roster_try_v1";
+        var wnRosterByClass = {};      // { "PH-9": ["강은서", …] }
+        var wnRosterSource = "";       // "public" | "subs" | "teacher" (안내용)
+
+        function wnRosterAddNames(cls, names) {
+          var key = String(cls || "").trim();
+          if (!key) return;
+          var list = wnRosterByClass[key] || (wnRosterByClass[key] = []);
+          for (var i = 0; i < (names || []).length; i++) {
+            var nm = String(names[i] || "").trim();
+            if (!nm || list.indexOf(nm) !== -1) continue;
+            list.push(nm);
+          }
+        }
+
+        function wnRosterSortAll() {
+          for (var k in wnRosterByClass) {
+            if (!Object.prototype.hasOwnProperty.call(wnRosterByClass, k)) continue;
+            wnRosterByClass[k].sort(function (a, b) { return String(a).localeCompare(String(b), "ko"); });
+          }
+        }
+
+        // 이미 공개로 받아 오는 제출 기록의 반 + 이름
+        function wnRosterFromSubmissions() {
+          var by = {};
+          for (var i = 0; i < (wnSubmissions || []).length; i++) {
+            var s = wnSubmissions[i];
+            if (!s || !s.className || !s.student) continue;
+            var k = String(s.className).trim();
+            if (!k) continue;
+            (by[k] || (by[k] = [])).push(s.student);
+          }
+          for (var c in by) if (Object.prototype.hasOwnProperty.call(by, c)) wnRosterAddNames(c, by[c]);
+          wnRosterSortAll();
+        }
+
+        // 선생님 잠금 해제 때 받은 학생 목록(반 + 이름만 쓴다)
+        function wnRosterFromStudents(list) {
+          var by = {};
+          for (var i = 0; i < (list || []).length; i++) {
+            var s = list[i] || {};
+            var cls = String(s.className || s["반"] || "").trim();
+            var nm = String(s.name || "").trim();
+            if (!cls || !nm) continue;
+            (by[cls] || (by[cls] = [])).push(nm);
+          }
+          for (var c in by) if (Object.prototype.hasOwnProperty.call(by, c)) wnRosterAddNames(c, by[c]);
+          wnRosterSortAll();
+        }
+
+        // 공개 명단 액션이 서버에 있는지 한 번 시도한다(없으면 조용히 실패하고 다른 출처로 채운다)
+        function wnFetchPublicRoster() {
+          var base = (typeof pvApiBaseOk === "function") ? pvApiBaseOk() : "";
+          if (!base) return Promise.resolve(false);
+          var tried = "";
+          try { tried = sessionStorage.getItem(WN_ROSTER_TRY_KEY) || ""; } catch (eTry) { tried = ""; }
+          if (tried === "1") return Promise.resolve(false);
+          try { sessionStorage.setItem(WN_ROSTER_TRY_KEY, "1"); } catch (eSet) {}
+          function ask(action) {
+            return wnApiPost(base, { action: action }).then(function (data) {
+              if (!data || data.ok !== true || !Array.isArray(data.students)) return false;
+              var by = {};
+              for (var i = 0; i < data.students.length; i++) {
+                var s = data.students[i] || {};
+                var cls = String(s.className || s["반"] || s.class || "").trim();
+                var nm = String(s.name || "").trim();
+                if (!nm || !cls) continue;
+                (by[cls] || (by[cls] = [])).push(nm);
+              }
+              var added = false;
+              for (var c in by) if (Object.prototype.hasOwnProperty.call(by, c)) { wnRosterAddNames(c, by[c]); added = true; }
+              if (added) { wnRosterSource = "public"; wnRosterSortAll(); }
+              return added;
+            })["catch"](function () { return false; });
+          }
+          return ask("getPublicStudents").then(function (ok) { return ok ? true : ask("getRoster"); })
+            .then(function (ok) {
+              if (ok) renderWnStudentNameSelect();
+              return ok;
+            })["catch"](function () { return false; });
+        }
+
+        function wnRosterNamesFor(cls) {
+          var key = String(cls || "").trim();
+          if (!key) return [];
+          return (wnRosterByClass[key] || []).slice();
+        }
+
+        // 이름 입력창/드롭다운 중 하나만 보이게
+        function wnStudentNameManualMode(on) {
+          var selEl = document.getElementById("wnStudentNameSelect");
+          var inpEl = document.getElementById("wnStudentNameInput");
+          if (selEl) selEl.classList.add("hidden");
+          if (inpEl) inpEl.classList.remove("hidden");
+          if (on && inpEl) { try { inpEl.focus(); } catch (eFocus) {} }
+        }
+
+        function renderWnStudentNameSelect() {
+          var selEl = document.getElementById("wnStudentNameSelect");
+          var inpEl = document.getElementById("wnStudentNameInput");
+          var clsEl = document.getElementById("wnClassSelect");
+          if (!selEl || !inpEl) return;
+          wnRosterFromSubmissions();   // 공개 제출 기록에 있는 반 + 이름(이미 공개된 정보)
+          var cls = clsEl ? String(clsEl.value || "").trim() : "";
+          var names = wnRosterNamesFor(cls);
+          if (!names.length) { wnStudentNameManualMode(false); return; }
+          var prev = String(inpEl.value || "").trim();
+          // 명단에 없는 이름이 이미 입력되어 있으면 직접 입력 그대로 둔다
+          if (prev && names.indexOf(prev) === -1) { wnStudentNameManualMode(false); return; }
+          var html = '<option value="">이름 선택</option>';
+          for (var i = 0; i < names.length; i++) {
+            html += '<option value="' + escapeAttr(names[i]) + '"' + (prev === names[i] ? ' selected' : '') + '>' + escapeHtml(names[i]) + '</option>';
+          }
+          html += '<option value="' + WN_ROSTER_MANUAL + '">✏️ 직접 입력…</option>';
+          selEl.innerHTML = html;
+          selEl.value = prev ? prev : "";
+          selEl.classList.remove("hidden");
+          inpEl.classList.add("hidden");
+        }
+        window.renderWnStudentNameSelect = renderWnStudentNameSelect;
+        window.wnFetchPublicRoster = wnFetchPublicRoster;
+        window.wnRosterNamesFor = wnRosterNamesFor;
+
+        (function bindWnStudentNameSelect() {
+          var selEl = document.getElementById("wnStudentNameSelect");
+          var inpEl = document.getElementById("wnStudentNameInput");
+          var clsEl = document.getElementById("wnClassSelect");
+          if (!selEl || !inpEl) return;
+          selEl.addEventListener("change", function () {
+            var v = String(selEl.value || "");
+            if (v === WN_ROSTER_MANUAL) { wnStudentNameManualMode(true); return; }
+            inpEl.value = v;   // 기존 제출·수정 로직은 계속 wnStudentNameInput 값을 읽는다
+          });
+          inpEl.addEventListener("input", function () {
+            var v = String(inpEl.value || "").trim();
+            var names = wnRosterNamesFor(clsEl ? clsEl.value : "");
+            if (v && names.indexOf(v) !== -1 && selEl.value !== v) selEl.value = v;
+          });
+          if (clsEl) clsEl.addEventListener("change", function () { renderWnStudentNameSelect(); });
+        })();
 
         function renderWnClassManagerList() {
           var box = document.getElementById("wnClassListContainer");
@@ -11928,6 +12121,7 @@
           wnNoQuestion = !(sub.nums && sub.nums.length);
           var nameEl = document.getElementById("wnStudentNameInput");
           if (nameEl && sub.student) nameEl.value = String(sub.student);
+          renderWnStudentNameSelect();
           var clsEl = document.getElementById("wnClassSelect");
           if (clsEl && sub.className) {
             for (var c = 0; c < clsEl.options.length; c++) {
@@ -11987,6 +12181,9 @@
           var savedStu = loadStorage("lsh_wn_student_name", "");
           var stuEl = document.getElementById("wnStudentNameInput");
           if (stuEl && savedStu && !stuEl.value) stuEl.value = savedStu;
+          // ver.5.42: 반 명단이 있으면 5. 학생 이름을 드롭다운으로 — 공개 명단 액션이 있는지도 한 번 확인한다
+          renderWnStudentNameSelect();
+          try { wnFetchPublicRoster(); } catch (eRosterTry) {}
           updateWnSyncBadges();
           setWnMainTab(startTab || "student");
           wrongNoteModal.classList.remove("hidden");
@@ -12104,7 +12301,9 @@
           var nums = Object.keys(wnPickedSet).map(Number).sort(function (a, b) { return a - b; });
           if (!student) {
             showToast("✏️ 학생 이름을 입력해 주세요!");
-            document.getElementById("wnStudentNameInput").focus();
+            var nameSel = document.getElementById("wnStudentNameSelect");
+            if (nameSel && !nameSel.classList.contains("hidden")) { try { nameSel.focus(); } catch (eFocusSel) {} }
+            else { try { document.getElementById("wnStudentNameInput").focus(); } catch (eFocusInp) {} }
             return;
           }
           if (!unitObj) {
@@ -12678,11 +12877,25 @@
         // 인쇄 본문을 #wrongNotePrintArea 에 넣고 브라우저 인쇄를 연다 (PC·iOS Safari 탭용)
         function printWnStatsNow() {
           var res = wnPrintPreviewRes || getFilteredWnStats();
+          var scope = wnStatsPrintScopeGet();
           applyWnPrintOrientation(wnPrintOrientation, { persist: false }); // @page 방향을 먼저 맞춘다
-          var bodyHtml = buildWnStatsPrintBodyHtml(res);
           var printArea = document.getElementById("wrongNotePrintArea");
           if (!printArea) { showToast("⚠️ 인쇄 영역을 찾지 못했어요."); return; }
-          printArea.innerHTML = bodyHtml;
+          if (scope !== "stats") {
+            // 미리보기를 열 때 넣어 둔 문서를 그대로 쓴다(이미지가 이미 로드·레이아웃됨).
+            // 여기서 처음 만들면 이미지가 오기 전에 찍혀 문제·해설이 빈칸으로 나간다.
+            if (!printArea.querySelector(".wnq-page")) {
+              printArea.innerHTML = buildWnStatsPrintHtml(res, scope);
+              showToast("🖼️ 문제·해설 이미지를 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.");
+              return;
+            }
+            if (!wnStatsPrintAreaImagesReady(printArea)) {
+              showToast("🖼️ 문제·해설 이미지를 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.");
+              return;
+            }
+          } else {
+            printArea.innerHTML = buildWnStatsPrintBodyHtml(res);
+          }
           var seq = ++wnPrintSeq;
           var startedAt = Date.now();
           var relock = null;
@@ -12692,7 +12905,8 @@
             var wait = 1500 - (Date.now() - startedAt);
             if (wait > 0) { setTimeout(cleanup, wait); return; }
             window.removeEventListener("afterprint", cleanup);
-            try { printArea.innerHTML = ""; } catch (eClear) {}
+            // ver.5.42: 문제·해설 페이지는 이미지가 이미 실린 채로 두었다 — 다시 누를 때 바로 인쇄되게
+            try { if (!printArea.querySelector(".wnq-page")) printArea.innerHTML = ""; } catch (eClear) {}
             if (relock) { try { relock(); } catch (eLock) {} }
           };
           window.addEventListener("afterprint", cleanup);
@@ -12868,7 +13082,8 @@
 
         // 두 표(1. 질문 우선순위 / 2. 학생별 제출 문항)를 A4 canvas 여러 장에 그린다
         // orientation: "portrait"(세로 A4) | "landscape"(가로 A4)
-        function wnBuildWnStatsPdfCanvasPages(res, orientation) {
+        function wnBuildWnStatsPdfCanvasPages(res, orientation, opts) {
+          opts = opts || {};
           var orient = orientation === "landscape" ? "landscape" : "portrait";
           var SZ = WN_PAGE_SIZES[orient];
           var W = SZ.w, H = SZ.h;
@@ -13106,6 +13321,8 @@
           }
 
           // 바닥글 (쪽번호 포함)은 모든 쪽을 만든 뒤 한 번에
+          // ver.5.42: 통계+문제(·해설)로 이어지는 문서는 전체 쪽수(opts.footerTotal)로 번호를 매긴다
+          var footerTotal = Number(opts.footerTotal) || pages.length;
           for (var pi = 0; pi < pages.length; pi++) {
             var fg = pages[pi].getContext("2d");
             fg.strokeStyle = "#e2e8f0";
@@ -13119,7 +13336,7 @@
             fg.textAlign = "left";
             fg.fillText("LSH수능수학연구소 · 질문 문항 통계표", MX, H - 40);
             fg.textAlign = "right";
-            fg.fillText((pi + 1) + " / " + pages.length, MX + CW, H - 40);
+            fg.fillText((pi + 1) + " / " + footerTotal, MX + CW, H - 40);
           }
           return pages;
         }
@@ -13199,10 +13416,22 @@
 
         // ✅ buildWnStatsPdfFile: 클릭 처리 안에서 100% 동기로 PDF Blob을 만든다 (await/setTimeout 없음)
         // orientation: "landscape"면 가로 A4(1754×1240 @150dpi, MediaBox 841.89×595.28pt)
-        function buildWnStatsPdfFile(res, orientation) {
+        // scope: "stats"(기본, 기존과 동일) | "stats_problems" | "stats_both" — 뒤에 문제(·해설) 페이지를 이어 붙인다
+        function buildWnStatsPdfFile(res, orientation, scope) {
           var orient = (orientation === "landscape" || orientation === "portrait") ? orientation : wnPrintOrientation;
           var SZ = WN_PAGE_SIZES[orient] || WN_PAGE_SIZES.portrait;
+          var sc = WN_STATS_PRINT_SCOPES.indexOf(scope) === -1 ? "stats" : scope;
           var canvases = wnBuildWnStatsPdfCanvasPages(res, orient);
+          if (sc !== "stats") {
+            var plan = wnStatsPrintPlan(res, sc, orient);
+            plan.res = res;
+            if (plan.pages.length && plan.items.length) {
+              var total = canvases.length + plan.pages.length;
+              // 통계표 쪽번호를 전체 쪽수에 맞춰 다시 그린다(내용·배치는 같다)
+              canvases = wnBuildWnStatsPdfCanvasPages(res, orient, { footerTotal: total });
+              canvases = canvases.concat(wnStatsPrintPdfCanvasPages(plan, canvases.length + 1, total));
+            }
+          }
           var jpegs = [];
           for (var i = 0; i < canvases.length; i++) {
             var dataUrl = canvases[i].toDataURL("image/jpeg", 0.92);
@@ -13215,11 +13444,13 @@
         window.buildWnStatsPdfFile = buildWnStatsPdfFile;
         window.wnBuildWnStatsPdfCanvasPages = wnBuildWnStatsPdfCanvasPages;
 
-        function wnStatsPdfFileName(res) {
+        function wnStatsPdfFileName(res, scope) {
           var bits = [];
           if (res && res.bookName) bits.push(formatBookShortName(res.bookName));
           if (res && res.unitName) bits.push(res.unitName);
           bits.push("질문문항통계표");
+          if (scope === "stats_problems") bits.push("문제");
+          else if (scope === "stats_both") bits.push("문제해설");
           return bits.join("_").replace(/[\\/:*?"<>|]/g, "").replace(/\s+/g, "") + ".pdf";
         }
 
@@ -13248,18 +13479,54 @@
         // 📄 프린트 / PDF 저장 — iOS 공유 시트(AirPrint 프린트 · 파일에 저장 · 카톡)를 바로 띄운다
         function wnShareStatsPdf() {
           var res = wnPrintPreviewRes || getFilteredWnStats();
+          var scope = wnStatsPrintScopeGet();
           var statusEl = document.getElementById("wnPrintPreviewStatus");
           function setStatus(msg) { if (statusEl) statusEl.textContent = msg; }
+          var fileName = wnStatsPdfFileName(res, scope);
+
+          // 문제·해설까지 넣으면 이미지가 필요하다 — 아직이면 다 받은 뒤에 만든다(공유 시트는 손가락 동작이 필요해 건너뛴다)
+          if (scope !== "stats" && !wnStatsPrintImagesLoaded(res)) {
+            setStatus("🖼️ 문제·해설 이미지를 불러오는 중… 불러오면 자동으로 PDF를 만듭니다.");
+            var items = wnStatsPrintItems(res);
+            var waitUrls = [];
+            for (var wu = 0; wu < items.length; wu++) {
+              if (items[wu].q) waitUrls.push(items[wu].q);
+              if (items[wu].a) waitUrls.push(items[wu].a);
+            }
+            var remain = 0, fired = false;
+            var finish = function () {
+              if (fired) return;
+              fired = true;
+              if (!wnStatsPrintImagesLoaded(res)) { setStatus("⚠️ 이미지를 다 불러오지 못했어요. [🖨️ 브라우저 인쇄]를 써 주세요."); return; }
+              var b = null;
+              try { b = buildWnStatsPdfFile(res, wnPrintOrientation, scope); } catch (e2) { b = null; }
+              if (!b) { setStatus("⚠️ PDF를 만들지 못했어요. [🖨️ 브라우저 인쇄]를 써 주세요."); return; }
+              wnSavePdfBlob(b, fileName);
+              setStatus("📄 PDF 파일로 저장했어요. (다운로드 폴더 / 파일 앱 → 다운로드)");
+            };
+            for (var wi = 0; wi < waitUrls.length; wi++) {
+              var rec = wnNoteLoadImage(waitUrls[wi]);
+              if (!rec || rec.done) continue;
+              remain += 1;
+              (function (r) {
+                var check = function () { remain -= 1; if (remain <= 0) setTimeout(finish, 30); };
+                r.img.addEventListener("load", check, { once: true });
+                r.img.addEventListener("error", check, { once: true });
+              })(rec);
+            }
+            if (remain === 0) setTimeout(finish, 0);
+            return;
+          }
+
           var blob;
           try {
             // ⚠️ 반드시 동기: 클릭(사용자 동작) 안에서 끝나야 iOS가 공유 시트를 열어 준다
-            blob = buildWnStatsPdfFile(res, wnPrintOrientation);
+            blob = buildWnStatsPdfFile(res, wnPrintOrientation, scope);
           } catch (eBuild) {
             setStatus("⚠️ PDF 생성에 실패했어요. [🖨️ 브라우저 인쇄]를 써 주세요.");
             showToast("⚠️ PDF를 만들지 못했어요. 브라우저 인쇄를 써 주세요.");
             return;
           }
-          var fileName = wnStatsPdfFileName(res);
           var file = null;
           try {
             file = new File([blob], fileName, { type: "application/pdf" });
@@ -13295,21 +13562,76 @@
         function openWnPrintPreview() {
           var res = getFilteredWnStats();
           wnPrintPreviewRes = res;
+          wnNoteMode = null;   // 통계표 모드 — 오답노트 문서와 섞이지 않게
           applyWnPrintOrientation(wnPrintOrientation, { persist: false });
           // ver.4.54: 오답노트 미리보기를 쓰고 온 뒤에도 제목이 통계표로 돌아오게
           var titleEl = document.getElementById("wnPrintPreviewTitle");
           if (titleEl) titleEl.textContent = "인쇄 미리보기 · 질문 문항 통계표";
-          var bodyEl = document.getElementById("wnPrintPreviewBody");
-          if (bodyEl) bodyEl.innerHTML = buildWnStatsPrintBodyHtml(res);
-          var sumEl = document.getElementById("wnPrintPreviewSummary");
-          if (sumEl) sumEl.textContent = "제출 " + res.subs.length + "건 · 질문 문항 " + res.ranked.length + "개";
+          var rangeBar = document.getElementById("wnPrintRangeBar");
+          if (rangeBar) rangeBar.classList.remove("hidden");
+          wnStatsPrintScopeSync(wnStatsPrintScopeGet());
           var statusEl = document.getElementById("wnPrintPreviewStatus");
           if (statusEl) statusEl.textContent = "";
+          renderWnStatsPrintPreview(res, false);
           var modal = document.getElementById("wnPrintPreviewModal");
           if (modal) modal.classList.remove("hidden");
           var bodyBox = document.getElementById("wnPrintPreviewBody");
           if (bodyBox) { try { bodyBox.scrollTop = 0; } catch (eScroll) {} }
         }
+
+        // ver.5.42: 미리보기 본문 — 범위(통계표만 / 통계+문제 / 통계+문제+해설)에 따라 다시 그린다
+        function renderWnStatsPrintPreview(res, refit) {
+          var scope = wnStatsPrintScopeGet();
+          var bodyEl = document.getElementById("wnPrintPreviewBody");
+          var sumEl = document.getElementById("wnPrintPreviewSummary");
+          var statsHtml = buildWnStatsPrintBodyHtml(res);
+          if (scope === "stats") {
+            if (bodyEl) bodyEl.innerHTML = statsHtml;
+            if (sumEl) sumEl.textContent = "제출 " + res.subs.length + "건 · 질문 문항 " + res.ranked.length + "개";
+            return;
+          }
+          var doc = wnStatsPrintDocHtml(res, scope, { orient: wnPrintOrientation, startNo: 1, preview: true });
+          if (!doc.html) {
+            if (bodyEl) bodyEl.innerHTML = statsHtml;
+            if (sumEl) sumEl.textContent = "제출 " + res.subs.length + "건 · 질문 문항 " + res.ranked.length + "개 · 넣을 문제가 없습니다";
+            return;
+          }
+          if (bodyEl) bodyEl.innerHTML = statsHtml + doc.html;
+          // 인쇄 영역에도 같은 문서를 미리 넣어 둔다 — 누를 때 처음 만들면 이미지가 로드되기 전에 찍혀 빈 종이가 나간다.
+          var pa = document.getElementById("wrongNotePrintArea");
+          if (pa) pa.innerHTML = buildWnStatsPrintHtml(res, scope, {});
+          if (sumEl) {
+            sumEl.textContent = "제출 " + res.subs.length + "건 · 질문 문항 " + res.ranked.length + "개 · " +
+              WN_STATS_SCOPE_LABEL[scope] + " (문제 " + doc.pages + "쪽)";
+          }
+          // 문제 이미지는 미리 받아 둔다 — 인쇄·PDF에서 빈칸으로 나가지 않게
+          var items = wnStatsPrintItems(res);
+          var urls = [];
+          for (var i = 0; i < items.length; i++) {
+            if (items[i].q) urls.push(items[i].q);
+            if (items[i].a) urls.push(items[i].a);
+          }
+          var pending = 0;
+          for (var u = 0; u < urls.length; u++) {
+            var rec = wnNoteLoadImage(urls[u]);
+            if (rec && !rec.done) pending += 1;
+          }
+          // 이미지가 도착하면 실제 비율로 한 번 더 그린다(처음에는 추정 비율 사용)
+          if (pending > 0 && !refit) {
+            var waited = 0;
+            var timer = setInterval(function () {
+              waited += 250;
+              var left = 0;
+              for (var k = 0; k < urls.length; k++) {
+                var r2 = wnNoteLoadImage(urls[k]);
+                if (r2 && !r2.done) left += 1;
+              }
+              if (left === 0) { clearInterval(timer); if (wnNoteMode === null) renderWnStatsPrintPreview(res, true); }
+              else if (waited > 20000) clearInterval(timer);
+            }, 250);
+          }
+        }
+        window.renderWnStatsPrintPreview = renderWnStatsPrintPreview;
 
         function closeWnPrintPreview() {
           var modal = document.getElementById("wnPrintPreviewModal");
@@ -13317,11 +13639,9 @@
             modal.classList.add("hidden");
             modal.classList.remove("wn-note");
           }
-          if (wnNoteMode) {
-            // 오답노트 인쇄용으로 넣어 둔 문서를 비운다(다음 통계표 인쇄와 섞이지 않게)
-            var pa = document.getElementById("wrongNotePrintArea");
-            if (pa && pa.querySelector(".odn-page")) { try { pa.innerHTML = ""; } catch (eClearNote) {} }
-          }
+          // 인쇄용으로 넣어 둔 문서(오답노트·문제+해설)를 비운다 — 다음 인쇄와 섞이지 않게, 메모리도 돌려준다
+          var pa = document.getElementById("wrongNotePrintArea");
+          if (pa && (pa.querySelector(".odn-page") || pa.querySelector(".wnq-page"))) { try { pa.innerHTML = ""; } catch (eClearNote) {} }
           wnNoteMode = null;   // ver.4.54: 다음에 열 때 통계표/오답노트가 섞이지 않게
         }
         window.openWnPrintPreview = openWnPrintPreview;
@@ -13329,6 +13649,25 @@
         document.getElementById("wnPrintStatsBtn").addEventListener("click", function () {
           openWnPrintPreview(); // 바로 인쇄하지 않고 미리보기부터 — iOS PWA·인앱 브라우저에서 print()가 먹통인 문제 회피
         });
+
+        // ver.5.42: 통계표 인쇄 범위 — 도구줄 선택기와 미리보기 상단 선택기를 같은 값으로 묶는다
+        (function bindWnStatsPrintRange() {
+          var toolbarSel = document.getElementById("wnStatsPrintRangeSelect");
+          if (toolbarSel) toolbarSel.addEventListener("change", function () {
+            wnStatsPrintScopeSync(toolbarSel.value);
+            var modal = document.getElementById("wnPrintPreviewModal");
+            if (modal && !modal.classList.contains("hidden") && !wnNoteMode) {
+              renderWnStatsPrintPreview(wnPrintPreviewRes || getFilteredWnStats(), false);
+            }
+          });
+          var modalSel = document.getElementById("wnPrintRangeSelect");
+          if (modalSel) modalSel.addEventListener("change", function () {
+            wnStatsPrintScopeSync(modalSel.value);
+            if (wnNoteMode) return;
+            renderWnStatsPrintPreview(wnPrintPreviewRes || getFilteredWnStats(), false);
+          });
+          wnStatsPrintScopeSync(wnStatsPrintScopeGet());
+        })();
 
         (function bindWnPrintPreviewModal() {
           var modal = document.getElementById("wnPrintPreviewModal");
@@ -13363,9 +13702,16 @@
           });
           // 세로 A4 / 가로 A4 전환 — 고른 방향은 기기에 남겨 두고 다음에도 그대로 쓴다
           var orientPortraitBtn = document.getElementById("wnPrintOrientPortrait");
-          if (orientPortraitBtn) orientPortraitBtn.addEventListener("click", function () { applyWnPrintOrientation("portrait"); });
+          if (orientPortraitBtn) orientPortraitBtn.addEventListener("click", function () {
+            applyWnPrintOrientation("portrait");
+            // ver.5.42: 문제 페이지는 mm 좌표로 그려 두어 방향을 바꾸면 다시 그려야 한다
+            if (!wnNoteMode) renderWnStatsPrintPreview(wnPrintPreviewRes || getFilteredWnStats(), false);
+          });
           var orientLandscapeBtn = document.getElementById("wnPrintOrientLandscape");
-          if (orientLandscapeBtn) orientLandscapeBtn.addEventListener("click", function () { applyWnPrintOrientation("landscape"); });
+          if (orientLandscapeBtn) orientLandscapeBtn.addEventListener("click", function () {
+            applyWnPrintOrientation("landscape");
+            if (!wnNoteMode) renderWnStatsPrintPreview(wnPrintPreviewRes || getFilteredWnStats(), false);
+          });
           var savedOrient = loadStorage(WN_PRINT_ORIENT_KEY, "portrait");
           applyWnPrintOrientation(savedOrient === "landscape" ? "landscape" : "portrait", { persist: false });
           modal.addEventListener("click", function (e) {
@@ -13618,6 +13964,110 @@
           return rec;
         }
 
+        /* ── ver.5.42: 문제·해설 이미지의 위·아래 흰 여백을 잘라 '내용 영역'만 쓴다 ──
+           같은 교재라도 그림마다 아래 빈칸(답안 쓰는 자리)이 달라 '문제 ↔ 해설' 사이 간격이
+           들쭉날쭉해 보였다. 그래서 ① 위·아래의 순백 줄을 잘라내고, ② 아래에 커다란 빈칸을 두고
+           떨어진 가느다란 가로선(답안칸 테두리)까지는 여백으로 보아 함께 잘라낸다.
+           crossOrigin="anonymous" 로 받은 이미지라야 픽셀을 읽을 수 있고, 읽지 못하면(보안 오류 등)
+           원본 크기 그대로 안전하게 쓴다. */
+        var WN_IMG_TRIM_WHITE = 246;     // 이 값보다 어두우면 '내용 있는 픽셀'
+        var WN_IMG_TRIM_PAD = 5;         // 내용 위·아래로 남기는 안전 여백(원본 픽셀)
+        var WN_IMG_TRIM_RULE_ROWS = 16;  // 이 두께 이하의 가느다란 선은 여백으로 본다(원본 픽셀)
+        var WN_IMG_TRIM_RULE_DARK = 0.55; // 그 선이 줄 폭의 이만큼은 진해야 '테두리선'으로 본다
+        var wnNoteImgTrimCache = {};
+
+        function wnNoteImgTrim(url) {
+          if (!url) return null;
+          var hit = wnNoteImgTrimCache[url];
+          if (hit) return hit;
+          var rec = wnNoteLoadImage(url);
+          if (!rec || !rec.done || !rec.ok || !rec.img) return null;  // 아직 안 받음 — 다음에 다시 시도
+          var img = rec.img;
+          var W = img.naturalWidth || 0;
+          var H = img.naturalHeight || 0;
+          var info = { ok: false, top: 0, bottom: H, w: W, h: H, srcW: W, srcH: H };
+          if (!W || !H) { wnNoteImgTrimCache[url] = info; return info; }
+          try {
+            var cv = document.createElement("canvas");
+            cv.width = W;
+            cv.height = H;
+            var cg = cv.getContext("2d");
+            cg.drawImage(img, 0, 0);
+            var px = cg.getImageData(0, 0, W, H).data;
+            var stepX = Math.max(1, Math.floor(W / 700));
+            var cols = Math.ceil(W / stepX);
+            var minDark = Math.max(1, Math.round(cols * 0.004));  // 이 정도 이하만 어두우면 빈 줄
+            var dark = new Array(H);
+            var y, x, d, base, p;
+            for (y = 0; y < H; y++) {
+              d = 0;
+              base = y * W;
+              for (x = 0; x < W; x += stepX) {
+                p = (base + x) * 4;
+                if (px[p + 3] > 32 && (px[p] < WN_IMG_TRIM_WHITE || px[p + 1] < WN_IMG_TRIM_WHITE || px[p + 2] < WN_IMG_TRIM_WHITE)) d++;
+              }
+              dark[y] = d;
+            }
+            var blank = new Array(H);
+            for (y = 0; y < H; y++) blank[y] = dark[y] <= minDark;
+            var bigGap = Math.max(24, Math.round(H * 0.06));  // 이만큼 비어 있으면 '답안칸 같은 큰 빈칸'
+            var minRuleDark = cols * WN_IMG_TRIM_RULE_DARK;   // 가로선이면 이만큼은 진해야 한다
+            // y0이 속한 줄 묶음 → [위, 아래, 위쪽 빈 줄 수, 아래쪽 빈 줄 수]
+            function runAt(y0) {
+              var s = y0, e = y0, k, above = 0, below = 0;
+              while (s - 1 >= 0 && !blank[s - 1]) s--;
+              while (e + 1 < H && !blank[e + 1]) e++;
+              for (k = s - 1; k >= 0 && blank[k]; k--) above++;
+              for (k = e + 1; k < H && blank[k]; k++) below++;
+              return [s, e, above, below];
+            }
+            // 가느다란 가로선(답안칸 테두리)이 큰 빈칸과 붙어 있으면 여백으로 보고 건너뛴다
+            function skipDeco(y0) {
+              var r = runAt(y0);
+              if (r[1] - r[0] + 1 > WN_IMG_TRIM_RULE_ROWS) return null;
+              var maxDark = 0;
+              for (var q = r[0]; q <= r[1]; q++) if (dark[q] > maxDark) maxDark = dark[q];
+              if (maxDark < minRuleDark) return null;
+              if (r[2] < bigGap && r[3] < bigGap) return null;
+              return r;
+            }
+            var top = 0, bottom = H - 1;
+            while (true) {
+              while (bottom >= 0 && blank[bottom]) bottom--;
+              if (bottom < 0) break;
+              var rb = skipDeco(bottom);
+              if (!rb) break;
+              bottom = rb[0] - 1;
+            }
+            while (true) {
+              while (top <= bottom && blank[top]) top++;
+              if (top > bottom) break;
+              var rt = skipDeco(top);
+              if (!rt) break;
+              top = rt[1] + 1;
+            }
+            // 내용이 거의 남지 않으면(그림이 전부 흰색 등) 손대지 않는다
+            if (bottom < top || (bottom - top + 1) < H * 0.2) throw new Error("trim-too-much");
+            info.ok = true;
+            info.top = Math.max(0, top - WN_IMG_TRIM_PAD);
+            info.bottom = Math.min(H, bottom + 1 + WN_IMG_TRIM_PAD);
+            info.h = info.bottom - info.top;
+            info.w = W;
+            info.srcW = W;
+            info.srcH = H;
+          } catch (eTrim) {
+            info.ok = false;
+            info.top = 0;
+            info.bottom = H;
+            info.w = W;
+            info.h = H;
+            info.srcW = W;
+            info.srcH = H;
+          }
+          wnNoteImgTrimCache[url] = info;
+          return info;
+        }
+
         function wnNoteImageUrls(entries) {
           var urls = [WN_NOTE_LOGO_SRC];
           for (var e = 0; e < entries.length; e++) {
@@ -13697,6 +14147,9 @@
             modal.classList.remove("hidden");
             modal.classList.toggle("wn-orient-landscape", wnPrintOrientation === "landscape");
           }
+          // ver.5.42: 오답노트 모드에서는 통계표 인쇄 범위 선택기를 숨긴다
+          var rangeBar = document.getElementById("wnPrintRangeBar");
+          if (rangeBar) rangeBar.classList.add("hidden");
           var bodyBox = document.getElementById("wnPrintPreviewBody");
           if (bodyBox) { try { bodyBox.scrollTop = 0; } catch (eScroll) {} }
           wnNotePreload(entries);
@@ -14064,6 +14517,405 @@
             })(rec);
           }
           if (remain === 0) setTimeout(finish, 0);
+        }
+
+        /* ═══════════════════════════════════════════════════════════════════
+           ver.5.42: 질문 문항 통계표 출력 범위
+             · stats          — 통계표만 (기존 인쇄·PDF 저장과 100% 동일)
+             · stats_problems — 통계표 뒤 새 페이지부터 질문 우선순위(res.ranked) 순으로 문제 이미지를 A4 2단
+             · stats_both     — 통계표 뒤 새 페이지부터 [번호 + 문제 + 해설] 한 세트를 A4 2단
+           배치 규칙 (LSH2님 지시):
+             · 세트가 단(컬럼)의 남은 높이에 다 들어가지 않으면 문제만 그리지 않고 세트 통째로
+               다음 단(또는 다음 페이지 왼쪽 단)으로 넘긴다.
+             · 한 세트가 1단 높이보다 클 때만 비율을 줄여 1단 안에 맞춘다 → 해설이 페이지를 넘거나
+               잘리는 일이 없다.
+             · 브라우저 인쇄(#wrongNotePrintArea)·[📄 프린트 / PDF 저장](canvas→PDF)이 같은 계획을 쓴다.
+           ═══════════════════════════════════════════════════════════════════ */
+        var WN_STATS_PRINT_SCOPES = ["stats", "stats_problems", "stats_both"];
+        var WN_STATS_SCOPE_LABEL = { stats: "통계표만", stats_problems: "통계+문제", stats_both: "통계+문제+해설" };
+        var wnStatsPrintScope = "stats";
+
+        function wnStatsPrintScopeGet() {
+          var sel = document.getElementById("wnStatsPrintRangeSelect");
+          var v = sel ? String(sel.value || "") : "";
+          if (WN_STATS_PRINT_SCOPES.indexOf(v) === -1) v = wnStatsPrintScope;
+          if (WN_STATS_PRINT_SCOPES.indexOf(v) === -1) v = "stats";
+          return v;
+        }
+
+        function wnStatsPrintScopeSync(v) {
+          var sc = WN_STATS_PRINT_SCOPES.indexOf(v) === -1 ? "stats" : v;
+          wnStatsPrintScope = sc;
+          var a = document.getElementById("wnStatsPrintRangeSelect");
+          if (a && a.value !== sc) a.value = sc;
+          var b = document.getElementById("wnPrintRangeSelect");
+          if (b && b.value !== sc) b.value = sc;
+          return sc;
+        }
+
+        // 인쇄할 문항 목록 — res.ranked 순서 그대로, 각 문항의 문제·해설 이미지 주소를 붙인다
+        function wnStatsPrintItems(res) {
+          var out = [];
+          var book = res.bookName || "";
+          var unit = res.unitName || "";
+          var ranked = res.ranked || [];
+          var subs = res.subs || [];
+          for (var i = 0; i < ranked.length; i++) {
+            var it = ranked[i];
+            var num = Number(it.num) || 0;
+            var pair = { q: "", a: "" };
+            if (book && unit) pair = wnNoteImagePair(book, unit, num);
+            // 교재·단원을 '전체'로 본 경우 — 그 번호를 낸 제출의 교재·단원에서 찾는다
+            if (!pair.q || !pair.a) {
+              for (var s = 0; s < subs.length; s++) {
+                var sub = subs[s];
+                if (!sub || !sub.book || !sub.unit) continue;
+                var has = false;
+                var ns = sub.nums || [];
+                for (var k = 0; k < ns.length; k++) { if (Number(ns[k]) === num) { has = true; break; } }
+                if (!has) continue;
+                var p2 = wnNoteImagePair(sub.book, sub.unit, num);
+                if (!pair.q && p2.q) pair.q = p2.q;
+                if (!pair.a && p2.a) pair.a = p2.a;
+                if (pair.q && pair.a) break;
+              }
+            }
+            out.push({ num: num, count: Number(it.count) || 0, students: it.students || [], q: pair.q, a: pair.a });
+          }
+          return out;
+        }
+
+        // 이미지 높이/폭 비율 — 위·아래 흰 여백을 잘라낸 '내용 높이' 기준(아직 안 받았으면 기본값)
+        function wnStatsImgAspect(url, def) {
+          if (!url) return def;
+          var tr = wnNoteImgTrim(url);
+          if (tr && tr.ok && tr.w > 0) return tr.h / tr.w;
+          var rec = wnNoteLoadImage(url);
+          if (rec && rec.done && rec.ok && rec.img && rec.img.naturalWidth > 0) {
+            return rec.img.naturalHeight / rec.img.naturalWidth;
+          }
+          return def;
+        }
+
+        var WNQ_NUM_H = 5.2;      // 번호 줄 높이(mm)
+        var WNQ_GAP_QS = 1.4;     // 문제 → 해설 라벨 사이(mm)
+        var WNQ_SOL_LABEL_H = 4.4; // 해설 라벨 높이(mm)
+        var WNQ_ITEM_GAP = 4.2;   // 세트 사이 여백(mm)
+
+        // A4 한 장의 2단 배치 좌표(mm)
+        function wnStatsPrintLayout(orient) {
+          var o = orient === "landscape" ? "landscape" : "portrait";
+          var w = o === "landscape" ? 297 : 210;
+          var h = o === "landscape" ? 210 : 297;
+          var marginX = 9;
+          var marginTop = 8;
+          var headerH = 10;
+          var footerH = 10;
+          var colGap = 5;
+          var colW = (w - marginX * 2 - colGap) / 2;
+          var colTop = marginTop + headerH + 3;
+          var colH = h - footerH - colTop;
+          return {
+            orient: o, w: w, h: h, marginX: marginX, marginTop: marginTop, headerH: headerH,
+            footerH: footerH, colGap: colGap, colW: colW, colTop: colTop, colH: colH
+          };
+        }
+
+        function wnqMm(v) { return (Math.round(Number(v) * 100) / 100).toFixed(2); }
+
+        // 한 세트(번호 + 문제 + [해설])의 높이 — 해설을 붙이는 모드에서만 해설 높이를 더한다
+        function wnStatsItemMetrics(item, L, withSol) {
+          var qH = L.colW * wnStatsImgAspect(item.q, 0.44);
+          var aH = withSol ? (L.colW * wnStatsImgAspect(item.a, 0.30)) : 0;
+          var fixed = WNQ_NUM_H + WNQ_ITEM_GAP + (withSol ? (WNQ_GAP_QS + WNQ_SOL_LABEL_H) : 0);
+          return { qH: qH, aH: aH, fixed: fixed, total: fixed + qH + aH };
+        }
+
+        // 단(컬럼)에 세트를 차곡차곡 쌓는 계획 — 브라우저 인쇄·PDF가 함께 쓴다
+        function wnStatsPrintPlan(res, scope, orient) {
+          var sc = scope === "stats_both" ? "stats_both" : (scope === "stats_problems" ? "stats_problems" : "stats");
+          var withSol = sc === "stats_both";
+          var L = wnStatsPrintLayout(orient);
+          var items = wnStatsPrintItems(res);
+          var pages = [];
+          var page = { items: [[], []], used: [0, 0] };
+          pages.push(page);
+          for (var i = 0; i < items.length; i++) {
+            var m = wnStatsItemMetrics(items[i], L, withSol);
+            var scale = 1;
+            // 한 세트가 1단 높이보다 크면 그때만 비율을 줄인다(해설이 잘리거나 넘어가지 않게)
+            if (m.total > L.colH) {
+              scale = L.colH / m.total;
+              m.qH = m.qH * scale;
+              m.aH = m.aH * scale;
+              m.fixed = m.fixed * scale;
+              m.total = L.colH;
+            }
+            var target = -1;
+            if (page.used[0] + m.total <= L.colH + 0.01) target = 0;
+            else if (page.used[1] + m.total <= L.colH + 0.01) target = 1;
+            if (target < 0) {
+              page = { items: [[], []], used: [0, 0] };
+              pages.push(page);
+              target = 0;
+            }
+            page.items[target].push({ item: items[i], m: m, scale: scale, y: 0 });
+            page.used[target] += m.total;
+          }
+          // 단마다 위에서부터 차례로 쌓는다
+          for (var p = 0; p < pages.length; p++) {
+            for (var c = 0; c < 2; c++) {
+              var y = L.colTop;
+              var list = pages[p].items[c];
+              for (var k = 0; k < list.length; k++) { list[k].y = y; y += list[k].m.total; }
+            }
+          }
+          return { layout: L, scope: sc, withSol: withSol, pages: pages, items: items };
+        }
+
+        function wnStatsPrintHeaderTexts(res, withSol) {
+          var parts = [];
+          if (res.bookName) parts.push(formatBookShortName(res.bookName));
+          if (res.unitName) parts.push(res.unitName);
+          var meta = parts.join(" · ");
+          var extra = [];
+          if (res.classNameFilter) extra.push(res.classNameFilter);
+          if (res.dateFilter) extra.push(wnDateShort(res.dateFilter));
+          if (extra.length) meta += "   |   " + extra.join(" · ");
+          return { title: withSol ? "질문 문항 · 문제 + 해설" : "질문 문항 · 문제", meta: meta };
+        }
+
+        function wnqImgHtml(url, top, hgt, w, altTmpl, label) {
+          if (!url) {
+            return '<div class="wnq-missing" style="position:absolute;left:0;top:' + wnqMm(top) + 'mm;width:' + wnqMm(w) +
+              'mm;height:' + wnqMm(hgt) + 'mm;font-size:3mm;">' + escapeHtml(label) + ' 이미지 없음</div>';
+          }
+          var tr = wnNoteImgTrim(url);
+          if (tr && tr.ok && tr.srcW > 0 && tr.srcH > 0 && tr.h > 0) {
+            // 잘라낸 내용만 보이게 — 그림을 위로 밀고(offset) 칸 높이만큼만 보여 준다
+            var k = w / tr.srcW;   // 원본 px → mm
+            return '<div class="wnq-clip" style="position:absolute;left:0;top:' + wnqMm(top) + 'mm;width:' + wnqMm(w) +
+              'mm;height:' + wnqMm(hgt) + 'mm;overflow:hidden;">' +
+              '<img class="wnq-img" src="' + escapeAttr(url) + '" alt="' + escapeAttr(altTmpl) +
+              '" style="position:absolute;left:0;top:' + wnqMm(0 - tr.top * k) + 'mm;width:' + wnqMm(w) +
+              'mm;height:' + wnqMm(tr.srcH * k) + 'mm;" /></div>';
+          }
+          return '<img class="wnq-img" src="' + escapeAttr(url) + '" alt="' + escapeAttr(altTmpl) +
+            '" style="position:absolute;left:0;top:' + wnqMm(top) + 'mm;width:' + wnqMm(w) +
+            'mm;height:' + wnqMm(hgt) + 'mm;" />';
+        }
+
+        function wnStatsPrintItemHtml(e, L, withSol) {
+          var it = e.item;
+          var m = e.m;
+          var top = e.y - L.colTop;
+          var html = '<div class="wnq-item" style="top:' + wnqMm(top) + 'mm;width:' + wnqMm(L.colW) + 'mm;height:' + wnqMm(m.total) + 'mm;">';
+          html += '<div class="wnq-num" style="height:' + wnqMm(WNQ_NUM_H) + 'mm;line-height:' + wnqMm(WNQ_NUM_H) +
+            'mm;font-size:3.5mm;white-space:nowrap;overflow:hidden;">' + escapeHtml(String(it.num)) + '번' +
+            (it.count ? ' <span style="color:#6b21a8;">· ' + escapeHtml(String(it.count)) + '명</span>' : '') + '</div>';
+          html += wnqImgHtml(it.q, WNQ_NUM_H, m.qH, L.colW, it.num + "번 문제", it.num + "번");
+          if (withSol) {
+            var labTop = WNQ_NUM_H + m.qH + WNQ_GAP_QS;
+            var imgTop = labTop + WNQ_SOL_LABEL_H;
+            html += '<div style="position:absolute;left:0;top:' + wnqMm(labTop) + 'mm;height:' + wnqMm(WNQ_SOL_LABEL_H) +
+              'mm;line-height:' + wnqMm(WNQ_SOL_LABEL_H) + 'mm;font-size:3mm;font-weight:900;color:#0f172a;">' +
+              escapeHtml(String(it.num)) + '. <span style="background:#1e293b;color:#ffffff;font-size:2.6mm;padding:0.2mm 1mm;border-radius:0.6mm;">해설</span></div>';
+            html += wnqImgHtml(it.a, imgTop, m.aH, L.colW, it.num + "번 해설", it.num + "번 해설");
+          }
+          html += '</div>';
+          return html;
+        }
+
+        function wnStatsPrintPageHtml(pgPage, plan, pageNo, totalPages, preview) {
+          var L = plan.layout;
+          var t = wnStatsPrintHeaderTexts(plan.res, plan.withSol);
+          var inner = '<div class="wnq-page" style="width:' + wnqMm(L.w) + 'mm;height:' + wnqMm(L.h) + 'mm;' +
+            (preview ? 'transform:scale(' + WNQ_PREVIEW_SCALE + ');transform-origin:top left;' : '') + '">';
+          // 머리글
+          inner += '<div style="position:absolute;left:' + wnqMm(L.marginX) + 'mm;top:' + wnqMm(L.marginTop) +
+            'mm;width:' + wnqMm(L.w - L.marginX * 2) + 'mm;height:' + wnqMm(L.headerH) + 'mm;border-bottom:0.6mm solid #6b21a8;">' +
+            '<span style="font-size:4.4mm;font-weight:900;line-height:' + wnqMm(L.headerH) + 'mm;color:#0f172a;">' + escapeHtml(t.title) + '</span>' +
+            '<span style="position:absolute;right:0;bottom:1.4mm;font-size:3mm;font-weight:700;color:#475569;white-space:nowrap;">' + escapeHtml(t.meta) + '</span>' +
+          '</div>';
+          // 가운데 단 구분선
+          inner += '<div style="position:absolute;left:' + wnqMm(L.marginX + L.colW + L.colGap / 2) + 'mm;top:' + wnqMm(L.colTop) +
+            'mm;height:' + wnqMm(L.colH) + 'mm;border-left:0.25mm solid #94a3b8;"></div>';
+          // 두 단
+          for (var c = 0; c < 2; c++) {
+            var x = L.marginX + c * (L.colW + L.colGap);
+            inner += '<div class="wnq-col" style="left:' + wnqMm(x) + 'mm;top:' + wnqMm(L.colTop) +
+              'mm;width:' + wnqMm(L.colW) + 'mm;height:' + wnqMm(L.colH) + 'mm;">';
+            var list = pgPage.items[c];
+            for (var k = 0; k < list.length; k++) inner += wnStatsPrintItemHtml(list[k], L, plan.withSol);
+            inner += '</div>';
+          }
+          // 바닥글(쪽번호) — 브라우저 인쇄는 통계표 쪽에 번호가 없으므로 '문제 p / N'으로 적는다
+          inner += '<div style="position:absolute;left:0;right:0;bottom:2.4mm;text-align:center;font-size:3mm;font-weight:700;color:#475569;">- 문제 ' +
+            (pageNo) + ' / ' + totalPages + ' -</div>';
+          inner += '</div>';
+          if (!preview) return inner;
+          return '<div class="wnq-sheet" style="width:' + wnqMm(L.w * WNQ_PREVIEW_SCALE) + 'mm;height:' +
+            wnqMm(L.h * WNQ_PREVIEW_SCALE) + 'mm;">' + inner + '</div>';
+        }
+
+        var WNQ_PREVIEW_SCALE = 0.42;
+
+        // 통계표 뒤에 붙는 문제(·해설) 페이지 HTML — startNo 는 이 문서 전체에서의 첫 쪽 번호
+        function wnStatsPrintDocHtml(res, scope, opts) {
+          opts = opts || {};
+          var plan = wnStatsPrintPlan(res, scope, opts.orient || wnPrintOrientation);
+          plan.res = res;
+          if (!plan.pages.length || !plan.items.length) return { html: "", pages: 0 };
+          var startNo = Number(opts.startNo) || 1;
+          var total = Number(opts.total) || (startNo + plan.pages.length - 1);
+          var html = '<div class="wnq-doc">';
+          for (var p = 0; p < plan.pages.length; p++) {
+            html += wnStatsPrintPageHtml(plan.pages[p], plan, startNo + p, total, !!opts.preview);
+          }
+          html += '</div>';
+          return { html: html, pages: plan.pages.length, plan: plan };
+        }
+
+        window.wnStatsPrintPlan = wnStatsPrintPlan;
+        window.wnNoteImgTrim = wnNoteImgTrim;
+        window.wnStatsPrintDocHtml = wnStatsPrintDocHtml;
+        window.wnStatsPrintItems = wnStatsPrintItems;
+        window.wnStatsPrintScopeSync = wnStatsPrintScopeSync;
+
+        // 통계표 본문 + (범위가 넓으면) 문제 페이지 — 브라우저 인쇄·미리보기 공통
+        function buildWnStatsPrintHtml(res, scope, opts) {
+          opts = opts || {};
+          var sc = WN_STATS_PRINT_SCOPES.indexOf(scope) === -1 ? "stats" : scope;
+          var statsHtml = buildWnStatsPrintBodyHtml(res);
+          if (sc === "stats") return statsHtml;
+          var doc = wnStatsPrintDocHtml(res, sc, opts);
+          if (!doc.html) return statsHtml;
+          return statsHtml + doc.html;
+        }
+
+        // ── 문제·해설 페이지를 canvas 로 그린다 (PDF 저장용 — 인쇄와 같은 계획·같은 좌표) ──
+        function wnStatsPrintPdfCanvasPages(plan, startNo, total) {
+          var L = plan.layout;
+          var SZ = WN_PAGE_SIZES[L.orient === "landscape" ? "landscape" : "portrait"];
+          var K = SZ.w / L.w;                 // px / mm
+          function px(mm) { return mm * K; }
+          var canvases = [];
+          var t = wnStatsPrintHeaderTexts(plan.res, plan.withSol);
+          for (var p = 0; p < plan.pages.length; p++) {
+            var canvas = document.createElement("canvas");
+            canvas.width = SZ.w;
+            canvas.height = SZ.h;
+            var g = canvas.getContext("2d");
+            g.textBaseline = "middle";
+            g.fillStyle = "#ffffff";
+            g.fillRect(0, 0, SZ.w, SZ.h);
+            // 머리글
+            g.fillStyle = "#6b21a8";
+            g.fillRect(px(L.marginX), px(L.marginTop), px(1.6), px(L.headerH));
+            g.fillStyle = "#0f172a";
+            g.font = wnPdfFont("900", Math.round(px(4.4)));
+            g.textAlign = "left";
+            g.fillText(t.title, px(L.marginX + 3.4), px(L.marginTop + L.headerH / 2));
+            g.fillStyle = "#475569";
+            g.font = wnPdfFont("700", Math.round(px(3)));
+            g.textAlign = "right";
+            g.fillText(t.meta, px(L.w - L.marginX), px(L.marginTop + L.headerH - 1.6));
+            g.strokeStyle = "#6b21a8";
+            g.lineWidth = px(0.6);
+            g.beginPath();
+            g.moveTo(px(L.marginX), px(L.marginTop + L.headerH));
+            g.lineTo(px(L.w - L.marginX), px(L.marginTop + L.headerH));
+            g.stroke();
+            // 가운데 단 구분선
+            g.strokeStyle = "#94a3b8";
+            g.lineWidth = px(0.25);
+            g.beginPath();
+            g.moveTo(px(L.marginX + L.colW + L.colGap / 2), px(L.colTop));
+            g.lineTo(px(L.marginX + L.colW + L.colGap / 2), px(L.colTop + L.colH));
+            g.stroke();
+            for (var c = 0; c < 2; c++) {
+              var x = px(L.marginX + c * (L.colW + L.colGap));
+              var w = px(L.colW);
+              var list = plan.pages[p].items[c];
+              for (var k = 0; k < list.length; k++) {
+                var e = list[k];
+                var it = e.item, m = e.m;
+                var topMm = e.y;
+                // 번호
+                g.fillStyle = "#0f172a";
+                g.font = wnPdfFont("900", Math.round(px(3.5)));
+                g.textAlign = "left";
+                g.fillText(String(it.num) + "번" + (it.count ? " · " + it.count + "명" : ""), x, px(topMm + WNQ_NUM_H / 2));
+                // 문제
+                wnStatsPrintDrawImg(g, it.q, x, px(topMm + WNQ_NUM_H), w, px(m.qH), it.num + "번", K);
+                if (plan.withSol) {
+                  var labTop = topMm + WNQ_NUM_H + m.qH + WNQ_GAP_QS;
+                  g.fillStyle = "#0f172a";
+                  g.font = wnPdfFont("900", Math.round(px(3)));
+                  g.textAlign = "left";
+                  g.fillText(String(it.num) + ".", x, px(labTop + WNQ_SOL_LABEL_H / 2));
+                  var labW = px(6.4);
+                  g.fillStyle = "#1e293b";
+                  g.fillRect(x + px(6.0), px(labTop + 0.7), labW, px(WNQ_SOL_LABEL_H - 1.4));
+                  g.fillStyle = "#ffffff";
+                  g.font = wnPdfFont("800", Math.round(px(2.6)));
+                  g.textAlign = "center";
+                  g.fillText("해설", x + px(6.0) + labW / 2, px(labTop + WNQ_SOL_LABEL_H / 2));
+                  wnStatsPrintDrawImg(g, it.a, x, px(labTop + WNQ_SOL_LABEL_H), w, px(m.aH), it.num + "번 해설", K);
+                }
+              }
+            }
+            // 바닥글
+            g.fillStyle = "#475569";
+            g.font = wnPdfFont("700", Math.round(px(3)));
+            g.textAlign = "center";
+            g.fillText("- " + (startNo + p) + " / " + total + " -", SZ.w / 2, SZ.h - px(4));
+            canvases.push(canvas);
+          }
+          return canvases;
+        }
+
+        function wnStatsPrintDrawImg(g, url, x, y, w, h, label, K) {
+          if (!url) {
+            wnNoteDrawMissing(g, x, y, w, h, label + " 이미지 없음", K);
+            return;
+          }
+          var rec = wnNoteLoadImage(url);
+          if (rec && rec.done && rec.ok && rec.img) {
+            var tr = wnNoteImgTrim(url);
+            if (tr && tr.ok && tr.h > 0) {
+              // 위·아래 흰 여백을 뺀 내용 영역만 그 칸에 꽉 채운다
+              g.drawImage(rec.img, 0, tr.top, tr.srcW, tr.h, x, y, w, h);
+            } else {
+              g.drawImage(rec.img, x, y, w, h);
+            }
+            return;
+          }
+          wnNoteDrawMissing(g, x, y, w, h, label + " 이미지를 불러오지 못했습니다", K);
+        }
+
+        // 문제·해설 페이지에 쓰는 이미지가 다 준비됐는지
+        function wnStatsPrintImagesLoaded(res) {
+          var items = wnStatsPrintItems(res || {});
+          for (var i = 0; i < items.length; i++) {
+            var urls = [items[i].q, items[i].a];
+            for (var u = 0; u < urls.length; u++) {
+              if (!urls[u]) continue;
+              var rec = wnNoteLoadImage(urls[u]);
+              if (rec && !rec.done) return false;
+            }
+          }
+          return true;
+        }
+
+        // 인쇄 영역에 들어간 <img> 가 실제로 다 받아졌는지 — 안 받아진 채 인쇄하면 빈 칸으로 나간다
+        function wnStatsPrintAreaImagesReady(area) {
+          if (!area) return true;
+          var imgs = area.querySelectorAll("img.wnq-img");
+          for (var i = 0; i < imgs.length; i++) {
+            if (!imgs[i].complete || !imgs[i].naturalWidth) return false;
+          }
+          return true;
         }
 
         // === 교재·단원 수정 저장 ===
