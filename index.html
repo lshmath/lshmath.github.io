@@ -2450,7 +2450,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.50</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.51</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -15893,6 +15893,9 @@
            전부 해석해야 했다. 이제는 필요할 때 한 번만 받아 채운다(fetch 1회 · Promise 캐시).
            - 197세트 · 8,942문항 · 빠른정답 1,929개 (2026-12-05 추출)
            - 원본 백업: Drive index_수정기록 / index_ver.4.82_2026-12-05.html */
+        /* ver.5.51: 쎈B 공통수학2 04.도형의 이동 이미지 복구 6건 — 해설 63(분모·주석 잘림)을 300dpi 원본에서 다시 잘라 이어 붙이고,
+           해설 14([다른 풀이] 배지) · 문제 43·46·56·66([서술형] 배지)을 원본 PDF에서 다시 크롭해 pv-image-sets.json 의 Drive ID만 교체(코드 변경 없음).
+           기존 이미지와 같은 R/B 채널 규격(파란 번호·배지)에 맞춰 뽑았다. 원본 백업: index_ver.5.51_2026-12-12.html */
         var PV_IMAGE_SETS = [];
         var __pvImageSetsPromise = null;
         var __pvImageSetsLoaded = false;
