@@ -2450,7 +2450,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.51</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.52</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -12951,7 +12951,9 @@
           // ver.5.50: 인쇄할 표 항목 — 1.질문 우선순위 / 2.학생별 제출 문항을 따로 켜고 끈다
           var wantT1 = wnStatsPrintTbl1 !== false;
           var wantT2 = wnStatsPrintTbl2 === true;
-          var bwCls = wnPrintColorIsBw() ? " wnp-bw" : "";
+          // ver.5.52: 통계표(1.순위 / 2.학생별)·머리글은 인쇄 색상과 무관하게 항상 컬러(슬레이트/보라)
+          //   흑백은 뒤에 붙는 문제·해설 페이지에만 적용된다.
+          var bwCls = "";
           var rowsHtml = "";
           if (res.ranked.length === 0) {
             rowsHtml = '<tr><td class="wnp-c" colspan="4">제출된 질문 문항이 없습니다.</td></tr>';
@@ -13190,17 +13192,22 @@
           }
         }
 
-        // ver.5.50: 통계표만 골라도 색상 선택은 항상 살아 있게 둔다 —
-        //   흑백을 고르면 통계표 본문(1.순위 / 2.학생별)의 제목·표 헤더·강조까지 고대비 흑백으로 나간다.
-        //   (호출부는 그대로 두고 여기서 항상 활성화한다)
-        function wnPrintColorSetEnabled() {
-          var ids = ["wnStatsPrintColorSelect", "wnPrintColorSelect"];
+        // ver.5.52: 인자 enabled 를 실제로 반영한다.
+        //   표만(stats)일 때는 통계표가 항상 컬러로 나가므로 색상 선택(흑백/컬러)이 할 일이 없다 → 꺼 둔다.
+        //   문제 / 문제+해설 / 오답 다시보기에서는 그대로 켠다(disabled=false, 흐림 해제).
+        function wnPrintColorSetEnabled(enabled) {
+          var on = enabled !== false;
+          var ids = ["wnStatsPrintColorSelect", "wnPrintColorSelect", "wnPrintColorBwChip", "wnPrintColorChip"];
           for (var i = 0; i < ids.length; i++) {
             var el = document.getElementById(ids[i]);
             if (!el) continue;
-            el.disabled = false;
-            el.classList.remove("opacity-40");
-            el.title = "인쇄 색상 — 흑백(진하게) / 컬러";
+            el.disabled = !on;
+            el.setAttribute("aria-disabled", on ? "false" : "true");
+            el.classList.toggle("opacity-40", !on);
+            el.classList.toggle("pointer-events-none", !on);
+            el.title = on
+              ? "인쇄 색상 — 흑백(진하게) / 컬러"
+              : "표만 인쇄에서는 색상 선택이 필요 없습니다 — 통계표는 항상 컬러로 나옵니다";
           }
         }
 
@@ -13479,14 +13486,11 @@
           var pages = [];
           var g = null;
           var y = 0;
-          // ver.5.50: 흑백이면 통계표도 고대비 흑백 — 보라색 강조바·슬레이트 헤더를 검정/짙은 회색으로
-          var PAL = wnPrintColorIsBw()
-            ? { accent: "#000000", head: "#000000", headInk: "#ffffff", headRule: "#333333",
-                zebra: "#ededed", ink: "#000000", rule: "#333333", title: "#000000", sub: "#222222",
-                metaBg: "#f0f0f0", metaInk: "#111111", footRule: "#bbbbbb", footInk: "#333333" }
-            : { accent: "#7c3aed", head: "#1e293b", headInk: "#ffffff", headRule: "#64748b",
-                zebra: "#f1f5f9", ink: "#111827", rule: "#94a3b8", title: "#0f172a", sub: "#475569",
-                metaBg: "#f1f5f9", metaInk: "#334155", footRule: "#e2e8f0", footInk: "#94a3b8" };
+          // ver.5.52: 통계표 PDF 1·2번 페이지는 인쇄 색상과 무관하게 항상 컬러 팔레트(보라 강조·슬레이트 헤더)
+          //   흑백은 이 뒤에 붙는 문제·해설 페이지(wnStatsPrintPdfCanvasPages)에만 적용된다.
+          var PAL = { accent: "#7c3aed", head: "#1e293b", headInk: "#ffffff", headRule: "#64748b",
+              zebra: "#f1f5f9", ink: "#111827", rule: "#94a3b8", title: "#0f172a", sub: "#475569",
+              metaBg: "#f1f5f9", metaInk: "#334155", footRule: "#e2e8f0", footInk: "#94a3b8" };
           // ver.5.50: 인쇄할 표 항목 — 1.질문 우선순위 / 2.학생별 제출 문항
           var wantT1 = wnStatsPrintTbl1 !== false;
           var wantT2 = wnStatsPrintTbl2 === true;
