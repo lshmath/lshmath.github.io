@@ -1270,10 +1270,10 @@
     html.view-pc #wnStatsSearchRow,
     html.view-pc #wnStatsFilterRow2 > div { display: contents !important;
     }
-    html.view-pc #wnStatsToolbarRow { grid-column: 9 / 25; grid-row: 1; justify-content: flex-end !important; flex-wrap: wrap !important;
+    html.view-pc #wnStatsToolbarRow { grid-column: 9 / 25; grid-row: 1; justify-content: flex-end !important; flex-wrap: nowrap !important; gap: 8px !important;
     }
-    /* ver.5.50: 인쇄 선택은 툴바 아래 자기 줄에 — PC에서도 겹치지 않게 */
-    html.view-pc #wnStatsPrintRow2 { width: 100%; justify-content: flex-end;
+    /* ver.5.53: 인쇄 세부 선택(표 항목·문항 단계·색상)은 화면에서 감춤 — 미리보기 모달에서 고른다 */
+    html.view-pc #wnStatsPrintRow2 { display: none !important;
     }
     html.view-pc #wnStatsSubjectSelect { grid-column: 1 / 5; grid-row: 2;
     }
@@ -1642,9 +1642,9 @@
       html:not(.view-mobile) #wnStatsSearchRow,
       html:not(.view-mobile) #wnStatsFilterRow2 > div { display: contents !important;
       }
-      html:not(.view-mobile) #wnStatsToolbarRow { grid-column: 9 / 25; grid-row: 1; justify-content: flex-end !important; flex-wrap: wrap !important;
+      html:not(.view-mobile) #wnStatsToolbarRow { grid-column: 9 / 25; grid-row: 1; justify-content: flex-end !important; flex-wrap: nowrap !important; gap: 8px !important;
       }
-      html:not(.view-mobile) #wnStatsPrintRow2 { width: 100%; justify-content: flex-end;
+      html:not(.view-mobile) #wnStatsPrintRow2 { display: none !important;
       }
       html:not(.view-mobile) #wnStatsSubjectSelect { grid-column: 1 / 5; grid-row: 2;
       }
@@ -2450,7 +2450,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.52</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.53</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3997,15 +3997,21 @@
               </div>
             </div>
 
-            <!-- ver.5.50: 1줄 — 왼쪽 [오늘 날짜][전체 날짜], 오른쪽 [🔄 새로고침] -->
-            <div id="wnStatsToolbarRow" class="flex items-center justify-between gap-1.5 flex-wrap">
-              <div class="flex items-center gap-1">
-                <button id="wnStatsTodayBtn" type="button" class="px-2 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-800 text-[10px] font-extrabold transition whitespace-nowrap">오늘 날짜</button>
-                <button id="wnStatsAllDateBtn" type="button" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] font-extrabold transition whitespace-nowrap">전체 날짜</button>
+            <!-- ver.5.53: 툴바 1줄 — 왼쪽 [오늘 날짜][전체 날짜], 오른쪽 [🔄 새로고침][🖨️ 바로 출력].
+                 표 항목(1.순위·2.학생별)·문항 단계(표만·문제·문제+해설)·색상(흑백·컬러)은 미리보기 모달에서 고른다.
+                 바깥 선택기는 화면에서만 감추고(hidden → 공간 차지 없음) 값·이벤트는 그대로 두어
+                 [🖨️ 바로 출력] 뒤 미리보기·PDF·기억된 설정이 예전과 똑같이 동작한다. -->
+            <div id="wnStatsToolbarRow" class="flex items-center justify-between gap-1 flex-nowrap w-full">
+              <div class="flex items-center gap-1 shrink-0">
+                <button id="wnStatsTodayBtn" type="button" class="h-8 px-2 inline-flex items-center justify-center rounded-lg bg-purple-100 hover:bg-purple-200 text-purple-800 text-[10px] leading-none font-extrabold transition whitespace-nowrap shrink-0">오늘 날짜</button>
+                <button id="wnStatsAllDateBtn" type="button" class="h-8 px-2 inline-flex items-center justify-center rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] leading-none font-extrabold transition whitespace-nowrap shrink-0">전체 날짜</button>
               </div>
-              <button id="wnRefreshStatsBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[11px] font-extrabold transition whitespace-nowrap shrink-0">🔄 새로고침</button>
-              <!-- ver.5.50: 2줄 — 단계별 선택 · 1단계 표 항목(1.순위 / 2.학생별) · 2단계 문항 단계(표만 / 문제 / 문제+해설) · 색상 · 바로 출력 -->
-              <div id="wnStatsPrintRow2" class="w-full flex items-center gap-1.5 flex-wrap">
+              <div class="flex items-center gap-1 shrink-0">
+                <button id="wnRefreshStatsBtn" type="button" class="h-8 px-2 inline-flex items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-[10px] leading-none font-extrabold transition whitespace-nowrap shrink-0">🔄 새로고침</button>
+                <button id="wnPrintStatsBtn" type="button" class="h-8 px-2.5 inline-flex items-center justify-center rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-[10px] leading-none font-black shadow-sm transition whitespace-nowrap shrink-0">🖨️ 바로 출력</button>
+              </div>
+              <!-- ver.5.53: 화면에서 감춘 인쇄 세부 선택(예전 2줄) — 값의 정본이라 DOM에 그대로 둔다 -->
+              <div id="wnStatsPrintRow2" class="hidden" aria-hidden="true">
                 <div class="flex items-center gap-1 shrink-0" role="group" aria-label="인쇄할 표 항목">
                   <button id="wnStatsTbl1Chip" type="button" aria-pressed="true" title="1. 질문 우선순위 표도 인쇄에 넣습니다" class="h-8 px-2 inline-flex items-center justify-center rounded-lg border text-[10px] leading-none font-extrabold transition whitespace-nowrap bg-purple-600 border-purple-600 text-white shadow-sm">1.순위</button>
                   <button id="wnStatsTbl2Chip" type="button" aria-pressed="false" title="2. 학생별 제출 문항 표도 인쇄에 넣습니다" class="h-8 px-2 inline-flex items-center justify-center rounded-lg border text-[10px] leading-none font-extrabold transition whitespace-nowrap bg-white border-slate-300 text-slate-500">2.학생별</button>
@@ -4015,12 +4021,11 @@
                   <option value="stats_problems">문제</option>
                   <option value="stats_both" selected>문제+해설</option>
                 </select>
-                <!-- ver.5.47: 인쇄 색상 — 흑백(진하게) / 컬러 (기본 흑백, 기억됨) -->
-                <select id="wnStatsPrintColorSelect" title="인쇄 색상 — 흑백(진하게) / 컬러" aria-label="인쇄 색상" class="h-8 shrink-0 rounded-xl border border-slate-300 bg-white px-1 text-[10px] font-extrabold text-slate-800 leading-none">
+                <!-- ver.5.47: 인쇄 색상 — 흑백(진하게) / 컬러 (기본 흑백, 기억됨) / ver.5.53: 화면에서 감춤 -->
+                <select id="wnStatsPrintColorSelect" title="문제, 해설 색상 — 흑백(진하게) / 컬러" aria-label="문제, 해설 색상" class="h-8 shrink-0 rounded-xl border border-slate-300 bg-white px-1 text-[10px] font-extrabold text-slate-800 leading-none">
                   <option value="bw" selected>흑백</option>
                   <option value="color">컬러</option>
                 </select>
-                <button id="wnPrintStatsBtn" type="button" class="h-8 px-3 inline-flex items-center justify-center rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 text-[11px] leading-none font-black shadow-sm transition">🖨️ 바로 출력</button>
               </div>
             </div>
 
@@ -4539,10 +4544,11 @@
 
       <!-- ver.5.49: 인쇄 색상 — 흑백(진하게) / 컬러 (기본 흑백). 통계표·오답노트 미리보기 두 곳 모두에서 쓴다 -->
       <div id="wnPrintColorBar" class="px-3.5 py-2 bg-white border-b border-slate-200 flex items-center gap-2 flex-wrap flex-shrink-0">
-        <span class="text-[10px] font-extrabold text-slate-500 whitespace-nowrap">인쇄 색상</span>
+        <!-- ver.5.53: 라벨을 '문제, 해설 색상'으로 — 색상 선택은 문제·해설 이미지에만 걸린다(통계표는 항상 컬러) -->
+        <span class="text-[10px] font-extrabold text-slate-500 whitespace-nowrap">문제, 해설 색상</span>
         <!-- ver.5.50: 필름 토글 — 흑백은 실제 흑백 필름처럼(grayscale), 컬러는 원본 컬러 필름 그대로.
              값은 아래 hidden select 한 곳에서 관리해 기존 JS(wnPrintColorGet/Sync/IsBw/SetEnabled)와 그대로 맞물린다. -->
-        <div class="flex items-center gap-1 shrink-0" role="group" aria-label="인쇄 색상">
+        <div class="flex items-center gap-1 shrink-0" role="group" aria-label="문제, 해설 색상">
           <button id="wnPrintColorBwChip" type="button" aria-pressed="true" title="흑백 — 복사기에서도 진하게 나옵니다" class="h-8 px-2.5 inline-flex items-center justify-center gap-1 rounded-lg border text-[10px] leading-none font-extrabold transition whitespace-nowrap bg-purple-600 border-purple-600 text-white shadow-sm"><svg width="18" height="14" viewBox="0 0 36 28" aria-hidden="true" class="shrink-0"><rect x="0.5" y="0.5" width="35" height="27" rx="2.5" fill="#111827" stroke="#ffffff" stroke-width="1" stroke-opacity="0.9"/><g fill="#f3f4f6"><rect x="3" y="2.5" width="3" height="3" rx="0.5"/><rect x="8" y="2.5" width="3" height="3" rx="0.5"/><rect x="13" y="2.5" width="3" height="3" rx="0.5"/><rect x="18" y="2.5" width="3" height="3" rx="0.5"/><rect x="23" y="2.5" width="3" height="3" rx="0.5"/><rect x="28" y="2.5" width="3" height="3" rx="0.5"/><rect x="3" y="22.5" width="3" height="3" rx="0.5"/><rect x="8" y="22.5" width="3" height="3" rx="0.5"/><rect x="13" y="22.5" width="3" height="3" rx="0.5"/><rect x="18" y="22.5" width="3" height="3" rx="0.5"/><rect x="23" y="22.5" width="3" height="3" rx="0.5"/><rect x="28" y="22.5" width="3" height="3" rx="0.5"/></g><rect x="3" y="7.5" width="3.6" height="13" fill="#000000"/><rect x="8" y="7.5" width="3.6" height="13" fill="#1f2937"/><rect x="13" y="7.5" width="3.6" height="13" fill="#4b5563"/><rect x="18" y="7.5" width="3.6" height="13" fill="#9ca3af"/><rect x="23" y="7.5" width="3.6" height="13" fill="#d1d5db"/><rect x="28" y="7.5" width="3.6" height="13" fill="#ffffff"/></svg>흑백</button>
           <button id="wnPrintColorChip" type="button" aria-pressed="false" title="컬러 — 원본 색 그대로 인쇄합니다" class="h-8 px-2.5 inline-flex items-center justify-center gap-1 rounded-lg border text-[10px] leading-none font-extrabold transition whitespace-nowrap bg-white border-slate-300 text-slate-500"><svg width="18" height="14" viewBox="0 0 36 28" aria-hidden="true" class="shrink-0"><rect x="0.5" y="0.5" width="35" height="27" rx="2.5" fill="#111827" stroke="#ffffff" stroke-width="1" stroke-opacity="0.9"/><g fill="#f3f4f6"><rect x="3" y="2.5" width="3" height="3" rx="0.5"/><rect x="8" y="2.5" width="3" height="3" rx="0.5"/><rect x="13" y="2.5" width="3" height="3" rx="0.5"/><rect x="18" y="2.5" width="3" height="3" rx="0.5"/><rect x="23" y="2.5" width="3" height="3" rx="0.5"/><rect x="28" y="2.5" width="3" height="3" rx="0.5"/><rect x="3" y="22.5" width="3" height="3" rx="0.5"/><rect x="8" y="22.5" width="3" height="3" rx="0.5"/><rect x="13" y="22.5" width="3" height="3" rx="0.5"/><rect x="18" y="22.5" width="3" height="3" rx="0.5"/><rect x="23" y="22.5" width="3" height="3" rx="0.5"/><rect x="28" y="22.5" width="3" height="3" rx="0.5"/></g><rect x="3" y="7.5" width="3.6" height="13" fill="#ef4444"/><rect x="8" y="7.5" width="3.6" height="13" fill="#f97316"/><rect x="13" y="7.5" width="3.6" height="13" fill="#facc15"/><rect x="18" y="7.5" width="3.6" height="13" fill="#22c55e"/><rect x="23" y="7.5" width="3.6" height="13" fill="#3b82f6"/><rect x="28" y="7.5" width="3.6" height="13" fill="#a855f7"/></svg>컬러</button>
         </div>
@@ -13206,7 +13212,7 @@
             el.classList.toggle("opacity-40", !on);
             el.classList.toggle("pointer-events-none", !on);
             el.title = on
-              ? "인쇄 색상 — 흑백(진하게) / 컬러"
+              ? "문제, 해설 색상 — 흑백(진하게) / 컬러"
               : "표만 인쇄에서는 색상 선택이 필요 없습니다 — 통계표는 항상 컬러로 나옵니다";
           }
         }
