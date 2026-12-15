@@ -2450,7 +2450,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.56</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.57</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -16322,11 +16322,45 @@
           return wnApiPost(base, payload);
         }
 
-        // getVideos 응답을 저장소에 반영하고 결과 코드를 돌려준다.
+        // ver.5.57: 서버가 압축 포맷(fmt:2)으로 보낸 영상 목록을 예전 객체 배열로 되살린다.
+        // {fmt:2, books:[..], units:[..], memos:[..], rows:[[bookIdx,unitIdx,num,url,start,memoIdx],..], hid:[..]}
+        //   - url은 'https://youtu.be/'를 뗀 영상 ID만 오므로 다시 붙인다.
+        //   - start가 0이면 빈 문자열(=영상 처음부터)로 되돌린다.
+        function pvDecodeVideos(raw) {
+          if (Array.isArray(raw)) return raw;
+          if (!raw || typeof raw !== "object") return null;
+          if (Number(raw.fmt) !== 2 || !Array.isArray(raw.rows)) return null;
+          var books = Array.isArray(raw.books) ? raw.books : [];
+          var units = Array.isArray(raw.units) ? raw.units : [];
+          var memos = Array.isArray(raw.memos) ? raw.memos : [];
+          var hidSet = {};
+          if (Array.isArray(raw.hid)) { for (var h = 0; h < raw.hid.length; h++) hidSet[Number(raw.hid[h])] = true; }
+          var out = [];
+          for (var i = 0; i < raw.rows.length; i++) {
+            var r = raw.rows[i];
+            if (!r || r.length < 4) continue;
+            var url = String(r[3] == null ? "" : r[3]);
+            if (url && url.indexOf("://") === -1) url = "https://youtu.be/" + url;
+            var mi = Number(r[5]);
+            out.push({
+              book: String(books[Number(r[0])] || ""),
+              unit: String(units[Number(r[1])] || ""),
+              num: Number(r[2]) || 0,
+              url: url,
+              startSec: (r[4] === 0 || r[4] === null || r[4] === undefined) ? "" : String(r[4]),
+              memo: (mi >= 0 && memos[mi] != null) ? String(memos[mi]) : "",
+              hidden: !!hidSet[i]
+            });
+          }
+          return out;
+        }
+
+        // getVideos/로그인 응답을 저장소에 반영하고 결과 코드를 돌려준다.
         function pvApplyVideos(data) {
           if (!data || typeof data !== "object") return "error";
-          if (data.ok === true && Array.isArray(data.videos)) {
-            pvVideos = data.videos;
+          var vids = pvDecodeVideos(data.videos);
+          if (data.ok === true && vids) {
+            pvVideos = vids;
             saveSession("lsh_pv_videos_v1", pvVideos);
             pvVideoCountRemote = pvVideos.length;
             if (pvStudent && !pvStudent.teacher) {
@@ -16345,28 +16379,73 @@
           return "error";
         }
 
-        // 처음 입력받은 이름·뒷4자리를 확인(studentLogin)한 뒤 영상 목록(getVideos)을 받아 저장한다.
+        // ver.5.57: 로그인 확인(studentLogin)과 영상 목록(getVideos)을 한 번의 요청(loginVideos)으로 합쳤다.
+        //   학생: 이름+뒷4자리 · 선생님: pin → 응답에 login:true 와 압축 영상 목록이 함께 온다.
+        //   서버가 모르는 action이면 {ok:true}만 오므로, 그때만 예전 2단계 경로로 넘긴다.
+        function pvLoginUnsupported(v) {
+          return !!(v && typeof v === "object" && v.ok === true && v.login === undefined && !v.error && v.videos === undefined);
+        }
+
         function pvLogin(name, last4) {
           var base = pvApiBaseOk();
           var nm = String(name || "").trim();
           var code = String(last4 || "").trim();
           if (!base) return Promise.resolve("error");
           if (!nm) {
-            // 선생님: 이름 칸을 비우고 선생님 코드만 입력 → 서버에서 확인
+            // 선생님: 이름 칸을 비우고 선생님 코드만 입력 → 서버에서 확인 + 영상 목록
             if (!code) return Promise.resolve("invalid");
-            return verifyTeacherPin(code).then(function (ok) {
-              if (!ok) return "invalid";
-              return pvJson(base, { action: "getVideos", pin: code }).then(function (v) {
+            return pvJson(base, { action: "loginVideos", pin: code })
+              .then(function (v) {
+                if (pvLoginUnsupported(v)) return pvLoginTeacherLegacy(code);
                 var res = pvApplyVideos(v);
                 if (res !== "ok") return res;
+                setTeacherPin(code);
                 pvStudent = { teacher: true, name: "선생님", last4: "", className: "" };
                 saveSession("lsh_pv_student_v1", pvStudent);
                 pvLockedNotice = "";
                 return "ok";
-              });
-            }).catch(function () { return "error"; });
+              })
+              .catch(function () { return "error"; });
           }
           if (!pvCredentialOk(nm, code)) return Promise.resolve("invalid");
+          return pvJson(base, { action: "loginVideos", name: nm, last4: code })
+            .then(function (v) {
+              if (pvLoginUnsupported(v)) return pvLoginStudentLegacy(nm, code);
+              var res = pvApplyVideos(v);
+              if (res !== "ok") return res;
+              var s = (v && v.student && typeof v.student === "object") ? v.student : null;
+              pvStudent = {
+                teacher: false,
+                name: s && s.name ? String(s.name) : nm,
+                last4: code,
+                className: s && s.className ? String(s.className) : ""
+              };
+              saveSession("lsh_pv_student_v1", pvStudent);
+              pvLockedNotice = "";
+              return "ok";
+            })
+            .catch(function () { return "error"; });
+        }
+
+        // 예전 경로(서버가 loginVideos를 모를 때만) — 선생님: verifyTeacherPin → getVideos
+        function pvLoginTeacherLegacy(code) {
+          var base = pvApiBaseOk();
+          return verifyTeacherPin(code).then(function (ok) {
+            if (!ok) return "invalid";
+            return pvJson(base, { action: "getVideos", pin: code, fv: 2 }).then(function (v) {
+              var res = pvApplyVideos(v);
+              if (res !== "ok") return res;
+              pvStudent = { teacher: true, name: "선생님", last4: "", className: "" };
+              saveSession("lsh_pv_student_v1", pvStudent);
+              pvLockedNotice = "";
+              return "ok";
+            });
+          }).catch(function () { return "error"; });
+        }
+
+        // 예전 경로(서버가 loginVideos를 모를 때만) — 학생: studentLogin → getVideos(skipLoginLog)
+        function pvLoginStudentLegacy(nm, code) {
+          var base = pvApiBaseOk();
           return pvJson(base, { action: "studentLogin", name: nm, last4: code })
             .then(function (data) {
               if (!data || typeof data !== "object") return "error";
@@ -16376,15 +16455,14 @@
                 if (data.error === "invalid" || data.error === "missing") return "invalid";
                 return "error";
               }
-              // ver.5.55: 로그인 직후 이어 부르는 getVideos는 로그인기록을 또 남기지 않는다(skipLoginLog).
-              return pvJson(base, { action: "getVideos", name: nm, last4: code, skipLoginLog: true }).then(function (v) {
+              return pvJson(base, { action: "getVideos", name: nm, last4: code, skipLoginLog: true, fv: 2 }).then(function (v) {
                 var res = pvApplyVideos(v);
                 if (res !== "ok") return res;
                 var s = (v && v.student && typeof v.student === "object") ? v.student : null;
                 pvStudent = {
                   teacher: false,
-                  name: s && s.name ? String(s.name) : String(name || "").trim(),
-                  last4: String(last4 || "").trim(),
+                  name: s && s.name ? String(s.name) : String(nm || "").trim(),
+                  last4: String(code || "").trim(),
                   className: s && s.className ? String(s.className) : ""
                 };
                 saveSession("lsh_pv_student_v1", pvStudent);
@@ -16398,10 +16476,11 @@
         // 이 기기에 저장된 수강생 정보를 서버에 다시 확인한다. '차단'이면 즉시 잠근다.
         function pvRecheck() {
           var base = pvApiBaseOk();
-          var q = pvStoredPayload();
           if (!base) return Promise.resolve("error");
+          var q = pvStoredPayload();
           if (!q) return Promise.resolve("invalid");
           q.action = "getVideos";
+          q.fv = 2;   // ver.5.57: 압축 포맷으로 받아 자동 접속도 빨라진다.
           return pvJson(base, q)
             .then(pvApplyVideos)
             .catch(function () { return "error"; });
