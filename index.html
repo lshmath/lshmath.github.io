@@ -2450,7 +2450,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.54</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.55</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3019,6 +3019,23 @@
   </div>
 
   <!-- MODAL 2B: NOTICE EDIT & EXPORT MODAL -->
+  <!-- MODAL 12-C: 앱 진입 필수 로그인 (ver.5.55 — 닫기 버튼 없음 · 배경·ESC로 닫히지 않음) -->
+  <div id="pvRequireLoginModal" class="fixed inset-0 z-[96] hidden bg-slate-900/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl w-full max-w-sm overflow-hidden shadow-2xl border border-orange-200">
+      <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-red-500 px-4 py-3 text-white">
+        <h3 class="text-sm font-black leading-tight">🔐 수강생 로그인</h3>
+        <p id="pvRequireLoginSub" class="text-[10px] font-bold text-amber-100 leading-snug mt-0.5">이름과 휴대폰 뒷 4자리를 입력하면 시작됩니다.</p>
+      </div>
+      <div class="p-3.5 space-y-2.5 bg-slate-50">
+        <input id="pvRequireNameInput" type="text" maxlength="20" autocomplete="off" placeholder="이름" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        <input id="pvRequireLast4Input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="휴대폰 뒷 4자리 (선생님은 코드)" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-center text-sm font-black tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        <p id="pvRequireLoginError" class="hidden text-[11px] font-bold text-rose-600 leading-snug"></p>
+        <button id="pvRequireLoginBtn" type="button" class="w-full py-2.5 rounded-2xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-black shadow-sm transition">시작하기</button>
+        <p class="text-[10px] font-bold text-slate-400 leading-snug">한 번 로그인하면 이 기기에서는 다음부터 자동으로 들어갑니다. 퇴원·차단되면 바로 잠깁니다.</p>
+      </div>
+    </div>
+  </div>
+
   <div id="noticeModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl border border-slate-100 space-y-3.5 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
@@ -4364,6 +4381,47 @@
             <button id="pvStudentRefreshBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-700 text-[11px] font-extrabold hover:bg-emerald-100 transition">🔄 새로고침</button>
           </div>
 
+          <!-- 📊 로그인 통계 (ver.5.55) — 자동 접속 포함 · 30분 묶음 없이 접속할 때마다 1회 -->
+          <div id="pvLoginStatsBox" class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-2.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[11px] font-black text-indigo-900">📊 로그인 통계 <span class="text-[9px] font-bold text-indigo-500">(자동 접속 포함)</span></p>
+              <button id="pvLoginStatsRefreshBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-700 text-[11px] font-extrabold hover:bg-indigo-100 transition">🔄 새로고침</button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <div class="rounded-xl border border-indigo-100 bg-white px-2 py-1.5">
+                <p class="text-[9px] font-black text-slate-500">오늘 접속</p>
+                <p id="pvLoginStatsToday" class="text-base font-black text-indigo-700 leading-tight">-</p>
+              </div>
+              <div class="rounded-xl border border-indigo-100 bg-white px-2 py-1.5">
+                <p class="text-[9px] font-black text-slate-500">누적 횟수</p>
+                <p id="pvLoginStatsTotal" class="text-base font-black text-slate-800 leading-tight">-</p>
+              </div>
+              <div class="rounded-xl border border-indigo-100 bg-white px-2 py-1.5">
+                <p class="text-[9px] font-black text-slate-500">미접속</p>
+                <p id="pvLoginStatsMissing" class="text-base font-black text-rose-600 leading-tight">-</p>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <select id="pvLoginStatsClassSelect" class="w-full rounded-xl border border-indigo-200 bg-white px-2 py-1.5 text-[11px] font-extrabold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="all">전체 반</option>
+              </select>
+              <select id="pvLoginStatsSortSelect" class="w-full rounded-xl border border-indigo-200 bg-white px-2 py-1.5 text-[11px] font-extrabold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="count">누적 횟수 많은 순</option>
+                <option value="recent">최근 로그인 순</option>
+                <option value="name">이름순</option>
+              </select>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
+              <div class="grid grid-cols-[1fr_4.2rem_5.2rem] gap-1 px-2.5 py-1.5 bg-slate-800 text-white">
+                <span class="text-[10px] font-black">학생 (반)</span>
+                <span class="text-[10px] font-black text-center">누적</span>
+                <span class="text-[10px] font-black text-right">최근 로그인</span>
+              </div>
+              <div id="pvLoginStatsList" class="max-h-64 overflow-y-auto divide-y divide-slate-100"></div>
+            </div>
+            <p id="pvLoginStatsNote" class="text-[9px] font-bold text-slate-400 leading-snug">로그인·자동 접속할 때마다 1회씩 기록합니다. (선생님 9037 제외)</p>
+          </div>
+
           <div class="rounded-2xl border border-slate-200 bg-slate-50 p-2.5 space-y-2">
             <p class="text-[11px] font-black text-slate-700">➕ 수강생 등록</p>
             <div class="grid grid-cols-2 gap-2">
@@ -5642,6 +5700,8 @@
         var entryPopupShown = false;
         function showEntryPopupIfNeeded() {
           if (entryPopupShown) return;
+          // ver.5.55: 수강생 로그인(필수 팝업·자동 확인)이 끝나기 전에는 공지 팝업을 띄우지 않는다.
+          if (typeof pvGateState !== "undefined" && pvGateState !== "ok") { pvEntryPopupPending = true; return; }
           entryPopupShown = true;
           var dismissedVer = loadStorage("lsh_hide_notice_ver", 0);
           var isSameVerDismissed = (hiddenNoticeDate === todayKey) && (dismissedVer === (state.noticeUpdatedAt || 0));
@@ -16317,7 +16377,8 @@
                 if (data.error === "invalid" || data.error === "missing") return "invalid";
                 return "error";
               }
-              return pvJson(base, { action: "getVideos", name: nm, last4: code }).then(function (v) {
+              // ver.5.55: 로그인 직후 이어 부르는 getVideos는 로그인기록을 또 남기지 않는다(skipLoginLog).
+              return pvJson(base, { action: "getVideos", name: nm, last4: code, skipLoginLog: true }).then(function (v) {
                 var res = pvApplyVideos(v);
                 if (res !== "ok") return res;
                 var s = (v && v.student && typeof v.student === "object") ? v.student : null;
@@ -16350,6 +16411,81 @@
         function pvHandleBlocked() {
           pvLockedNotice = PV_BLOCKED_MESSAGE;
           lockPvVideos();
+        }
+
+        // ===== 앱 진입 필수 로그인 (ver.5.55) =====
+        // 홈페이지를 열었을 때 저장된 수강생이 없으면 닫기 버튼 없는 팝업을 띄워 로그인을 받는다.
+        // 로그인(또는 자동 확인)이 끝난 뒤에야 공지 팝업이 뜨도록 순서를 잡는다.
+        var pvGateState = "pending";      // "pending" | "ok"
+        var pvEntryPopupPending = false;
+        var pvGateModal = document.getElementById("pvRequireLoginModal");
+        var pvGateNameEl = document.getElementById("pvRequireNameInput");
+        var pvGateCodeEl = document.getElementById("pvRequireLast4Input");
+        var pvGateBtn = document.getElementById("pvRequireLoginBtn");
+        var pvGateErrEl = document.getElementById("pvRequireLoginError");
+        var pvGateSubEl = document.getElementById("pvRequireLoginSub");
+
+        function pvGateShow(msg) {
+          if (!pvGateModal) return;
+          if (pvGateSubEl) pvGateSubEl.textContent = msg || "이름과 휴대폰 뒷 4자리를 입력하면 시작됩니다.";
+          pvGateModal.classList.remove("hidden");
+          setTimeout(function () { if (pvGateNameEl) pvGateNameEl.focus(); }, 150);
+        }
+
+        function pvGateHide() {
+          if (pvGateModal) pvGateModal.classList.add("hidden");
+          if (pvGateErrEl) { pvGateErrEl.textContent = ""; pvGateErrEl.classList.add("hidden"); }
+        }
+
+        function pvGateError(msg) {
+          if (!pvGateErrEl) return;
+          pvGateErrEl.textContent = msg || "";
+          pvGateErrEl.classList.toggle("hidden", !msg);
+        }
+
+        // 로그인 상태가 확인됐다 — 팝업을 닫고, 미뤄둔 공지 팝업을 이제 띄운다.
+        function pvGatePass() {
+          pvGateState = "ok";
+          pvGateHide();
+          if (pvEntryPopupPending) { pvEntryPopupPending = false; showEntryPopupIfNeeded(); }
+        }
+
+        function tryPvRequiredLogin() {
+          var nameVal = (pvGateNameEl && pvGateNameEl.value ? pvGateNameEl.value : "").trim();
+          var codeVal = (pvGateCodeEl && pvGateCodeEl.value ? pvGateCodeEl.value : "").trim();
+          var isTeacherEntry = !nameVal && /^[0-9]{4,8}$/.test(codeVal);
+          if (!isTeacherEntry && !pvCredentialOk(nameVal, codeVal)) {
+            pvGateError(nameVal ? "휴대폰 뒷 4자리 숫자를 입력해 주세요." : "이름을 입력해 주세요. (선생님은 이름 없이 선생님 코드만 입력하세요.)");
+            if (nameVal) { if (pvGateCodeEl) pvGateCodeEl.focus(); } else if (pvGateNameEl) pvGateNameEl.focus();
+            return;
+          }
+          pvGateError("");
+          if (pvGateBtn) { pvGateBtn.disabled = true; pvGateBtn.textContent = "확인 중"; }
+          pvLogin(nameVal, codeVal).then(function (res) {
+            if (pvGateBtn) { pvGateBtn.disabled = false; pvGateBtn.textContent = "시작하기"; }
+            if (res === "ok") {
+              if (pvGateNameEl) pvGateNameEl.value = "";
+              if (pvGateCodeEl) pvGateCodeEl.value = "";
+              pvLockedNotice = "";
+              renderPvLockState();
+              populatePvBookUnitSelects(false);
+              populatePvReportNumSelect();
+              updatePvCardBadge();
+              pvGatePass();
+              showToast((pvStudent && !pvStudent.teacher && pvStudent.name) ? ("🔓 " + pvStudent.name + " 학생, 환영합니다!") : "🔓 환영합니다!");
+            } else if (res === "blocked") {
+              pvHandleBlocked();
+              pvGateError(PV_BLOCKED_MESSAGE);
+            } else if (res === "invalid") {
+              pvGateError("이름 또는 코드가 맞지 않아요. 선생님께 문의해 주세요.");
+              if (pvGateCodeEl) { pvGateCodeEl.value = ""; pvGateCodeEl.focus(); }
+            } else if (res === "locked" || res === "rate_limited") {
+              pvGateError(pvGateMessage || "잠시 후 다시 시도해 주세요.");
+              if (pvGateCodeEl) pvGateCodeEl.value = "";
+            } else {
+              pvGateError("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.");
+            }
+          });
         }
 
         function lockPvVideos() {
@@ -17112,8 +17248,115 @@
               pvStudentList = data.students;
               setAdminPhoneStudents(data.students);
               renderPvStudentList(data.students);
+              loadPvLoginStats();
             })
             .catch(function () { if (sumEl) sumEl.textContent = "명단을 불러오지 못했습니다."; });
+        }
+
+        // ===== 📊 로그인 통계 (ver.5.55) =====
+        // 서버(getLoginStats)가 '수강생' 재원생과 '로그인기록' 탭을 합산해 준다.
+        // 필터(반)·정렬은 받은 목록으로 화면에서 바로 한다.
+        var pvLoginStatsData = null;
+        var pvLoginStatsClass = "all";
+        var pvLoginStatsSort = "count";
+
+        // '2026-12-15 21:04:05' → '12/15 21:04'
+        function pvLoginStatsTime(s) {
+          var t = String(s || "");
+          if (t.length < 16) return t;
+          return t.slice(5, 10).replace("-", "/") + " " + t.slice(11, 16);
+        }
+
+        function pvLoginStatsFillClasses(classes) {
+          var sel = document.getElementById("pvLoginStatsClassSelect");
+          if (!sel) return;
+          var cur = pvLoginStatsClass || "all";
+          var list = Array.isArray(classes) ? classes : [];
+          var html = '<option value="all">전체 반</option>';
+          for (var i = 0; i < list.length; i++) {
+            html += '<option value="' + pvEscText(list[i]) + '">' + pvEscText(list[i]) + '</option>';
+          }
+          sel.innerHTML = html;
+          var exists = (cur === "all");
+          for (var j = 0; j < sel.options.length; j++) { if (sel.options[j].value === cur) exists = true; }
+          pvLoginStatsClass = exists ? cur : "all";
+          sel.value = pvLoginStatsClass;
+        }
+
+        function renderPvLoginStats() {
+          var listEl = document.getElementById("pvLoginStatsList");
+          var todayEl = document.getElementById("pvLoginStatsToday");
+          var totalEl = document.getElementById("pvLoginStatsTotal");
+          var missEl = document.getElementById("pvLoginStatsMissing");
+          var noteEl = document.getElementById("pvLoginStatsNote");
+          if (!listEl) return;
+          var d = pvLoginStatsData;
+          if (!d || !Array.isArray(d.students)) {
+            if (todayEl) todayEl.textContent = "-";
+            if (totalEl) totalEl.textContent = "-";
+            if (missEl) missEl.textContent = "-";
+            listEl.innerHTML = '<p class="text-[11px] font-bold text-slate-400 text-center py-3">통계를 불러오지 못했습니다. 새로고침을 눌러 주세요.</p>';
+            return;
+          }
+          var sm = d.summary || {};
+          if (todayEl) todayEl.textContent = (Number(sm.todayStudents) || 0) + "명";
+          if (totalEl) totalEl.textContent = (Number(sm.totalRecords) || 0) + "회";
+          if (missEl) missEl.textContent = (Number(sm.missing) || 0) + "명";
+          if (noteEl) {
+            var extra = Number(sm.excludedRecords) || 0;
+            noteEl.textContent = "로그인·자동 접속할 때마다 1회씩 기록합니다. (선생님 9037 제외)" + (extra ? " · 명단 외 기록 " + extra + "회는 누적에만 포함" : "");
+          }
+          var rows = d.students.slice();
+          if (pvLoginStatsClass !== "all") {
+            rows = rows.filter(function (s) { return String(s.className || "") === pvLoginStatsClass; });
+          }
+          if (pvLoginStatsSort === "count") {
+            rows.sort(function (a, b) { return (b.count - a.count) || String(a.name).localeCompare(String(b.name), "ko"); });
+          } else if (pvLoginStatsSort === "recent") {
+            rows.sort(function (a, b) {
+              var x = String(a.lastAt || ""), y = String(b.lastAt || "");
+              if (x === y) return (b.count - a.count) || String(a.name).localeCompare(String(b.name), "ko");
+              return x > y ? -1 : 1;
+            });
+          } else {
+            rows.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "ko"); });
+          }
+          if (!rows.length) {
+            listEl.innerHTML = '<p class="text-[11px] font-bold text-slate-400 text-center py-3">' + (pvLoginStatsClass === "all" ? "재원생이 없습니다." : "이 반에 재원생이 없습니다.") + '</p>';
+            return;
+          }
+          listEl.innerHTML = rows.map(function (s) {
+            var cnt = Number(s.count) || 0;
+            var zero = (cnt === 0);
+            return '<div class="grid grid-cols-[1fr_4.2rem_5.2rem] items-center gap-1 px-2.5 py-1.5 ' + (zero ? 'bg-rose-50' : '') + '">'
+              + '<div class="min-w-0"><p class="text-[11px] font-black text-slate-800 truncate">' + pvEscText(s.name) + '</p>'
+              + '<p class="text-[9px] font-bold text-slate-400 truncate">' + pvEscText(s.className || "반 미지정") + '</p></div>'
+              + '<div class="text-center"><span class="inline-block px-1.5 py-0.5 rounded-md text-[10px] font-black ' + (zero ? 'bg-rose-100 text-rose-600' : 'bg-indigo-100 text-indigo-700') + '">' + cnt + '회</span></div>'
+              + '<p class="text-[10px] font-bold text-right ' + (zero ? 'text-rose-400' : 'text-slate-500') + '">' + (zero ? "기록 없음" : pvEscText(pvLoginStatsTime(s.lastAt))) + '</p>'
+              + '</div>';
+          }).join("");
+        }
+
+        function loadPvLoginStats() {
+          var base = pvApiBaseOk();
+          var listEl = document.getElementById("pvLoginStatsList");
+          if (!base) {
+            if (listEl) listEl.innerHTML = '<p class="text-[11px] font-bold text-slate-400 text-center py-3">구글 시트 연결이 필요합니다.</p>';
+            return;
+          }
+          if (listEl && !pvLoginStatsData) listEl.innerHTML = '<p class="text-[11px] font-bold text-slate-400 text-center py-3">불러오는 중...</p>';
+          pvPostJson({ action: "getLoginStats", pin: getTeacherPin() })
+            .then(function (data) {
+              if (!data || data.ok !== true || !Array.isArray(data.students)) {
+                pvLoginStatsData = null;
+                renderPvLoginStats();
+                return;
+              }
+              pvLoginStatsData = data;
+              pvLoginStatsFillClasses(data.classes);
+              renderPvLoginStats();
+            })
+            .catch(function () { pvLoginStatsData = null; renderPvLoginStats(); });
         }
 
         function renderPvStudentList(students) {
@@ -17397,6 +17640,7 @@
                 renderPvLockState();
                 populatePvBookUnitSelects(true);
                 populatePvReportNumSelect();
+                pvGatePass();
               } else if (res === "blocked") {
                 pvHandleBlocked();
                 showToast("🔒 " + PV_BLOCKED_MESSAGE);
@@ -17451,6 +17695,26 @@
         });
         var pvStudentRefreshBtn = document.getElementById("pvStudentRefreshBtn");
         if (pvStudentRefreshBtn) pvStudentRefreshBtn.addEventListener("click", function () { loadPvStudents(); showToast("🔄 수강생 명단을 새로 불러옵니다."); });
+        var pvLoginStatsRefreshBtn = document.getElementById("pvLoginStatsRefreshBtn");
+        if (pvLoginStatsRefreshBtn) pvLoginStatsRefreshBtn.addEventListener("click", function () { loadPvLoginStats(); showToast("🔄 로그인 통계를 새로 불러옵니다."); });
+        var pvLoginStatsClassSelect = document.getElementById("pvLoginStatsClassSelect");
+        if (pvLoginStatsClassSelect) pvLoginStatsClassSelect.addEventListener("change", function () { pvLoginStatsClass = this.value || "all"; renderPvLoginStats(); });
+        var pvLoginStatsSortSelect = document.getElementById("pvLoginStatsSortSelect");
+        if (pvLoginStatsSortSelect) pvLoginStatsSortSelect.addEventListener("change", function () { pvLoginStatsSort = this.value || "count"; renderPvLoginStats(); });
+
+        // ===== 앱 진입 필수 로그인 팝업 이벤트 (ver.5.55) =====
+        var pvGateOpenBtn = document.getElementById("pvRequireLoginBtn");
+        if (pvGateOpenBtn) pvGateOpenBtn.addEventListener("click", tryPvRequiredLogin);
+        var pvGateNameInput = document.getElementById("pvRequireNameInput");
+        if (pvGateNameInput) pvGateNameInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tryPvRequiredLogin(); } });
+        var pvGateLast4Input = document.getElementById("pvRequireLast4Input");
+        if (pvGateLast4Input) {
+          pvGateLast4Input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tryPvRequiredLogin(); } });
+          pvGateLast4Input.addEventListener("input", function () {
+            var digits = String(pvGateLast4Input.value || "").replace(/[^0-9]/g, "").slice(0, 4);
+            if (digits !== pvGateLast4Input.value) pvGateLast4Input.value = digits;
+          });
+        }
         var pvStudentListEl = document.getElementById("pvStudentListContainer");
         if (pvStudentListEl) pvStudentListEl.addEventListener("click", onPvStudentRowClick);
         var pvConsentRefreshBtn = document.getElementById("pvConsentRefreshBtn");
@@ -17749,14 +18013,21 @@
                 populatePvBookUnitSelects(true);
                 populatePvReportNumSelect();
               }
+              // ver.5.55: 로그인 확인이 끝났으니 필수 팝업 없이, 미뤄둔 공지 팝업을 띄운다.
+              pvGatePass();
             } else if (res === "blocked") {
               pvHandleBlocked();
               showToast("🔒 " + PV_BLOCKED_MESSAGE);
+              pvGateShow(PV_BLOCKED_MESSAGE);
             } else if (res === "invalid") {
               pvLockedNotice = "이 탭의 인증 정보가 만료되었습니다. 이름·뒷 4자리(선생님은 코드)를 다시 입력해 주세요.";
               lockPvVideos();
+              pvGateShow("로그인이 만료되었습니다. 이름과 휴대폰 뒷 4자리를 다시 입력해 주세요.");
             }
           });
+        } else {
+          // ver.5.55: 저장된 로그인이 없으면 앱을 열자마자 닫기 없는 필수 로그인 팝업을 띄운다.
+          pvGateShow("");
         }
 
 
