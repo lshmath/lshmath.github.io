@@ -2144,5 +2144,436 @@
         "sol": "조건 (가)에서 $f(3)=2\\{f(1)+f(2)\\}+f(6)-14$이다. $s=f(1)+f(2)$라 하자. 조건 (나)에서 $f(3)\\le f(6)$이므로 $2s+f(6)-14\\le f(6)$, 즉 $s\\le 7$이다. 또 $f(3)\\ge 1$이므로 $2s+f(6)\\ge 15$이고 $f(6)\\le 6$에서 $2s\\ge 9$, 즉 $s\\ge 5$이다. 따라서 $s=5,6,7$이다.\n- $s=5$: $f(3)=f(6)-4$이므로 $(f(3),f(6))=(1,5)$, $(2,6)$의 $2$가지이다. $f(1)+f(2)=5$인 순서쌍은 $(1,4)$, $(2,3)$, $(3,2)$, $(4,1)$의 $4$가지이고, 각 경우 $f(3)\\le f(4)\\le f(5)\\le f(6)$을 만족시키는 $(f(4),f(5))$의 개수는 $5$개의 수 중에서 중복을 허락하여 $2$개를 택하는 경우의 수 ${}_{5}\\mathrm{H}_{2}={}_{6}\\mathrm{C}_{2}=15$이다. 따라서 $4\\times 2\\times 15=120$이다.\n- $s=6$: $f(3)=f(6)-2$이므로 $(f(3),f(6))=(1,3)$, $(2,4)$, $(3,5)$, $(4,6)$의 $4$가지이다. $f(1)+f(2)=6$인 순서쌍은 $(1,5)$, $(2,4)$, $(3,3)$, $(4,2)$, $(5,1)$의 $5$가지이고, 각 경우 $f(3)$부터 $f(6)$까지 $3$개의 수 중에서 중복을 허락하여 $2$개를 택하는 경우의 수 ${}_{3}\\mathrm{H}_{2}={}_{4}\\mathrm{C}_{2}=6$이다. 따라서 $5\\times 4\\times 6=120$이다.\n- $s=7$: $f(3)=f(6)$이므로 $f(6)=1,2,\\cdots,6$의 $6$가지이고, 각 경우 $f(4)=f(5)=f(6)$으로 $1$가지이다. $f(1)+f(2)=7$인 순서쌍은 $(1,6)$, $(2,5)$, $(3,4)$, $(4,3)$, $(5,2)$, $(6,1)$의 $6$가지이므로 $6\\times 6\\times 1=36$이다.\n따라서 구하는 함수의 개수는 $120+120+36=276$이다."
       }
     }
+  },
+  {
+    "book": "GROWELL 대수",
+    "unit": "03.삼각함수",
+    "items": {
+      "163": {
+        "q": "중심각의 크기가 $\\frac{2\\pi}{3}$인 부채꼴 $\\mathrm{OAB}$에 대하여 선분 $\\mathrm{OA}$를 $2:1$로 내분하는 점을 $\\mathrm{P}$, 선분 $\\mathrm{OB}$를 $1:2$로 내분하는 점을 $\\mathrm{Q}$라 하자. 삼각형 $\\mathrm{OPQ}$의 넓이가 $2\\sqrt{3}$일 때, 호 $\\mathrm{AB}$의 길이를 구하시오.",
+        "ans": "$4\\pi$",
+        "sol": "부채꼴의 반지름의 길이를 $r$라 하자. $\\overline{\\mathrm{OP}}=\\frac{2}{3}r$, $\\overline{\\mathrm{OQ}}=\\frac{1}{3}r$이고 $\\angle\\mathrm{POQ}=\\frac{2\\pi}{3}$이므로 (삼각형 $\\mathrm{OPQ}$의 넓이) $=\\frac{1}{2}\\cdot\\frac{2}{3}r\\cdot\\frac{1}{3}r\\cdot\\sin\\frac{2\\pi}{3}=\\frac{1}{2}\\cdot\\frac{2}{9}r^2\\cdot\\frac{\\sqrt{3}}{2}=\\frac{\\sqrt{3}}{18}r^2$이다. 이것이 $2\\sqrt{3}$이므로 $\\frac{\\sqrt{3}}{18}r^2=2\\sqrt{3}$, $r^2=36$에서 $r=6$이다($r>0$). 따라서 호 $\\mathrm{AB}$의 길이는 $r\\cdot\\frac{2\\pi}{3}=6\\cdot\\frac{2\\pi}{3}=4\\pi$이다."
+      },
+      "164": {
+        "q": "반지름의 길이가 $10$이고 중심각의 크기가 $\\frac{3\\pi}{5}$인 부채꼴의 넓이를 $a\\pi$라 할 때, $a$의 값을 구하시오.",
+        "ans": "30",
+        "sol": "부채꼴의 넓이는 $\\frac{1}{2}r^2\\theta$이므로 $\\frac{1}{2}\\cdot 10^2\\cdot\\frac{3\\pi}{5}=30\\pi$이다. 따라서 $a=30$이다."
+      },
+      "165": {
+        "q": "길이가 $16$인 선분 $\\mathrm{AB}$를 지름으로 하는 반원 위의 점 $\\mathrm{C}$에 대하여 호 $\\mathrm{BC}$의 길이가 $6\\pi$이다. 점 $\\mathrm{C}$에서 선분 $\\mathrm{AB}$에 내린 수선의 발을 $\\mathrm{H}$라 할 때, $\\overline{\\mathrm{CH}}^2$의 값을 구하시오.",
+        "ans": "32",
+        "sol": "반원의 중심을 $\\mathrm{O}$라 하면 반지름의 길이 $r=8$이다. 호 $\\mathrm{BC}$의 길이가 $6\\pi$이므로 중심각의 크기는 $\\angle\\mathrm{BOC}=\\frac{6\\pi}{8}=\\frac{3\\pi}{4}$이다. 점 $\\mathrm{C}$에서 지름 $\\mathrm{AB}$에 내린 수선의 발이 $\\mathrm{H}$이므로 $\\overline{\\mathrm{CH}}$는 점 $\\mathrm{C}$와 직선 $\\mathrm{AB}$ 사이의 거리이고, $\\overline{\\mathrm{CH}}=r\\sin\\angle\\mathrm{BOC}=8\\sin\\frac{3\\pi}{4}=8\\cdot\\frac{\\sqrt{2}}{2}=4\\sqrt{2}$이다. 따라서 $\\overline{\\mathrm{CH}}^2=32$이다."
+      },
+      "166": {
+        "q": "반지름의 길이가 모두 $6$인 두 원 $\\mathrm{O}$, $\\mathrm{O}'$이 두 점 $\\mathrm{A}$, $\\mathrm{B}$에서 만나고 $\\angle\\mathrm{AOB}=\\frac{3\\pi}{4}$이다. 원 $\\mathrm{O}$의 외부와 원 $\\mathrm{O}'$의 내부의 공통부분의 넓이를 $S_1$, 사각형 $\\mathrm{AOBO}'$의 넓이를 $S_2$라 할 때, $S_1-S_2$의 값을 구하시오.",
+        "ans": "$9\\pi$",
+        "sol": "두 원의 반지름의 길이가 모두 $6$이므로 $\\overline{\\mathrm{OA}}=\\overline{\\mathrm{OB}}=\\overline{\\mathrm{O}'\\mathrm{A}}=\\overline{\\mathrm{O}'\\mathrm{B}}=6$이다. 두 원의 공통부분의 넓이는 $\\angle\\mathrm{AOB}=\\theta=\\frac{3\\pi}{4}$에 대하여 $2\\left(\\frac{1}{2}r^2\\theta-\\frac{1}{2}r^2\\sin\\theta\\right)=r^2(\\theta-\\sin\\theta)=36\\left(\\frac{3\\pi}{4}-\\frac{\\sqrt{2}}{2}\\right)=27\\pi-18\\sqrt{2}$이다. 따라서 $S_1=36\\pi-(27\\pi-18\\sqrt{2})=9\\pi+18\\sqrt{2}$이다. (원 $\\mathrm{O}'$의 넓이에서 두 원의 공통부분의 넓이를 뺀 것이다.) 한편 사각형 $\\mathrm{AOBO}'$은 한 변의 길이가 $6$인 마름모이고 $\\angle\\mathrm{AOB}=\\angle\\mathrm{AO}'\\mathrm{B}=\\frac{3\\pi}{4}$이므로 $S_2=2\\cdot\\frac{1}{2}\\cdot 6^2\\cdot\\sin\\frac{3\\pi}{4}=36\\cdot\\frac{\\sqrt{2}}{2}=18\\sqrt{2}$이다. 따라서 $S_1-S_2=(9\\pi+18\\sqrt{2})-18\\sqrt{2}=9\\pi$이다."
+      },
+      "167": {
+        "q": "$\\cos^2\\frac{\\pi}{3}+\\tan^2\\frac{4\\pi}{3}$의 값을 구하시오.",
+        "ans": "$\\frac{13}{4}$",
+        "sol": "$\\cos\\frac{\\pi}{3}=\\frac{1}{2}$이므로 $\\cos^2\\frac{\\pi}{3}=\\frac{1}{4}$이고, $\\tan\\frac{4\\pi}{3}=\\tan\\frac{\\pi}{3}=\\sqrt{3}$이므로 $\\tan^2\\frac{4\\pi}{3}=3$이다. 따라서 $\\cos^2\\frac{\\pi}{3}+\\tan^2\\frac{4\\pi}{3}=\\frac{1}{4}+3=\\frac{13}{4}$이다."
+      },
+      "168": {
+        "q": "$\\cos\\theta=2\\sin\\theta$이고 $\\sin\\left(\\frac{3\\pi}{2}+\\theta\\right)>0$일 때, $\\cos\\theta$의 값을 구하시오.",
+        "ans": "$-\\frac{2\\sqrt{5}}{5}$",
+        "sol": "$\\sin\\left(\\frac{3\\pi}{2}+\\theta\\right)=-\\cos\\theta>0$이므로 $\\cos\\theta<0$이다. $\\cos\\theta=2\\sin\\theta$에서 $\\tan\\theta=\\frac{1}{2}$이고($\\cos\\theta\\ne 0$), $\\tan\\theta>0$, $\\cos\\theta<0$이므로 $\\sin\\theta<0$이다. $\\cos^2\\theta=4\\sin^2\\theta=4(1-\\cos^2\\theta)$에서 $5\\cos^2\\theta=4$, $\\cos^2\\theta=\\frac{4}{5}$이다. $\\cos\\theta<0$이므로 $\\cos\\theta=-\\frac{2}{\\sqrt{5}}=-\\frac{2\\sqrt{5}}{5}$이다."
+      },
+      "169": {
+        "q": "$\\sin\\left(\\frac{3\\pi}{2}+\\theta\\right)=-\\frac{1}{4}$일 때, $\\sin\\theta\\tan\\theta$의 값을 구하시오.",
+        "ans": "$\\frac{15}{4}$",
+        "sol": "$\\sin\\left(\\frac{3\\pi}{2}+\\theta\\right)=-\\cos\\theta=-\\frac{1}{4}$이므로 $\\cos\\theta=\\frac{1}{4}$이다. 따라서 $\\sin\\theta\\tan\\theta=\\frac{\\sin^2\\theta}{\\cos\\theta}=\\frac{1-\\cos^2\\theta}{\\cos\\theta}=\\frac{1-\\frac{1}{16}}{\\frac{1}{4}}=\\frac{15}{16}\\cdot 4=\\frac{15}{4}$이다."
+      },
+      "170": {
+        "q": "$\\pi<\\theta<\\frac{3\\pi}{2}$이고 $\\cos^2\\theta=\\frac{9}{25}$일 때, $\\tan\\theta$의 값을 구하시오.",
+        "ans": "$\\frac{4}{3}$",
+        "sol": "$\\sin^2\\theta=1-\\cos^2\\theta=1-\\frac{9}{25}=\\frac{16}{25}$이므로 $\\tan^2\\theta=\\frac{\\sin^2\\theta}{\\cos^2\\theta}=\\frac{16}{9}$이다. $\\pi<\\theta<\\frac{3\\pi}{2}$이면 $\\sin\\theta<0$, $\\cos\\theta<0$이므로 $\\tan\\theta>0$이다. 따라서 $\\tan\\theta=\\frac{4}{3}$이다."
+      },
+      "171": {
+        "q": "$3\\cos\\theta+\\cos\\left(\\frac{\\pi}{2}-\\theta\\right)=0$이고 $\\sin\\theta<0$일 때, $\\cos\\theta$의 값을 구하시오.",
+        "ans": "$\\frac{\\sqrt{10}}{10}$",
+        "sol": "$\\cos\\left(\\frac{\\pi}{2}-\\theta\\right)=\\sin\\theta$이므로 $3\\cos\\theta+\\sin\\theta=0$, 즉 $\\sin\\theta=-3\\cos\\theta$에서 $\\tan\\theta=-3$이다($\\cos\\theta\\ne 0$). $\\tan\\theta<0$이고 $\\sin\\theta<0$이면 $\\cos\\theta>0$($\\theta$는 제4사분면)이다. $\\cos^2\\theta=\\frac{1}{1+\\tan^2\\theta}=\\frac{1}{10}$이므로 $\\cos\\theta=\\frac{1}{\\sqrt{10}}=\\frac{\\sqrt{10}}{10}$이다."
+      },
+      "172": {
+        "q": "$\\frac{\\pi}{2}<\\theta<\\pi$인 $\\theta$에 대하여 $4\\theta$를 나타내는 동경이 $\\theta$를 나타내는 동경과 일치할 때, $\\theta$의 값을 구하시오.",
+        "ans": "$\\frac{2\\pi}{3}$",
+        "sol": "$4\\theta$를 나타내는 동경이 $\\theta$를 나타내는 동경과 일치하므로 $4\\theta=\\theta+2n\\pi$ ($n$은 정수)이다. 즉 $3\\theta=2n\\pi$에서 $\\theta=\\frac{2n\\pi}{3}$이다. $\\frac{\\pi}{2}<\\frac{2n\\pi}{3}<\\pi$에서 $\\frac{3}{4}<n<\\frac{3}{2}$이므로 정수 $n=1$이고, $\\theta=\\frac{2\\pi}{3}$이다."
+      },
+      "173": {
+        "q": "점 $\\mathrm{P}(7,\\,24)$가 나타내는 각을 $\\theta$라 할 때, $\\sin\\left(\\frac{3\\pi}{2}+\\theta\\right)$의 값을 구하시오.",
+        "ans": "$-\\frac{7}{25}$",
+        "sol": "$\\overline{\\mathrm{OP}}=\\sqrt{7^2+24^2}=25$이므로 $\\cos\\theta=\\frac{7}{25}$이다. $\\sin\\left(\\frac{3\\pi}{2}+\\theta\\right)=-\\cos\\theta=-\\frac{7}{25}$이다."
+      },
+      "174": {
+        "q": "두 원 $x^2+y^2=100$, $x^2+y^2=289$가 직선 $y=8$과 제2사분면에서 만나는 점을 각각 $\\mathrm{A}$, $\\mathrm{B}$라 하자. 점 $\\mathrm{C}(2,\\,0)$에 대하여 $\\angle\\mathrm{COA}=\\alpha$, $\\angle\\mathrm{COB}=\\beta$라 할 때, $\\sin\\alpha\\cos\\beta$의 값을 구하시오.",
+        "ans": "$-\\frac{12}{17}$",
+        "sol": "$\\mathrm{A}$의 좌표는 $x^2+64=100$에서 $x=-6$($x<0$)이므로 $\\mathrm{A}(-6,\\,8)$이고 $\\overline{\\mathrm{OA}}=10$이다. 따라서 $\\sin\\alpha=\\frac{8}{10}=\\frac{4}{5}$, $\\cos\\alpha=-\\frac{6}{10}=-\\frac{3}{5}$이다. $\\mathrm{B}$의 좌표는 $x^2+64=289$에서 $x=-15$($x<0$)이므로 $\\mathrm{B}(-15,\\,8)$이고 $\\overline{\\mathrm{OB}}=17$이다. 따라서 $\\sin\\beta=\\frac{8}{17}$, $\\cos\\beta=-\\frac{15}{17}$이다. 그러므로 $\\sin\\alpha\\cos\\beta=\\frac{4}{5}\\cdot\\left(-\\frac{15}{17}\\right)=-\\frac{12}{17}$이다."
+      },
+      "175": {
+        "q": "좌표평면에서 두 점 $\\mathrm{A}(-2,\\,0)$, $\\mathrm{B}(2,\\,0)$과 원 $x^2+y^2=4$ 위의 점 $\\mathrm{P}$에 대하여 $\\angle\\mathrm{PAB}=\\theta$ ($0<\\theta<\\frac{\\pi}{2}$)라 하자. 반직선 $\\mathrm{PB}$ 위의 점 $\\mathrm{Q}$가 $\\overline{\\mathrm{PQ}}=5$를 만족할 때, 점 $\\mathrm{Q}$의 $x$좌표가 최대가 되도록 하는 $\\sin^2\\theta$의 값을 구하시오.",
+        "ans": "$\\frac{25}{64}$",
+        "sol": "$\\overline{\\mathrm{AB}}=4$는 원의 지름이므로 $\\angle\\mathrm{APB}=\\frac{\\pi}{2}$이다. 직각삼각형 $\\mathrm{APB}$에서 $\\overline{\\mathrm{AP}}=4\\cos\\theta$, $\\overline{\\mathrm{PB}}=4\\sin\\theta$이다. $\\mathrm{P}=\\mathrm{A}+\\overline{\\mathrm{AP}}(\\cos\\theta,\\,\\sin\\theta)=(-2+4\\cos^2\\theta,\\,4\\sin\\theta\\cos\\theta)=(2\\cos2\\theta,\\,2\\sin2\\theta)$이다. $\\overrightarrow{\\mathrm{PB}}=\\mathrm{B}-\\mathrm{P}=(2-2\\cos2\\theta,\\,-2\\sin2\\theta)=(4\\sin^2\\theta,\\,-4\\sin\\theta\\cos\\theta)=4\\sin\\theta(\\sin\\theta,\\,-\\cos\\theta)$이므로 반직선 $\\mathrm{PB}$ 방향의 단위벡터는 $(\\sin\\theta,\\,-\\cos\\theta)$이다. 따라서 $\\mathrm{Q}=\\mathrm{P}+5(\\sin\\theta,\\,-\\cos\\theta)$이고 $\\mathrm{Q}$의 $x$좌표는 $2\\cos2\\theta+5\\sin\\theta=2(1-2\\sin^2\\theta)+5\\sin\\theta=-4\\sin^2\\theta+5\\sin\\theta+2$이다. $s=\\sin\\theta$ ($0<s<1$)라 하면 $x$좌표는 $-4s^2+5s+2=-4\\left(s-\\frac{5}{8}\\right)^2+\\frac{57}{16}$이므로 $s=\\frac{5}{8}$일 때 최대이다. $\\frac{5}{8}$은 $0$과 $1$ 사이의 값이고 $\\overline{\\mathrm{PQ}}=5>\\overline{\\mathrm{PB}}=4\\sin\\theta$이므로 점 $\\mathrm{Q}$는 반직선 $\\mathrm{PB}$ 위에 있다. 따라서 구하는 값은 $\\sin^2\\theta=\\left(\\frac{5}{8}\\right)^2=\\frac{25}{64}$이다."
+      },
+      "176": {
+        "q": "$\\cos\\theta<0$이고 $\\sin(-\\theta)=\\frac{1}{4}\\cos\\theta$일 때, $\\sin\\theta$의 값을 구하시오.",
+        "ans": "$\\frac{\\sqrt{17}}{17}$",
+        "sol": "$\\sin(-\\theta)=-\\sin\\theta$이므로 $-\\sin\\theta=\\frac{1}{4}\\cos\\theta$, 즉 $\\tan\\theta=-\\frac{1}{4}$이다($\\cos\\theta\\ne 0$). $\\tan\\theta<0$이고 $\\cos\\theta<0$이면 $\\sin\\theta>0$($\\theta$는 제2사분면)이다. $\\sin^2\\theta=\\frac{\\tan^2\\theta}{1+\\tan^2\\theta}=\\frac{\\frac{1}{16}}{\\frac{17}{16}}=\\frac{1}{17}$이므로 $\\sin\\theta=\\frac{1}{\\sqrt{17}}=\\frac{\\sqrt{17}}{17}$이다."
+      },
+      "177": {
+        "q": "$\\pi<\\theta<\\frac{3\\pi}{2}$이고 $\\tan\\theta-\\frac{2}{\\tan\\theta}=1$일 때, $\\sin\\theta+\\cos\\theta$의 값을 구하시오.",
+        "ans": "$-\\frac{3\\sqrt{5}}{5}$",
+        "sol": "$t=\\tan\\theta$ ($t\\ne 0$)라 하면 $t-\\frac{2}{t}=1$에서 $t^2-t-2=0$, $(t-2)(t+1)=0$이므로 $t=2$ 또는 $t=-1$이다. $\\pi<\\theta<\\frac{3\\pi}{2}$이면 $\\tan\\theta>0$이므로 $\\tan\\theta=2$이다. 이때 $\\sin\\theta<0$, $\\cos\\theta<0$이고 $\\sin\\theta=-\\frac{2}{\\sqrt{5}}$, $\\cos\\theta=-\\frac{1}{\\sqrt{5}}$이므로 $\\sin\\theta+\\cos\\theta=-\\frac{3}{\\sqrt{5}}=-\\frac{3\\sqrt{5}}{5}$이다."
+      },
+      "178": {
+        "q": "$\\frac{\\pi}{2}<\\theta<\\pi$이고 $\\frac{\\sin\\theta}{1-\\sin\\theta}-\\frac{\\sin\\theta}{1+\\sin\\theta}=8$일 때, $\\cos\\theta$의 값을 구하시오.",
+        "ans": "$-\\frac{\\sqrt{5}}{5}$",
+        "sol": "$\\frac{\\sin\\theta}{1-\\sin\\theta}-\\frac{\\sin\\theta}{1+\\sin\\theta}=\\frac{\\sin\\theta(1+\\sin\\theta)-\\sin\\theta(1-\\sin\\theta)}{1-\\sin^2\\theta}=\\frac{2\\sin^2\\theta}{\\cos^2\\theta}=2\\tan^2\\theta$이므로 $2\\tan^2\\theta=8$에서 $\\tan^2\\theta=4$이다. $\\frac{\\pi}{2}<\\theta<\\pi$이면 $\\tan\\theta<0$, $\\cos\\theta<0$이므로 $\\tan\\theta=-2$이다. $\\cos^2\\theta=\\frac{1}{1+\\tan^2\\theta}=\\frac{1}{5}$이므로 $\\cos\\theta=-\\frac{1}{\\sqrt{5}}=-\\frac{\\sqrt{5}}{5}$이다."
+      },
+      "179": {
+        "q": "$\\sin(\\pi-\\theta)<0$이고 $3\\cos\\theta=\\sin\\theta$일 때, $\\cos\\theta$의 값을 구하시오.",
+        "ans": "$-\\frac{\\sqrt{10}}{10}$",
+        "sol": "$\\sin(\\pi-\\theta)=\\sin\\theta<0$이다. $3\\cos\\theta=\\sin\\theta$에서 $\\tan\\theta=3$이다($\\cos\\theta\\ne 0$). $\\tan\\theta>0$이고 $\\sin\\theta<0$이면 $\\cos\\theta<0$($\\theta$는 제3사분면)이다. $\\cos^2\\theta=\\frac{1}{1+\\tan^2\\theta}=\\frac{1}{10}$이므로 $\\cos\\theta=-\\frac{1}{\\sqrt{10}}=-\\frac{\\sqrt{10}}{10}$이다."
+      },
+      "180": {
+        "q": "$\\frac{3\\pi}{2}<\\theta<2\\pi$이고 $\\sin\\theta\\tan\\theta+\\cos\\theta=2$일 때, $\\sin\\theta-\\tan\\theta$의 값을 구하시오.",
+        "ans": "$\\frac{\\sqrt{3}}{2}$",
+        "sol": "$\\sin\\theta\\tan\\theta+\\cos\\theta=\\frac{\\sin^2\\theta}{\\cos\\theta}+\\cos\\theta=\\frac{\\sin^2\\theta+\\cos^2\\theta}{\\cos\\theta}=\\frac{1}{\\cos\\theta}=2$이므로 $\\cos\\theta=\\frac{1}{2}$이다. $\\frac{3\\pi}{2}<\\theta<2\\pi$이면 $\\sin\\theta=-\\frac{\\sqrt{3}}{2}$, $\\tan\\theta=-\\sqrt{3}$이므로 $\\sin\\theta-\\tan\\theta=-\\frac{\\sqrt{3}}{2}-(-\\sqrt{3})=\\frac{\\sqrt{3}}{2}$이다."
+      },
+      "181": {
+        "q": "$\\sin\\left(\\frac{\\pi}{2}+\\theta\\right)=\\frac{2}{3}$일 때, $\\frac{\\cos\\theta}{1-\\sin^2\\theta}$의 값을 구하시오.",
+        "ans": "$\\frac{3}{2}$",
+        "sol": "$\\sin\\left(\\frac{\\pi}{2}+\\theta\\right)=\\cos\\theta=\\frac{2}{3}$이다. $1-\\sin^2\\theta=\\cos^2\\theta$이므로 $\\frac{\\cos\\theta}{1-\\sin^2\\theta}=\\frac{\\cos\\theta}{\\cos^2\\theta}=\\frac{1}{\\cos\\theta}=\\frac{3}{2}$이다."
+      },
+      "182": {
+        "q": "양수 $k$에 대하여 함수 $f(x)=4\\sin\\frac{2\\pi x}{k}+k$의 주기가 $6$일 때, $f(x)$의 최댓값을 구하시오.",
+        "ans": "10",
+        "sol": "$\\sin\\frac{2\\pi x}{k}$의 주기는 $\\frac{2\\pi}{\\frac{2\\pi}{k}}=k$이므로 $k=6$이다. $f(x)=4\\sin\\frac{2\\pi x}{6}+6$의 최댓값은 $\\sin\\frac{2\\pi x}{6}=1$일 때이고 그 값은 $4+6=10$이다."
+      },
+      "183": {
+        "q": "양수 $a$, $b$에 대하여 함수 $f(x)=a\\sin(bx)+1$의 주기가 $\\pi$이고 최댓값과 최솟값의 차가 $8$일 때, $a+b$의 값을 구하시오.",
+        "ans": "6",
+        "sol": "$\\sin(bx)$의 주기는 $\\frac{2\\pi}{b}$이므로 $\\frac{2\\pi}{b}=\\pi$에서 $b=2$이다. 최댓값은 $a+1$, 최솟값은 $-a+1$이므로 그 차는 $2a=8$에서 $a=4$이다. 따라서 $a+b=4+2=6$이다."
+      },
+      "184": {
+        "q": "두 양수 $a$, $b$에 대하여 닫힌구간 $[0,\\,2a]$에서 정의된 함수 $f(x)=4\\sin\\frac{\\pi x}{a}+b$의 그래프가 $x$축과 오직 한 점 $(3,\\,0)$에서 만날 때, $a+b$의 값을 구하시오.",
+        "ans": "6",
+        "sol": "$f(0)=f(a)=f(2a)=b>0$이므로 그래프가 $x$축과 오직 한 점에서 만나려면 그 점에서 $x$축에 접해야 한다. 즉 최솟값이 $0$이어야 하고, $\\sin\\frac{\\pi x}{a}$의 최솟값이 $-1$이므로 $b-4=0$에서 $b=4$이다. 이때 $\\sin\\frac{\\pi x}{a}=-1$인 점의 $x$좌표는 $\\frac{\\pi x}{a}=\\frac{3\\pi}{2}$에서 $x=\\frac{3a}{2}$이다. 이 점이 $(3,\\,0)$이므로 $\\frac{3a}{2}=3$에서 $a=2$이다. 이때 $f(x)=4\\sin\\frac{\\pi x}{2}+4$이고 구간 $[0,\\,4]$에서 $\\sin\\frac{\\pi x}{2}=-1$을 만족하는 $x$는 $x=3$뿐이므로 조건을 만족한다. 따라서 $a+b=2+4=6$이다."
+      },
+      "185": {
+        "q": "실수 $k$에 대하여 함수 $f(x)=\\sin^2\\left(x+\\frac{\\pi}{4}\\right)+\\cos\\left(x-\\frac{\\pi}{4}\\right)+k$의 최댓값이 $3$, 최솟값이 $m$이다. $k+m$의 값을 구하시오.",
+        "ans": "$\\frac{7}{4}$",
+        "sol": "$\\cos\\left(x-\\frac{\\pi}{4}\\right)=\\cos\\left(\\left(x+\\frac{\\pi}{4}\\right)-\\frac{\\pi}{2}\\right)=\\sin\\left(x+\\frac{\\pi}{4}\\right)$이다. $t=\\sin\\left(x+\\frac{\\pi}{4}\\right)$라 하면 $-1\\le t\\le 1$이고 $f(x)=t^2+t+k=\\left(t+\\frac{1}{2}\\right)^2+k-\\frac{1}{4}$이다. 최댓값은 $t=1$일 때 $2+k=3$에서 $k=1$이다. 최솟값은 $t=-\\frac{1}{2}$일 때 $m=k-\\frac{1}{4}=\\frac{3}{4}$이다. 따라서 $k+m=1+\\frac{3}{4}=\\frac{7}{4}$이다."
+      },
+      "186": {
+        "q": "두 함수 $f(x)=\\log_3 x+2$, $g(x)=3\\tan\\left(x+\\frac{\\pi}{6}\\right)$에 대하여 $0\\le x\\le\\frac{\\pi}{12}$에서 정의된 합성함수 $(f\\circ g)(x)$의 최댓값과 최솟값을 각각 $M$, $m$이라 할 때, $M+m$의 값을 구하시오.",
+        "ans": "$\\frac{11}{2}$",
+        "sol": "$0\\le x\\le\\frac{\\pi}{12}$이면 $\\frac{\\pi}{6}\\le x+\\frac{\\pi}{6}\\le\\frac{\\pi}{4}$이므로 $\\frac{1}{\\sqrt{3}}\\le\\tan\\left(x+\\frac{\\pi}{6}\\right)\\le 1$이다. 따라서 $\\sqrt{3}\\le g(x)\\le 3$이고, $\\frac{1}{2}\\le\\log_3 g(x)\\le 1$에서 $\\frac{5}{2}\\le (f\\circ g)(x)\\le 3$이다. 그러므로 $M=3$, $m=\\frac{5}{2}$이고 $M+m=\\frac{11}{2}$이다."
+      },
+      "187": {
+        "q": "$0\\le x\\le 2\\pi$일 때, 부등식 $\\cos x\\le\\sin\\frac{\\pi}{5}$를 만족시키는 모든 $x$의 값의 범위는 $\\alpha\\le x\\le\\beta$이다. $\\beta-\\alpha$의 값을 구하시오.",
+        "ans": "$\\frac{7}{5}\\pi$",
+        "sol": "$\\sin\\frac{\\pi}{5}=\\cos\\left(\\frac{\\pi}{2}-\\frac{\\pi}{5}\\right)=\\cos\\frac{3\\pi}{10}$이므로 부등식은 $\\cos x\\le\\cos\\frac{3\\pi}{10}$이다. $0\\le x\\le 2\\pi$에서 이 부등식의 해는 $\\frac{3\\pi}{10}\\le x\\le 2\\pi-\\frac{3\\pi}{10}=\\frac{17\\pi}{10}$이다. 따라서 $\\alpha=\\frac{3\\pi}{10}$, $\\beta=\\frac{17\\pi}{10}$이고 $\\beta-\\alpha=\\frac{17\\pi}{10}-\\frac{3\\pi}{10}=\\frac{14\\pi}{10}=\\frac{7\\pi}{5}$이다."
+      },
+      "188": {
+        "q": "두 양수 $a$, $b$에 대하여 함수 $y=a\\tan(b\\pi x)$의 그래프가 원점을 지나고, 서로 이웃한 두 가지 위의 점 $(2,\\,4)$, $(10,\\,4)$를 지날 때, $a^2\\times b$의 값을 구하시오.",
+        "ans": "2",
+        "sol": "$y=a\\tan(b\\pi x)$의 주기는 $\\frac{\\pi}{b\\pi}=\\frac{1}{b}$이다. 서로 이웃한 두 가지 위에서 같은 $y$좌표 $4$를 갖는 두 점 $(2,\\,4)$, $(10,\\,4)$의 $x$좌표의 차는 한 주기이므로 $\\frac{1}{b}=10-2=8$, 즉 $b=\\frac{1}{8}$이다. $x=2$일 때 $y=4$이므로 $a\\tan\\left(\\frac{1}{8}\\pi\\cdot 2\\right)=a\\tan\\frac{\\pi}{4}=a=4$이다. 따라서 $a^2\\times b=16\\times\\frac{1}{8}=2$이다."
+      },
+      "189": {
+        "q": "$0\\le x\\le\\pi$일 때, $2$ 이상의 자연수 $n$에 대하여 두 곡선 $y=\\sin x$와 $y=\\sin(nx)$의 교점의 개수를 $a_n$이라 하자. $a_4+a_6$의 값을 구하시오.",
+        "ans": "12",
+        "sol": "$\\sin x=\\sin(nx)$에서 $nx=x+2k\\pi$, 즉 $(n-1)x=2k\\pi$이거나 $nx=\\pi-x+2k\\pi$, 즉 $(n+1)x=(2k+1)\\pi$이다($k$는 정수). (i) $n=4$일 때: $3x=2k\\pi$에서 $x=\\frac{2k\\pi}{3}$이고 $0\\le x\\le\\pi$인 해는 $x=0$, $\\frac{2\\pi}{3}$의 $2$개이다. $5x=(2k+1)\\pi$에서 $x=\\frac{(2k+1)\\pi}{5}$이고 $0\\le x\\le\\pi$인 해는 $x=\\frac{\\pi}{5}$, $\\frac{3\\pi}{5}$, $\\pi$의 $3$개이다. 두 경우에 겹치는 해가 없으므로 $a_4=2+3=5$이다. (ii) $n=6$일 때: $5x=2k\\pi$에서 $x=\\frac{2k\\pi}{5}$이고 $0\\le x\\le\\pi$인 해는 $x=0$, $\\frac{2\\pi}{5}$, $\\frac{4\\pi}{5}$의 $3$개이다. $7x=(2k+1)\\pi$에서 $x=\\frac{(2k+1)\\pi}{7}$이고 $0\\le x\\le\\pi$인 해는 $x=\\frac{\\pi}{7}$, $\\frac{3\\pi}{7}$, $\\frac{5\\pi}{7}$, $\\pi$의 $4$개이다. 두 경우에 겹치는 해가 없으므로 $a_6=3+4=7$이다. 따라서 $a_4+a_6=5+7=12$이다."
+      },
+      "190": {
+        "q": "좌표평면에서 곡선 $y=6\\sin\\left(\\frac{\\pi}{2}x\\right)$ ($0\\le x\\le 2$) 위의 점 중 $y$좌표가 정수인 점의 개수를 구하시오.",
+        "ans": "13",
+        "sol": "$u=\\frac{\\pi}{2}x$라 하면 $0\\le x\\le 2$일 때 $0\\le u\\le\\pi$이고 $y=6\\sin u$이다. $y$좌표가 정수이면 $0\\le 6\\sin u\\le 6$이므로 $\\sin u$의 값은 $0$, $\\frac{1}{6}$, $\\frac{2}{6}$, $\\frac{3}{6}$, $\\frac{4}{6}$, $\\frac{5}{6}$, $1$ 중 하나이다. $\\sin u=0$이면 $u=0$, $\\pi$의 $2$개이고, $\\sin u=c$ ($0<c<1$)이면 $u\\in(0,\\,\\pi)$에서 서로 다른 $2$개의 해가 있으므로 $c=\\frac{1}{6}$, $\\frac{1}{3}$, $\\frac{1}{2}$, $\\frac{2}{3}$, $\\frac{5}{6}$의 $5$가지에 대하여 각각 $2$개씩 모두 $10$개이다. $\\sin u=1$이면 $u=\\frac{\\pi}{2}$의 $1$개이다. 따라서 구하는 점의 개수는 $2+10+1=13$이다."
+      },
+      "191": {
+        "q": "함수 $y=k\\sin\\left(3x-\\frac{\\pi}{4}\\right)+k^2-12$의 그래프가 제1사분면을 지나지 않도록 하는 모든 정수 $k$의 개수를 구하시오.",
+        "ans": "7",
+        "sol": "$x>0$일 때 $3x-\\frac{\\pi}{4}$는 모든 실수값을 가지므로 $\\sin\\left(3x-\\frac{\\pi}{4}\\right)$의 값의 범위는 $[-1,\\,1]$이다. 따라서 함수 $y=k\\sin\\left(3x-\\frac{\\pi}{4}\\right)+k^2-12$의 최댓값은 $k^2-12+|k|$이다. 그래프가 제1사분면($x>0$, $y>0$인 부분)을 지나지 않으려면 최댓값이 $0$ 이하여야 한다. 즉 $k^2+|k|-12\\le 0$이다. $t=|k|$ ($t\\ge 0$)라 하면 $t^2+t-12\\le 0$, $(t+4)(t-3)\\le 0$에서 $0\\le t\\le 3$이다. 따라서 $-3\\le k\\le 3$인 정수 $k$는 $-3$, $-2$, $-1$, $0$, $1$, $2$, $3$의 $7$개이다."
+      },
+      "192": {
+        "q": "양수 $a$에 대하여 집합 $\\left\\{x \\mid -\\frac{a}{2}<x\\le a,\\ x\\ne\\frac{a}{2}\\right\\}$에서 정의된 함수 $f(x)=3\\tan\\frac{\\pi x}{a}$이 있다. 그래프 위의 세 점 $\\mathrm{O}$, $\\mathrm{A}$, $\\mathrm{B}$를 지나는 직선이 있다. (단, $\\mathrm{O}$는 원점이고, 점 $\\mathrm{A}$는 제3사분면 위의 점, 점 $\\mathrm{B}$는 제1사분면 위의 점이다.) 점 $\\mathrm{A}$를 지나고 $x$축에 평행한 직선이 함수 $y=f(x)$의 그래프와 만나는 점 중 $\\mathrm{A}$가 아닌 점을 $\\mathrm{C}$라 하자. 삼각형 $\\mathrm{ABC}$가 정삼각형일 때, 삼각형 $\\mathrm{ABC}$의 넓이를 구하시오.",
+        "ans": "$12\\sqrt{3}$",
+        "sol": "$f(x)=3\\tan\\frac{\\pi x}{a}$의 주기는 $a$이다. 점 $\\mathrm{A}$는 $-\\frac{a}{2}<x<0$인 가지 위의 점이고, 점 $\\mathrm{A}$의 좌표를 $(-d,\\,-3T)$라 하자. 이때 $0<d<\\frac{a}{2}$이고 $T=\\tan\\frac{\\pi d}{a}>0$이다. 점 $\\mathrm{A}$를 지나고 $x$축에 평행한 직선이 그래프와 만나는 다른 점 $\\mathrm{C}$는 주기가 $a$이므로 $\\mathrm{C}(-d+a,\\,-3T)$이고, $\\overline{\\mathrm{AC}}=a$이다. 삼각형 $\\mathrm{ABC}$가 정삼각형이므로 한 변의 길이가 $a$이고, $\\mathrm{AC}$가 $x$축에 평행하므로 직선 $\\mathrm{AB}$(직선 $\\mathrm{OA}$)의 기울기는 $\\tan\\frac{\\pi}{3}=\\sqrt{3}$이다. 점 $\\mathrm{B}$는 $\\mathrm{A}$, $\\mathrm{C}$의 중점의 $x$좌표를 갖고 $\\mathrm{AC}$ 위쪽에 있으므로 $x$좌표는 $-d+\\frac{a}{2}$이고, $y$좌표는 $f\\left(-d+\\frac{a}{2}\\right)=3\\tan\\left(\\frac{\\pi}{2}-\\frac{\\pi d}{a}\\right)=\\frac{3}{T}$이다. (i) $\\mathrm{A}$가 기울기 $\\sqrt{3}$인 직선 위에 있으므로 $-3T=-\\sqrt{3}d$에서 $\\sqrt{3}d=3T$이다. (ii) $\\mathrm{B}$도 이 직선 위에 있으므로 $\\frac{3}{T}=\\sqrt{3}\\left(\\frac{a}{2}-d\\right)$이다. (i), (ii)에서 $T=\\frac{\\sqrt{3}}{3}d$이고 $\\frac{3}{T}=\\frac{3\\sqrt{3}}{d}$이므로 $\\frac{3\\sqrt{3}}{d}=\\sqrt{3}\\left(\\frac{a}{2}-d\\right)$, 즉 $d\\left(\\frac{a}{2}-d\\right)=3$이다. 한편 $\\tan\\frac{\\pi d}{a}=T=\\frac{\\sqrt{3}}{3}d$이다. $u=\\frac{d}{a}$라 하면 $d\\left(\\frac{a}{2}-d\\right)=3$에서 $a^2u\\left(\\frac{1}{2}-u\\right)=3$이고, $\\tan(\\pi u)=\\frac{\\sqrt{3}}{3}au=\\sqrt{\\frac{u}{\\frac{1}{2}-u}}$이다. $0<u<\\frac{1}{2}$에서 이 방정식의 해는 $u=\\frac{1}{4}$뿐이므로(좌변과 우변을 비교하면 $u=\\frac{1}{4}$에서 모두 $1$이고 그 외에는 같지 않다) $d=\\frac{a}{4}$이다. $d\\left(\\frac{a}{2}-d\\right)=\\frac{a}{4}\\cdot\\frac{a}{4}=\\frac{a^2}{16}=3$에서 $a^2=48$, $a=4\\sqrt{3}$이다($a>0$). 따라서 삼각형 $\\mathrm{ABC}$의 넓이는 $\\frac{\\sqrt{3}}{4}a^2=\\frac{\\sqrt{3}}{4}\\cdot 48=12\\sqrt{3}$이다."
+      },
+      "193": {
+        "q": "두 양수 $a$, $b$에 대하여 함수 $f(x)=a\\cos bx+2$가 주기가 $6\\pi$이고 최솟값이 $-3$일 때, $a+b$의 값을 구하시오.",
+        "ans": "$\\frac{16}{3}$",
+        "sol": "$\\cos bx$의 주기는 $\\frac{2\\pi}{b}$이므로 $\\frac{2\\pi}{b}=6\\pi$에서 $b=\\frac{1}{3}$이다. $f(x)=a\\cos bx+2$의 최솟값은 $a\\cos bx=-a$일 때 $-a+2$이므로 $-a+2=-3$에서 $a=5$이다. 따라서 $a+b=5+\\frac{1}{3}=\\frac{16}{3}$이다."
+      },
+      "194": {
+        "q": "두 양수 $a$, $b$에 대하여 곡선 $y=a\\sin b\\pi x$ ($0\\le x\\le\\frac{3}{b}$)이 직선 $y=a$와 만나는 서로 다른 두 점을 $\\mathrm{A}$, $\\mathrm{B}$라 하자. 삼각형 $\\mathrm{OAB}$의 넓이가 $6$이고 직선 $\\mathrm{OA}$의 기울기와 직선 $\\mathrm{OB}$의 기울기의 곱이 $\\frac{9}{5}$일 때, $a+b$의 값을 구하시오. (단, $\\mathrm{O}$는 원점이다.)",
+        "ans": "$\\frac{7}{2}$",
+        "sol": "$y=a\\sin b\\pi x$의 주기는 $\\frac{2}{b}$이다. $0\\le x\\le\\frac{3}{b}$에서 직선 $y=a$와 만나는 점은 $\\sin b\\pi x=1$인 점, 즉 $b\\pi x=\\frac{\\pi}{2}$, $\\frac{5\\pi}{2}$인 점이므로 $\\mathrm{A}\\left(\\frac{1}{2b},\\,a\\right)$, $\\mathrm{B}\\left(\\frac{5}{2b},\\,a\\right)$이다. $\\overline{\\mathrm{AB}}=\\frac{5}{2b}-\\frac{1}{2b}=\\frac{2}{b}$이고 점 $\\mathrm{A}$, $\\mathrm{B}$와 $x$축 사이의 거리는 $a$이므로 (삼각형 $\\mathrm{OAB}$의 넓이) $=\\frac{1}{2}\\cdot\\frac{2}{b}\\cdot a=\\frac{a}{b}=6$에서 $a=6b$이다. 직선 $\\mathrm{OA}$의 기울기는 $\\frac{a}{\\frac{1}{2b}}=2ab$, 직선 $\\mathrm{OB}$의 기울기는 $\\frac{a}{\\frac{5}{2b}}=\\frac{2ab}{5}$이므로 그 곱은 $2ab\\cdot\\frac{2ab}{5}=\\frac{4a^2b^2}{5}=\\frac{9}{5}$에서 $a^2b^2=\\frac{9}{4}$이다. $a>0$, $b>0$이므로 $ab=\\frac{3}{2}$이다. $a=6b$를 대입하면 $6b^2=\\frac{3}{2}$에서 $b^2=\\frac{1}{4}$, $b=\\frac{1}{2}$이고 $a=3$이다. 따라서 $a+b=3+\\frac{1}{2}=\\frac{7}{2}$이다."
+      },
+      "195": {
+        "q": "두 함수 $f(x)=\\cos(ax)+1$, $g(x)=|\\sin 4x|$의 주기가 서로 같을 때, 양수 $a$의 값을 구하시오.",
+        "ans": "8",
+        "sol": "$\\cos(ax)$의 주기는 $\\frac{2\\pi}{a}$이므로 $f(x)$의 주기는 $\\frac{2\\pi}{a}$이다. $|\\sin 4x|$의 주기는 $\\frac{\\pi}{4}$이므로 $\\frac{2\\pi}{a}=\\frac{\\pi}{4}$에서 $a=8$이다."
+      },
+      "196": {
+        "q": "양수 $a$에 대하여 닫힌구간 $[0,\\,2a]$에서 정의된 함수 $f(x)=\\cos\\frac{\\pi x}{a}$가 있다. 함수 $y=f(x)$의 그래프가 직선 $y=\\frac{\\sqrt{2}}{2}$과 만나는 두 점을 각각 $\\mathrm{A}$, $\\mathrm{B}$라 하고, 직선 $y=-\\frac{\\sqrt{2}}{2}$과 만나는 두 점을 각각 $\\mathrm{C}$, $\\mathrm{D}$라 하자. 사각형 $\\mathrm{ACDB}$의 넓이가 $4\\sqrt{2}$일 때, $a\\times\\overline{\\mathrm{AB}}$의 값을 구하시오. (단, 점 $\\mathrm{A}$의 $x$좌표는 점 $\\mathrm{B}$의 $x$좌표보다 작고, 점 $\\mathrm{C}$의 $x$좌표는 점 $\\mathrm{D}$의 $x$좌표보다 작다.)",
+        "ans": "24",
+        "sol": "$0\\le x\\le 2a$에서 $\\frac{\\pi x}{a}$는 $0$부터 $2\\pi$까지의 값을 갖는다. $\\cos\\frac{\\pi x}{a}=\\frac{\\sqrt{2}}{2}$인 $x$는 $x=\\frac{a}{4}$, $\\frac{7a}{4}$이므로 $\\mathrm{A}\\left(\\frac{a}{4},\\,\\frac{\\sqrt{2}}{2}\\right)$, $\\mathrm{B}\\left(\\frac{7a}{4},\\,\\frac{\\sqrt{2}}{2}\\right)$이고 $\\overline{\\mathrm{AB}}=\\frac{7a}{4}-\\frac{a}{4}=\\frac{3a}{2}$이다. $\\cos\\frac{\\pi x}{a}=-\\frac{\\sqrt{2}}{2}$인 $x$는 $x=\\frac{3a}{4}$, $\\frac{5a}{4}$이므로 $\\mathrm{C}\\left(\\frac{3a}{4},\\,-\\frac{\\sqrt{2}}{2}\\right)$, $\\mathrm{D}\\left(\\frac{5a}{4},\\,-\\frac{\\sqrt{2}}{2}\\right)$이고 $\\overline{\\mathrm{CD}}=\\frac{a}{2}$이다. 사각형 $\\mathrm{ACDB}$는 $\\overline{\\mathrm{AB}}\\parallel\\overline{\\mathrm{CD}}$인 등변사다리꼴이고 높이는 $\\frac{\\sqrt{2}}{2}-\\left(-\\frac{\\sqrt{2}}{2}\\right)=\\sqrt{2}$이므로 그 넓이는 $\\frac{1}{2}\\left(\\frac{3a}{2}+\\frac{a}{2}\\right)\\cdot\\sqrt{2}=a\\sqrt{2}$이다. $a\\sqrt{2}=4\\sqrt{2}$에서 $a=4$이다. 따라서 $\\overline{\\mathrm{AB}}=\\frac{3}{2}\\cdot 4=6$이고 $a\\times\\overline{\\mathrm{AB}}=4\\times 6=24$이다."
+      },
+      "197": {
+        "q": "$0\\le x<4\\pi$일 때, 방정식 $4\\sin^2 x+4\\cos\\left(\\frac{\\pi}{2}+x\\right)-3=0$의 모든 해의 합을 구하시오.",
+        "ans": "$10\\pi$",
+        "sol": "$\\cos\\left(\\frac{\\pi}{2}+x\\right)=-\\sin x$이므로 방정식은 $4\\sin^2 x-4\\sin x-3=0$, 즉 $(2\\sin x-3)(2\\sin x+1)=0$이다. $\\sin x=\\frac{3}{2}$은 불가능하므로 $\\sin x=-\\frac{1}{2}$이다. $0\\le x<4\\pi$에서 $\\sin x=-\\frac{1}{2}$의 해는 $x=\\frac{7\\pi}{6}$, $\\frac{11\\pi}{6}$, $\\frac{19\\pi}{6}$, $\\frac{23\\pi}{6}$이다. 따라서 모든 해의 합은 $\\frac{7\\pi+11\\pi+19\\pi+23\\pi}{6}=\\frac{60\\pi}{6}=10\\pi$이다."
+      },
+      "198": {
+        "q": "$0\\le x\\le 2\\pi$일 때, 방정식 $2\\sin^2 x-\\cos x=k$의 서로 다른 실근의 개수가 $3$이다. 이 세 실근 중 가장 큰 실근을 $\\alpha$라 할 때, $k\\times\\alpha$의 값을 구하시오. (단, $k$는 상수이다.)",
+        "ans": "$\\frac{5\\pi}{3}$",
+        "sol": "$c=\\cos x$ ($-1\\le c\\le 1$)라 하면 $2\\sin^2 x-\\cos x=2(1-c^2)-c=-2c^2-c+2=k$이다. $0\\le x\\le 2\\pi$에서 $-1<c<1$인 $c$에 대하여 $x$는 $2$개, $c=-1$이면 $x=\\pi$의 $1$개, $c=1$이면 $x=0$, $2\\pi$의 $2$개가 존재한다. 실근의 개수가 $3$이 되려면 $c=-1$이 근이어야 하므로 $k=-2(-1)^2-(-1)+2=1$이다. $k=1$이면 $-2c^2-c+2=1$에서 $2c^2+c-1=0$, $(2c-1)(c+1)=0$이므로 $c=\\frac{1}{2}$ 또는 $c=-1$이다. $c=-1$이면 $x=\\pi$이고 $c=\\frac{1}{2}$이면 $x=\\frac{\\pi}{3}$, $\\frac{5\\pi}{3}$이다. 따라서 세 실근은 $\\frac{\\pi}{3}$, $\\pi$, $\\frac{5\\pi}{3}$이고 가장 큰 실근은 $\\alpha=\\frac{5\\pi}{3}$이다. 그러므로 $k\\times\\alpha=1\\cdot\\frac{5\\pi}{3}=\\frac{5\\pi}{3}$이다."
+      },
+      "199": {
+        "q": "$0\\le x<2\\pi$일 때, 방정식 $\\sin 5x=\\frac{1}{2}$의 서로 다른 실근의 개수를 구하시오.",
+        "ans": "10",
+        "sol": "$u=5x$라 하면 $0\\le x<2\\pi$일 때 $0\\le u<10\\pi$이다. $0\\le u<10\\pi$에서 $\\sin u=\\frac{1}{2}$인 $u$는 $2\\pi$의 길이를 갖는 구간마다 $2$개씩 있고, $[0,\\,10\\pi)$는 이러한 구간 $5$개로 나누어지므로 해는 모두 $2\\times 5=10$개이다. (구체적으로 $u=\\frac{\\pi}{6}$, $\\frac{5\\pi}{6}$, $\\frac{13\\pi}{6}$, $\\frac{17\\pi}{6}$, $\\frac{25\\pi}{6}$, $\\frac{29\\pi}{6}$, $\\frac{37\\pi}{6}$, $\\frac{41\\pi}{6}$, $\\frac{49\\pi}{6}$, $\\frac{53\\pi}{6}$이다.) 따라서 구하는 실근의 개수는 $10$이다."
+      },
+      "200": {
+        "q": "$0\\le x<2\\pi$에서 $x$에 대한 방정식 $\\left|\\cos x+\\frac{1}{3}\\right|=k$가 서로 다른 $3$개의 실근을 갖도록 하는 실수 $k$의 값을 $\\alpha$라 할 때, $30\\alpha$의 값을 구하시오.",
+        "ans": "20",
+        "sol": "$c=\\cos x$ ($-1\\le c\\le 1$)라 하면 $\\left|c+\\frac{1}{3}\\right|=k$이다. $0\\le x<2\\pi$에서 $-1<c<1$인 $c$에 대하여 $x$는 $2$개, $c=-1$이면 $x=\\pi$의 $1$개, $c=1$이면 $x=0$의 $1$개가 존재한다. 실근이 $3$개가 되려면 $c=-1$이 근이고 다른 하나의 근이 $-1<c<1$이어야 한다. $c=-1$일 때 $\\left|-1+\\frac{1}{3}\\right|=\\frac{2}{3}$이므로 $\\alpha=\\frac{2}{3}$이다. 이때 $\\left|c+\\frac{1}{3}\\right|=\\frac{2}{3}$에서 $c+\\frac{1}{3}=\\pm\\frac{2}{3}$이므로 $c=\\frac{1}{3}$ 또는 $c=-1$이다. $c=-1$이면 $x=\\pi$이고, $c=\\frac{1}{3}$이면 $x$가 $2$개 존재하므로 실근은 모두 $3$개이다. (한편 $c=1$일 때는 $\\left|1+\\frac{1}{3}\\right|=\\frac{4}{3}$이고 $\\left|c+\\frac{1}{3}\\right|=\\frac{4}{3}$의 해는 $c=1$뿐이므로 실근이 $1$개이다.) 따라서 $30\\alpha=30\\cdot\\frac{2}{3}=20$이다."
+      },
+      "201": {
+        "q": "$0\\le x<2\\pi$일 때, 방정식 $\\sin x=-\\sqrt{3}(1+\\cos x)$의 모든 해의 합을 구하시오.",
+        "ans": "$\\frac{7\\pi}{3}$",
+        "sol": "$\\sin x=2\\sin\\frac{x}{2}\\cos\\frac{x}{2}$, $1+\\cos x=2\\cos^2\\frac{x}{2}$이므로 방정식은 $2\\sin\\frac{x}{2}\\cos\\frac{x}{2}=-2\\sqrt{3}\\cos^2\\frac{x}{2}$, 즉 $\\cos\\frac{x}{2}\\left(\\sin\\frac{x}{2}+\\sqrt{3}\\cos\\frac{x}{2}\\right)=0$이다. (i) $\\cos\\frac{x}{2}=0$이면 $\\frac{x}{2}=\\frac{\\pi}{2}+k\\pi$에서 $x=\\pi+2k\\pi$이고, $0\\le x<2\\pi$인 해는 $x=\\pi$이다. (ii) $\\sin\\frac{x}{2}+\\sqrt{3}\\cos\\frac{x}{2}=0$이면 $\\tan\\frac{x}{2}=-\\sqrt{3}$에서 $\\frac{x}{2}=-\\frac{\\pi}{3}+k\\pi$, $x=-\\frac{2\\pi}{3}+2k\\pi$이고 $0\\le x<2\\pi$인 해는 $x=\\frac{4\\pi}{3}$이다. 따라서 모든 해의 합은 $\\pi+\\frac{4\\pi}{3}=\\frac{7\\pi}{3}$이다."
+      },
+      "202": {
+        "q": "$0\\le x<2$에서 정의된 함수 $f(x)$가 $n-1\\le x<n$일 때 $f(x)=2^n\\sin\\pi x+3$이다. (단, $n=1,\\,2$) 함수 $y=f(x)$의 그래프 위의 점 중 $y$좌표가 자연수인 점의 개수를 구하시오.",
+        "ans": "9",
+        "sol": "(i) $0\\le x<1$일 때: $f(x)=2\\sin\\pi x+3$이고 $0\\le\\sin\\pi x\\le 1$이므로 $3\\le f(x)\\le 5$이다. $y$좌표가 자연수이려면 $y=3$, $4$, $5$이다. $2\\sin\\pi x+3=3$이면 $\\sin\\pi x=0$에서 $x=0$의 $1$개, $2\\sin\\pi x+3=4$이면 $\\sin\\pi x=\\frac{1}{2}$에서 $2$개, $2\\sin\\pi x+3=5$이면 $\\sin\\pi x=1$에서 $x=\\frac{1}{2}$의 $1$개이므로 모두 $4$개이다. (ii) $1\\le x<2$일 때: $f(x)=4\\sin\\pi x+3$이고 $-1\\le\\sin\\pi x\\le 0$이므로 $-1\\le f(x)\\le 3$이다. $y$좌표가 자연수이려면 $y=1$, $2$, $3$이다. $4\\sin\\pi x+3=3$이면 $\\sin\\pi x=0$에서 $x=1$의 $1$개, $4\\sin\\pi x+3=2$이면 $\\sin\\pi x=-\\frac{1}{4}$에서 $2$개, $4\\sin\\pi x+3=1$이면 $\\sin\\pi x=-\\frac{1}{2}$에서 $2$개이므로 모두 $5$개이다. 따라서 구하는 점의 개수는 $4+5=9$이다."
+      },
+      "203": {
+        "q": "$0<x\\le 2\\pi$일 때, 방정식 $\\sin^2 x=\\cos^2 x-\\cos x$와 부등식 $\\sin x<\\cos x$를 동시에 만족시키는 모든 $x$의 값의 합을 구하시오.",
+        "ans": "$\\frac{10\\pi}{3}$",
+        "sol": "$\\sin^2 x=1-\\cos^2 x$이므로 방정식은 $1-\\cos^2 x=\\cos^2 x-\\cos x$, 즉 $2\\cos^2 x-\\cos x-1=0$이다. $(2\\cos x+1)(\\cos x-1)=0$이므로 $\\cos x=-\\frac{1}{2}$ 또는 $\\cos x=1$이다. (i) $\\cos x=1$이면 $0<x\\le 2\\pi$에서 $x=2\\pi$이고, 이때 $\\sin 2\\pi=0<\\cos 2\\pi=1$이므로 부등식을 만족한다. (ii) $\\cos x=-\\frac{1}{2}$이면 $x=\\frac{2\\pi}{3}$ 또는 $x=\\frac{4\\pi}{3}$이다. $x=\\frac{2\\pi}{3}$일 때 $\\sin\\frac{2\\pi}{3}=\\frac{\\sqrt{3}}{2}>\\cos\\frac{2\\pi}{3}=-\\frac{1}{2}$이므로 부등식을 만족하지 않고, $x=\\frac{4\\pi}{3}$일 때 $\\sin\\frac{4\\pi}{3}=-\\frac{\\sqrt{3}}{2}<-\\frac{1}{2}=\\cos\\frac{4\\pi}{3}$이므로 부등식을 만족한다. 따라서 구하는 $x$는 $x=\\frac{4\\pi}{3}$, $2\\pi$이고 그 합은 $\\frac{4\\pi}{3}+2\\pi=\\frac{10\\pi}{3}$이다."
+      },
+      "204": {
+        "q": "$0\\le x<2\\pi$에서 부등식 $2\\sin x+\\sqrt{3}<0$의 해가 $\\alpha<x<\\beta$일 때, $\\cos(\\beta-\\alpha)$의 값을 구하시오.",
+        "ans": "$\\frac{1}{2}$",
+        "sol": "$2\\sin x+\\sqrt{3}<0$에서 $\\sin x<-\\frac{\\sqrt{3}}{2}$이다. $0\\le x<2\\pi$에서 이 부등식의 해는 $\\frac{4\\pi}{3}<x<\\frac{5\\pi}{3}$이므로 $\\alpha=\\frac{4\\pi}{3}$, $\\beta=\\frac{5\\pi}{3}$이다. 따라서 $\\beta-\\alpha=\\frac{5\\pi}{3}-\\frac{4\\pi}{3}=\\frac{\\pi}{3}$이고 $\\cos(\\beta-\\alpha)=\\cos\\frac{\\pi}{3}=\\frac{1}{2}$이다."
+      },
+      "205": {
+        "q": "$0 \\le \\theta < 2\\pi$일 때, $x$에 대한 이차방정식 $x^{2}-(2\\sin\\theta)x+5\\sin\\theta-3\\cos^{2}\\theta+5=0$이 실근을 갖도록 하는 $\\theta$의 값의 범위가 $\\alpha \\le \\theta \\le \\beta$이다. $2\\beta-\\alpha$의 값을 구하시오.",
+        "ans": "$\\frac{5}{2}\\pi$",
+        "sol": "판별식을 $D$라 하면 $\\frac{D}{4}=\\sin^{2}\\theta-(5\\sin\\theta-3\\cos^{2}\\theta+5)$이고 $\\cos^{2}\\theta=1-\\sin^{2}\\theta$이므로 $\\frac{D}{4}=\\sin^{2}\\theta-5\\sin\\theta+3-3\\sin^{2}\\theta-5=-2\\sin^{2}\\theta-5\\sin\\theta-2$이다. 실근을 가지려면 $-2\\sin^{2}\\theta-5\\sin\\theta-2 \\ge 0$, 즉 $2\\sin^{2}\\theta+5\\sin\\theta+2 \\le 0$이고 $(2\\sin\\theta+1)(\\sin\\theta+2) \\le 0$에서 $-2 \\le \\sin\\theta \\le -\\frac{1}{2}$이다. $\\sin\\theta \\ge -1$이므로 $\\sin\\theta \\le -\\frac{1}{2}$이고, $0 \\le \\theta<2\\pi$에서 $\\frac{7}{6}\\pi \\le \\theta \\le \\frac{11}{6}\\pi$이다. 따라서 $\\alpha=\\frac{7}{6}\\pi$, $\\beta=\\frac{11}{6}\\pi$이므로 $2\\beta-\\alpha=\\frac{22}{6}\\pi-\\frac{7}{6}\\pi=\\frac{15}{6}\\pi=\\frac{5}{2}\\pi$이다."
+      },
+      "206": {
+        "q": "$0<x<\\pi$에서 부등식 $(2^{x}-4)\\left(\\sin x-\\frac{1}{2}\\right)<0$을 만족시키는 $x$의 값의 범위가 $a<x<b$ 또는 $c<x<d$ ($b<c$)일 때, $(b-a)+(d-c)$의 값을 구하시오.",
+        "ans": "$2$",
+        "sol": "$2^{x}-4=0$인 $x$는 $x=2$이고 $x<2$에서 $2^{x}-4<0$, $x>2$에서 $2^{x}-4>0$이다. 또 $0<x<\\pi$에서 $\\sin x=\\frac{1}{2}$인 $x$는 $\\frac{\\pi}{6}$, $\\frac{5}{6}\\pi$이고 $\\frac{\\pi}{6}<x<\\frac{5}{6}\\pi$일 때 $\\sin x>\\frac{1}{2}$이다. (i) $x<2$이고 $\\sin x>\\frac{1}{2}$인 범위는 $2<\\frac{5}{6}\\pi$이므로 $\\frac{\\pi}{6}<x<2$이다. (ii) $x>2$이고 $\\sin x<\\frac{1}{2}$인 범위는 $\\frac{5}{6}\\pi<x<\\pi$이다. 따라서 $a=\\frac{\\pi}{6}$, $b=2$, $c=\\frac{5}{6}\\pi$, $d=\\pi$이고 $(b-a)+(d-c)=\\left(2-\\frac{\\pi}{6}\\right)+\\left(\\pi-\\frac{5}{6}\\pi\\right)=2-\\frac{\\pi}{6}+\\frac{\\pi}{6}=2$이다."
+      },
+      "207": {
+        "q": "모든 실수 $x$에 대하여 부등식 $\\cos^{2}x+2\\cos x+3k-1 \\ge 0$이 성립하도록 하는 실수 $k$의 최솟값을 구하시오.",
+        "ans": "$\\frac{2}{3}$",
+        "sol": "$t=\\cos x$라 하면 $-1 \\le t \\le 1$이고 주어진 부등식은 $t^{2}+2t+3k-1 \\ge 0$이다. $f(t)=t^{2}+2t+3k-1=(t+1)^{2}+3k-2$는 $-1 \\le t \\le 1$에서 증가하므로 최솟값은 $f(-1)=3k-2$이다. 모든 $t$에 대하여 성립하려면 $3k-2 \\ge 0$이어야 하므로 $k \\ge \\frac{2}{3}$이고, $k$의 최솟값은 $\\frac{2}{3}$이다."
+      },
+      "208": {
+        "q": "$135^\\circ=a\\pi$ (라디안), $\\frac{2}{3}\\pi=b^\\circ$일 때, $ab$의 값을 구하시오.",
+        "ans": "$90$",
+        "sol": "$180^\\circ=\\pi$이므로 $135^\\circ=\\frac{135}{180}\\pi=\\frac{3}{4}\\pi$에서 $a=\\frac{3}{4}$이다. 또 $\\frac{2}{3}\\pi=\\frac{2}{3}\\times 180^\\circ=120^\\circ$에서 $b=120$이다. 따라서 $ab=\\frac{3}{4}\\times 120=90$이다."
+      },
+      "209": {
+        "q": "두 함수 $y=\\cos\\frac{ax}{2}$, $y=\\tan\\frac{3x}{b}$의 주기가 서로 같게 되는 두 자연수 $a$, $b$에 대하여 $a+b$의 최솟값을 구하시오.",
+        "ans": "$7$",
+        "sol": "$y=\\cos\\frac{ax}{2}$의 주기는 $\\frac{2\\pi}{a/2}=\\frac{4\\pi}{a}$이고 $y=\\tan\\frac{3x}{b}$의 주기는 $\\frac{\\pi}{3/b}=\\frac{b\\pi}{3}$이다. 두 주기가 같으므로 $\\frac{4\\pi}{a}=\\frac{b\\pi}{3}$에서 $ab=12$이다. $ab=12$인 자연수 $a$, $b$의 순서쌍 중 $a+b$가 최소인 것은 $(a,b)=(3,4)$ 또는 $(4,3)$일 때이고 그 값은 $7$이다."
+      },
+      "210": {
+        "q": "점 $P(a, 2\\sqrt{a+1})$이 원점 $O$를 지나는 반직선 위에 있고, 이 반직선이 $x$축의 양의 방향과 이루는 각의 크기를 $\\theta$라 하자. $\\cos\\theta=\\frac{4}{5}$일 때, $a$의 값을 구하시오. (단, $a>-1$)",
+        "ans": "$8$",
+        "sol": "$\\overline{OP}=\\sqrt{a^{2}+4(a+1)}=\\sqrt{(a+2)^{2}}=a+2$이다($a>-1$이므로 $a+2>0$). $\\cos\\theta=\\frac{a}{\\overline{OP}}=\\frac{a}{a+2}=\\frac{4}{5}$에서 $5a=4a+8$이므로 $a=8$이다."
+      },
+      "211": {
+        "q": "$0 \\le x<2\\pi$에서 두 조건 $\\tan x<0$, $\\sqrt{2}\\cos x+1<0$을 동시에 만족시키는 $x$의 값의 범위가 $\\alpha<x<\\beta$일 때, $\\alpha+\\beta$의 값을 구하시오.",
+        "ans": "$\\frac{7}{4}\\pi$",
+        "sol": "$\\tan x<0$인 범위는 $\\frac{\\pi}{2}<x<\\pi$ 또는 $\\frac{3}{2}\\pi<x<2\\pi$이고, $\\sqrt{2}\\cos x+1<0$에서 $\\cos x<-\\frac{\\sqrt{2}}{2}$이므로 $\\frac{3}{4}\\pi<x<\\frac{5}{4}\\pi$이다. 두 범위의 공통부분은 $\\frac{3}{4}\\pi<x<\\pi$이므로 $\\alpha=\\frac{3}{4}\\pi$, $\\beta=\\pi$이고 $\\alpha+\\beta=\\frac{7}{4}\\pi$이다."
+      },
+      "212": {
+        "q": "$0 \\le x<2\\pi$에서 $x$에 대한 방정식 $2\\sin^{2}x+a\\cos x-1=0$이 서로 다른 세 실근 $\\frac{\\pi}{3}$, $\\alpha$, $\\beta$ ($\\alpha<\\beta$)를 갖도록 하는 상수 $a$에 대하여 $\\alpha\\beta$의 값을 구하시오.",
+        "ans": "$\\frac{5}{3}\\pi^{2}$",
+        "sol": "$x=\\frac{\\pi}{3}$이 근이므로 $2\\left(\\frac{\\sqrt{3}}{2}\\right)^{2}+a\\cdot\\frac{1}{2}-1=0$에서 $\\frac{3}{2}+\\frac{a}{2}-1=0$, $a=-1$이다. $\\cos x=t$라 하면 $\\sin^{2}x=1-t^{2}$이므로 $2(1-t^{2})-t-1=0$, $2t^{2}+t-1=0$, $(2t-1)(t+1)=0$에서 $t=\\frac{1}{2}$ 또는 $t=-1$이다. $\\cos x=\\frac{1}{2}$에서 $x=\\frac{\\pi}{3}$, $\\frac{5}{3}\\pi$이고 $\\cos x=-1$에서 $x=\\pi$이다. 따라서 $\\alpha=\\pi$, $\\beta=\\frac{5}{3}\\pi$이므로 $\\alpha\\beta=\\frac{5}{3}\\pi^{2}$이다."
+      },
+      "213": {
+        "q": "반지름의 길이가 $r$인 원 $O$ 위에 서로 다른 두 점 $A$, $B$가 있다. 선분 $OA$를 시초선으로 하고 각의 크기가 $\\frac{\\pi}{6}$인 반직선이 원 $O$와 만나는 점을 $P$라 하자. 호 $AB$의 길이가 호 $AP$의 길이의 $2$배이고 삼각형 $AOB$의 넓이가 $6\\sqrt{3}$일 때, 선분 $AP$를 포함하는 부채꼴 $AOP$의 넓이를 구하시오.",
+        "ans": "$2\\pi$",
+        "sol": "$\\angle AOP=\\frac{\\pi}{6}$이고 호의 길이는 중심각의 크기에 비례하므로 호 $AB$의 길이가 호 $AP$의 길이의 $2$배이면 $\\angle AOB=2\\times\\frac{\\pi}{6}=\\frac{\\pi}{3}$이다. 삼각형 $AOB$의 넓이는 $\\frac{1}{2}r^{2}\\sin\\frac{\\pi}{3}=\\frac{\\sqrt{3}}{4}r^{2}=6\\sqrt{3}$이므로 $r^{2}=24$이다. 따라서 부채꼴 $AOP$의 넓이는 $\\frac{1}{2}r^{2}\\times\\frac{\\pi}{6}=\\frac{1}{2}\\times 24\\times\\frac{\\pi}{6}=2\\pi$이다."
+      },
+      "214": {
+        "q": "한 변의 길이가 $10$인 정삼각형 $ABC$에서 선분 $AB$ 위의 점 $P$, 선분 $AC$ 위의 두 점 $Q$, $S$, 선분 $BC$ 위의 점 $R$에 대하여 중심이 $A$이고 반지름의 길이가 $AP$인 부채꼴 $APQ$, 중심이 $B$이고 반지름의 길이가 $BP$인 부채꼴 $BPR$, 중심이 $C$이고 반지름의 길이가 $CQ$인 부채꼴 $CQS$를 그린다. 세 호 $PQ$, $PR$, $QS$의 길이의 합이 $\\frac{16}{3}\\pi$일 때, 선분 $AP$의 길이를 구하시오.",
+        "ans": "$4$",
+        "sol": "$\\overline{AP}=x$라 하면 $\\overline{BP}=10-x$이고 $\\overline{AQ}=\\overline{AP}=x$이므로 $\\overline{CQ}=10-x$이다. 세 부채꼴의 중심각의 크기는 정삼각형의 한 각과 같으므로 모두 $\\frac{\\pi}{3}$이다. 따라서 세 호의 길이의 합은 $x\\cdot\\frac{\\pi}{3}+(10-x)\\cdot\\frac{\\pi}{3}+(10-x)\\cdot\\frac{\\pi}{3}=\\frac{(20-x)\\pi}{3}$이다. $\\frac{(20-x)\\pi}{3}=\\frac{16}{3}\\pi$에서 $20-x=16$이므로 $x=4$이다."
+      },
+      "215": {
+        "q": "$\\frac{3}{2}\\pi<\\theta<2\\pi$이고 $\\sin^{2}\\theta=\\frac{16}{25}$일 때, $\\frac{\\tan\\theta}{\\cos\\theta}$의 값을 구하시오.",
+        "ans": "$-\\frac{20}{9}$",
+        "sol": "$\\frac{3}{2}\\pi<\\theta<2\\pi$에서 $\\sin\\theta<0$이므로 $\\sin\\theta=-\\frac{4}{5}$이고 $\\cos^{2}\\theta=1-\\frac{16}{25}=\\frac{9}{25}$이다. 이때 $\\cos\\theta>0$이다. $\\frac{\\tan\\theta}{\\cos\\theta}=\\frac{\\sin\\theta}{\\cos^{2}\\theta}=\\frac{-\\frac{4}{5}}{\\frac{9}{25}}=-\\frac{4}{5}\\times\\frac{25}{9}=-\\frac{20}{9}$이다."
+      },
+      "216": {
+        "q": "$\\sin^{2}\\frac{\\pi}{8}+\\sin^{2}\\frac{3}{8}\\pi+\\sin^{2}\\left(\\frac{\\pi}{2}+\\frac{5}{8}\\pi\\right)+\\sin^{2}\\left(\\frac{\\pi}{2}+\\frac{7}{8}\\pi\\right)$의 값을 구하시오.",
+        "ans": "$2$",
+        "sol": "$\\sin\\left(\\frac{\\pi}{2}+t\\right)=\\cos t$이므로 주어진 식은 $\\sin^{2}\\frac{\\pi}{8}+\\sin^{2}\\frac{3}{8}\\pi+\\cos^{2}\\frac{5}{8}\\pi+\\cos^{2}\\frac{7}{8}\\pi$이다. $\\cos\\frac{5}{8}\\pi=-\\cos\\frac{3}{8}\\pi$, $\\cos\\frac{7}{8}\\pi=-\\cos\\frac{\\pi}{8}$이므로 $\\cos^{2}\\frac{5}{8}\\pi=\\cos^{2}\\frac{3}{8}\\pi$, $\\cos^{2}\\frac{7}{8}\\pi=\\cos^{2}\\frac{\\pi}{8}$이다. 따라서 주어진 식은 $\\left(\\sin^{2}\\frac{\\pi}{8}+\\cos^{2}\\frac{\\pi}{8}\\right)+\\left(\\sin^{2}\\frac{3}{8}\\pi+\\cos^{2}\\frac{3}{8}\\pi\\right)=1+1=2$이다."
+      },
+      "217": {
+        "q": "$x$에 대한 이차방정식 $25x^{2}-30x+k=0$의 두 근이 $\\sin\\theta+\\cos\\theta$, $\\sin\\theta-\\cos\\theta$일 때, 상수 $k$의 값을 구하시오.",
+        "ans": "$-7$",
+        "sol": "두 근의 합은 $\\frac{30}{25}=\\frac{6}{5}$이고 $(\\sin\\theta+\\cos\\theta)+(\\sin\\theta-\\cos\\theta)=2\\sin\\theta$이므로 $2\\sin\\theta=\\frac{6}{5}$, $\\sin\\theta=\\frac{3}{5}$이다. 그러면 $\\cos^{2}\\theta=1-\\frac{9}{25}=\\frac{16}{25}$이다. 두 근의 곱은 $\\frac{k}{25}$이고 $(\\sin\\theta+\\cos\\theta)(\\sin\\theta-\\cos\\theta)=\\sin^{2}\\theta-\\cos^{2}\\theta=\\frac{9}{25}-\\frac{16}{25}=-\\frac{7}{25}$이므로 $\\frac{k}{25}=-\\frac{7}{25}$에서 $k=-7$이다."
+      },
+      "218": {
+        "q": "$0 \\le x \\le \\frac{\\pi}{2}$에서 곡선 $y=\\sin 4x$가 직선 $y=\\frac{1}{2}$과 만나는 두 점의 $x$좌표를 $a$, $b$ ($a<b$), 직선 $y=-\\frac{1}{2}$과 만나는 두 점의 $x$좌표를 $c$, $d$ ($c<d$)라 할 때, $\\cos(a+b+c+d)$의 값을 구하시오.",
+        "ans": "$-1$",
+        "sol": "$t=4x$라 하면 $0 \\le t \\le 2\\pi$이다. $\\sin t=\\frac{1}{2}$인 $t$는 $\\frac{\\pi}{6}$, $\\frac{5}{6}\\pi$이므로 $a=\\frac{\\pi}{24}$, $b=\\frac{5}{24}\\pi$이고 $a+b=\\frac{\\pi}{4}$이다. $\\sin t=-\\frac{1}{2}$인 $t$는 $\\frac{7}{6}\\pi$, $\\frac{11}{6}\\pi$이므로 $c=\\frac{7}{24}\\pi$, $d=\\frac{11}{24}\\pi$이고 $c+d=\\frac{18}{24}\\pi=\\frac{3}{4}\\pi$이다. 따라서 $a+b+c+d=\\pi$이고 $\\cos(a+b+c+d)=\\cos\\pi=-1$이다."
+      },
+      "219": {
+        "q": "두 곡선 $y=2\\sin 6\\pi x$와 $y=\\frac{1}{2}x$가 만나는 서로 다른 점의 개수를 구하시오.",
+        "ans": "$47$",
+        "sol": "$-2 \\le 2\\sin 6\\pi x \\le 2$이므로 만나는 점은 $\\left|\\frac{1}{2}x\\right| \\le 2$에서 $-4 \\le x \\le 4$이다. $y=2\\sin 6\\pi x$의 주기는 $\\frac{1}{3}$이고 $0<x \\le 4$에는 길이가 $\\frac{1}{3}$인 구간이 $12$개 있다. $\\left(0,\\frac{1}{3}\\right]$에서는 $2\\sin 6\\pi x$가 직선 $y=\\frac{1}{2}x$보다 위에 있다가 감소하며 한 번 만나므로 교점이 $1$개이고, 각 구간 $\\left(\\frac{k}{3},\\frac{k+1}{3}\\right]$ ($k=1,2,\\cdots,11$)의 왼쪽 끝에서 곡선의 $y$좌표는 $0$, 직선의 $y$좌표는 양수이고 오른쪽 끝에서 곡선의 $y$좌표는 $0$, 직선의 $y$좌표는 더 큰 양수이며 그 사이에서 곡선이 직선보다 위로 올라가므로 교점이 $2$개씩이다. 따라서 $0<x \\le 4$에서 $1+11\\times 2=23$개이고 $x<0$인 부분에서도 대칭이므로 $23$개이다. 원점도 교점이므로 모두 $23+23+1=47$개이다."
+      },
+      "220": {
+        "q": "함수 $y=2\\sin^{2}x+\\cos x+1$의 최댓값과 최솟값을 각각 $M$, $m$이라 할 때, $M+m$의 값을 구하시오.",
+        "ans": "$\\frac{25}{8}$",
+        "sol": "$\\sin^{2}x=1-\\cos^{2}x$이므로 $y=2(1-\\cos^{2}x)+\\cos x+1=-2\\cos^{2}x+\\cos x+3$이다. $t=\\cos x$라 하면 $-1 \\le t \\le 1$이고 $y=-2t^{2}+t+3=-2\\left(t-\\frac{1}{4}\\right)^{2}+\\frac{25}{8}$이다. $-1 \\le t \\le 1$에서 $t=\\frac{1}{4}$일 때 최댓값 $M=\\frac{25}{8}$이고, $t=-1$일 때 최솟값 $m=-2-1+3=0$이다. 따라서 $M+m=\\frac{25}{8}$이다."
+      },
+      "221": {
+        "q": "반지름의 길이가 $r$, 중심각의 크기가 $\\theta$인 부채꼴의 호의 길이가 $10$이고 넓이가 $25$일 때, $\\theta$의 값을 구하시오.",
+        "ans": "$2$",
+        "sol": "호의 길이를 $l$, 넓이를 $S$라 하면 $S=\\frac{1}{2}lr$이므로 $25=\\frac{1}{2}\\times 10\\times r$에서 $r=5$이다. 또 $l=r\\theta$이므로 $10=5\\theta$에서 $\\theta=2$이다."
+      },
+      "222": {
+        "q": "$0 \\le x<2\\pi$에서 두 조건 $|\\cos x|<\\frac{1}{2}$, $\\sin x\\cos x<0$을 동시에 만족시키는 $x$의 값의 범위가 $a\\pi<x<b\\pi$ 또는 $c\\pi<x<d\\pi$일 때, $a+b+c+d$의 값을 구하시오.",
+        "ans": "$\\frac{13}{3}$",
+        "sol": "$|\\cos x|<\\frac{1}{2}$에서 $-\\frac{1}{2}<\\cos x<\\frac{1}{2}$이므로 $\\frac{\\pi}{3}<x<\\frac{2}{3}\\pi$ 또는 $\\frac{4}{3}\\pi<x<\\frac{5}{3}\\pi$이다. $\\sin x\\cos x<0$은 $\\sin x$와 $\\cos x$의 부호가 서로 다르다는 뜻이므로 $x$가 나타내는 동경이 제2사분면 또는 제4사분면에 있을 때이다. 두 범위의 공통부분은 $\\frac{\\pi}{2}<x<\\frac{2}{3}\\pi$ 또는 $\\frac{3}{2}\\pi<x<\\frac{5}{3}\\pi$이다. 따라서 $a=\\frac{1}{2}$, $b=\\frac{2}{3}$, $c=\\frac{3}{2}$, $d=\\frac{5}{3}$이고 $a+b+c+d=2+\\frac{2}{3}+\\frac{5}{3}=2+\\frac{7}{3}=\\frac{13}{3}$이다."
+      },
+      "223": {
+        "q": "$0 \\le x<2\\pi$에서 부등식 $\\cos^{2}x-\\sin^{2}x-4\\cos x+1>0$을 만족시키는 $x$의 값의 범위가 $\\alpha<x<\\beta$일 때, $\\beta-\\alpha$의 값을 구하시오.",
+        "ans": "$\\pi$",
+        "sol": "$\\sin^{2}x=1-\\cos^{2}x$이므로 $\\cos^{2}x-\\sin^{2}x-4\\cos x+1=2\\cos^{2}x-4\\cos x=2\\cos x(\\cos x-2)$이다. $\\cos x-2<0$이므로 주어진 부등식은 $\\cos x<0$과 같다. $0 \\le x<2\\pi$에서 $\\cos x<0$인 범위는 $\\frac{\\pi}{2}<x<\\frac{3}{2}\\pi$이므로 $\\alpha=\\frac{\\pi}{2}$, $\\beta=\\frac{3}{2}\\pi$이고 $\\beta-\\alpha=\\pi$이다."
+      },
+      "224": {
+        "q": "$\\sin\\left(\\frac{\\pi}{2}-\\theta\\right)+3\\cos(-\\theta)=\\frac{2}{3}$일 때, $\\frac{\\sin\\theta}{\\cos^{2}\\theta}-\\frac{1}{1-\\sin\\theta}$의 값을 구하시오.",
+        "ans": "$-36$",
+        "sol": "$\\sin\\left(\\frac{\\pi}{2}-\\theta\\right)=\\cos\\theta$, $\\cos(-\\theta)=\\cos\\theta$이므로 $4\\cos\\theta=\\frac{2}{3}$에서 $\\cos\\theta=\\frac{1}{6}$이다. $\\frac{1}{1-\\sin\\theta}=\\frac{1+\\sin\\theta}{(1-\\sin\\theta)(1+\\sin\\theta)}=\\frac{1+\\sin\\theta}{\\cos^{2}\\theta}$이므로 $\\frac{\\sin\\theta}{\\cos^{2}\\theta}-\\frac{1}{1-\\sin\\theta}=\\frac{\\sin\\theta}{\\cos^{2}\\theta}-\\frac{1+\\sin\\theta}{\\cos^{2}\\theta}=-\\frac{1}{\\cos^{2}\\theta}$이다. 따라서 값은 $-\\frac{1}{\\left(\\frac{1}{6}\\right)^{2}}=-36$이다."
+      },
+      "225": {
+        "q": "닫힌구간 $[0, 2\\pi]$에서 정의된 함수 $f(x)=a\\cos bx+1$이 $x=\\frac{\\pi}{2}$에서 최댓값 $7$을 갖도록 하는 두 자연수 $a$, $b$의 순서쌍 $(a,b)$에 대하여 $a+b$의 최솟값을 구하시오.",
+        "ans": "$10$",
+        "sol": "$a$, $b$가 자연수이므로 $-1 \\le \\cos bx \\le 1$에서 $f(x)$의 최댓값은 $a+1$이다. $a+1=7$에서 $a=6$이다. $x=\\frac{\\pi}{2}$에서 최댓값을 가지려면 $\\cos\\frac{b}{2}\\pi=1$이어야 하므로 $\\frac{b}{2}\\pi=2k\\pi$ ($k$는 자연수), 즉 $b=4k$이다. $b$의 최솟값은 $4$이므로 $a+b$의 최솟값은 $6+4=10$이다."
+      },
+      "226": {
+        "q": "$0 \\le x<2\\pi$일 때, 곡선 $y=|2\\sin 4x+1|$과 직선 $y=1$이 만나는 서로 다른 점의 개수를 구하시오.",
+        "ans": "$12$",
+        "sol": "$|2\\sin 4x+1|=1$에서 $2\\sin 4x+1=1$ 또는 $2\\sin 4x+1=-1$이다. (i) $\\sin 4x=0$일 때 $4x=k\\pi$이고 $0 \\le 4x<8\\pi$이므로 $k=0,1,\\cdots,7$의 $8$개이다. (ii) $\\sin 4x=-1$일 때 $4x=\\frac{3}{2}\\pi+2k\\pi$이고 $0 \\le 4x<8\\pi$이므로 $k=0,1,2,3$의 $4$개이다. 따라서 $8+4=12$개이다."
+      },
+      "227": {
+        "q": "$0$이 아닌 실수 $a$에 대하여 함수 $f(x)=\\begin{cases} a\\sin x & (x<0) \\\\ 2-2\\cos x & (x \\ge 0) \\end{cases}$가 있다. 닫힌구간 $[-\\pi, \\pi]$에서 함수 $f(x)$의 최댓값과 최솟값을 각각 $M$, $m$이라 하자. $M-m=6$을 만족시키는 모든 $a$의 값의 곱을 구하시오.",
+        "ans": "$-12$",
+        "sol": "$x \\ge 0$일 때 $2-2\\cos x$는 $x=\\pi$에서 최댓값 $4$, $x=0$에서 최솟값 $0$이다. $x<0$일 때 $\\sin x$의 값의 범위는 $[-1, 0]$이므로 $a\\sin x$의 값의 범위는 $a>0$이면 $[-a, 0]$, $a<0$이면 $[0, -a]$이다. (i) $a>0$이면 $M=4$, $m=-a$이므로 $4+a=6$에서 $a=2$이다. (ii) $a<0$이고 $-a \\le 4$이면 $M=4$, $m=0$이므로 $M-m=4$이다. (iii) $a<0$이고 $-a>4$이면 $M=-a$, $m=0$이므로 $-a=6$에서 $a=-6$이다. 따라서 모든 $a$의 값의 곱은 $2\\times(-6)=-12$이다."
+      },
+      "228": {
+        "q": "$0 \\le \\theta<2\\pi$일 때, 다음 두 조건을 만족시키는 $\\theta$의 값을 구하시오. (가) $\\sin\\theta\\cos\\theta<0$ (나) 좌표평면에서 각 $\\theta$를 나타내는 동경과 각 $4\\theta$를 나타내는 동경이 서로 일치한다.",
+        "ans": "$\\frac{2}{3}\\pi$",
+        "sol": "(나)에서 두 동경이 일치하므로 $4\\theta-\\theta=2k\\pi$, 즉 $3\\theta=2k\\pi$에서 $\\theta=\\frac{2}{3}k\\pi$ ($k=0,1,2$)이다. $\\theta=0$이면 $\\sin\\theta\\cos\\theta=0$이므로 (가)를 만족하지 않는다. $\\theta=\\frac{2}{3}\\pi$이면 $\\sin\\theta>0$, $\\cos\\theta<0$이므로 (가)를 만족하고, $\\theta=\\frac{4}{3}\\pi$이면 $\\sin\\theta<0$, $\\cos\\theta<0$이므로 $\\sin\\theta\\cos\\theta>0$이다. 따라서 $\\theta=\\frac{2}{3}\\pi$이다."
+      },
+      "229": {
+        "q": "$0<\\theta<2\\pi$일 때, 다음 두 조건을 만족시키는 $\\theta$에 대하여 $\\sin(\\pi+\\theta)+\\cos\\left(\\frac{\\pi}{2}+\\theta\\right)$의 값을 구하시오. (가) 좌표평면에서 각 $\\theta$를 나타내는 동경과 각 $7\\theta$를 나타내는 동경이 서로 일치한다. (나) $\\sin\\theta>0$, $\\cos\\theta<0$",
+        "ans": "$-\\sqrt{3}$",
+        "sol": "(가)에서 $7\\theta-\\theta=2k\\pi$이므로 $6\\theta=2k\\pi$, $\\theta=\\frac{k}{3}\\pi$ ($k=1,2,3,4,5$)이다. 이 중 (나)를 만족시키는 것은 $\\theta$가 나타내는 동경이 제2사분면에 있을 때이므로 $\\theta=\\frac{2}{3}\\pi$이다. $\\sin(\\pi+\\theta)=-\\sin\\theta$, $\\cos\\left(\\frac{\\pi}{2}+\\theta\\right)=-\\sin\\theta$이므로 주어진 식은 $-2\\sin\\theta=-2\\sin\\frac{2}{3}\\pi=-2\\times\\frac{\\sqrt{3}}{2}=-\\sqrt{3}$이다."
+      },
+      "230": {
+        "q": "양수 $k$에 대하여 집합 $\\left\\{x \\mid 0 \\le x<\\frac{3k\\pi}{2}, x \\ne \\frac{k\\pi}{2}\\right\\}$에서 정의된 함수 $f(x)=\\tan\\frac{x}{k}$이 있다. 점 $P(0, p)$ ($p>0$)를 지나고 $x$축에 평행한 직선이 함수 $y=f(x)$의 그래프와 만나는 두 점을 $A$, $B$ ($\\overline{PA}<\\overline{PB}$)라 하고, 직선 $y=-p$가 함수 $y=f(x)$의 그래프와 만나는 점을 $C$라 하자. $\\overline{AB}=4\\overline{PA}$이고 삼각형 $OCB$의 넓이가 $\\frac{4}{3}\\pi$일 때, $k+p$의 값을 구하시오. (단, $O$는 원점이다.)",
+        "ans": "$\\frac{7}{3}$",
+        "sol": "$\\alpha=\\arctan p$라 하면 $0<\\alpha<\\frac{\\pi}{2}$이고, $\\tan\\frac{x}{k}=p$의 해는 $\\frac{x}{k}=\\alpha+n\\pi$이다. $\\frac{3k\\pi}{2}$보다 작은 해는 $x=k\\alpha$, $x=k(\\alpha+\\pi)$이므로 $A(k\\alpha, p)$, $B(k(\\alpha+\\pi), p)$이다. $\\overline{PA}=k\\alpha$, $\\overline{AB}=k\\pi$이므로 $k\\pi=4k\\alpha$에서 $\\alpha=\\frac{\\pi}{4}$, $p=\\tan\\frac{\\pi}{4}=1$이다. 한편 $y=-1$과 만나는 점 $C$는 $\\frac{x}{k}=\\frac{3}{4}\\pi$일 때이므로 $C\\left(\\frac{3}{4}k\\pi, -1\\right)$이다. 두 점 $C$, $B\\left(\\frac{5}{4}k\\pi, 1\\right)$와 원점 $O$로 만든 삼각형의 넓이는 $\\frac{1}{2}\\left|\\frac{3}{4}k\\pi\\times 1-\\frac{5}{4}k\\pi\\times(-1)\\right|=\\frac{1}{2}\\times 2k\\pi=k\\pi$이다. $k\\pi=\\frac{4}{3}\\pi$에서 $k=\\frac{4}{3}$이므로 $k+p=\\frac{4}{3}+1=\\frac{7}{3}$이다."
+      },
+      "231": {
+        "q": "$0<x<2\\pi$에서 두 함수 $y=\\sin x$, $y=\\sin 3x$의 그래프의 교점의 개수를 $a$라 하고, 두 함수 $y=\\sin x$, $y=\\sin 2x$의 그래프의 교점의 개수를 $b$라 하자. $a+b$의 값을 구하시오.",
+        "ans": "$8$",
+        "sol": "$\\sin 3x=\\sin x$에서 $3x=x+2n\\pi$ 또는 $3x=\\pi-x+2n\\pi$이다. 앞의 식에서 $x=n\\pi$이므로 $0<x<2\\pi$인 해는 $x=\\pi$이고, 뒤의 식에서 $4x=(2n+1)\\pi$, $x=\\frac{2n+1}{4}\\pi$이므로 $x=\\frac{\\pi}{4}$, $\\frac{3}{4}\\pi$, $\\frac{5}{4}\\pi$, $\\frac{7}{4}\\pi$이다. 따라서 $a=5$이다. $\\sin 2x=\\sin x$에서 $2x=x+2n\\pi$ 또는 $2x=\\pi-x+2n\\pi$이다. 앞의 식에서 $x=2n\\pi$이므로 $0<x<2\\pi$인 해가 없고, 뒤의 식에서 $3x=(2n+1)\\pi$, $x=\\frac{\\pi}{3}$, $\\pi$, $\\frac{5}{3}\\pi$이다. 따라서 $b=3$이고 $a+b=8$이다."
+      },
+      "232": {
+        "q": "두 함수 $f(x)=\\log_{4}x+1$, $g(x)=3\\sin\\left(x+\\frac{\\pi}{6}\\right)+1$에 대하여 $\\frac{\\pi}{3} \\le x \\le \\frac{5}{6}\\pi$에서 합성함수 $(f \\circ g)(x)$의 최댓값과 최솟값의 합을 구하시오.",
+        "ans": "$3$",
+        "sol": "$\\frac{\\pi}{3} \\le x \\le \\frac{5}{6}\\pi$에서 $\\frac{\\pi}{2} \\le x+\\frac{\\pi}{6} \\le \\pi$이므로 $0 \\le \\sin\\left(x+\\frac{\\pi}{6}\\right) \\le 1$이고 $1 \\le g(x) \\le 4$이다. $(f \\circ g)(x)=\\log_{4}g(x)+1$은 $g(x)$가 증가하면 함께 증가하므로 $g(x)=4$일 때 최댓값 $\\log_{4}4+1=2$이고 $g(x)=1$일 때 최솟값 $\\log_{4}1+1=1$이다. 따라서 최댓값과 최솟값의 합은 $3$이다."
+      },
+      "233": {
+        "q": "두 양수 $a$, $b$에 대하여 함수 $f(x)=a\\cos bx$의 주기가 $6\\pi$이고 닫힌구간 $[\\pi, 3\\pi]$에서 함수 $f(x)$의 최댓값이 $3$일 때, $a+b$의 값을 구하시오.",
+        "ans": "$\\frac{19}{3}$",
+        "sol": "주기가 $6\\pi$이므로 $\\frac{2\\pi}{b}=6\\pi$에서 $b=\\frac{1}{3}$이다. $\\pi \\le x \\le 3\\pi$에서 $\\frac{\\pi}{3} \\le \\frac{x}{3} \\le \\pi$이고 이 구간에서 $\\cos\\frac{x}{3}$은 감소하므로 그 최댓값은 $x=\\pi$일 때 $\\cos\\frac{\\pi}{3}=\\frac{1}{2}$이다. 따라서 $f(x)$의 최댓값은 $\\frac{a}{2}=3$에서 $a=6$이고 $a+b=6+\\frac{1}{3}=\\frac{19}{3}$이다."
+      },
+      "234": {
+        "q": "$0 \\le x<2\\pi$에서 방정식 $\\left|\\cos 2x+\\frac{1}{4}\\right|=\\frac{1}{4}$을 만족시키는 $x$의 최댓값과 최솟값을 각각 $a$, $b$라 하고, 서로 다른 모든 $x$의 값의 합을 $c$라 하자. $\\frac{c}{a+b}$의 값을 구하시오.",
+        "ans": "$4$",
+        "sol": "$\\cos 2x+\\frac{1}{4}=\\frac{1}{4}$ 또는 $\\cos 2x+\\frac{1}{4}=-\\frac{1}{4}$이다. (i) $\\cos 2x=0$에서 $0 \\le 2x<4\\pi$이므로 $2x=\\frac{\\pi}{2}$, $\\frac{3}{2}\\pi$, $\\frac{5}{2}\\pi$, $\\frac{7}{2}\\pi$이고 $x=\\frac{\\pi}{4}$, $\\frac{3}{4}\\pi$, $\\frac{5}{4}\\pi$, $\\frac{7}{4}\\pi$이다. (ii) $\\cos 2x=-\\frac{1}{2}$에서 $2x=\\frac{2}{3}\\pi$, $\\frac{4}{3}\\pi$, $\\frac{8}{3}\\pi$, $\\frac{10}{3}\\pi$이고 $x=\\frac{\\pi}{3}$, $\\frac{2}{3}\\pi$, $\\frac{4}{3}\\pi$, $\\frac{5}{3}\\pi$이다. 따라서 최댓값 $a=\\frac{7}{4}\\pi$, 최솟값 $b=\\frac{\\pi}{4}$이고 모든 근의 합은 $c=\\left(\\frac{\\pi}{4}+\\frac{3}{4}\\pi+\\frac{5}{4}\\pi+\\frac{7}{4}\\pi\\right)+\\left(\\frac{\\pi}{3}+\\frac{2}{3}\\pi+\\frac{4}{3}\\pi+\\frac{5}{3}\\pi\\right)=4\\pi+4\\pi=8\\pi$이다. 그러므로 $\\frac{c}{a+b}=\\frac{8\\pi}{2\\pi}=4$이다."
+      },
+      "235": {
+        "q": "양수 $a$에 대하여 $0 \\le x \\le 3$에서 정의된 두 함수 $f(x)=a\\sin \\pi x$, $g(x)=a\\cos \\pi x$가 있다. 두 곡선 $y=f(x)$와 $y=g(x)$가 만나는 서로 다른 세 점을 꼭짓점으로 하는 삼각형의 넓이가 $8$일 때, $a^{2}$의 값을 구하시오.",
+        "ans": "$32$",
+        "sol": "$a\\sin \\pi x=a\\cos \\pi x$에서 $a>0$이므로 $\\tan \\pi x=1$이고 $\\pi x=\\frac{\\pi}{4}+n\\pi$, $x=\\frac{1}{4}+n$이다. $0 \\le x \\le 3$에서 $x=\\frac{1}{4}$, $\\frac{5}{4}$, $\\frac{9}{4}$이고 세 점의 좌표는 $\\left(\\frac{1}{4}, \\frac{\\sqrt{2}}{2}a\\right)$, $\\left(\\frac{5}{4}, -\\frac{\\sqrt{2}}{2}a\\right)$, $\\left(\\frac{9}{4}, \\frac{\\sqrt{2}}{2}a\\right)$이다. 밑변의 길이가 $\\frac{9}{4}-\\frac{1}{4}=2$, 높이가 $\\frac{\\sqrt{2}}{2}a-\\left(-\\frac{\\sqrt{2}}{2}a\\right)=\\sqrt{2}a$인 삼각형이므로 넓이는 $\\frac{1}{2}\\times 2\\times \\sqrt{2}a=\\sqrt{2}a=8$이다. 따라서 $a=4\\sqrt{2}$이고 $a^{2}=32$이다."
+      },
+      "236": {
+        "q": "함수 $y=\\log(3x-\\pi)+2$의 그래프의 점근선이 함수 $y=\\tan(ax-\\pi)$의 그래프의 점근선이 되도록 하는 양수 $a$의 최솟값을 구하시오.",
+        "ans": "$\\frac{9}{2}$",
+        "sol": "$y=\\log(3x-\\pi)+2$의 점근선은 $3x-\\pi=0$, 즉 $x=\\frac{\\pi}{3}$이다. $y=\\tan(ax-\\pi)$의 점근선은 $ax-\\pi=\\frac{\\pi}{2}+n\\pi$, 즉 $x=\\frac{3\\pi+2n\\pi}{2a}$ ($n$은 정수)이다. $x=\\frac{\\pi}{3}$이 점근선이 되려면 $\\frac{3\\pi+2n\\pi}{2a}=\\frac{\\pi}{3}$에서 $a=\\frac{3(3+2n)}{2}$이다. $a>0$인 값 중 최솟값은 $n=0$일 때 $\\frac{9}{2}$이다."
+      },
+      "237": {
+        "q": "$0 \\le x<2\\pi$에서 부등식 $\\cos x<k$를 만족시키는 모든 $x$의 값의 범위가 $\\alpha<x<\\beta$이고 $\\cos(\\beta-\\alpha)=\\frac{1}{2}$일 때, $\\alpha\\beta$의 값을 구하시오. (단, $0<k<1$)",
+        "ans": "$\\frac{11}{36}\\pi^{2}$",
+        "sol": "$0<k<1$이므로 $\\alpha=\\arccos k$, $\\beta=2\\pi-\\arccos k$이고 $\\beta-\\alpha=2\\pi-2\\arccos k$이다. $0<k<1$에서 $0<\\arccos k<\\frac{\\pi}{2}$이므로 $\\beta-\\alpha>\\pi$이고, $\\cos(\\beta-\\alpha)=\\frac{1}{2}$에서 $\\beta-\\alpha=\\frac{5}{3}\\pi$이다. $2\\pi-2\\arccos k=\\frac{5}{3}\\pi$에서 $\\arccos k=\\frac{\\pi}{6}$이므로 $k=\\frac{\\sqrt{3}}{2}$이고 $\\alpha=\\frac{\\pi}{6}$, $\\beta=\\frac{11}{6}\\pi$이다. 따라서 $\\alpha\\beta=\\frac{\\pi}{6}\\times\\frac{11}{6}\\pi=\\frac{11}{36}\\pi^{2}$이다."
+      },
+      "238": {
+        "q": "두 직선 $5x-12y=0$, $12x+5y=0$이 이루는 각을 이등분하는 직선 중에서 제3사분면을 지나는 직선을 $l$이라 하자. 제3사분면에서 직선 $l$ 위에 있는 점 $P$에 대하여 동경 $OP$가 나타내는 각의 크기를 $\\theta$라 할 때, $\\sin(\\pi-\\theta)+\\cos(\\pi+\\theta)$의 값을 구하시오. (단, $O$는 원점이다.)",
+        "ans": "$-\\frac{5\\sqrt{2}}{13}$",
+        "sol": "두 직선 $5x-12y=0$, $12x+5y=0$의 방향벡터를 각각 $(12,5)$, $(5,-12)$라 하면 두 벡터의 크기는 모두 $13$이고 두 직선은 서로 수직이다. 각을 이등분하는 직선의 방향벡터는 $(12,5)+(5,-12)=(17,-7)$ 또는 $(12,5)-(5,-12)=(7,17)$이다. 제3사분면을 지나려면 기울기가 양수이어야 하므로 $l$은 $y=\\frac{17}{7}x$이다. 제3사분면의 점 $P$에 대하여 $\\overline{OP}=13\\sqrt{2}$라 하면 $\\sin\\theta=-\\frac{17}{13\\sqrt{2}}$, $\\cos\\theta=-\\frac{7}{13\\sqrt{2}}$이다. $\\sin(\\pi-\\theta)=\\sin\\theta$, $\\cos(\\pi+\\theta)=-\\cos\\theta$이므로 주어진 식은 $\\sin\\theta-\\cos\\theta=-\\frac{17}{13\\sqrt{2}}+\\frac{7}{13\\sqrt{2}}=-\\frac{10}{13\\sqrt{2}}=-\\frac{5\\sqrt{2}}{13}$이다."
+      },
+      "239": {
+        "q": "곡선 $y=\\sin x$ ($0 \\le x \\le 2\\pi$)가 직선 $y=k$와 만나는 두 점을 $A$, $B$라 하고, 직선 $y=-\\sqrt{1-k^{2}}$과 만나는 두 점을 $C$, $D$라 하자. $\\overline{CD}-\\overline{AB}=\\frac{\\pi}{6}$일 때, 선분 $AB$의 길이를 구하시오. (단, $k$는 $0<k<1$인 상수이다.)",
+        "ans": "$\\frac{5}{12}\\pi$",
+        "sol": "$a=\\arcsin k$라 하면 $0<a<\\frac{\\pi}{2}$이고 $A$, $B$의 $x$좌표는 $a$, $\\pi-a$이므로 $\\overline{AB}=\\pi-2a$이다. $\\sqrt{1-k^{2}}=\\cos a$이므로 $\\sin x=-\\cos a=\\sin\\left(a-\\frac{\\pi}{2}\\right)$이고 $C$, $D$의 $x$좌표는 $\\frac{3}{2}\\pi-a$, $\\frac{3}{2}\\pi+a$이므로 $\\overline{CD}=2a$이다. $\\overline{CD}-\\overline{AB}=2a-(\\pi-2a)=4a-\\pi=\\frac{\\pi}{6}$에서 $a=\\frac{7}{24}\\pi$이다. 따라서 $\\overline{AB}=\\pi-2\\times\\frac{7}{24}\\pi=\\pi-\\frac{7}{12}\\pi=\\frac{5}{12}\\pi$이다."
+      },
+      "240": {
+        "q": "닫힌구간 $[0, 2\\pi]$에서 정의된 두 함수 $f(x)=4\\sin x$, $g(x)=2\\cos x$에 대하여 곡선 $y=f(x)$와 곡선 $y=g(x)$가 만나는 서로 다른 두 점을 $A$, $B$라 하자. 선분 $AB$를 $3:1$로 외분하는 점을 $C$라 할 때, 점 $C$는 곡선 $y=f(x)$ 위에 있다. 점 $C$를 지나고 $y$축에 평행한 직선이 곡선 $y=g(x)$와 만나는 점을 $D$라 할 때, 삼각형 $BCD$의 넓이를 구하시오. (단, 점 $B$의 $x$좌표는 점 $A$의 $x$좌표보다 크다.)",
+        "ans": "$\\frac{\\sqrt{5}}{2}\\pi$",
+        "sol": "$4\\sin x=2\\cos x$에서 $\\tan x=\\frac{1}{2}$이므로 $A$의 $x$좌표를 $x_{1}$이라 하면 $\\sin x_{1}=\\frac{1}{\\sqrt{5}}$, $\\cos x_{1}=\\frac{2}{\\sqrt{5}}$이고 $A$의 $y$좌표는 $y_{1}=4\\sin x_{1}=\\frac{4}{\\sqrt{5}}$이다. $B$의 $x$좌표는 $x_{1}+\\pi$, $y$좌표는 $-y_{1}=-\\frac{4}{\\sqrt{5}}$이다. 선분 $AB$를 $3:1$로 외분하는 점 $C$의 좌표는 $\\left(\\frac{3(x_{1}+\\pi)-x_{1}}{2},\\ \\frac{3(-y_{1})-y_{1}}{2}\\right)=\\left(x_{1}+\\frac{3}{2}\\pi,\\ -2y_{1}\\right)$이고, $4\\sin\\left(x_{1}+\\frac{3}{2}\\pi\\right)=-4\\cos x_{1}=-\\frac{8}{\\sqrt{5}}=-2y_{1}$이므로 $C$는 곡선 $y=f(x)$ 위에 있다. $C$와 같은 $x$좌표를 갖는 $y=g(x)$ 위의 점 $D$의 $y$좌표는 $2\\cos\\left(x_{1}+\\frac{3}{2}\\pi\\right)=2\\sin x_{1}=\\frac{2}{\\sqrt{5}}$이다. 따라서 $\\overline{CD}=\\frac{2}{\\sqrt{5}}+\\frac{8}{\\sqrt{5}}=\\frac{10}{\\sqrt{5}}=2\\sqrt{5}$이고, 점 $B$에서 직선 $CD$까지의 거리는 $\\left(x_{1}+\\frac{3}{2}\\pi\\right)-(x_{1}+\\pi)=\\frac{\\pi}{2}$이다. 그러므로 삼각형 $BCD$의 넓이는 $\\frac{1}{2}\\times 2\\sqrt{5}\\times\\frac{\\pi}{2}=\\frac{\\sqrt{5}}{2}\\pi$이다."
+      },
+      "241": {
+        "q": "세 상수 $a$ ($a>0$), $b$ ($b>1$), $c$에 대하여 닫힌구간 $[0, 2b]$에서 정의된 두 함수 $f(x)=a\\sin\\frac{\\pi x}{b}$, $g(x)=x^{2}-2(b+1)x+c$가 있다. 두 곡선 $y=f(x)$와 $y=g(x)$의 서로 다른 두 교점 $A(x_{1}, y_{1})$, $B(x_{2}, y_{2})$ ($x_{1}<b<x_{2}$)가 존재하고 $y_{2}(x_{1}-b)=y_{1}(x_{2}-b)$가 성립한다. 직선 $OA$와 직선 $OB$의 기울기의 합이 $\\frac{4}{3}$일 때, 직선 $AB$의 기울기를 $p$, $x_{1}=qb$라 하고 $a=h(b)$라 하면 $6\\{p+q+h(9)\\}$의 값을 구하시오. (단, $O$는 원점이다.)",
+        "ans": "$45$",
+        "sol": "주어진 조건에서 $\\frac{y_{1}}{x_{1}-b}=\\frac{y_{2}}{x_{2}-b}$이므로 직선 $AB$는 점 $(b, 0)$을 지난다. $y=f(x)$의 그래프는 $x=b$에 대하여 대칭이므로 직선 $AB$와의 교점은 $x_{1}+x_{2}=2b$, $y_{1}+y_{2}=0$을 만족시킨다. 직선 $AB$의 기울기는 $\\frac{\\{g(x_{2})-g(x_{1})\\}}{x_{2}-x_{1}}=(x_{1}+x_{2})-2(b+1)=2b-2b-2=-2$이므로 $p=-2$이고 직선 $AB$는 $y=-2(x-b)$이다. 따라서 $y_{1}=-2(x_{1}-b)=2(b-x_{1})$이다. 직선 $OA$와 직선 $OB$의 기울기의 합은 $\\frac{y_{1}}{x_{1}}+\\frac{y_{2}}{x_{2}}=\\frac{y_{1}}{x_{1}}-\\frac{y_{1}}{2b-x_{1}}$이고, $y_{1}=2(b-x_{1})$을 대입하면 $\\frac{2(b-x_{1})}{x_{1}}-\\frac{2(b-x_{1})}{2b-x_{1}}=2(b-x_{1})\\times\\frac{2b-2x_{1}}{x_{1}(2b-x_{1})}=\\frac{4(b-x_{1})^{2}}{x_{1}(2b-x_{1})}$이다. $t=\\frac{x_{1}}{b}$라 하면 $\\frac{4(1-t)^{2}}{t(2-t)}=\\frac{4}{3}$에서 $3(1-t)^{2}=t(2-t)$, $4t^{2}-8t+3=0$, $(2t-1)(2t-3)=0$이고 $t<1$이므로 $t=\\frac{1}{2}$, 즉 $q=\\frac{1}{2}$이다. 또 $y_{1}=2b\\left(1-\\frac{1}{2}\\right)=b$이고 $A$가 $y=f(x)$ 위의 점이므로 $a\\sin\\frac{\\pi}{2}=b$에서 $a=b$이다. 즉 $h(b)=b$이므로 $h(9)=9$이고 $6\\{p+q+h(9)\\}=6\\left(-2+\\frac{1}{2}+9\\right)=6\\times\\frac{15}{2}=45$이다."
+      },
+      "242": {
+        "q": "양수 $t$에 대하여 닫힌구간 $\\left[0, \\frac{2}{t}\\right]$에서 정의된 두 함수 $f(x)=\\sqrt{3}\\sin(t\\pi x)$, $g(x)=-3\\cos(t\\pi x)$가 있다. $0<k<\\frac{2}{t}$인 상수 $k$에 대하여 $f(k)=g(k)=\\frac{3}{2}k$일 때, $60(t+k)$의 값을 구하시오.",
+        "ans": "$100$",
+        "sol": "$f(k)=\\frac{3}{2}k$에서 $\\sin(t\\pi k)=\\frac{\\sqrt{3}}{2}k$이고 $g(k)=\\frac{3}{2}k$에서 $\\cos(t\\pi k)=-\\frac{1}{2}k$이다. $\\sin^{2}(t\\pi k)+\\cos^{2}(t\\pi k)=1$이므로 $\\left(\\frac{\\sqrt{3}}{2}k\\right)^{2}+\\left(-\\frac{1}{2}k\\right)^{2}=k^{2}=1$에서 $k=1$이다. 그러면 $\\sin t\\pi=\\frac{\\sqrt{3}}{2}$, $\\cos t\\pi=-\\frac{1}{2}$이므로 $t\\pi=\\frac{2}{3}\\pi+2n\\pi$, $t=\\frac{2}{3}+2n$ ($n$은 음이 아닌 정수)이다. $0<k<\\frac{2}{t}$에서 $1<\\frac{2}{t}$, 즉 $t<2$이므로 $t=\\frac{2}{3}$이다. 따라서 $60(t+k)=60\\left(\\frac{2}{3}+1\\right)=100$이다."
+      },
+      "243": {
+        "q": "닫힌구간 $[0, 2\\pi]$에서 정의된 함수 $f(x)=\\begin{cases} 2\\sin x-1 & (0 \\le x<\\pi) \\\\ -2\\sin x-1 & (\\pi \\le x \\le 2\\pi) \\end{cases}$가 있다. $0 \\le t \\le 2\\pi$인 실수 $t$에 대하여 $x$에 대한 방정식 $f(x)=f(t)$의 서로 다른 실근의 개수가 $3$이 되도록 하는 모든 $t$의 값의 합은 $\\frac{q}{p}\\pi$이다. $p+q$의 값을 구하시오. (단, $p$와 $q$는 서로소인 자연수이다.)",
+        "ans": "$4$",
+        "sol": "$c=f(t)$라 하고 $f(x)=c$의 실근의 개수를 살펴본다. $0 \\le x<\\pi$에서 $f(x)=2\\sin x-1$의 값의 범위는 $[-1, 1]$이고, $-1<c<1$일 때 실근이 $2$개, $c=1$ 또는 $c=-1$일 때 실근이 $1$개이다. $\\pi \\le x \\le 2\\pi$에서 $f(x)=-2\\sin x-1$의 값의 범위는 $[-1, 1]$이고, $-1<c<1$일 때 실근이 $2$개, $c=1$일 때 $x=\\frac{3}{2}\\pi$ 하나, $c=-1$일 때 $x=\\pi$, $2\\pi$의 $2$개이다. 따라서 실근의 개수가 $3$인 것은 $c=-1$일 때뿐이다. $f(t)=-1$인 $t$는 $t=0$, $\\pi$, $2\\pi$이고 그 합은 $3\\pi$이다. 따라서 $p=1$, $q=3$이므로 $p+q=4$이다."
+      },
+      "244": {
+        "q": "양수 $a$와 자연수 $b$에 대하여 $0 \\le x \\le 2$일 때 $x$에 대한 방정식 $\\left(\\cos(b\\pi x)+\\frac{1}{2}\\right)\\left(a\\cos(b\\pi x)+\\frac{a+2}{2}\\right)=0$의 서로 다른 실근의 개수는 $21$이다. $a+b$의 값을 구하시오.",
+        "ans": "$9$",
+        "sol": "$\\cos(b\\pi x)=-\\frac{1}{2}$ 또는 $\\cos(b\\pi x)=-\\frac{a+2}{2a}=-\\frac{1}{2}-\\frac{1}{a}$이다. $0 \\le x \\le 2$에서 $0 \\le b\\pi x \\le 2b\\pi$이고 $\\cos(b\\pi x)=-\\frac{1}{2}$인 $x$는 길이가 $2\\pi$인 각 구간마다 $2$개이므로 모두 $2b$개이다. 한편 $-\\frac{a+2}{2a}<-1$이면 해가 없고(이때 $a<2$), $a=2$이면 $\\cos(b\\pi x)=-1$이 되어 각 구간마다 $1$개씩 $b$개이며, $a>2$이면 $-1<\\cos(b\\pi x)<-\\frac{1}{2}$이므로 각 구간마다 $2$개씩 $2b$개이다. 실근의 개수 $21$은 홀수이므로 $2b$ 또는 $4b$일 수 없고 $a=2$일 때 $2b+b=3b=21$에서 $b=7$이다. 따라서 $a+b=9$이다."
+      },
+      "245": {
+        "q": "두 상수 $a$, $b$ ($a>0$)에 대하여 함수 $f(x)=|\\sin a\\pi x+b|$가 다음 조건을 만족시킬 때, $60(a+b)$의 값을 구하시오. (가) $f(x)=0$이고 $|x| \\le \\frac{1}{a}$인 모든 실수 $x$의 값의 합은 $\\frac{1}{3}$이다. (나) $f(x)=\\frac{1}{4}$이고 $|x| \\le \\frac{1}{a}$인 모든 실수 $x$의 값의 합은 $\\frac{1}{2}$이다.",
+        "ans": "$135$",
+        "sol": "$t=a\\pi x$라 하면 $|x| \\le \\frac{1}{a}$일 때 $-\\pi \\le t \\le \\pi$이고 $x=\\frac{t}{a\\pi}$이다. (가)에서 $\\sin t=-b$이고 이 방정식의 두 근의 합은 $\\pi$ 또는 $-\\pi$이므로 $x$의 값의 합은 $\\pm\\frac{1}{a}$이다. 합이 $\\frac{1}{3}$이므로 $\\frac{1}{a}=\\frac{1}{3}$에서 $a=3$이고 이때 $-b>0$, 즉 $b<0$이다. (나)에서 $\\sin t=-b+\\frac{1}{4}$ 또는 $\\sin t=-b-\\frac{1}{4}$이다. 두 값이 모두 $0$과 $1$ 사이이면 각각의 두 근의 합이 $\\pi$이므로 $x$의 값의 합이 $\\frac{2}{3}$이 되어 (나)를 만족하지 않는다. $-b-\\frac{1}{4}=1$이면 $-b+\\frac{1}{4}>1$이 되어 한 쪽에만 근이 있으므로 $x$의 값의 합이 $\\frac{1}{3}$이고 (나)를 만족하지 않는다. 따라서 $-b+\\frac{1}{4}=1$, 즉 $-b=\\frac{3}{4}$일 때 $t=\\frac{\\pi}{2}$ 하나와 $\\sin t=\\frac{1}{2}$의 두 근이 실근이 되어 $x$의 값의 합이 $\\frac{1}{6}+\\frac{1}{3}=\\frac{1}{2}$이고, 이것이 (나)를 만족시킨다. 그러므로 $60(a+b)=60\\left(3-\\frac{3}{4}\\right)=60\\times\\frac{9}{4}=135$이다."
+      },
+      "246": {
+        "q": "$0 \\le x \\le 2\\pi$에서 정의된 두 함수 $f(x)=\\sin x$, $g(x)=-k\\cos x$ ($k>1$)가 있다. 두 곡선 $y=f(x)$와 $y=g(x)$가 제2사분면에서 만나는 점을 $A$, 제4사분면에서 만나는 점을 $B$라 하자. 점 $A$를 지나고 $x$축에 평행한 직선이 곡선 $y=g(x)$와 만나는 점 중 $A$가 아닌 점을 $C$라 하고, 점 $B$를 지나고 $x$축에 평행한 직선이 곡선 $y=g(x)$와 만나는 점 중 $B$가 아닌 점을 $D$라 하자. (삼각형 $CDB$의 넓이)$:$(삼각형 $AOD$의 넓이)$=8:3$일 때, 상수 $k$의 값을 구하시오. (단, $O$는 원점이다.)",
+        "ans": "$\\sqrt{3}$",
+        "sol": "$\\sin x=-k\\cos x$에서 $\\tan x=-k$이므로 $A$의 $x$좌표를 $a$라 하면 $\\frac{\\pi}{2}<a<\\pi$이고 $k=-\\tan a$이다. $s=\\sin a$라 하면 $A(a, s)$이고 $B$의 $x$좌표는 $a+\\pi$, $y$좌표는 $-s$이다. $y=s$가 곡선 $y=g(x)$와 만나는 점 중 $A$가 아닌 점 $C$의 $x$좌표는 $2\\pi-a$이고, $y=-s$가 곡선 $y=g(x)$와 만나는 점 $D$의 $x$좌표는 $\\pi-a$이다. $\\overline{DB}=(a+\\pi)-(\\pi-a)=2a$이고 $C$와 $B$의 $y$좌표의 차는 $2s$이므로 (삼각형 $CDB$의 넓이)$=\\frac{1}{2}\\times 2a\\times 2s=2as$이다. 또 (삼각형 $AOD$의 넓이)$=\\frac{1}{2}|a\\times(-s)-(\\pi-a)\\times s|=\\frac{1}{2}\\pi s$이다. $2as:\\frac{1}{2}\\pi s=8:3$에서 $\\frac{4a}{\\pi}=\\frac{8}{3}$이므로 $a=\\frac{2}{3}\\pi$이다. 따라서 $k=-\\tan\\frac{2}{3}\\pi=-\\left(-\\sqrt{3}\\right)=\\sqrt{3}$이다."
+      },
+      "247": {
+        "q": "두 상수 $a$ ($a \\ne 0$), $b$에 대하여 닫힌구간 $[0, 2\\pi]$에서 정의된 함수 $f(x)=\\begin{cases} 4\\sin x & (0 \\le x<\\pi) \\\\ a\\cos x+b & (\\pi \\le x \\le 2\\pi) \\end{cases}$가 있다. $0 \\le t \\le 2\\pi$인 실수 $t$에 대하여 $x$에 대한 방정식 $f(x)=f(t)$를 만족시키는 모든 $x$의 값의 합이 $\\frac{7}{4}\\pi$가 되도록 하는 서로 다른 모든 실수 $t$의 개수가 $4$일 때, $a^{2}+b^{2}$의 값을 구하시오.",
+        "ans": "$12$",
+        "sol": "$c=f(t)$라 하고 $f(x)=c$의 실근을 살펴본다. $0 \\le x<\\pi$에서 $f(x)=4\\sin x$의 값의 범위는 $[0, 4]$이고, $0<c<4$일 때 실근이 $2$개(그 합은 $\\pi$), $c=4$일 때 $x=\\frac{\\pi}{2}$ 하나, $c=0$일 때 $x=0$ 하나이다. $\\pi \\le x \\le 2\\pi$에서 $\\cos x$는 증가하므로 $a\\cos x+b=c$는 많아야 한 개의 실근을 갖는다. 실근의 합이 $\\frac{7}{4}\\pi$인 경우는 (i) $\\frac{\\pi}{2}+\\frac{5}{4}\\pi$ (즉 $c=4$이고 $x=\\frac{5}{4}\\pi$가 실근), (ii) $0+\\frac{7}{4}\\pi$ (즉 $c=0$이고 $x=\\frac{7}{4}\\pi$가 실근)의 두 가지뿐이다. 이때 $f(t)=4$인 $t$는 $t=\\frac{\\pi}{2}$, $\\frac{5}{4}\\pi$의 $2$개이고 $f(t)=0$인 $t$는 $t=0$, $\\frac{7}{4}\\pi$의 $2$개이므로 조건을 만족시키는 $t$는 모두 $4$개이다. (i)에서 $a\\cos\\frac{5}{4}\\pi+b=4$, 즉 $-\\frac{\\sqrt{2}}{2}a+b=4$이고 (ii)에서 $a\\cos\\frac{7}{4}\\pi+b=0$, 즉 $\\frac{\\sqrt{2}}{2}a+b=0$이다. 두 식을 변끼리 더하면 $2b=4$에서 $b=2$이고, $\\frac{\\sqrt{2}}{2}a=-2$에서 $a=-2\\sqrt{2}$이다. 따라서 $a^{2}+b^{2}=8+4=12$이다."
+      }
+    }
   }
 ]
