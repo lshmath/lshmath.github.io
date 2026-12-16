@@ -15072,7 +15072,7 @@
           var en = st.entries[i];
           if (!en) return null;
           var built = null;
-          try { built = wnNoteBuildPdfFilesPerStudent([en], st.scope); } catch (eBuild) { built = null; }
+          try { built = wnNoteBuildPdfFilesPerStudent([en], wnPrintOrientation, st.scope); } catch (eBuild) { built = null; }
           if (!built || !built.length) return null;
           st.files[i] = built[0];
           return st.files[i];
