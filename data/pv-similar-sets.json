@@ -3558,5 +3558,632 @@
         "sol": "첫 번째 극한이 유한하려면 $2k^{2}f(k)-(f(k))^{2}=0$, 즉 $f(k)=0$ 또는 $f(k)=2k^{2}$이어야 한다.\n(i) $f(k)=0$이면 첫 번째 극한은 $2k^{2}f'(k)$, 두 번째 극한은 $0$이므로 $k=0$ 또는 $f'(k)=0$이다.\n(ii) $f(k)=2k^{2}$이면 첫 번째 극한은 $4k\\cdot 2k^{2}+2k^{2}f'(k)$, 두 번째 극한은 $2\\cdot 2k^{2}\\cdot f'(k)$이므로 $8k^{3}+2k^{2}f'(k)=4k^{2}f'(k)$, 즉 $f'(k)=4k$이다.\n조건을 만족시키는 $k$가 $\\pm t$ $(t>1)$뿐이므로 $k\ne 0$이고 $f(k)\ne 0$이다. 따라서 $k=\\pm t$는 $f(k)=2k^{2}$이고 $f'(k)=4k$인 점, 즉 곡선 $y=f(x)$가 포물선 $y=2x^{2}$에 접하는 점이다.\n$f(x)-2x^{2}$은 최고차항의 계수가 $1$인 사차식이고 $x=\\pm t$에서만 접하므로 $f(x)-2x^{2}=(x^{2}-t^{2})^{2}$, 즉 $f(x)=(x^{2}-t^{2})^{2}+2x^{2}=x^{4}+(2-2t^{2})x^{2}+t^{4}$이다.\n$f'(x)=4x(x^{2}-t^{2}+1)$이므로 $x^{2}=t^{2}-1$에서 최솟값 $-(t^{2}-1)^{2}+t^{4}=2t^{2}-1$을 갖는다. $2t^{2}-1=7$에서 $t^{2}=4$, $t=2$이다.\n따라서 $f(x)=x^{4}-6x^{2}+16$이고 $f(3)=81-54+16=43$이다."
       }
     }
+  },
+  {
+    "book": "GROWELL 대수",
+    "unit": "04.사인법칙과 코사인법칙",
+    "items": {
+      "248": {
+        "q": "삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}}=12$, $\\angle\\mathrm{A}=45^\\circ$, $\\angle\\mathrm{B}=15^\\circ$일 때, 선분 $\\mathrm{BC}$의 길이를 구하시오.",
+        "ans": "$4\\sqrt{6}$",
+        "sol": "삼각형 $\\mathrm{ABC}$의 내각의 합은 $180^\\circ$이므로 $\\angle\\mathrm{C}=180^\\circ-45^\\circ-15^\\circ=120^\\circ$이다. 사인법칙에서 $\\frac{\\overline{\\mathrm{BC}}}{\\sin 45^\\circ}=\\frac{\\overline{\\mathrm{AB}}}{\\sin 120^\\circ}$이므로 $\\overline{\\mathrm{BC}}=12\\cdot\\frac{\\sin 45^\\circ}{\\sin 120^\\circ}=12\\cdot\\frac{\\frac{\\sqrt{2}}{2}}{\\frac{\\sqrt{3}}{2}}=12\\cdot\\frac{\\sqrt{2}}{\\sqrt{3}}=4\\sqrt{6}$이다."
+      },
+      "249": {
+        "q": "원 $\\mathrm{O}$에 내접하는 삼각형 $\\mathrm{ABC}$에 대하여 원 $\\mathrm{O}$의 반지름의 길이가 $13$이고 $\\sin\\mathrm{B}=\\frac{5}{13}$일 때, 선분 $\\mathrm{AC}$의 길이를 구하시오.",
+        "ans": "10",
+        "sol": "사인법칙에 의하여 $\\frac{\\overline{\\mathrm{AC}}}{\\sin\\mathrm{B}}$는 원 $\\mathrm{O}$의 지름의 길이와 같으므로 $\\overline{\\mathrm{AC}}=2\\cdot 13\\cdot\\frac{5}{13}=10$이다."
+      },
+      "250": {
+        "q": "$\\angle\\mathrm{ABC}=\\frac{\\pi}{2}$인 삼각형 $\\mathrm{ABC}$에 내접하고 반지름의 길이가 $4$인 원의 중심을 $\\mathrm{O}$라 하자. 직선 $\\mathrm{AO}$가 선분 $\\mathrm{BC}$와 만나는 점을 $\\mathrm{D}$라 할 때, $\\overline{\\mathrm{DB}}=6$이다. 삼각형 $\\mathrm{ADC}$의 외접원의 넓이를 구하시오.",
+        "ans": "$125\\pi$",
+        "sol": "점 $\\mathrm{B}$를 원점으로 하여 $\\mathrm{B}(0,0)$, $\\mathrm{A}(x,0)$, $\\mathrm{C}(0,y)$라 하자. $\\angle\\mathrm{ABC}=\\frac{\\pi}{2}$이고 내접원의 반지름의 길이가 $4$이므로 내접원의 중심 $\\mathrm{O}$는 $(4,4)$이다. 직선 $\\mathrm{AO}$가 선분 $\\mathrm{BC}$와 만나는 점이 $\\mathrm{D}(0,6)$이므로 세 점 $\\mathrm{A}$, $\\mathrm{O}$, $\\mathrm{D}$가 한 직선 위에 있다. 즉 $\\frac{4-0}{4-x}=\\frac{6-0}{0-x}$에서 $4x=-6(4-x)$이므로 $2x=24$, $x=12$이다. 따라서 $\\overline{\\mathrm{AB}}=12$이다. 한편 직각삼각형의 내접원의 반지름의 길이는 $\\frac{\\overline{\\mathrm{AB}}+\\overline{\\mathrm{BC}}-\\overline{\\mathrm{AC}}}{2}=4$이므로 $\\overline{\\mathrm{AC}}=\\overline{\\mathrm{BC}}+4$이다. $\\overline{\\mathrm{AC}}^2=\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{BC}}^2$에서 $(\\overline{\\mathrm{BC}}+4)^2=144+\\overline{\\mathrm{BC}}^2$, $8\\overline{\\mathrm{BC}}=128$이므로 $\\overline{\\mathrm{BC}}=16$, $\\overline{\\mathrm{AC}}=20$이다. 이때 $\\overline{\\mathrm{DC}}=16-6=10$, $\\overline{\\mathrm{AD}}=\\sqrt{12^2+6^2}=6\\sqrt{5}$이고 삼각형 $\\mathrm{ADC}$의 넓이는 $\\frac{1}{2}\\cdot 10\\cdot 12=60$이다. 삼각형 $\\mathrm{ADC}$의 외접원의 반지름의 길이를 $R$라 하면 $R=\\frac{\\overline{\\mathrm{AD}}\\cdot\\overline{\\mathrm{DC}}\\cdot\\overline{\\mathrm{CA}}}{4\\cdot 60}=\\frac{6\\sqrt{5}\\cdot 10\\cdot 20}{240}=5\\sqrt{5}$이므로 외접원의 넓이는 $\\pi R^2=\\pi\\cdot(5\\sqrt{5})^2=125\\pi$이다."
+      },
+      "251": {
+        "q": "두 원 $C_1$, $C_2$가 두 점 $\\mathrm{A}$, $\\mathrm{B}$에서 만난다. $\\overline{\\mathrm{AB}}=10$이고 두 원 $C_1$, $C_2$에서 호 $\\mathrm{AB}$에 대한 원주각의 크기가 각각 $45^\\circ$, $30^\\circ$일 때, 두 원 $C_1$, $C_2$의 반지름의 길이를 각각 $r_1$, $r_2$라 하자. $r_1^2+r_2^2$의 값을 구하시오.",
+        "ans": "150",
+        "sol": "원의 반지름의 길이가 $r$이고 호 $\\mathrm{AB}$에 대한 원주각의 크기가 $\\theta$이면 사인법칙에 의하여 $\\overline{\\mathrm{AB}}=2r\\sin\\theta$이다. 원 $C_1$에서 $2r_1\\sin 45^\\circ=10$이므로 $r_1=\\frac{10}{\\sqrt{2}}=5\\sqrt{2}$이고 $r_1^2=50$이다. 원 $C_2$에서 $2r_2\\sin 30^\\circ=10$이므로 $r_2=10$이고 $r_2^2=100$이다. 따라서 $r_1^2+r_2^2=50+100=150$이다."
+      },
+      "252": {
+        "q": "반지름의 길이가 $4$인 원에 내접하는 사각형 $\\mathrm{ABCD}$에 대하여 $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{CD}}=4$, $\\overline{\\mathrm{BD}}=4\\sqrt{2}$일 때, 사각형 $\\mathrm{ABCD}$의 넓이를 $S$라 하자. $S^2$의 값을 구하시오. (단, $\\angle\\mathrm{BAD}$는 예각이다.)",
+        "ans": "192",
+        "sol": "$\\overline{\\mathrm{AB}}=\\overline{\\mathrm{CD}}=4=2\\cdot 4\\sin 30^\\circ$이므로 현 $\\mathrm{AB}$, $\\mathrm{CD}$에 대한 중심각의 크기는 각각 $60^\\circ$이다. 또 $\\overline{\\mathrm{BD}}=4\\sqrt{2}=2\\cdot 4\\sin 45^\\circ$이고 $\\angle\\mathrm{BAD}$가 예각이므로 $\\angle\\mathrm{BAD}=45^\\circ$이다. 원에 내접하는 사각형에서 $\\angle\\mathrm{BCD}=180^\\circ-\\angle\\mathrm{BAD}=135^\\circ$이다. 삼각형 $\\mathrm{ABD}$에서 $\\angle\\mathrm{ADB}$는 현 $\\mathrm{AB}$에 대한 원주각이므로 $\\sin\\angle\\mathrm{ADB}=\\frac{4}{2\\cdot 4}=\\frac{1}{2}$이고, $\\angle\\mathrm{BAD}=45^\\circ$이므로 $\\angle\\mathrm{ADB}=30^\\circ$이다. 따라서 $\\angle\\mathrm{ABD}=180^\\circ-45^\\circ-30^\\circ=105^\\circ$이고 $\\overline{\\mathrm{AD}}=2\\cdot 4\\sin 105^\\circ=8\\cdot\\frac{\\sqrt{6}+\\sqrt{2}}{4}=2(\\sqrt{6}+\\sqrt{2})$이다. 그러므로 (삼각형 $\\mathrm{ABD}$의 넓이) $=\\frac{1}{2}\\cdot 4\\cdot 2(\\sqrt{6}+\\sqrt{2})\\cdot\\sin 45^\\circ=4(\\sqrt{3}+1)$이다. 한편 삼각형 $\\mathrm{BCD}$에서 $\\angle\\mathrm{BCD}=135^\\circ$이므로 $\\angle\\mathrm{CBD}+\\angle\\mathrm{BDC}=45^\\circ$이고, $\\angle\\mathrm{CBD}$는 현 $\\mathrm{CD}$에 대한 원주각이므로 $\\sin\\angle\\mathrm{CBD}=\\frac{1}{2}$에서 $\\angle\\mathrm{CBD}=30^\\circ$, $\\angle\\mathrm{BDC}=15^\\circ$이다. 따라서 $\\overline{\\mathrm{BC}}=2\\cdot 4\\sin 15^\\circ=8\\cdot\\frac{\\sqrt{6}-\\sqrt{2}}{4}=2(\\sqrt{6}-\\sqrt{2})$이고 (삼각형 $\\mathrm{BCD}$의 넓이) $=\\frac{1}{2}\\cdot 2(\\sqrt{6}-\\sqrt{2})\\cdot 4\\cdot\\sin 135^\\circ=4(\\sqrt{3}-1)$이다. 따라서 $S=4(\\sqrt{3}+1)+4(\\sqrt{3}-1)=8\\sqrt{3}$이므로 $S^2=192$이다."
+      },
+      "253": {
+        "q": "삼각형 $\\mathrm{ABC}$에서 $\\angle\\mathrm{A}=\\frac{\\pi}{3}$, $\\overline{\\mathrm{AB}}:\\overline{\\mathrm{AC}}=2:1$이고 외접원의 반지름의 길이가 $6$일 때, 선분 $\\mathrm{AC}$의 길이를 구하시오.",
+        "ans": "6",
+        "sol": "$\\overline{\\mathrm{AC}}=x$라 하면 $\\overline{\\mathrm{AB}}=2x$이다. 코사인법칙에서 $\\overline{\\mathrm{BC}}^2=(2x)^2+x^2-2\\cdot 2x\\cdot x\\cdot\\cos\\frac{\\pi}{3}=5x^2-2x^2=3x^2$이므로 $\\overline{\\mathrm{BC}}=\\sqrt{3}x$이다. 한편 사인법칙에서 $\\overline{\\mathrm{BC}}=2\\cdot 6\\cdot\\sin\\frac{\\pi}{3}=12\\cdot\\frac{\\sqrt{3}}{2}=6\\sqrt{3}$이다. 따라서 $\\sqrt{3}x=6\\sqrt{3}$에서 $x=6$이므로 $\\overline{\\mathrm{AC}}=6$이다."
+      },
+      "254": {
+        "q": "삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}}=5$, $\\overline{\\mathrm{BC}}=6$, $\\overline{\\mathrm{CA}}=\\sqrt{13}$일 때, $\\cos(\\angle\\mathrm{ABC})$의 값을 구하시오.",
+        "ans": "$\\frac{4}{5}$",
+        "sol": "코사인법칙에서 $\\cos(\\angle\\mathrm{ABC})=\\frac{\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{BC}}^2-\\overline{\\mathrm{CA}}^2}{2\\cdot\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{BC}}}=\\frac{5^2+6^2-(\\sqrt{13})^2}{2\\cdot 5\\cdot 6}=\\frac{25+36-13}{60}=\\frac{48}{60}=\\frac{4}{5}$이다."
+      },
+      "255": {
+        "q": "$\\overline{\\mathrm{AB}}=4$, $\\overline{\\mathrm{AC}}=8$이고 $\\cos(\\angle\\mathrm{BAC})=\\frac{1}{4}$인 삼각형 $\\mathrm{ABC}$가 있다. 선분 $\\mathrm{AC}$ 위의 점 $\\mathrm{D}$와 선분 $\\mathrm{BC}$ 위의 점 $\\mathrm{E}$에 대하여 $\\angle\\mathrm{BAC}=\\angle\\mathrm{BDA}=\\angle\\mathrm{BED}$일 때, 선분 $\\mathrm{DE}$의 길이를 구하시오.",
+        "ans": "3",
+        "sol": "$\\angle\\mathrm{BAC}=\\alpha$라 하면 $\\cos\\alpha=\\frac{1}{4}$, $\\sin\\alpha=\\frac{\\sqrt{15}}{4}$이다. 코사인법칙에서 $\\overline{\\mathrm{BC}}^2=4^2+8^2-2\\cdot 4\\cdot 8\\cdot\\frac{1}{4}=80-16=64$이므로 $\\overline{\\mathrm{BC}}=8$이다. $\\angle\\mathrm{BAD}=\\angle\\mathrm{BDA}=\\alpha$이므로 삼각형 $\\mathrm{ABD}$에서 $\\overline{\\mathrm{BD}}=\\overline{\\mathrm{AB}}=4$이고 $\\overline{\\mathrm{AD}}=2\\cdot\\overline{\\mathrm{AB}}\\cos\\alpha=2\\cdot 4\\cdot\\frac{1}{4}=2$이다. 따라서 $\\overline{\\mathrm{DC}}=8-2=6$이다. 삼각형 $\\mathrm{BDC}$에서 코사인법칙에 의하여 $\\cos(\\angle\\mathrm{DBC})=\\frac{4^2+8^2-6^2}{2\\cdot 4\\cdot 8}=\\frac{44}{64}=\\frac{11}{16}$이므로 $\\sin(\\angle\\mathrm{DBC})=\\sqrt{1-\\left(\\frac{11}{16}\\right)^2}=\\frac{3\\sqrt{15}}{16}$이다. 삼각형 $\\mathrm{BDE}$에서 $\\angle\\mathrm{DBE}=\\angle\\mathrm{DBC}$, $\\angle\\mathrm{BED}=\\alpha$이고 사인법칙에 의하여 $\\frac{\\overline{\\mathrm{DE}}}{\\sin(\\angle\\mathrm{DBE})}=\\frac{\\overline{\\mathrm{BD}}}{\\sin(\\angle\\mathrm{BED})}$이므로 $\\overline{\\mathrm{DE}}=4\\cdot\\frac{\\frac{3\\sqrt{15}}{16}}{\\frac{\\sqrt{15}}{4}}=4\\cdot\\frac{3}{4}=3$이다."
+      },
+      "256": {
+        "q": "평면 위에 한 변의 길이가 $2$인 정사각형 $\\mathrm{ABCD}$와 한 변의 길이가 $3$인 정사각형 $\\mathrm{CEFG}$가 있고, 두 정사각형은 꼭짓점 $\\mathrm{C}$를 공유하며 내부가 겹치지 않는다. $\\angle\\mathrm{DCG}=\\theta$ ($0<\\theta<\\pi$)라 할 때, $\\sin\\theta=\\frac{\\sqrt{6}}{3}$이다. $\\overline{\\mathrm{DG}}\\times\\overline{\\mathrm{BE}}$의 값을 구하시오.",
+        "ans": "11",
+        "sol": "$\\sin\\theta=\\frac{\\sqrt{6}}{3}$이므로 $\\cos^2\\theta=1-\\sin^2\\theta=1-\\frac{6}{9}=\\frac{1}{3}$이다. $\\angle\\mathrm{BCD}=90^\\circ$, $\\angle\\mathrm{ECG}=90^\\circ$이고 두 정사각형의 내부가 겹치지 않으므로 $\\angle\\mathrm{BCE}=180^\\circ-\\theta$이다. 삼각형 $\\mathrm{DCG}$에서 코사인법칙에 의하여 $\\overline{\\mathrm{DG}}^2=2^2+3^2-2\\cdot 2\\cdot 3\\cos\\theta=13-12\\cos\\theta$이고, 삼각형 $\\mathrm{BCE}$에서 코사인법칙에 의하여 $\\overline{\\mathrm{BE}}^2=2^2+3^2-2\\cdot 2\\cdot 3\\cos(180^\\circ-\\theta)=13+12\\cos\\theta$이다. 따라서 $\\overline{\\mathrm{DG}}^2\\cdot\\overline{\\mathrm{BE}}^2=(13-12\\cos\\theta)(13+12\\cos\\theta)=169-144\\cos^2\\theta=169-144\\cdot\\frac{1}{3}=169-48=121$이다. $\\overline{\\mathrm{DG}}>0$, $\\overline{\\mathrm{BE}}>0$이므로 $\\overline{\\mathrm{DG}}\\times\\overline{\\mathrm{BE}}=\\sqrt{121}=11$이다."
+      },
+      "257": {
+        "q": "$\\overline{\\mathrm{AB}}=4$, $\\overline{\\mathrm{BC}}=5$, $\\overline{\\mathrm{CA}}=\\sqrt{17}$인 삼각형 $\\mathrm{ABC}$가 있다. 선분 $\\mathrm{AC}$의 중점을 $\\mathrm{M}$이라 할 때, 선분 $\\mathrm{BM}$ 위에 $\\overline{\\mathrm{BP}}=3$이 되도록 점 $\\mathrm{P}$를 정한다. 점 $\\mathrm{P}$에서 두 선분 $\\mathrm{AB}$, $\\mathrm{BC}$에 내린 수선의 발을 각각 $\\mathrm{Q}$, $\\mathrm{R}$라 할 때, 선분 $\\mathrm{QR}$의 길이를 구하시오.",
+        "ans": "$\\frac{12}{5}$",
+        "sol": "코사인법칙에서 $\\cos\\mathrm{B}=\\frac{4^2+5^2-(\\sqrt{17})^2}{2\\cdot 4\\cdot 5}=\\frac{24}{40}=\\frac{3}{5}$이므로 $\\sin\\mathrm{B}=\\frac{4}{5}$이다. 중선의 길이를 구하면 $\\overline{\\mathrm{BM}}^2=\\frac{2\\cdot 4^2+2\\cdot 5^2-(\\sqrt{17})^2}{4}=\\frac{65}{4}$이므로 $\\overline{\\mathrm{BM}}=\\frac{\\sqrt{65}}{2}>3$이다. 즉 점 $\\mathrm{P}$는 선분 $\\mathrm{BM}$ 위에 있다. 한편 $\\angle\\mathrm{BQP}=\\angle\\mathrm{BRP}=90^\\circ$이므로 네 점 $\\mathrm{B}$, $\\mathrm{Q}$, $\\mathrm{P}$, $\\mathrm{R}$는 선분 $\\mathrm{BP}$를 지름으로 하는 한 원 위에 있다. 이 원에서 현 $\\mathrm{QR}$에 대한 원주각은 $\\angle\\mathrm{QBR}=\\angle\\mathrm{ABC}$이므로 $\\overline{\\mathrm{QR}}=\\overline{\\mathrm{BP}}\\sin\\mathrm{B}=3\\cdot\\frac{4}{5}=\\frac{12}{5}$이다."
+      },
+      "258": {
+        "q": "삼각형 $\\mathrm{ABC}$에서 $\\sin\\mathrm{A}:\\sin\\mathrm{B}=1:3$이고 $\\cos\\mathrm{C}=\\frac{1}{3}$이다. 삼각형 $\\mathrm{ABC}$의 외접원의 넓이가 $36\\pi$일 때, 선분 $\\mathrm{BC}$의 길이를 구하시오.",
+        "ans": "4",
+        "sol": "외접원의 넓이가 $36\\pi$이므로 외접원의 반지름의 길이는 $6$이다. 사인법칙에서 $\\overline{\\mathrm{BC}}:\\overline{\\mathrm{CA}}=\\sin\\mathrm{A}:\\sin\\mathrm{B}=1:3$이므로 $\\overline{\\mathrm{BC}}=t$, $\\overline{\\mathrm{CA}}=3t$ ($t>0$)라 하자. $\\sin\\mathrm{C}=\\sqrt{1-\\left(\\frac{1}{3}\\right)^2}=\\frac{2\\sqrt{2}}{3}$이므로 사인법칙에서 $\\overline{\\mathrm{AB}}=2\\cdot 6\\cdot\\frac{2\\sqrt{2}}{3}=8\\sqrt{2}$이다. 코사인법칙에서 $\\overline{\\mathrm{AB}}^2=t^2+(3t)^2-2\\cdot t\\cdot 3t\\cdot\\frac{1}{3}=10t^2-2t^2=8t^2$이므로 $8t^2=(8\\sqrt{2})^2=128$, $t^2=16$, $t=4$이다. 따라서 $\\overline{\\mathrm{BC}}=4$이다."
+      },
+      "259": {
+        "q": "$\\overline{\\mathrm{AB}}=4$, $\\overline{\\mathrm{AC}}=6$, $\\cos(\\angle\\mathrm{BAC})=\\frac{1}{3}$인 삼각형 $\\mathrm{ABC}$의 외접원에서 점 $\\mathrm{A}$를 포함하지 않는 호 $\\mathrm{BC}$ 위에 점 $\\mathrm{D}$가 있다. $\\sin(\\angle\\mathrm{BCD})=\\frac{\\sqrt{2}}{3}$일 때, 선분 $\\mathrm{BD}$의 길이를 구하시오.",
+        "ans": "3",
+        "sol": "코사인법칙에서 $\\overline{\\mathrm{BC}}^2=4^2+6^2-2\\cdot 4\\cdot 6\\cdot\\frac{1}{3}=52-16=36$이므로 $\\overline{\\mathrm{BC}}=6$이다. 또 $\\sin(\\angle\\mathrm{BAC})=\\sqrt{1-\\left(\\frac{1}{3}\\right)^2}=\\frac{2\\sqrt{2}}{3}$이다. 점 $\\mathrm{D}$가 점 $\\mathrm{A}$를 포함하지 않는 호 $\\mathrm{BC}$ 위에 있으므로 $\\angle\\mathrm{BDC}=180^\\circ-\\angle\\mathrm{BAC}$이고 $\\sin(\\angle\\mathrm{BDC})=\\sin(\\angle\\mathrm{BAC})=\\frac{2\\sqrt{2}}{3}$이다. 삼각형 $\\mathrm{BCD}$에서 사인법칙에 의하여 $\\frac{\\overline{\\mathrm{BD}}}{\\sin(\\angle\\mathrm{BCD})}=\\frac{\\overline{\\mathrm{BC}}}{\\sin(\\angle\\mathrm{BDC})}$이므로 $\\overline{\\mathrm{BD}}=6\\cdot\\frac{\\frac{\\sqrt{2}}{3}}{\\frac{2\\sqrt{2}}{3}}=3$이다."
+      },
+      "260": {
+        "q": "삼각형 $\\mathrm{ABC}$에서 선분 $\\mathrm{BC}$를 $5:1$로 내분하는 점을 $\\mathrm{D}$라 하고, $\\angle\\mathrm{ADB}=\\theta$라 하자. $\\overline{\\mathrm{AD}}=2$, $\\overline{\\mathrm{AB}}:\\overline{\\mathrm{AC}}=2:1$, $\\cos\\theta=\\frac{1}{4}$일 때, 삼각형 $\\mathrm{ABD}$의 외접원의 넓이는 $\\frac{q}{p}\\pi$이다. $p+q$의 값을 구하시오. (단, $p$와 $q$는 서로소인 자연수이다.)",
+        "ans": "37",
+        "sol": "$\\overline{\\mathrm{BD}}=5k$, $\\overline{\\mathrm{DC}}=k$ ($k>0$)라 하자. $\\angle\\mathrm{ADC}=\\pi-\\theta$이므로 코사인법칙에서 $\\overline{\\mathrm{AB}}^2=2^2+(5k)^2-2\\cdot 2\\cdot 5k\\cdot\\frac{1}{4}=4+25k^2-5k$, $\\overline{\\mathrm{AC}}^2=2^2+k^2-2\\cdot 2\\cdot k\\cdot\\cos(\\pi-\\theta)=4+k^2+2\\cdot 2\\cdot k\\cdot\\frac{1}{4}=4+k^2+k$이다. $\\overline{\\mathrm{AB}}^2=4\\overline{\\mathrm{AC}}^2$에서 $4+25k^2-5k=4(4+k^2+k)$, 즉 $21k^2-9k-12=0$이므로 $7k^2-3k-4=0$, $(7k+4)(k-1)=0$에서 $k=1$이다. 따라서 $\\overline{\\mathrm{BD}}=5$이고 $\\overline{\\mathrm{AB}}^2=4+25-5=24$이다. 한편 $\\sin^2\\theta=1-\\cos^2\\theta=1-\\frac{1}{16}=\\frac{15}{16}$이고, 삼각형 $\\mathrm{ABD}$에서 $\\overline{\\mathrm{AB}}$는 $\\angle\\mathrm{ADB}=\\theta$의 대변이므로 사인법칙에 의하여 외접원의 반지름의 길이 $R$은 $R=\\frac{\\overline{\\mathrm{AB}}}{2\\sin\\theta}$이다. 따라서 $R^2=\\frac{\\overline{\\mathrm{AB}}^2}{4\\sin^2\\theta}=\\frac{24}{4\\cdot\\frac{15}{16}}=\\frac{24\\cdot 4}{15}=\\frac{32}{5}$이므로 삼각형 $\\mathrm{ABD}$의 외접원의 넓이는 $\\frac{32}{5}\\pi$이다. 즉 $p=5$, $q=32$이므로 $p+q=37$이다."
+      },
+      "261": {
+        "q": "$\\overline{\\mathrm{AB}}=4$, $\\overline{\\mathrm{BC}}=3$이고 $\\angle\\mathrm{B}=\\frac{\\pi}{2}$인 직각삼각형 $\\mathrm{ABC}$가 있다. 선분 $\\mathrm{AB}$를 $3:1$로 내분하는 점을 $\\mathrm{D}$, 점 $\\mathrm{A}$를 중심으로 하고 반지름의 길이가 $\\overline{\\mathrm{AD}}$인 원이 선분 $\\mathrm{AC}$와 만나는 점을 $\\mathrm{E}$, 직선 $\\mathrm{AB}$가 이 원과 만나는 점 중 $\\mathrm{D}$가 아닌 점을 $\\mathrm{F}$라 하고, 점 $\\mathrm{D}$를 포함하지 않는 쪽 호 $\\mathrm{EF}$ 위의 점 $\\mathrm{G}$를 $\\overline{\\mathrm{CG}}=2\\sqrt{10}$이 되도록 잡는다. 세 점 $\\mathrm{C}$, $\\mathrm{E}$, $\\mathrm{G}$를 지나는 원 위의 점 $\\mathrm{H}$가 $\\angle\\mathrm{HCG}=\\angle\\mathrm{BAC}$를 만족시킬 때, 선분 $\\mathrm{GH}$의 길이를 구하시오.",
+        "ans": "6",
+        "sol": "$\\overline{\\mathrm{AC}}=\\sqrt{4^2+3^2}=5$이고 $\\overline{\\mathrm{AD}}=3$이므로 $\\overline{\\mathrm{AE}}=3$, $\\overline{\\mathrm{EC}}=2$이다. 삼각형 $\\mathrm{ACG}$에서 $\\overline{\\mathrm{AC}}=5$, $\\overline{\\mathrm{AG}}=3$, $\\overline{\\mathrm{CG}}=2\\sqrt{10}$이므로 코사인법칙에 의하여 $\\cos(\\angle\\mathrm{CAG})=\\frac{5^2+3^2-(2\\sqrt{10})^2}{2\\cdot 5\\cdot 3}=\\frac{25+9-40}{30}=-\\frac{1}{5}$이다. $\\angle\\mathrm{EAG}=\\angle\\mathrm{CAG}$이고 $\\overline{\\mathrm{AE}}=\\overline{\\mathrm{AG}}=3$이므로 삼각형 $\\mathrm{AEG}$는 이등변삼각형이다. 그 밑각 $\\angle\\mathrm{AEG}$에 대하여 $\\sin(\\angle\\mathrm{AEG})=\\sqrt{\\frac{1+\\cos(\\angle\\mathrm{EAG})}{2}}=\\sqrt{\\frac{1-\\frac{1}{5}}{2}}=\\sqrt{\\frac{2}{5}}=\\frac{\\sqrt{10}}{5}$이다. 세 점 $\\mathrm{A}$, $\\mathrm{E}$, $\\mathrm{C}$가 한 직선 위에 있고 $\\mathrm{E}$가 $\\mathrm{A}$와 $\\mathrm{C}$ 사이에 있으므로 $\\sin(\\angle\\mathrm{CEG})=\\sin(\\angle\\mathrm{AEG})=\\frac{\\sqrt{10}}{5}$이다. 삼각형 $\\mathrm{CEG}$의 외접원의 반지름의 길이를 $\\rho$라 하면 사인법칙에서 $2\\rho=\\frac{\\overline{\\mathrm{CG}}}{\\sin(\\angle\\mathrm{CEG})}=\\frac{2\\sqrt{10}}{\\frac{\\sqrt{10}}{5}}=10$이므로 $\\rho=5$이다. 세 점 $\\mathrm{C}$, $\\mathrm{E}$, $\\mathrm{G}$를 지나는 원 위의 점 $\\mathrm{H}$에 대하여 $\\angle\\mathrm{HCG}=\\angle\\mathrm{BAC}$이고 $\\sin(\\angle\\mathrm{BAC})=\\frac{\\overline{\\mathrm{BC}}}{\\overline{\\mathrm{AC}}}=\\frac{3}{5}$이므로 $\\overline{\\mathrm{GH}}=2\\rho\\sin(\\angle\\mathrm{HCG})=2\\cdot 5\\cdot\\frac{3}{5}=6$이다."
+      },
+      "262": {
+        "q": "반지름의 길이가 $5$인 원에 내접하고 $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AD}}$, $\\cos(\\angle\\mathrm{CDA})=\\frac{\\sqrt{2}}{2}$인 사각형 $\\mathrm{ABCD}$가 있다. 삼각형 $\\mathrm{ACD}$의 넓이가 삼각형 $\\mathrm{ABC}$의 넓이의 $2$배일 때, $\\overline{\\mathrm{BC}}^2$의 값을 구하시오. (단, $\\angle\\mathrm{BCD}$는 예각이다.)",
+        "ans": "20",
+        "sol": "$\\angle\\mathrm{CDA}=\\delta$라 하면 $\\cos\\delta=\\frac{\\sqrt{2}}{2}$이므로 $\\delta=45^\\circ$이고 $\\sin\\delta=\\frac{\\sqrt{2}}{2}$이다. 사인법칙에서 $\\overline{\\mathrm{AC}}=2\\cdot 5\\cdot\\sin\\delta=10\\cdot\\frac{\\sqrt{2}}{2}=5\\sqrt{2}$이다. $\\overline{\\mathrm{AB}}=\\overline{\\mathrm{AD}}$이므로 호 $\\mathrm{AB}$와 호 $\\mathrm{AD}$의 길이가 같고, 따라서 $\\angle\\mathrm{BCA}=\\angle\\mathrm{ACD}=x$라 할 수 있다. 두 삼각형 $\\mathrm{ACD}$와 $\\mathrm{ABC}$의 넓이의 비는 $\\frac{\\frac{1}{2}\\cdot\\overline{\\mathrm{AC}}\\cdot\\overline{\\mathrm{CD}}\\cdot\\sin x}{\\frac{1}{2}\\cdot\\overline{\\mathrm{AC}}\\cdot\\overline{\\mathrm{BC}}\\cdot\\sin x}=\\frac{\\overline{\\mathrm{CD}}}{\\overline{\\mathrm{BC}}}=2$이므로 $\\overline{\\mathrm{CD}}=2\\overline{\\mathrm{BC}}$이다. 한편 원에 내접하는 사각형에서 $\\angle\\mathrm{CAD}=180^\\circ-\\delta-x$, $\\angle\\mathrm{ABC}=180^\\circ-\\delta$이므로 $\\angle\\mathrm{BAC}=180^\\circ-\\angle\\mathrm{ABC}-\\angle\\mathrm{BCA}=\\delta-x$이다. 사인법칙에서 $\\overline{\\mathrm{CD}}=2\\cdot 5\\sin(\\angle\\mathrm{CAD})$, $\\overline{\\mathrm{BC}}=2\\cdot 5\\sin(\\angle\\mathrm{BAC})$이므로 $\\frac{\\overline{\\mathrm{CD}}}{\\overline{\\mathrm{BC}}}=\\frac{\\sin(\\delta+x)}{\\sin(\\delta-x)}=2$이다. 즉 $\\sin\\delta\\cos x+\\cos\\delta\\sin x=2(\\sin\\delta\\cos x-\\cos\\delta\\sin x)$에서 $3\\cos\\delta\\sin x=\\sin\\delta\\cos x$, $\\tan x=\\frac{\\sin\\delta}{3\\cos\\delta}=\\frac{1}{3}$이다. 따라서 $\\sin x=\\frac{1}{\\sqrt{10}}$, $\\cos x=\\frac{3}{\\sqrt{10}}$이고, $\\overline{\\mathrm{BC}}=2\\cdot 5\\sin(\\delta-x)=10\\left(\\frac{\\sqrt{2}}{2}\\cdot\\frac{3}{\\sqrt{10}}-\\frac{\\sqrt{2}}{2}\\cdot\\frac{1}{\\sqrt{10}}\\right)=10\\cdot\\frac{\\sqrt{2}}{2}\\cdot\\frac{2}{\\sqrt{10}}=\\frac{10}{\\sqrt{5}}=2\\sqrt{5}$이다. 이때 $\\tan(2x)=\\frac{2\\cdot\\frac{1}{3}}{1-\\frac{1}{9}}=\\frac{3}{4}$이므로 $\\angle\\mathrm{BCD}=2x$는 예각이다. 따라서 $\\overline{\\mathrm{BC}}^2=(2\\sqrt{5})^2=20$이다."
+      },
+      "263": {
+        "q": "$\\overline{\\mathrm{AB}}=4$, $\\overline{\\mathrm{AC}}=6$, $\\angle\\mathrm{CBA}>\\frac{\\pi}{2}$인 삼각형 $\\mathrm{ABC}$의 외접원의 반지름의 길이가 $\\frac{8\\sqrt{7}}{7}$이다. 선분 $\\mathrm{AB}$의 중점을 $\\mathrm{M}$, 선분 $\\mathrm{AC}$의 중점을 $\\mathrm{N}$이라 할 때, 두 점 $\\mathrm{M}$, $\\mathrm{N}$을 각각 중심으로 하고 점 $\\mathrm{A}$를 지나는 두 원 $C_1$, $C_2$가 있다. 두 원 $C_1$, $C_2$가 만나는 점 중 $\\mathrm{A}$가 아닌 점을 $\\mathrm{D}$라 하고, 점 $\\mathrm{M}$에서 선분 $\\mathrm{DN}$에 내린 수선의 발을 $\\mathrm{H}$라 하자. 선분 $\\mathrm{MH}$의 길이를 구하시오.",
+        "ans": "$\\frac{\\sqrt{7}}{2}$",
+        "sol": "삼각형 $\\mathrm{ABC}$의 외접원의 반지름의 길이를 $R$라 하면 $R=\\frac{8\\sqrt{7}}{7}$이므로 사인법칙에서 $\\sin\\mathrm{B}=\\frac{\\overline{\\mathrm{AC}}}{2R}=\\frac{6}{\\frac{16\\sqrt{7}}{7}}=\\frac{3\\sqrt{7}}{8}$이다. $\\angle\\mathrm{CBA}>\\frac{\\pi}{2}$이므로 $\\cos\\mathrm{B}=-\\sqrt{1-\\sin^2\\mathrm{B}}=-\\frac{1}{8}$이다. 코사인법칙에서 $\\overline{\\mathrm{AC}}^2=\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{BC}}^2-2\\cdot\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{BC}}\\cdot\\cos\\mathrm{B}$이므로 $36=16+\\overline{\\mathrm{BC}}^2+\\overline{\\mathrm{BC}}$에서 $\\overline{\\mathrm{BC}}^2+\\overline{\\mathrm{BC}}-20=0$, $(\\overline{\\mathrm{BC}}+5)(\\overline{\\mathrm{BC}}-4)=0$이고 $\\overline{\\mathrm{BC}}=4$이다. 점 $\\mathrm{B}$를 원점으로 하여 $\\mathrm{B}(0,0)$, $\\mathrm{C}(4,0)$이라 하면 $\\mathrm{A}\\left(4\\cdot\\left(-\\frac{1}{8}\\right), 4\\cdot\\frac{3\\sqrt{7}}{8}\\right)=\\left(-\\frac{1}{2},\\frac{3\\sqrt{7}}{2}\\right)$이다. 따라서 $\\mathrm{M}\\left(-\\frac{1}{4},\\frac{3\\sqrt{7}}{4}\\right)$, $\\mathrm{N}\\left(\\frac{7}{4},\\frac{3\\sqrt{7}}{4}\\right)$이다. 한편 원 $C_1$의 중심은 $\\mathrm{M}$이고 반지름의 길이는 $\\frac{\\overline{\\mathrm{AB}}}{2}=2$, 원 $C_2$의 중심은 $\\mathrm{N}$이고 반지름의 길이는 $\\frac{\\overline{\\mathrm{AC}}}{2}=3$이다. 점 $\\mathrm{D}\\left(-\\frac{1}{2},0\\right)$에 대하여 $\\overline{\\mathrm{MD}}=\\sqrt{\\left(-\\frac{1}{4}\\right)^2+\\left(\\frac{3\\sqrt{7}}{4}\\right)^2}=2$, $\\overline{\\mathrm{ND}}=\\sqrt{\\left(-\\frac{9}{4}\\right)^2+\\left(\\frac{3\\sqrt{7}}{4}\\right)^2}=3$이므로 $\\mathrm{D}$는 두 원 $C_1$, $C_2$가 만나는 점 중 $\\mathrm{A}$가 아닌 점이다. 이때 $\\overline{\\mathrm{DN}}=\\sqrt{\\left(\\frac{9}{4}\\right)^2+\\left(\\frac{3\\sqrt{7}}{4}\\right)^2}=\\sqrt{\\frac{81+63}{16}}=3$이고, 삼각형 $\\mathrm{DMN}$의 넓이는 $\\frac{1}{2}\\left|\\frac{1}{4}\\cdot\\frac{3\\sqrt{7}}{4}-\\frac{3\\sqrt{7}}{4}\\cdot\\frac{9}{4}\\right|=\\frac{1}{2}\\cdot\\frac{24\\sqrt{7}}{16}=\\frac{3\\sqrt{7}}{4}$이다. 따라서 $\\overline{\\mathrm{MH}}=\\frac{2\\cdot\\frac{3\\sqrt{7}}{4}}{3}=\\frac{\\sqrt{7}}{2}$이다."
+      },
+      "264": {
+        "q": "반지름의 길이가 각각 $r_1$, $r_2$인 두 원 $C_1$, $C_2$가 만나는 두 점을 $\\mathrm{A}$, $\\mathrm{B}$라 하자. 원 $C_1$ 위의 점 $\\mathrm{C}$와 원 $C_2$ 위의 두 점 $\\mathrm{D}$, $\\mathrm{E}$에 대하여 세 점 $\\mathrm{C}$, $\\mathrm{A}$, $\\mathrm{D}$가 이 순서로, 세 점 $\\mathrm{C}$, $\\mathrm{B}$, $\\mathrm{E}$가 이 순서로 각각 한 직선 위에 있다. $r_1:r_2=1:2$, $\\overline{\\mathrm{AC}}=2$, $\\overline{\\mathrm{AD}}=4$, $\\overline{\\mathrm{DE}}=4$일 때, 선분 $\\mathrm{CE}$의 길이를 구하시오.",
+        "ans": "$2\\sqrt{7}$",
+        "sol": "원 $C_2$에 내접하는 사각형 $\\mathrm{ADEB}$에서 $\\angle\\mathrm{ADE}+\\angle\\mathrm{ABE}=180^\\circ$이고 $\\angle\\mathrm{ABE}=180^\\circ-\\angle\\mathrm{ABC}$이므로 $\\angle\\mathrm{ADE}=\\angle\\mathrm{ABC}$이다. 세 점 $\\mathrm{C}$, $\\mathrm{A}$, $\\mathrm{D}$가 이 순서로 한 직선 위에 있고 세 점 $\\mathrm{C}$, $\\mathrm{B}$, $\\mathrm{E}$가 이 순서로 한 직선 위에 있으므로 $\\angle\\mathrm{CDE}=\\angle\\mathrm{ADE}=\\angle\\mathrm{ABC}$이고 $\\angle\\mathrm{DCE}=\\angle\\mathrm{BCA}$이다. 따라서 삼각형 $\\mathrm{CDE}$와 삼각형 $\\mathrm{CBA}$는 닮음이다. $\\overline{\\mathrm{CD}}=\\overline{\\mathrm{CA}}+\\overline{\\mathrm{AD}}=6$이므로 닮음비는 $\\frac{\\overline{\\mathrm{CD}}}{\\overline{\\mathrm{CB}}}=\\frac{\\overline{\\mathrm{CE}}}{\\overline{\\mathrm{CA}}}$이다. 한편 원 $C_1$의 반지름의 길이를 $R_1$, 원 $C_2$의 반지름의 길이를 $R_2$라 하고 $\\angle\\mathrm{BCA}=\\gamma$라 하자. 삼각형 $\\mathrm{ABC}$의 외접원이 $C_1$이므로 $\\overline{\\mathrm{AB}}=2R_1\\sin\\gamma$이다. 또 $\\angle\\mathrm{BCD}=\\gamma$이고 $\\overline{\\mathrm{AD}}$는 직선 $\\mathrm{CD}$ 위에 있으므로 삼각형 $\\mathrm{ABD}$의 넓이는 $\\frac{1}{2}\\cdot\\overline{\\mathrm{AD}}\\cdot\\overline{\\mathrm{BC}}\\cdot\\sin\\gamma$이다. 원 $C_2$는 삼각형 $\\mathrm{ABD}$의 외접원이고 삼각형 $\\mathrm{ABD}$의 넓이는 $\\frac{1}{2}\\cdot\\overline{\\mathrm{AD}}\\cdot\\overline{\\mathrm{BC}}\\cdot\\sin\\gamma$이므로 $\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{AD}}\\cdot\\overline{\\mathrm{BD}}=4R_2\\cdot\\left(\\frac{1}{2}\\cdot\\overline{\\mathrm{AD}}\\cdot\\overline{\\mathrm{BC}}\\cdot\\sin\\gamma\\right)$에서 $R_2=\\frac{\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{BD}}}{2\\cdot\\overline{\\mathrm{BC}}\\cdot\\sin\\gamma}$이다. 따라서 $\\frac{R_2}{R_1}=\\frac{\\overline{\\mathrm{BD}}}{\\overline{\\mathrm{BC}}}=2$이므로 $\\overline{\\mathrm{BD}}=2\\overline{\\mathrm{BC}}$이다. 이제 $\\overline{\\mathrm{BC}}=m$이라 하자. $\\angle\\mathrm{DCE}=\\angle\\mathrm{BCA}=\\gamma$이고 $\\overline{\\mathrm{CD}}=6$이므로 삼각형 $\\mathrm{BCD}$에서 $\\overline{\\mathrm{BD}}^2=\\overline{\\mathrm{BC}}^2+\\overline{\\mathrm{CD}}^2-2\\overline{\\mathrm{BC}}\\cdot\\overline{\\mathrm{CD}}\\cos\\gamma$에서 $4m^2=m^2+36-12m\\cos\\gamma$, 즉 $12m\\cos\\gamma=36-3m^2$이다. 한편 닮음비에서 $\\frac{\\overline{\\mathrm{CD}}}{\\overline{\\mathrm{CB}}}=\\frac{\\overline{\\mathrm{DE}}}{\\overline{\\mathrm{AB}}}$이므로 $\\frac{6}{m}=\\frac{4}{\\overline{\\mathrm{AB}}}$에서 $\\overline{\\mathrm{AB}}=\\frac{2m}{3}$이고, $\\frac{\\overline{\\mathrm{CE}}}{\\overline{\\mathrm{CA}}}=\\frac{6}{m}$에서 $\\overline{\\mathrm{CE}}=\\frac{12}{m}$이다. 삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}}^2=\\overline{\\mathrm{BC}}^2+\\overline{\\mathrm{CA}}^2-2\\overline{\\mathrm{BC}}\\cdot\\overline{\\mathrm{CA}}\\cos\\gamma$이므로 $\\left(\\frac{2m}{3}\\right)^2=m^2+4-4m\\cos\\gamma$이다. 앞의 식에서 $4m\\cos\\gamma=12-m^2$이므로 $\\frac{4m^2}{9}=m^2+4-(12-m^2)=2m^2-8$이다. 이로부터 $4m^2=18m^2-72$, $14m^2=72$, $m^2=\\frac{36}{7}$, $m=\\frac{6}{\\sqrt{7}}$이다. 따라서 $\\overline{\\mathrm{CE}}=\\frac{12}{m}=12\\cdot\\frac{\\sqrt{7}}{6}=2\\sqrt{7}$이다."
+      },
+      "265": {
+        "q": "$\\angle\\mathrm{BAC}=60^\\circ$, $\\overline{\\mathrm{AB}}=2$, $\\overline{\\mathrm{BC}}=2\\sqrt{3}$인 삼각형 $\\mathrm{ABC}$가 있다. 삼각형 $\\mathrm{ABC}$의 내부의 점 $\\mathrm{P}$에 대하여 $\\angle\\mathrm{PBC}=30^\\circ$, $\\angle\\mathrm{PCB}=15^\\circ$일 때, 삼각형 $\\mathrm{APC}$의 넓이를 구하시오.",
+        "ans": "$3-\\sqrt{3}$",
+        "sol": "코사인법칙에서 $\\overline{\\mathrm{BC}}^2=\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{AC}}^2-2\\cdot\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{AC}}\\cos 60^\\circ$이므로 $12=4+\\overline{\\mathrm{AC}}^2-2\\overline{\\mathrm{AC}}$에서 $\\overline{\\mathrm{AC}}^2-2\\overline{\\mathrm{AC}}-8=0$, $(\\overline{\\mathrm{AC}}-4)(\\overline{\\mathrm{AC}}+2)=0$이고 $\\overline{\\mathrm{AC}}=4$이다. 이때 $\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{BC}}^2=4+12=16=\\overline{\\mathrm{AC}}^2$이므로 $\\angle\\mathrm{ABC}=90^\\circ$이고 $\\angle\\mathrm{ACB}=30^\\circ$이다. $\\angle\\mathrm{PBC}=30^\\circ$, $\\angle\\mathrm{PCB}=15^\\circ$이므로 $\\angle\\mathrm{ACP}=30^\\circ-15^\\circ=15^\\circ$이다. 삼각형 $\\mathrm{PBC}$에서 $\\angle\\mathrm{BPC}=180^\\circ-30^\\circ-15^\\circ=135^\\circ$이고 사인법칙에 의하여 $\\overline{\\mathrm{CP}}=\\overline{\\mathrm{BC}}\\cdot\\frac{\\sin 30^\\circ}{\\sin 135^\\circ}=2\\sqrt{3}\\cdot\\frac{\\frac{1}{2}}{\\frac{\\sqrt{2}}{2}}=\\sqrt{6}$이다. 따라서 (삼각형 $\\mathrm{APC}$의 넓이) $=\\frac{1}{2}\\cdot\\overline{\\mathrm{AC}}\\cdot\\overline{\\mathrm{CP}}\\cdot\\sin(\\angle\\mathrm{ACP})=\\frac{1}{2}\\cdot 4\\cdot\\sqrt{6}\\cdot\\sin 15^\\circ=2\\sqrt{6}\\cdot\\frac{\\sqrt{6}-\\sqrt{2}}{4}=\\frac{6-2\\sqrt{3}}{2}=3-\\sqrt{3}$이다."
+      },
+      "266": {
+        "q": "$\\overline{\\mathrm{AB}}=2$, $\\overline{\\mathrm{AC}}=\\sqrt{5}$인 예각삼각형 $\\mathrm{ABC}$의 넓이가 $2$이다. $\\angle\\mathrm{A}=\\theta$일 때, $\\sin\\left(\\frac{\\pi}{2}+\\theta\\right)$의 값을 구하시오.",
+        "ans": "$\\frac{\\sqrt{5}}{5}$",
+        "sol": "삼각형 $\\mathrm{ABC}$의 넓이는 $\\frac{1}{2}\\cdot\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{AC}}\\cdot\\sin\\theta=\\frac{1}{2}\\cdot 2\\cdot\\sqrt{5}\\cdot\\sin\\theta=\\sqrt{5}\\sin\\theta$이다. 이것이 $2$이므로 $\\sin\\theta=\\frac{2}{\\sqrt{5}}$이다. 삼각형 $\\mathrm{ABC}$가 예각삼각형이므로 $\\theta$는 예각이고 $\\cos\\theta=\\sqrt{1-\\sin^2\\theta}=\\sqrt{1-\\frac{4}{5}}=\\frac{1}{\\sqrt{5}}=\\frac{\\sqrt{5}}{5}$이다. $\\sin\\left(\\frac{\\pi}{2}+\\theta\\right)=\\cos\\theta$이므로 $\\sin\\left(\\frac{\\pi}{2}+\\theta\\right)=\\frac{\\sqrt{5}}{5}$이다."
+      },
+      "267": {
+        "q": "중심각의 크기가 $\\frac{2\\pi}{3}$이고 호의 길이가 $4\\pi$인 부채꼴 $\\mathrm{OAB}$에 대하여 삼각형 $\\mathrm{OAB}$의 넓이를 구하시오.",
+        "ans": "$9\\sqrt{3}$",
+        "sol": "부채꼴의 반지름의 길이를 $r$라 하면 호의 길이는 $r\\cdot\\frac{2\\pi}{3}=4\\pi$이므로 $r=6$이다. 따라서 삼각형 $\\mathrm{OAB}$의 넓이는 $\\frac{1}{2}\\cdot r^2\\cdot\\sin\\frac{2\\pi}{3}=\\frac{1}{2}\\cdot 36\\cdot\\frac{\\sqrt{3}}{2}=9\\sqrt{3}$이다."
+      },
+      "268": {
+        "q": "$\\overline{\\mathrm{BC}}=4$, $\\overline{\\mathrm{CD}}=3$, $\\cos(\\angle\\mathrm{BCD})=-\\frac{1}{3}$, $\\angle\\mathrm{DAB}>\\frac{\\pi}{2}$인 사각형 $\\mathrm{ABCD}$에서 두 삼각형 $\\mathrm{ABC}$와 $\\mathrm{ACD}$는 모두 예각삼각형이다. 선분 $\\mathrm{AC}$를 $1:2$로 내분하는 점 $\\mathrm{E}$에 대하여 선분 $\\mathrm{AE}$를 지름으로 하는 원이 두 선분 $\\mathrm{AB}$, $\\mathrm{AD}$와 만나는 점 중 $\\mathrm{A}$가 아닌 점을 각각 $\\mathrm{P}_1$, $\\mathrm{P}_2$라 하고, 선분 $\\mathrm{CE}$를 지름으로 하는 원이 두 선분 $\\mathrm{BC}$, $\\mathrm{CD}$와 만나는 점 중 $\\mathrm{C}$가 아닌 점을 각각 $\\mathrm{Q}_1$, $\\mathrm{Q}_2$라 하자. $\\overline{\\mathrm{P}_1\\mathrm{P}_2}:\\overline{\\mathrm{Q}_1\\mathrm{Q}_2}=3:5\\sqrt{2}$이고 삼각형 $\\mathrm{ABD}$의 넓이가 $3$일 때, $\\overline{\\mathrm{AB}}+\\overline{\\mathrm{AD}}$의 값을 구하시오. (단, $\\overline{\\mathrm{AB}}>\\overline{\\mathrm{AD}}$)",
+        "ans": "$\\sqrt{39}$",
+        "sol": "$\\sin(\\angle\\mathrm{BCD})=\\sqrt{1-\\left(-\\frac{1}{3}\\right)^2}=\\frac{2\\sqrt{2}}{3}$이다. $\\angle\\mathrm{AP}_1\\mathrm{E}=\\angle\\mathrm{AP}_2\\mathrm{E}=90^\\circ$이므로 네 점 $\\mathrm{A}$, $\\mathrm{P}_1$, $\\mathrm{E}$, $\\mathrm{P}_2$는 선분 $\\mathrm{AE}$를 지름으로 하는 원 위에 있고, 현 $\\mathrm{P}_1\\mathrm{P}_2$에 대한 원주각이 $\\angle\\mathrm{P}_1\\mathrm{AP}_2=\\angle\\mathrm{DAB}$이므로 $\\overline{\\mathrm{P}_1\\mathrm{P}_2}=\\overline{\\mathrm{AE}}\\sin(\\angle\\mathrm{DAB})$이다. 마찬가지로 $\\overline{\\mathrm{Q}_1\\mathrm{Q}_2}=\\overline{\\mathrm{CE}}\\sin(\\angle\\mathrm{BCD})$이다. $\\overline{\\mathrm{AE}}:\\overline{\\mathrm{CE}}=1:2$이므로 $\\overline{\\mathrm{P}_1\\mathrm{P}_2}:\\overline{\\mathrm{Q}_1\\mathrm{Q}_2}=\\frac{\\overline{\\mathrm{AE}}\\sin(\\angle\\mathrm{DAB})}{\\overline{\\mathrm{CE}}\\sin(\\angle\\mathrm{BCD})}=\\frac{1}{2}\\cdot\\frac{\\sin(\\angle\\mathrm{DAB})}{\\frac{2\\sqrt{2}}{3}}$이다. 이것이 $3:5\\sqrt{2}=\\frac{3}{5\\sqrt{2}}$이므로 $\\frac{1}{2}\\cdot\\frac{\\sin(\\angle\\mathrm{DAB})}{\\frac{2\\sqrt{2}}{3}}=\\frac{3}{5\\sqrt{2}}$에서 $\\sin(\\angle\\mathrm{DAB})=\\frac{3}{5\\sqrt{2}}\\cdot 2\\cdot\\frac{2\\sqrt{2}}{3}=\\frac{4}{5}$이다. $\\angle\\mathrm{DAB}>\\frac{\\pi}{2}$이므로 $\\cos(\\angle\\mathrm{DAB})=-\\sqrt{1-\\left(\\frac{4}{5}\\right)^2}=-\\frac{3}{5}$이다. 삼각형 $\\mathrm{ABD}$의 넓이가 $3$이므로 $\\frac{1}{2}\\cdot\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{AD}}\\cdot\\sin(\\angle\\mathrm{DAB})=\\frac{1}{2}\\cdot\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{AD}}\\cdot\\frac{4}{5}=3$에서 $\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{AD}}=\\frac{15}{2}$이다. 한편 삼각형 $\\mathrm{BCD}$에서 코사인법칙에 의하여 $\\overline{\\mathrm{BD}}^2=4^2+3^2-2\\cdot 4\\cdot 3\\cdot\\left(-\\frac{1}{3}\\right)=16+9+8=33$이다. 삼각형 $\\mathrm{ABD}$에서 코사인법칙에 의하여 $\\overline{\\mathrm{BD}}^2=\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{AD}}^2-2\\cdot\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{AD}}\\cdot\\cos(\\angle\\mathrm{DAB})=\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{AD}}^2-2\\cdot\\frac{15}{2}\\cdot\\left(-\\frac{3}{5}\\right)=\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{AD}}^2+9$이므로 $\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{AD}}^2=33-9=24$이다. 따라서 $(\\overline{\\mathrm{AB}}+\\overline{\\mathrm{AD}})^2=\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{AD}}^2+2\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{AD}}=24+2\\cdot\\frac{15}{2}=39$이고, $\\overline{\\mathrm{AB}}+\\overline{\\mathrm{AD}}>0$이므로 $\\overline{\\mathrm{AB}}+\\overline{\\mathrm{AD}}=\\sqrt{39}$이다."
+      },
+      "269": {
+        "q": "삼각형 $\\mathrm{ABC}$의 외접원의 반지름의 길이가 $10$이고 $\\cos(\\mathrm{A}+\\mathrm{B})=-\\frac{4}{5}$일 때, 선분 $\\mathrm{AB}$의 길이를 구하시오.",
+        "ans": "12",
+        "sol": "삼각형 $\\mathrm{ABC}$에서 $\\mathrm{A}+\\mathrm{B}=\\pi-\\mathrm{C}$이므로 $\\cos(\\mathrm{A}+\\mathrm{B})=\\cos(\\pi-\\mathrm{C})=-\\cos\\mathrm{C}=-\\frac{4}{5}$에서 $\\cos\\mathrm{C}=\\frac{4}{5}$이다. 따라서 $\\sin\\mathrm{C}=\\sqrt{1-\\left(\\frac{4}{5}\\right)^2}=\\frac{3}{5}$이다. 사인법칙에서 $\\overline{\\mathrm{AB}}=2\\cdot 10\\cdot\\sin\\mathrm{C}=20\\cdot\\frac{3}{5}=12$이다."
+      },
+      "270": {
+        "q": "좌표평면 위의 원점 $\\mathrm{O}$와 두 점 $\\mathrm{A}(3,1)$, $\\mathrm{B}(1,3)$에 대하여 삼각형 $\\mathrm{OAB}$에서 $\\angle\\mathrm{AOB}=\\theta$라 할 때, $\\cos\\theta$의 값을 구하시오.",
+        "ans": "$\\frac{3}{5}$",
+        "sol": "$\\overline{\\mathrm{OA}}=\\sqrt{3^2+1^2}=\\sqrt{10}$, $\\overline{\\mathrm{OB}}=\\sqrt{1^2+3^2}=\\sqrt{10}$, $\\overline{\\mathrm{AB}}=\\sqrt{(3-1)^2+(1-3)^2}=\\sqrt{8}=2\\sqrt{2}$이다. 삼각형 $\\mathrm{OAB}$에서 코사인법칙에 의하여 $\\cos\\theta=\\frac{\\overline{\\mathrm{OA}}^2+\\overline{\\mathrm{OB}}^2-\\overline{\\mathrm{AB}}^2}{2\\cdot\\overline{\\mathrm{OA}}\\cdot\\overline{\\mathrm{OB}}}=\\frac{10+10-8}{2\\cdot\\sqrt{10}\\cdot\\sqrt{10}}=\\frac{12}{20}=\\frac{3}{5}$이다."
+      },
+      "271": {
+        "q": "삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}}=5$, $\\overline{\\mathrm{BC}}=7$, $\\cos\\mathrm{A}=-\\frac{1}{2}$일 때, 선분 $\\mathrm{AC}$의 길이를 구하시오.",
+        "ans": "3",
+        "sol": "$\\overline{\\mathrm{AC}}=x$라 하자. 코사인법칙에서 $\\overline{\\mathrm{BC}}^2=\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{AC}}^2-2\\cdot\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{AC}}\\cdot\\cos\\mathrm{A}$이므로 $7^2=5^2+x^2-2\\cdot 5\\cdot x\\cdot\\left(-\\frac{1}{2}\\right)$이다. 즉 $49=25+x^2+5x$에서 $x^2+5x-24=0$, $(x+8)(x-3)=0$이고 $x>0$이므로 $x=3$이다. 따라서 $\\overline{\\mathrm{AC}}=3$이다."
+      },
+      "272": {
+        "q": "$\\overline{\\mathrm{AB}}=4$, $\\overline{\\mathrm{AC}}=5$인 예각삼각형 $\\mathrm{ABC}$의 넓이가 $8$일 때, $\\cos\\mathrm{A}$의 값을 구하시오.",
+        "ans": "$\\frac{3}{5}$",
+        "sol": "삼각형 $\\mathrm{ABC}$의 넓이는 $\\frac{1}{2}\\cdot\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{AC}}\\cdot\\sin\\mathrm{A}=\\frac{1}{2}\\cdot 4\\cdot 5\\cdot\\sin\\mathrm{A}=10\\sin\\mathrm{A}$이다. 이것이 $8$이므로 $\\sin\\mathrm{A}=\\frac{4}{5}$이다. 삼각형 $\\mathrm{ABC}$가 예각삼각형이므로 $\\mathrm{A}$는 예각이고 $\\cos\\mathrm{A}=\\sqrt{1-\\sin^2\\mathrm{A}}=\\sqrt{1-\\left(\\frac{4}{5}\\right)^2}=\\frac{3}{5}$이다."
+      },
+      "273": {
+        "q": "삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}}=5$, $\\overline{\\mathrm{AC}}=8$이고 $\\angle\\mathrm{A}=60^\\circ$일 때, 삼각형 $\\mathrm{ABC}$의 외접원의 반지름의 길이를 구하시오.",
+        "ans": "$\\frac{7\\sqrt{3}}{3}$",
+        "sol": "코사인법칙에서 $\\overline{\\mathrm{BC}}^2=5^2+8^2-2\\cdot 5\\cdot 8\\cdot\\cos 60^\\circ=25+64-40=49$이므로 $\\overline{\\mathrm{BC}}=7$이다. 사인법칙에서 삼각형 $\\mathrm{ABC}$의 외접원의 반지름의 길이를 $R$라 하면 $2R=\\frac{\\overline{\\mathrm{BC}}}{\\sin\\mathrm{A}}=\\frac{7}{\\sin 60^\\circ}=\\frac{7}{\\frac{\\sqrt{3}}{2}}=\\frac{14}{\\sqrt{3}}$이므로 $R=\\frac{7}{\\sqrt{3}}=\\frac{7\\sqrt{3}}{3}$이다."
+      },
+      "274": {
+        "q": "삼각형 $\\mathrm{ABC}$에서 $\\overline{\\mathrm{AB}}=4$, $\\overline{\\mathrm{AC}}=7$이고 $\\cos\\mathrm{A}=-\\frac{1}{4}$일 때, $\\overline{\\mathrm{BC}}^2$의 값을 구하시오.",
+        "ans": "79",
+        "sol": "코사인법칙에서 $\\overline{\\mathrm{BC}}^2=\\overline{\\mathrm{AB}}^2+\\overline{\\mathrm{AC}}^2-2\\cdot\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{AC}}\\cdot\\cos\\mathrm{A}=4^2+7^2-2\\cdot 4\\cdot 7\\cdot\\left(-\\frac{1}{4}\\right)=16+49+14=79$이다."
+      },
+      "275": {
+        "q": "삼각형 $\\mathrm{ABC}$에서 $\\sin\\mathrm{A}:\\sin\\mathrm{B}=2:3$이고 $\\angle\\mathrm{C}=60^\\circ$이다. 삼각형 $\\mathrm{ABC}$의 넓이가 $24\\sqrt{3}$일 때, 선분 $\\mathrm{BC}$의 길이를 구하시오.",
+        "ans": "8",
+        "sol": "사인법칙에서 $\\overline{\\mathrm{BC}}:\\overline{\\mathrm{CA}}=\\sin\\mathrm{A}:\\sin\\mathrm{B}=2:3$이므로 $\\overline{\\mathrm{BC}}=2t$, $\\overline{\\mathrm{CA}}=3t$ ($t>0$)라 하자. 삼각형 $\\mathrm{ABC}$의 넓이가 $\\frac{1}{2}\\cdot 2t\\cdot 3t\\cdot\\sin 60^\\circ=3t^2\\cdot\\frac{\\sqrt{3}}{2}=\\frac{3\\sqrt{3}}{2}t^2$이다. 이것이 $24\\sqrt{3}$이므로 $\\frac{3\\sqrt{3}}{2}t^2=24\\sqrt{3}$에서 $t^2=16$, $t=4$이다. 따라서 $\\overline{\\mathrm{BC}}=2t=8$이다."
+      },
+      "276": {
+        "q": "$\\angle\\mathrm{BAC}=45^\\circ$인 삼각형 $\\mathrm{ABC}$의 외접원의 중심을 $\\mathrm{O}$라 하자. 삼각형 $\\mathrm{OBC}$의 넓이가 $8$일 때, $\\overline{\\mathrm{BC}}^2$의 값을 구하시오.",
+        "ans": "32",
+        "sol": "삼각형 $\\mathrm{ABC}$의 외접원의 반지름의 길이를 $R$라 하자. 중심각과 원주각의 관계에서 $\\angle\\mathrm{BOC}=2\\angle\\mathrm{BAC}=90^\\circ$이다. 삼각형 $\\mathrm{OBC}$의 넓이는 $\\frac{1}{2}\\cdot R\\cdot R\\cdot\\sin 90^\\circ=\\frac{1}{2}R^2=8$이므로 $R^2=16$이다. 삼각형 $\\mathrm{OBC}$에서 코사인법칙에 의하여 $\\overline{\\mathrm{BC}}^2=R^2+R^2-2\\cdot R\\cdot R\\cdot\\cos 90^\\circ=2R^2=32$이다."
+      },
+      "277": {
+        "q": "$\\overline{\\mathrm{AB}}=8$, $\\overline{\\mathrm{AC}}=5$인 삼각형 $\\mathrm{ABC}$의 변 $\\mathrm{BC}$ 위의 점 $\\mathrm{D}$에 대하여 $\\sin(\\angle\\mathrm{DAB}):\\sin(\\angle\\mathrm{CAD})=5:2$이다. 삼각형 $\\mathrm{ABD}$의 넓이를 $S$, 삼각형 $\\mathrm{ADC}$의 넓이를 $T$라 할 때, $\\frac{S}{T}$의 값을 구하시오.",
+        "ans": "4",
+        "sol": "$S=\\frac{1}{2}\\cdot\\overline{\\mathrm{AB}}\\cdot\\overline{\\mathrm{AD}}\\cdot\\sin(\\angle\\mathrm{DAB})$, $T=\\frac{1}{2}\\cdot\\overline{\\mathrm{AC}}\\cdot\\overline{\\mathrm{AD}}\\cdot\\sin(\\angle\\mathrm{CAD})$이므로 $\\frac{S}{T}=\\frac{\\overline{\\mathrm{AB}}\\cdot\\sin(\\angle\\mathrm{DAB})}{\\overline{\\mathrm{AC}}\\cdot\\sin(\\angle\\mathrm{CAD})}=\\frac{8}{5}\\cdot\\frac{5}{2}=4$이다."
+      },
+      "278": {
+        "q": "삼각형 ABC에서 $\\overline{AB}=10$, $\\overline{AC}=7$, $\\cos(\\angle BAC)=-\\frac{4}{5}$이다. 삼각형 ABC의 넓이를 구하시오.",
+        "ans": "21",
+        "sol": "$\\angle BAC$는 삼각형의 내각이므로 $0<\\angle BAC<\\pi$이고 $\\sin(\\angle BAC)>0$이다. $\\sin^{2}(\\angle BAC)=1-\\cos^{2}(\\angle BAC)=1-\\frac{16}{25}=\\frac{9}{25}$에서 $\\sin(\\angle BAC)=\\frac{3}{5}$이다. 따라서 삼각형 ABC의 넓이는 $\\frac{1}{2}\\cdot\\overline{AB}\\cdot\\overline{AC}\\cdot\\sin(\\angle BAC)=\\frac{1}{2}\\cdot 10\\cdot 7\\cdot\\frac{3}{5}=21$이다."
+      },
+      "279": {
+        "q": "삼각형 ABC에서 $\\overline{AB}\\times\\overline{BC}\\times\\overline{CA}=15$이고, 삼각형 ABC의 외접원의 반지름의 길이가 $2$이다. 삼각형 ABC의 넓이를 $\\frac{q}{p}$ ($p$, $q$는 서로소인 자연수)라 할 때, $p+q$의 값을 구하시오.",
+        "ans": "23",
+        "sol": "삼각형 ABC의 외접원의 반지름의 길이를 $R$, 넓이를 $S$라 하면 $S=\\frac{\\overline{AB}\\times\\overline{BC}\\times\\overline{CA}}{4R}$이다. $R=2$이므로 $S=\\frac{15}{4\\cdot 2}=\\frac{15}{8}$이다. 따라서 $p=8$, $q=15$이므로 $p+q=23$이다."
+      },
+      "280": {
+        "q": "삼각형 ABC에서 $\\overline{AB}=12$이고 $\\frac{\\sin A}{5}=\\frac{\\sin B}{13}=\\frac{\\sin C}{12}$이다. 삼각형 ABC의 넓이를 구하시오. (단, $A=\\angle BAC$, $B=\\angle ABC$, $C=\\angle ACB$)",
+        "ans": "30",
+        "sol": "사인법칙에 의하여 $\\overline{BC}:\\overline{CA}:\\overline{AB}=\\sin A:\\sin B:\\sin C=5:13:12$이다. $\\overline{AB}=12$이므로 $\\overline{BC}=5$, $\\overline{CA}=13$이다. 이때 $\\overline{AB}^{2}+\\overline{BC}^{2}=12^{2}+5^{2}=169=\\overline{CA}^{2}$이므로 $\\angle ABC=\\frac{\\pi}{2}$인 직각삼각형이다. 따라서 삼각형 ABC의 넓이는 $\\frac{1}{2}\\cdot\\overline{AB}\\cdot\\overline{BC}=\\frac{1}{2}\\cdot 12\\cdot 5=30$이다."
+      },
+      "281": {
+        "q": "삼각형 ABC에서 $\\overline{AB}=6$, $\\overline{AC}=4$, $\\angle BAC=\\frac{2\\pi}{3}$이다. $\\angle BAC$의 이등분선이 변 BC와 만나는 점을 D라 할 때, $\\overline{AD}^{2}=\\frac{q}{p}$ ($p$, $q$는 서로소인 자연수)이다. $p+q$의 값을 구하시오.",
+        "ans": "169",
+        "sol": "코사인법칙에 의하여 $\\overline{BC}^{2}=6^{2}+4^{2}-2\\cdot 6\\cdot 4\\cos\\frac{2\\pi}{3}=52+24=76$이다. 각의 이등분선의 길이 공식 $\\overline{AD}^{2}=\\overline{AB}\\cdot\\overline{AC}\\left(1-\\frac{\\overline{BC}^{2}}{(\\overline{AB}+\\overline{AC})^{2}}\\right)$에 의하여 $\\overline{AD}^{2}=6\\cdot 4\\left(1-\\frac{76}{10^{2}}\\right)=24\\cdot\\frac{24}{100}=\\frac{144}{25}$이다. 따라서 $p=25$, $q=144$이므로 $p+q=169$이다."
+      },
+      "282": {
+        "q": "좌표평면에서 직선 $y=x$ 위의 제1사분면에 점 A를 잡고, $y$축 위에 $y$좌표가 양수인 점 B를 잡는다. $\\overline{AB}=6\\sqrt{2}$이고 $\\overline{PO}=\\overline{PA}=\\overline{PB}$를 만족시키는 점 P에 대하여 선분 OP의 길이를 구하시오. (단, O는 원점이다.)",
+        "ans": "6",
+        "sol": "점 P는 삼각형 OAB의 외심이므로 선분 OP의 길이는 삼각형 OAB의 외접원의 반지름의 길이와 같다. 직선 $y=x$와 $y$축의 양의 방향이 이루는 각은 $\\frac{\\pi}{4}$이므로 $\\angle AOB=\\frac{\\pi}{2}-\\frac{\\pi}{4}=\\frac{\\pi}{4}$이다. 삼각형 OAB에서 사인법칙에 의하여 $\\overline{AB}=2\\overline{OP}\\sin\\angle AOB$이므로 $\\overline{OP}=\\frac{\\overline{AB}}{2\\sin\\frac{\\pi}{4}}=\\frac{6\\sqrt{2}}{2\\cdot\\frac{\\sqrt{2}}{2}}=6$이다."
+      },
+      "283": {
+        "q": "삼각형 ABC에서 점 P가 선분 AB를 $2:3$으로 내분하고, 점 Q가 선분 AC를 $3:1$로 내분한다. 삼각형 APQ의 넓이가 삼각형 ABC의 넓이의 $\\frac{q}{p}$ ($p$, $q$는 서로소인 자연수)일 때, $p+q$의 값을 구하시오.",
+        "ans": "13",
+        "sol": "$\\overline{AP}:\\overline{AB}=2:5$, $\\overline{AQ}:\\overline{AC}=3:4$이다. 두 삼각형 APQ와 ABC는 $\\angle A$를 공유하므로 넓이의 비는 $\\frac{\\triangle APQ}{\\triangle ABC}=\\frac{\\overline{AP}\\cdot\\overline{AQ}}{\\overline{AB}\\cdot\\overline{AC}}=\\frac{2}{5}\\cdot\\frac{3}{4}=\\frac{3}{10}$이다. 따라서 $p=10$, $q=3$이므로 $p+q=13$이다."
+      },
+      "284": {
+        "q": "삼각형 ABC에서 $\\overline{AB}:\\overline{BC}:\\overline{CA}=4:5:7$이다. 삼각형 ABC에서 가장 큰 각의 크기를 $\\theta$라 할 때, $\\cos\\theta$의 값을 구하시오.",
+        "ans": "$-\\frac{1}{5}$",
+        "sol": "가장 긴 변은 $\\overline{CA}=7$이므로 이 변에 대응하는 각 $\\angle ABC$가 가장 큰 각이다. 즉 $\\theta=\\angle ABC$이다. 코사인법칙에 의하여 $\\cos\\theta=\\frac{\\overline{AB}^{2}+\\overline{BC}^{2}-\\overline{CA}^{2}}{2\\cdot\\overline{AB}\\cdot\\overline{BC}}=\\frac{4^{2}+5^{2}-7^{2}}{2\\cdot 4\\cdot 5}=\\frac{16+25-49}{40}=-\\frac{8}{40}=-\\frac{1}{5}$이다."
+      },
+      "285": {
+        "q": "한 변의 길이가 $3$인 정삼각형 ABC에서 점 D가 선분 BC를 $4:1$로 외분하는 점일 때, 삼각형 ACD의 외접원의 넓이를 구하시오. (단, 점 C가 선분 BD 위에 있다.)",
+        "ans": "$\\frac{13}{3}\\pi$",
+        "sol": "$\\overline{BD}:\\overline{DC}=4:1$이고 $\\overline{BC}=3$이므로 $\\overline{DC}=1$, $\\overline{BD}=4$이다. $\\angle ACD=180^{\\circ}-\\angle ACB=120^{\\circ}$이므로 삼각형 ACD에서 코사인법칙에 의하여 $\\overline{AD}^{2}=3^{2}+1^{2}-2\\cdot 3\\cdot 1\\cdot\\cos 120^{\\circ}=9+1+3=13$이고 $\\overline{AD}=\\sqrt{13}$이다. 삼각형 ACD의 넓이는 $\\frac{1}{2}\\cdot 3\\cdot 1\\cdot\\sin 120^{\\circ}=\\frac{3\\sqrt{3}}{4}$이다. 외접원의 반지름의 길이를 $R$라 하면 $R=\\frac{\\overline{AC}\\cdot\\overline{CD}\\cdot\\overline{AD}}{4\\triangle ACD}=\\frac{3\\cdot 1\\cdot\\sqrt{13}}{4\\cdot\\frac{3\\sqrt{3}}{4}}=\\frac{\\sqrt{13}}{\\sqrt{3}}$이므로 외접원의 넓이는 $\\pi R^{2}=\\pi\\cdot\\frac{13}{3}=\\frac{13}{3}\\pi$이다."
+      },
+      "286": {
+        "q": "반지름의 길이가 $5$인 원에 내접하는 사각형 ABCD에서 $\\overline{AB}:\\overline{AD}=3:4$, $\\overline{CB}=\\overline{CD}$, $\\angle DCB=\\frac{\\pi}{2}$이다. 사각형 ABCD의 둘레의 길이를 구하시오.",
+        "ans": "$14+10\\sqrt{2}$",
+        "sol": "$\\angle DCB=\\frac{\\pi}{2}$이므로 선분 BD는 원의 지름이다. 따라서 $\\overline{BD}=2\\cdot 5=10$이고 $\\angle DAB=\\frac{\\pi}{2}$이다. 직각삼각형 ABD에서 $\\overline{AB}:\\overline{AD}=3:4$이고 $\\overline{AB}^{2}+\\overline{AD}^{2}=\\overline{BD}^{2}=100$이므로 $\\overline{AB}=6$, $\\overline{AD}=8$이다. 한편 삼각형 BCD는 $\\overline{CB}=\\overline{CD}$인 직각이등변삼각형이고 빗변의 길이가 $10$이므로 $\\overline{CB}=\\overline{CD}=\\frac{10}{\\sqrt{2}}=5\\sqrt{2}$이다. 따라서 사각형 ABCD의 둘레의 길이는 $6+5\\sqrt{2}+5\\sqrt{2}+8=14+10\\sqrt{2}$이다."
+      },
+      "287": {
+        "q": "삼각형 ABC에서 변 BC 위의 점 D에 대하여 $\\overline{BD}=3$이고 $\\angle ABC=45^{\\circ}$, $\\angle BAC=\\angle ADC=105^{\\circ}$이다. $\\overline{AD}=a$, $\\overline{CD}=b$라 할 때, $a^{2}+3b^{2}$의 값을 구하시오.",
+        "ans": "42",
+        "sol": "삼각형 ABD에서 $\\angle ADB=180^{\\circ}-\\angle ADC=75^{\\circ}$이므로 $\\angle BAD=180^{\\circ}-45^{\\circ}-75^{\\circ}=60^{\\circ}$이다. 사인법칙에 의하여 $\\frac{\\overline{AD}}{\\sin 45^{\\circ}}=\\frac{\\overline{BD}}{\\sin 60^{\\circ}}$이므로 $a=\\overline{AD}=\\frac{3\\sin 45^{\\circ}}{\\sin 60^{\\circ}}=\\frac{3\\cdot\\frac{\\sqrt{2}}{2}}{\\frac{\\sqrt{3}}{2}}=\\sqrt{6}$이다. 한편 $\\angle DAC=\\angle BAC-\\angle BAD=105^{\\circ}-60^{\\circ}=45^{\\circ}$이고 $\\angle ACD=180^{\\circ}-105^{\\circ}-45^{\\circ}=30^{\\circ}$이므로 삼각형 ADC에서 사인법칙에 의하여 $\\frac{\\overline{CD}}{\\sin 45^{\\circ}}=\\frac{\\overline{AD}}{\\sin 30^{\\circ}}$이다. 따라서 $b=\\overline{CD}=\\frac{\\sqrt{6}\\sin 45^{\\circ}}{\\sin 30^{\\circ}}=\\frac{\\sqrt{6}\\cdot\\frac{\\sqrt{2}}{2}}{\\frac{1}{2}}=2\\sqrt{3}$이다. 그러므로 $a^{2}+3b^{2}=6+3\\cdot 12=42$이다."
+      },
+      "288": {
+        "q": "사각형 ABCD의 네 꼭짓점은 한 원 위에 있고, $\\overline{AB}=\\overline{AD}=2$, $\\overline{BC}=7$, $\\overline{CD}=8$일 때, 사각형 ABCD에 외접하는 원의 반지름의 길이를 구하시오.",
+        "ans": "4",
+        "sol": "$\\angle BAD=\\theta$라 하면 원에 내접하는 사각형의 대각의 합은 $180^{\\circ}$이므로 $\\angle BCD=180^{\\circ}-\\theta$이다. 삼각형 ABD에서 코사인법칙에 의하여 $\\overline{BD}^{2}=2^{2}+2^{2}-2\\cdot 2\\cdot 2\\cos\\theta=8-8\\cos\\theta$이고, 삼각형 BCD에서 코사인법칙에 의하여 $\\overline{BD}^{2}=7^{2}+8^{2}-2\\cdot 7\\cdot 8\\cos(180^{\\circ}-\\theta)=113+112\\cos\\theta$이다. 두 식을 같다고 놓으면 $8-8\\cos\\theta=113+112\\cos\\theta$에서 $120\\cos\\theta=-105$, $\\cos\\theta=-\\frac{7}{8}$이다. 따라서 $\\overline{BD}^{2}=8-8\\cdot\\left(-\\frac{7}{8}\\right)=15$이고 $\\sin\\theta=\\sqrt{1-\\cos^{2}\\theta}=\\sqrt{1-\\frac{49}{64}}=\\frac{\\sqrt{15}}{8}$이다. 삼각형 BCD에서 사인법칙에 의하여 외접원의 반지름의 길이 $R$은 $R=\\frac{\\overline{BD}}{2\\sin(180^{\\circ}-\\theta)}=\\frac{\\sqrt{15}}{2\\cdot\\frac{\\sqrt{15}}{8}}=4$이다."
+      },
+      "289": {
+        "q": "$\\overline{AB}=6$인 삼각형 ABC에서 선분 BC의 중점을 P, 선분 BC를 $3:1$로 내분하는 점을 Q라 하자. $\\overline{AQ}=6\\sqrt{2}$, $\\sin(\\angle QAP):\\sin(\\angle APQ)=\\sqrt{2}:6$일 때, 삼각형 ABC의 외접원의 넓이를 구하시오.",
+        "ans": "$25\\pi$",
+        "sol": "삼각형 APQ에서 사인법칙에 의하여 $\\frac{\\overline{PQ}}{\\sin(\\angle QAP)}=\\frac{\\overline{AQ}}{\\sin(\\angle APQ)}$이므로 $\\overline{PQ}=\\overline{AQ}\\cdot\\frac{\\sin(\\angle QAP)}{\\sin(\\angle APQ)}=6\\sqrt{2}\\cdot\\frac{\\sqrt{2}}{6}=2$이다. $\\overline{BQ}:\\overline{QC}=3:1$이고 P가 BC의 중점이므로 $\\overline{BC}=4\\overline{PQ}=8$이고 $\\overline{BQ}=6$, $\\overline{QC}=2$이다. 삼각형 ABC에서 선분 AQ에 대하여 스튜어트 정리를 쓰면 $\\overline{AB}^{2}\\cdot\\overline{QC}+\\overline{AC}^{2}\\cdot\\overline{BQ}=\\overline{BC}\\left(\\overline{AQ}^{2}+\\overline{BQ}\\cdot\\overline{QC}\\right)$이므로 $36\\cdot 2+\\overline{AC}^{2}\\cdot 6=8(72+12)$에서 $6\\overline{AC}^{2}=600$, $\\overline{AC}^{2}=100$, $\\overline{AC}=10$이다. 이때 $\\overline{AB}^{2}+\\overline{BC}^{2}=36+64=100=\\overline{AC}^{2}$이므로 $\\angle ABC=\\frac{\\pi}{2}$인 직각삼각형이고, 외접원의 반지름의 길이는 $\\frac{\\overline{AC}}{2}=5$이다. 따라서 외접원의 넓이는 $25\\pi$이다."
+      },
+      "290": {
+        "q": "$\\overline{AB}=5$, $\\overline{BC}=4$, $\\overline{CA}=3$인 삼각형 ABC에서 선분 AB의 중점을 P, 선분 CP를 $4:1$로 내분하는 점을 Q라 하자. 세 점 B, C, Q를 지나는 원의 반지름의 길이를 $R$라 할 때, $R^{2}$의 값을 구하시오.",
+        "ans": "5",
+        "sol": "$\\overline{AB}^{2}=\\overline{BC}^{2}+\\overline{CA}^{2}=25$이므로 $\\angle ACB=\\frac{\\pi}{2}$이다. 좌표평면에서 C$(0,0)$, A$(3,0)$, B$(0,4)$라 하면 P는 AB의 중점이므로 P$\\left(\\frac{3}{2},2\\right)$이고, Q는 CP를 $4:1$로 내분하므로 Q$\\left(\\frac{6}{5},\\frac{8}{5}\\right)$이다. $\\overline{BC}=4$, $\\overline{CQ}=\\frac{4}{5}\\overline{CP}=\\frac{4}{5}\\cdot\\frac{5}{2}=2$이고 $\\overline{BQ}^{2}=\\left(\\frac{6}{5}\\right)^{2}+\\left(4-\\frac{8}{5}\\right)^{2}=\\frac{36}{25}+\\frac{144}{25}=\\frac{36}{5}$이다. 삼각형 BCQ의 넓이는 $\\frac{1}{2}\\cdot 4\\cdot\\frac{6}{5}=\\frac{12}{5}$이므로 $R^{2}=\\frac{\\overline{BC}^{2}\\cdot\\overline{CQ}^{2}\\cdot\\overline{BQ}^{2}}{16(\\triangle BCQ)^{2}}=\\frac{16\\cdot 4\\cdot\\frac{36}{5}}{16\\cdot\\left(\\frac{12}{5}\\right)^{2}}=\\frac{16\\cdot 4\\cdot\\frac{36}{5}}{16\\cdot\\frac{144}{25}}=5$이다."
+      },
+      "291": {
+        "q": "각 A가 예각인 삼각형 ABC가 다음 조건을 만족시킨다. (가) $\\overline{AB}=6$, $\\overline{AC}=5$ (나) 삼각형 ABC의 넓이는 $12$이다. 삼각형 ABC의 외접원의 반지름의 길이를 구하시오.",
+        "ans": "$\\frac{25}{8}$",
+        "sol": "삼각형 ABC의 넓이가 $12$이므로 $\\frac{1}{2}\\cdot\\overline{AB}\\cdot\\overline{AC}\\cdot\\sin A=\\frac{1}{2}\\cdot 6\\cdot 5\\cdot\\sin A=12$에서 $\\sin A=\\frac{4}{5}$이다. 각 A가 예각이므로 $\\cos A=\\frac{3}{5}$이다. 코사인법칙에 의하여 $\\overline{BC}^{2}=6^{2}+5^{2}-2\\cdot 6\\cdot 5\\cdot\\frac{3}{5}=61-36=25$이므로 $\\overline{BC}=5$이다. 사인법칙에 의하여 외접원의 반지름의 길이 $R$은 $R=\\frac{\\overline{BC}}{2\\sin A}=\\frac{5}{2\\cdot\\frac{4}{5}}=\\frac{25}{8}$이다."
+      },
+      "292": {
+        "q": "사각형 ABCD가 한 원에 내접하고 $\\overline{AB}:\\overline{CD}=1:3$, $\\overline{BC}<\\overline{AD}$일 때, 직선 AB와 직선 CD가 만나는 점을 P라 하자(점 B는 선분 PA 위에, 점 C는 선분 PD 위에 있다). $\\overline{PB}:\\overline{PC}:\\overline{BC}=5:3:7$이고 $\\overline{AD}=21\\sqrt{3}$일 때, 삼각형 BPC의 외접원의 반지름의 길이를 구하는 과정은 다음과 같다.\n\n$\\angle BPC=\\theta$라 할 때, $\\overline{PB}:\\overline{PC}:\\overline{BC}=5:3:7$이므로 삼각형 BPC에서 코사인법칙에 의하여 $\\cos\\theta=-\\frac{1}{2}$이다.\n$\\overline{PB}:\\overline{PC}=5:3$에서 $\\overline{PB}=5k$, $\\overline{PC}=3k$이고 $\\overline{AB}:\\overline{CD}=1:3$에서 $\\overline{AB}=l$, $\\overline{CD}=3l$이라 하자.\n원의 성질에 의하여 삼각형 BPC와 삼각형 DPA가 서로 닮음이므로 $\\overline{PB}:\\overline{PC}=\\overline{PD}:\\overline{PA}$이고, $l=$ (가) $\\times k$이다.\n삼각형 BPC와 삼각형 DPA의 닮음비가 $1:$ (나) 이므로 $\\overline{BC}:\\overline{AD}=1:$ (나) 이다.\n따라서 삼각형 BPC의 외접원의 반지름의 길이를 $R$라 할 때, 삼각형 BPC에서 사인법칙에 의하여 $R=$ (다) 이다.\n\n위의 (가), (나), (다)에 알맞은 수를 각각 $p$, $q$, $r$이라 할 때, $p+q+r$의 값을 구하시오.",
+        "ans": "14",
+        "sol": "$\\overline{PB}=5k$, $\\overline{PC}=3k$, $\\overline{AB}=l$, $\\overline{CD}=3l$이라 하면 $\\overline{PA}=5k+l$, $\\overline{PD}=3k+3l$이다. $\\overline{PB}:\\overline{PC}=\\overline{PD}:\\overline{PA}$에서 $5k(5k+l)=3k(3k+3l)$이므로 $25k^{2}+5kl=9k^{2}+9kl$, $16k^{2}=4kl$, $l=4k$이다. 즉 (가)$=4$이다. 이때 $\\overline{PD}=3k+12k=15k$이므로 $\\overline{PB}:\\overline{PD}=5k:15k=1:3$이고 닮음비가 $1:3$이므로 (나)$=3$이다. 따라서 $\\overline{BC}=\\frac{1}{3}\\overline{AD}=\\frac{1}{3}\\cdot 21\\sqrt{3}=7\\sqrt{3}$이다. $\\cos\\theta=-\\frac{1}{2}$에서 $\\theta=\\frac{2\\pi}{3}$이므로 $\\sin\\theta=\\frac{\\sqrt{3}}{2}$이고, 사인법칙에 의하여 $R=\\frac{\\overline{BC}}{2\\sin\\theta}=\\frac{7\\sqrt{3}}{2\\cdot\\frac{\\sqrt{3}}{2}}=7$이다. 즉 (다)$=7$이다. 그러므로 $p+q+r=4+3+7=14$이다."
+      },
+      "293": {
+        "q": "2보다 큰 자연수 $n$에 대하여 $\\overline{AB}=n^{2}-4n$, $\\overline{AC}=n+6$인 삼각형 ABC가 다음 조건을 만족시킨다. (가) $\\cos^{2}B+\\sin^{2}C=1$ (나) $\\cos B+\\cos C=1$ 삼각형 ABC의 넓이를 구하시오. (단, $B=\\angle ABC$, $C=\\angle ACB$)",
+        "ans": "$36\\sqrt{3}$",
+        "sol": "(가)에서 $\\cos^{2}B=1-\\sin^{2}C=\\cos^{2}C$이므로 $\\cos B=\\cos C$ 또는 $\\cos B=-\\cos C$이다. $\\cos B=-\\cos C$이면 $B+C=\\pi$가 되어 삼각형의 내각의 합이 $\\pi$를 넘으므로 불가능하다. 따라서 $\\cos B=\\cos C$, 즉 $B=C$이고 $\\angle B$와 $\\angle C$가 삼각형의 내각이므로 $\\overline{AB}=\\overline{AC}$이다. $n^{2}-4n=n+6$에서 $n^{2}-5n-6=0$, $(n-6)(n+1)=0$이고 $n>2$이므로 $n=6$이다. 따라서 $\\overline{AB}=\\overline{AC}=12$이다. (나)에서 $B=C$이므로 $2\\cos B=1$, $\\cos B=\\frac{1}{2}$이고 $0<B<\\pi$이므로 $B=C=\\frac{\\pi}{3}$이다. 따라서 $\\angle A=\\frac{\\pi}{3}$인 정삼각형이고 그 넓이는 $\\frac{\\sqrt{3}}{4}\\cdot 12^{2}=36\\sqrt{3}$이다."
+      },
+      "294": {
+        "q": "$\\angle A>\\frac{\\pi}{2}$인 삼각형 ABC의 꼭짓점 A에서 선분 BC에 내린 수선의 발을 H라 하자. $\\overline{AB}:\\overline{AC}=\\sqrt{2}:1$, $\\overline{AH}=4$이고, 삼각형 ABC의 외접원의 넓이가 $200\\pi$일 때, 선분 BH의 길이를 구하시오.",
+        "ans": "12",
+        "sol": "외접원의 넓이가 $200\\pi$이므로 반지름의 길이를 $R$라 하면 $\\pi R^{2}=200\\pi$, $R=10\\sqrt{2}$이다. $\\overline{AC}=x$라 하면 $\\overline{AB}=\\sqrt{2}x$이고, 삼각형 ABC의 넓이는 $\\frac{1}{2}\\overline{BC}\\cdot\\overline{AH}=2\\overline{BC}$이다. 한편 $\\overline{BC}=2R\\sin A$이므로 $2\\overline{BC}=\\frac{1}{2}\\overline{AB}\\cdot\\overline{AC}\\cdot\\sin A$에서 $2\\cdot 2R\\sin A=\\frac{1}{2}\\cdot\\sqrt{2}x^{2}\\sin A$이다. $\\sin A\\ne 0$이므로 $\\sqrt{2}x^{2}=8R=80\\sqrt{2}$에서 $x^{2}=80$이다. 직각삼각형 ACH에서 $\\overline{CH}=\\sqrt{\\overline{AC}^{2}-\\overline{AH}^{2}}=\\sqrt{80-16}=8$이고, 직각삼각형 ABH에서 $\\overline{BH}=\\sqrt{\\overline{AB}^{2}-\\overline{AH}^{2}}=\\sqrt{2\\cdot 80-16}=\\sqrt{144}=12$이다."
+      },
+      "295": {
+        "q": "다음 조건을 만족시키는 삼각형 ABC의 외접원의 넓이가 $625\\pi$일 때, 삼각형 ABC의 넓이를 구하시오. (가) $5\\sin A=6\\sin B$ (나) $\\cos B=\\cos C$",
+        "ans": "768",
+        "sol": "(나)에서 $0<B<\\pi$, $0<C<\\pi$이고 $\\cos B=\\cos C$이므로 $B=C$이다. 한편 (가)에서 사인법칙에 의하여 $a:b:c=\\sin A:\\sin B:\\sin C$이고 $\\frac{\\sin A}{\\sin B}=\\frac{6}{5}$이므로 $a:b=6:5$이다. $B=C$이므로 $b=c$이고 $a:b:c=6:5:5$이다. $\\overline{BC}=6t$, $\\overline{CA}=\\overline{AB}=5t$라 하자. 외접원의 넓이가 $625\\pi$이므로 반지름의 길이는 $25$이고, 사인법칙에 의하여 $\\frac{6t}{\\sin A}=50$, 즉 $\\sin A=\\frac{3t}{25}$이다. 코사인법칙에 의하여 $\\cos A=\\frac{(5t)^{2}+(5t)^{2}-(6t)^{2}}{2\\cdot 5t\\cdot 5t}=\\frac{14t^{2}}{50t^{2}}=\\frac{7}{25}$이므로 $\\sin A=\\sqrt{1-\\left(\\frac{7}{25}\\right)^{2}}=\\frac{24}{25}$이다. 따라서 $\\frac{3t}{25}=\\frac{24}{25}$에서 $t=8$이고 $\\overline{BC}=48$, $\\overline{CA}=\\overline{AB}=40$이다. 그러므로 삼각형 ABC의 넓이는 $\\frac{1}{2}\\cdot\\overline{AB}\\cdot\\overline{AC}\\cdot\\sin A=\\frac{1}{2}\\cdot 40\\cdot 40\\cdot\\frac{24}{25}=768$이다."
+      },
+      "296": {
+        "q": "$\\overline{BC}=6$인 삼각형 ABC에서 선분 AC를 $2:1$로 내분하는 점을 D라 하자. 선분 BD 위의 점 E가 $\\angle DAE=\\angle DBC$, $\\sin(\\angle DAE):\\sin(\\angle EDA)=1:3$을 만족시킨다. $\\overline{AE}=3\\sqrt{2}$일 때, 삼각형 BCD의 외접원의 넓이를 구하시오.",
+        "ans": "$9\\pi$",
+        "sol": "삼각형 ADE에서 사인법칙에 의하여 $\\frac{\\overline{DE}}{\\sin(\\angle DAE)}=\\frac{\\overline{AE}}{\\sin(\\angle EDA)}$이므로 $\\frac{\\overline{DE}}{\\overline{AE}}=\\frac{\\sin(\\angle DAE)}{\\sin(\\angle EDA)}=\\frac{1}{3}$이고 $\\overline{DE}=\\sqrt{2}$이다. 한편 점 D가 선분 AC 위에 있으므로 $\\angle EDA+\\angle BDC=180^{\\circ}$에서 $\\sin(\\angle EDA)=\\sin(\\angle BDC)$이다. 삼각형 BDC에서 사인법칙에 의하여 $\\frac{\\overline{DC}}{\\sin(\\angle DBC)}=\\frac{\\overline{BC}}{\\sin(\\angle BDC)}$이고 $\\angle DBC=\\angle DAE$이므로 $\\frac{\\overline{DC}}{\\overline{BC}}=\\frac{\\sin(\\angle DAE)}{\\sin(\\angle EDA)}=\\frac{1}{3}$이다. 따라서 $\\overline{DC}=2$이고, $\\overline{AD}:\\overline{DC}=2:1$에서 $\\overline{AD}=4$이다. 삼각형 ADE에서 코사인법칙에 의하여 $\\cos(\\angle ADE)=\\frac{\\overline{AD}^{2}+\\overline{DE}^{2}-\\overline{AE}^{2}}{2\\cdot\\overline{AD}\\cdot\\overline{DE}}=\\frac{16+2-18}{2\\cdot 4\\cdot\\sqrt{2}}=0$이므로 $\\angle ADE=90^{\\circ}$이다. 즉 $\\angle BDC=90^{\\circ}$이고 삼각형 BCD는 $\\angle BDC=\\frac{\\pi}{2}$인 직각삼각형이다. 빗변 $\\overline{BC}=6$이 외접원의 지름이므로 외접원의 반지름의 길이는 $3$이다. 따라서 외접원의 넓이는 $9\\pi$이다."
+      },
+      "297": {
+        "q": "$\\overline{AC}=3$, $\\overline{BD}=5$이고 넓이가 $5\\sqrt{2}$인 평행사변형 ABCD에 대하여 $\\overline{AB}^{2}$의 값을 구하시오. (단, $\\overline{AB}>\\overline{BC}$)",
+        "ans": "11",
+        "sol": "$\\overline{AB}=u$, $\\overline{BC}=v$, $\\angle ABC=\\theta$라 하면 $\\overline{AC}^{2}=u^{2}+v^{2}-2uv\\cos\\theta=9$, $\\overline{BD}^{2}=u^{2}+v^{2}+2uv\\cos\\theta=25$이다. 두 식을 더하면 $2(u^{2}+v^{2})=34$에서 $u^{2}+v^{2}=17$이고, 빼면 $4uv\\cos\\theta=16$에서 $uv\\cos\\theta=4$이다. 넓이는 $uv\\sin\\theta=5\\sqrt{2}$이므로 $(uv)^{2}=(uv\\cos\\theta)^{2}+(uv\\sin\\theta)^{2}=16+50=66$이다. 따라서 $u^{2}$, $v^{2}$은 $t^{2}-17t+66=0$ 즉 $(t-11)(t-6)=0$의 두 근 $11$, $6$이다. $\\overline{AB}>\\overline{BC}$이고 $u^{2}=11>6=v^{2}$이므로 $\\overline{AB}^{2}=11$이다."
+      },
+      "298": {
+        "q": "$\\overline{AB}=10$이고 $\\angle BAC=60^{\\circ}$인 삼각형 ABC에 내접하는 원이 선분 AB와 만나는 점을 P라 하자. 점 P가 선분 AB를 $3:2$로 내분하는 점일 때, 선분 BC의 길이를 구하시오.",
+        "ans": "14",
+        "sol": "삼각형 ABC의 세 변의 길이를 $a=\\overline{BC}$, $b=\\overline{CA}$, $c=\\overline{AB}=10$이라 하고 둘레의 길이의 절반을 $s$라 하면 $\\overline{AP}=s-a$, $\\overline{PB}=s-b$이다. $\\overline{AP}=6$, $\\overline{PB}=4$이므로 $s-a=6$, $s-b=4$, 즉 $b-a=2$이고 $a=b-2$이다. 코사인법칙에 의하여 $a^{2}=b^{2}+c^{2}-2bc\\cos 60^{\\circ}=b^{2}+100-10b$이고, $a=b-2$를 대입하면 $(b-2)^{2}=b^{2}+100-10b$에서 $b^{2}-4b+4=b^{2}+100-10b$, $6b=96$, $b=16$이다. 따라서 $a=b-2=14$이므로 $\\overline{BC}=14$이다."
+      },
+      "299": {
+        "q": "$\\overline{AC}=8$, $\\overline{BC}=15$, $\\angle ACB=\\frac{\\pi}{2}$인 직각삼각형 ABC가 있다. 삼각형 ABC의 내접원이 세 변 AB, BC, CA와 접하는 점을 각각 D, E, F라 할 때, 삼각형 DEF의 넓이를 구하시오.",
+        "ans": "$\\frac{180}{17}$",
+        "sol": "$\\overline{AB}=\\sqrt{8^{2}+15^{2}}=17$이므로 삼각형 ABC의 둘레의 길이의 절반은 $s=\\frac{8+15+17}{2}=20$이고 넓이는 $\\frac{1}{2}\\cdot 8\\cdot 15=60$이다. 내접원의 반지름의 길이는 $r=\\frac{60}{20}=3$이다. 좌표평면에서 C$(0,0)$, A$(0,8)$, B$(15,0)$이라 하면 내접원의 중심은 I$(3,3)$이고, $\\overline{CE}=\\overline{CF}=s-17=3$이므로 E$(3,0)$, F$(0,3)$이다. 한편 직선 AB는 $8x+15y-120=0$이고 점 D는 점 I에서 직선 AB에 내린 수선의 발이므로 D$\\left(\\frac{75}{17},\\frac{96}{17}\\right)$이다. $\\overrightarrow{FE}=(3,-3)$, $\\overrightarrow{FD}=\\left(\\frac{75}{17},\\frac{45}{17}\\right)$이므로 삼각형 DEF의 넓이는 $\\frac{1}{2}\\left|3\\cdot\\frac{45}{17}-(-3)\\cdot\\frac{75}{17}\\right|=\\frac{1}{2}\\cdot\\frac{360}{17}=\\frac{180}{17}$이다."
+      },
+      "300": {
+        "q": "넓이가 $10\\sqrt{3}$인 삼각형 ABC가 반지름의 길이가 $5$인 원에 내접할 때, $\\sin A\\times\\sin B\\times\\sin C$의 값을 구하시오.",
+        "ans": "$\\frac{\\sqrt{3}}{5}$",
+        "sol": "삼각형 ABC의 외접원의 반지름의 길이를 $R=5$, 넓이를 $S=10\\sqrt{3}$이라 하자. $S=\\frac{\\overline{AB}\\cdot\\overline{BC}\\cdot\\overline{CA}}{4R}$에서 $\\overline{AB}\\cdot\\overline{BC}\\cdot\\overline{CA}=4RS=4\\cdot 5\\cdot 10\\sqrt{3}=200\\sqrt{3}$이다. 사인법칙에 의하여 $\\overline{BC}=2R\\sin A$, $\\overline{CA}=2R\\sin B$, $\\overline{AB}=2R\\sin C$이므로 $\\sin A\\sin B\\sin C=\\frac{\\overline{AB}\\cdot\\overline{BC}\\cdot\\overline{CA}}{(2R)^{3}}=\\frac{200\\sqrt{3}}{1000}=\\frac{\\sqrt{3}}{5}$이다."
+      },
+      "301": {
+        "q": "넓이가 $\\frac{15\\sqrt{3}}{4}$인 삼각형 ABC가 다음 조건을 만족시킨다. (가) $\\overline{AB}\\times\\overline{BC}\\times\\overline{CA}=105$ (나) $\\overline{AB}+\\overline{BC}+\\overline{CA}=15$ 삼각형 ABC의 외접원의 반지름의 길이와 내접원의 반지름의 길이의 합이 $\\frac{q}{p}\\sqrt{3}$일 때, $p+q$의 값을 구하시오. (단, $p$와 $q$는 서로소인 자연수이다.)",
+        "ans": "23",
+        "sol": "삼각형 ABC의 넓이를 $S=\\frac{15\\sqrt{3}}{4}$, 둘레의 길이의 절반을 $s=\\frac{15}{2}$라 하면 내접원의 반지름의 길이 $r=\\frac{S}{s}=\\frac{\\frac{15\\sqrt{3}}{4}}{\\frac{15}{2}}=\\frac{\\sqrt{3}}{2}$이다. 외접원의 반지름의 길이는 $R=\\frac{\\overline{AB}\\times\\overline{BC}\\times\\overline{CA}}{4S}=\\frac{105}{4\\cdot\\frac{15\\sqrt{3}}{4}}=\\frac{105}{15\\sqrt{3}}=\\frac{7}{\\sqrt{3}}=\\frac{7\\sqrt{3}}{3}$이다. 따라서 $R+r=\\frac{7\\sqrt{3}}{3}+\\frac{\\sqrt{3}}{2}=\\frac{14\\sqrt{3}+3\\sqrt{3}}{6}=\\frac{17\\sqrt{3}}{6}$이므로 $p=6$, $q=17$이고 $p+q=23$이다."
+      },
+      "302": {
+        "q": "$\\overline{BC}=8+4\\sqrt{3}$, $\\sin(\\angle BAC)=\\frac{\\sqrt{6}+\\sqrt{2}}{4}$, $\\angle ACB=\\frac{\\pi}{3}$인 삼각형 ABC가 있다. 삼각형 ABC의 외접원의 중심을 O, 직선 AO가 변 BC와 만나는 점을 D라 하자. 삼각형 ADC의 외접원의 중심을 O'이라 할 때, $\\overline{AO'}=4\\sqrt{2}$이다. $\\overline{OO'}^{2}$의 값을 구하시오. (단, $0<\\angle BAC<\\frac{\\pi}{2}$)",
+        "ans": "16",
+        "sol": "삼각형 ABC의 외접원의 반지름의 길이를 $R$라 하면 $R=\\frac{\\overline{BC}}{2\\sin(\\angle BAC)}=\\frac{4(2+\\sqrt{3})}{2\\cdot\\frac{\\sqrt{6}+\\sqrt{2}}{4}}=2(\\sqrt{6}+\\sqrt{2})$이다. $\\sin(\\angle BAC)=\\frac{\\sqrt{6}+\\sqrt{2}}{4}$이고 $\\angle BAC$가 예각이므로 $\\angle BAC=\\frac{5\\pi}{12}$이고, $\\angle ABC=\\pi-\\frac{\\pi}{3}-\\frac{5\\pi}{12}=\\frac{\\pi}{4}$이다. 삼각형 OAC에서 $\\angle AOC=2\\angle ABC=\\frac{\\pi}{2}$이므로 $\\angle OAC=\\frac{\\pi}{4}$이고, 점 D가 직선 AO 위에 있으므로 $\\angle DAC=\\frac{\\pi}{4}$이다. 삼각형 ADC에서 $\\angle ACD=\\angle ACB=\\frac{\\pi}{3}$이므로 $\\angle ADC=\\pi-\\frac{\\pi}{4}-\\frac{\\pi}{3}=\\frac{5\\pi}{12}$이다. 한편 $\\overline{AC}=2R\\sin\\angle ABC=2\\cdot 2(\\sqrt{6}+\\sqrt{2})\\cdot\\frac{\\sqrt{2}}{2}=4(\\sqrt{3}+1)$이므로 삼각형 ADC의 외접원의 반지름의 길이 $R'$은 $R'=\\frac{\\overline{AC}}{2\\sin\\angle ADC}=\\frac{4(\\sqrt{3}+1)}{2\\cdot\\frac{\\sqrt{6}+\\sqrt{2}}{4}}=4\\sqrt{2}$이다. 두 외접원의 중심 O, O'은 모두 선분 AC의 수직이등분선 위에 있다. $\\angle ABC=\\frac{\\pi}{4}$가 예각이므로 O는 직선 AC에 대하여 점 B와 같은 쪽에 있고, $\\angle ADC=\\frac{5\\pi}{12}$가 예각이므로 O'은 직선 AC에 대하여 점 D와 같은 쪽에 있다. 점 D는 선분 BC 위에 있으므로 O와 O'은 직선 AC의 같은 쪽에 있고, 직선 AC에서 O까지의 거리는 $R\\cos\\angle ABC=2(\\sqrt{6}+\\sqrt{2})\\cdot\\frac{\\sqrt{2}}{2}=2\\sqrt{3}+2$이며, 직선 AC에서 O'까지의 거리는 $R'\\cos\\angle ADC=4\\sqrt{2}\\cdot\\frac{\\sqrt{6}-\\sqrt{2}}{4}=2\\sqrt{3}-2$이다. 따라서 $\\overline{OO'}=(2\\sqrt{3}+2)-(2\\sqrt{3}-2)=4$이므로 $\\overline{OO'}^{2}=16$이다."
+      },
+      "303": {
+        "q": "삼각형 ABC에서 선분 AB 위에 $\\overline{AD}:\\overline{DB}=4:1$인 점 D를 잡고, 점 A를 중심으로 하고 점 D를 지나는 원을 O, 원 O와 선분 AC가 만나는 점을 E라 하자. $\\sin A:\\sin C=7:5$이고, 삼각형 ADE와 삼각형 ABC의 넓이의 비가 $2:5$이다. 삼각형 ABC의 외접원의 반지름의 길이가 $7$일 때, 원 O 위의 점 P에 대하여 삼각형 PBC의 넓이의 최댓값을 구하시오. (단, $\\overline{AB}<\\overline{AC}$)",
+        "ans": "$42+30\\sqrt{3}$",
+        "sol": "$\\overline{AD}=\\frac{4}{5}\\overline{AB}$이고 $\\overline{AE}=\\overline{AD}=\\frac{4}{5}\\overline{AB}$이다. 두 삼각형 ADE와 ABC가 $\\angle A$를 공유하므로 넓이의 비는 $\\frac{\\triangle ADE}{\\triangle ABC}=\\frac{\\overline{AD}\\cdot\\overline{AE}}{\\overline{AB}\\cdot\\overline{AC}}=\\frac{16}{25}\\cdot\\frac{\\overline{AB}}{\\overline{AC}}=\\frac{2}{5}$이다. 따라서 $\\frac{\\overline{AB}}{\\overline{AC}}=\\frac{5}{8}$이고 $\\overline{AB}:\\overline{AC}=5:8$이다. 한편 사인법칙에 의하여 $\\sin A:\\sin C=\\overline{BC}:\\overline{AB}=7:5$이므로 $\\overline{BC}:\\overline{AB}:\\overline{AC}=7:5:8$이다. $\\overline{BC}=7k$, $\\overline{AB}=5k$, $\\overline{AC}=8k$라 하면 코사인법칙에 의하여 $\\cos A=\\frac{(5k)^{2}+(8k)^{2}-(7k)^{2}}{2\\cdot 5k\\cdot 8k}=\\frac{40}{80}=\\frac{1}{2}$이므로 $A=\\frac{\\pi}{3}$이고 $\\sin A=\\frac{\\sqrt{3}}{2}$이다. 외접원의 반지름의 길이가 $7$이므로 $\\overline{BC}=2\\cdot 7\\cdot\\sin\\frac{\\pi}{3}=7\\sqrt{3}$에서 $k=\\sqrt{3}$이다. 따라서 $\\overline{AB}=5\\sqrt{3}$, $\\overline{AC}=8\\sqrt{3}$이고 원 O의 반지름의 길이는 $\\overline{AD}=\\frac{4}{5}\\cdot 5\\sqrt{3}=4\\sqrt{3}$이다. 한편 삼각형 ABC의 넓이는 $\\frac{1}{2}\\cdot 5\\sqrt{3}\\cdot 8\\sqrt{3}\\cdot\\frac{\\sqrt{3}}{2}=30\\sqrt{3}$이므로 변 BC를 밑변으로 할 때 높이는 $\\frac{2\\cdot 30\\sqrt{3}}{7\\sqrt{3}}=\\frac{60}{7}$이다. 점 P가 원 O 위에 있을 때 변 BC에서 점 P까지의 거리의 최댓값은 $\\frac{60}{7}+4\\sqrt{3}$이므로 삼각형 PBC의 넓이의 최댓값은 $\\frac{1}{2}\\cdot 7\\sqrt{3}\\cdot\\left(\\frac{60}{7}+4\\sqrt{3}\\right)=30\\sqrt{3}+42$이다."
+      },
+      "304": {
+        "q": "한 원에 내접하는 사각형 ABCD에 대하여 $\\overline{AB}=9$, $\\overline{BC}=11$, $\\overline{CD}=4$이다. $\\angle BAC=\\alpha$, $\\angle ACD=\\beta$라 할 때, $\\cos(\\alpha+\\beta)=-\\frac{1}{3}$이다. 두 선분 AC와 BD의 교점을 E라 할 때, 선분 AE의 길이를 구하시오. (단, $0<\\alpha<\\frac{\\pi}{2}$, $0<\\beta<\\frac{\\pi}{2}$)",
+        "ans": "6",
+        "sol": "원에 내접하는 사각형에서 한 호에 대한 원주각의 크기는 같으므로 $\\angle ADB=\\angle ACB$이다. $\\angle ACB=\\delta$, $\\angle CAD=\\gamma$라 하자. $\\angle ADC=\\pi-\\angle ABC=\\alpha+\\delta$이므로 삼각형 ABC에서 사인법칙에 의하여 $\\frac{\\overline{AC}}{\\sin(\\alpha+\\delta)}=\\frac{\\overline{AB}}{\\sin\\delta}=\\frac{9}{\\sin\\delta}$이고, 삼각형 ADC에서 $\\frac{\\overline{AC}}{\\sin(\\alpha+\\delta)}=\\frac{\\overline{CD}}{\\sin\\gamma}=\\frac{4}{\\sin\\gamma}$이다. 따라서 $\\frac{9}{\\sin\\delta}=\\frac{4}{\\sin\\gamma}$에서 $\\sin\\gamma=\\frac{4}{9}\\sin\\delta$이다. 한편 $\\angle AED=\\alpha+\\beta$이므로 삼각형 AED에서 $\\gamma+\\delta=\\pi-(\\alpha+\\beta)$이고, $\\cos(\\alpha+\\beta)=-\\frac{1}{3}$에서 $\\sin(\\gamma+\\delta)=\\frac{2\\sqrt{2}}{3}$, $\\cos(\\gamma+\\delta)=\\frac{1}{3}$이다. $\\gamma=(\\gamma+\\delta)-\\delta$이므로 $\\sin\\gamma=\\sin(\\gamma+\\delta)\\cos\\delta-\\cos(\\gamma+\\delta)\\sin\\delta=\\frac{2\\sqrt{2}}{3}\\cos\\delta-\\frac{1}{3}\\sin\\delta=\\frac{4}{9}\\sin\\delta$이고, 정리하면 $\\frac{2\\sqrt{2}}{3}\\cos\\delta=\\frac{7}{9}\\sin\\delta$, $\\tan\\delta=\\frac{6\\sqrt{2}}{7}$이다. 따라서 $\\sin\\delta=\\frac{6\\sqrt{2}}{11}$, $\\cos\\delta=\\frac{7}{11}$이다. 삼각형 ABC에서 $\\frac{\\overline{BC}}{\\sin\\alpha}=\\frac{\\overline{AB}}{\\sin\\delta}$이므로 $\\sin\\alpha=\\frac{11}{9}\\sin\\delta=\\frac{2\\sqrt{2}}{3}$이고 $\\cos\\alpha=\\frac{1}{3}$이다. 이때 $\\sin(\\alpha+\\delta)=\\sin\\alpha\\cos\\delta+\\cos\\alpha\\sin\\delta=\\frac{2\\sqrt{2}}{3}\\cdot\\frac{7}{11}+\\frac{1}{3}\\cdot\\frac{6\\sqrt{2}}{11}=\\frac{20\\sqrt{2}}{33}$이므로 $\\overline{AC}=9\\cdot\\frac{\\sin(\\alpha+\\delta)}{\\sin\\delta}=9\\cdot\\frac{\\frac{20\\sqrt{2}}{33}}{\\frac{6\\sqrt{2}}{11}}=10$이다. 한편 $\\sin\\beta=\\sin\\left((\\alpha+\\beta)-\\alpha\\right)=\\frac{2\\sqrt{2}}{3}\\cdot\\frac{1}{3}-\\left(-\\frac{1}{3}\\right)\\cdot\\frac{2\\sqrt{2}}{3}=\\frac{4\\sqrt{2}}{9}$이고, $\\sin\\gamma=\\frac{4}{9}\\sin\\delta=\\frac{8\\sqrt{2}}{33}$이므로 삼각형 ADC에서 $\\overline{AD}=\\frac{\\overline{CD}\\sin\\beta}{\\sin\\gamma}=4\\cdot\\frac{\\frac{4\\sqrt{2}}{9}}{\\frac{8\\sqrt{2}}{33}}=\\frac{22}{3}$이다. 삼각형 ABE와 삼각형 CBE에서 $\\frac{\\overline{AE}}{\\overline{EC}}=\\frac{\\overline{AB}\\sin\\angle ABE}{\\overline{CB}\\sin\\angle EBC}=\\frac{\\overline{AB}\\sin\\beta}{\\overline{CB}\\sin\\gamma}=\\frac{\\overline{AB}\\cdot\\overline{AD}}{\\overline{CB}\\cdot\\overline{CD}}=\\frac{9\\cdot\\frac{22}{3}}{11\\cdot 4}=\\frac{3}{2}$이다. 따라서 $\\overline{AE}=\\frac{3}{5}\\overline{AC}=\\frac{3}{5}\\cdot 10=6$이다."
+      },
+      "305": {
+        "q": "한 평면 위에 길이가 $3\\sqrt{3}$인 선분 AB를 공통현으로 갖는 두 원 O, O'이 있다. 두 원 O, O'의 중심을 각각 O, O'이라 하고 $\\angle AOB=\\alpha$, $\\angle AO'B=\\beta$라 할 때, $\\sin\\frac{\\alpha}{2}=\\sqrt{3}\\times\\sin\\frac{\\beta}{2}$이고 사각형 AOBO'의 둘레의 길이가 $6+6\\sqrt{3}$이다. 두 원 O, O'의 공통부분의 넓이를 구하시오. (단, 원 O의 중심 O는 원 O'의 외부에 있다.)",
+        "ans": "$\\frac{15}{2}\\pi-9\\sqrt{3}$",
+        "sol": "원 O, O'의 반지름의 길이를 각각 $r$, $r'$이라 하자. $\\overline{AB}=2r\\sin\\frac{\\alpha}{2}=2r'\\sin\\frac{\\beta}{2}$이고 $\\sin\\frac{\\alpha}{2}=\\sqrt{3}\\sin\\frac{\\beta}{2}$이므로 $r'=\\sqrt{3}r$이다. 사각형 AOBO'의 둘레의 길이는 $2(r+r')=2r(1+\\sqrt{3})=6+6\\sqrt{3}$에서 $r=3$, $r'=3\\sqrt{3}$이다. $\\overline{AB}=2\\cdot 3\\cdot\\sin\\frac{\\alpha}{2}=3\\sqrt{3}$에서 $\\sin\\frac{\\alpha}{2}=\\frac{\\sqrt{3}}{2}$이므로 $\\frac{\\alpha}{2}=\\frac{\\pi}{3}$, $\\alpha=\\frac{2\\pi}{3}$이고, $\\sin\\frac{\\beta}{2}=\\frac{1}{2}$에서 $\\frac{\\beta}{2}=\\frac{\\pi}{6}$, $\\beta=\\frac{\\pi}{3}$이다. 원 O의 중심 O가 원 O'의 외부에 있으므로 두 원의 공통부분의 넓이는 두 활꼴의 넓이의 합과 같다. 중심각이 $\\alpha$인 활꼴의 넓이는 $\\frac{1}{2}r^{2}\\alpha-\\frac{1}{2}r^{2}\\sin\\alpha=\\frac{1}{2}\\cdot 9\\cdot\\frac{2\\pi}{3}-\\frac{1}{2}\\cdot 9\\cdot\\sin\\frac{2\\pi}{3}=3\\pi-\\frac{9\\sqrt{3}}{4}$이고, 중심각이 $\\beta$인 활꼴의 넓이는 $\\frac{1}{2}r'^{2}\\beta-\\frac{1}{2}r'^{2}\\sin\\beta=\\frac{1}{2}\\cdot 27\\cdot\\frac{\\pi}{3}-\\frac{1}{2}\\cdot 27\\cdot\\sin\\frac{\\pi}{3}=\\frac{9\\pi}{2}-\\frac{27\\sqrt{3}}{4}$이다. 따라서 공통부분의 넓이는 $\\left(3\\pi-\\frac{9\\sqrt{3}}{4}\\right)+\\left(\\frac{9\\pi}{2}-\\frac{27\\sqrt{3}}{4}\\right)=\\frac{15\\pi}{2}-9\\sqrt{3}$이다."
+      },
+      "306": {
+        "q": "$2\\overline{AB}=\\overline{BC}$, $\\cos(\\angle ABC)=-\\frac{1}{2}$인 삼각형 ABC의 외접원을 O라 하자. 원 O 위의 점 P에 대하여 삼각형 PAC의 넓이가 최대가 되도록 하는 점 P를 Q라 할 때, $\\overline{QA}=3\\sqrt{7}$이다. 선분 AC 위의 점 D에 대하여 $\\angle CDB=\\frac{2\\pi}{3}$일 때, 삼각형 CDB의 외접원의 반지름의 길이를 구하시오.",
+        "ans": "$2\\sqrt{3}$",
+        "sol": "$\\overline{AB}=x$라 하면 $\\overline{BC}=2x$이고 $\\angle ABC=\\frac{2\\pi}{3}$이므로 코사인법칙에 의하여 $\\overline{AC}^{2}=x^{2}+4x^{2}-2\\cdot x\\cdot 2x\\cdot\\left(-\\frac{1}{2}\\right)=7x^{2}$이다. $\\sin(\\angle ABC)=\\frac{\\sqrt{3}}{2}$이므로 외접원 O의 반지름의 길이를 $R$라 하면 $R=\\frac{\\overline{AC}}{2\\sin(\\angle ABC)}=\\frac{\\sqrt{7}x}{\\sqrt{3}}$이다. $\\angle ABC$가 둔각이므로 외접원의 중심 O는 직선 AC에 대하여 점 B와 반대쪽에 있고, 직선 AC에서 O까지의 거리는 $R\\left|\\cos\\frac{2\\pi}{3}\\right|=\\frac{R}{2}$이다. 삼각형 PAC의 넓이가 최대가 되는 점 Q는 원 O 위에서 직선 AC까지의 거리가 최대인 점, 즉 직선 AC에 대하여 O와 반대쪽에 있는 원 O의 점이고, 직선 AC에서 Q까지의 거리는 $R+\\frac{R}{2}=\\frac{3R}{2}$이다. 따라서 $\\overline{QA}^{2}=\\left(\\frac{\\overline{AC}}{2}\\right)^{2}+\\left(\\frac{3R}{2}\\right)^{2}=\\frac{7x^{2}}{4}+\\frac{9}{4}\\cdot\\frac{7x^{2}}{3}=7x^{2}$이다. $\\overline{QA}=3\\sqrt{7}$에서 $7x^{2}=63$, $x^{2}=9$, $x=3$이다. 따라서 $\\overline{BC}=6$이고, 삼각형 CDB에서 사인법칙에 의하여 외접원의 반지름의 길이는 $\\frac{\\overline{BC}}{2\\sin(\\angle CDB)}=\\frac{6}{2\\sin\\frac{2\\pi}{3}}=\\frac{6}{\\sqrt{3}}=2\\sqrt{3}$이다."
+      },
+      "307": {
+        "q": "$\\overline{AB}=5$, $\\overline{AD}=3$, $\\angle DAB=\\frac{2\\pi}{3}$, $\\angle BCD=\\frac{3\\pi}{4}$인 사각형 ABCD가 있다. 삼각형 BCD의 외접원의 반지름의 길이를 $R_1$, 삼각형 ABD의 외접원의 반지름의 길이를 $R_2$라 할 때, $R_1\\times R_2$의 값을 구하시오.",
+        "ans": "$\\frac{49\\sqrt{6}}{6}$",
+        "sol": "삼각형 ABD에서 코사인법칙에 의하여 $\\overline{BD}^{2}=5^{2}+3^{2}-2\\cdot 5\\cdot 3\\cdot\\cos\\frac{2\\pi}{3}=25+9+15=49$이므로 $\\overline{BD}=7$이다. 삼각형 BCD에서 사인법칙에 의하여 $2R_1=\\frac{\\overline{BD}}{\\sin(\\angle BCD)}=\\frac{7}{\\sin\\frac{3\\pi}{4}}=\\frac{7}{\\frac{\\sqrt{2}}{2}}=7\\sqrt{2}$이므로 $R_1=\\frac{7\\sqrt{2}}{2}$이다. 삼각형 ABD에서 사인법칙에 의하여 $2R_2=\\frac{\\overline{BD}}{\\sin(\\angle DAB)}=\\frac{7}{\\sin\\frac{2\\pi}{3}}=\\frac{7}{\\frac{\\sqrt{3}}{2}}=\\frac{14}{\\sqrt{3}}$이므로 $R_2=\\frac{7\\sqrt{3}}{3}$이다. 따라서 $R_1\\times R_2=\\frac{7\\sqrt{2}}{2}\\times\\frac{7\\sqrt{3}}{3}=\\frac{49\\sqrt{6}}{6}$이다."
+      },
+      "308": {
+        "q": "반지름의 길이가 $\\sqrt{14}$인 원 O의 외부에 있는 점 A에서 원 O에 그은 두 접선을 각각 $l$, $m$이라 하고, 두 직선 $l$, $m$이 원 O와 만나는 점을 각각 B, C라 하자. 점 B를 지나고 직선 $l$에 수직인 직선이 원 O와 만나는 두 점 중에서 B가 아닌 점을 P, 직선 AP가 원 O와 만나는 두 점 중에서 P가 아닌 점을 Q라 하면 $\\overline{AB}=\\sqrt{42}$일 때, $\\sin(\\angle BPQ):\\sin(\\angle QPC)=2:1$이다. 삼각형 BQC의 넓이를 구하시오.",
+        "ans": "$3\\sqrt{3}$",
+        "sol": "직선 BP는 점 B를 지나고 접선 $l$에 수직이므로 원의 반지름 OB와 같고, 따라서 BP는 원 O의 지름이다. 좌표평면에서 B$(0,0)$, O$(0,\\sqrt{14})$, P$(0,2\\sqrt{14})$, A$(-\\sqrt{42},0)$이라 하면 원 O의 방정식은 $x^{2}+y^{2}-2\\sqrt{14}y=0$이다. 점 A에서 원 O에 그은 접선의 접점 중 B가 아닌 점 C는 직선 $y=-\\sqrt{3}x$ 위에 있고, 원의 방정식에 대입하면 $4x^{2}+2\\sqrt{42}x=0$에서 C$\\left(-\\frac{\\sqrt{42}}{2},\\frac{3\\sqrt{14}}{2}\\right)$이다. 직선 AP는 두 점 A$(-\\sqrt{42},0)$, P$(0,2\\sqrt{14})$를 지나므로 점 $(x,y)=(\\sqrt{42}(s-1),2\\sqrt{14}s)$로 나타낼 수 있고, 원의 방정식에 대입하면 $98s^{2}-140s+42=0$, $7s^{2}-10s+3=0$에서 $s=1$ 또는 $s=\\frac{3}{7}$이다. $s=1$이 점 P이므로 $s=\\frac{3}{7}$인 점이 Q이고, Q$\\left(-\\frac{4\\sqrt{42}}{7},\\frac{6\\sqrt{14}}{7}\\right)$이다. 따라서 삼각형 BQC의 넓이는 $\\frac{1}{2}\\left|\\left(-\\frac{4\\sqrt{42}}{7}\\right)\\cdot\\frac{3\\sqrt{14}}{2}-\\frac{6\\sqrt{14}}{7}\\cdot\\left(-\\frac{\\sqrt{42}}{2}\\right)\\right|=\\frac{1}{2}\\cdot\\frac{6\\sqrt{588}}{14}=\\frac{3\\cdot 14\\sqrt{3}}{14}=3\\sqrt{3}$이다."
+      }
+    }
+  },
+  {
+    "book": "GROWELL 확률과 통계",
+    "unit": "04.조건부확률",
+    "items": {
+      "199": {
+        "q": "어느 학교 학생 $200$명을 대상으로 문화체험과 생태연구에 대한 선호도를 조사하였다. 이 조사에 참여한 학생은 문화체험과 생태연구 중 하나를 선택하였고, 각각의 체험활동을 선택한 학생의 수는 다음과 같다.\n(단위 : 명)\n• 남학생: 문화체험 $45$, 생태연구 $75$, 합계 $120$\n• 여학생: 문화체험 $35$, 생태연구 $45$, 합계 $80$\n• 합계: 문화체험 $80$, 생태연구 $120$, 합계 $200$\n이 조사에 참여한 학생 $200$명 중에서 임의로 선택한 $1$명이 생태연구를 선택한 학생일 때, 이 학생이 여학생일 확률을 구하시오.",
+        "ans": "$\\frac{3}{8}$",
+        "sol": "생태연구를 선택한 학생은 모두 $75+45=120$명이고, 그중 여학생은 $45$명이다. 따라서 구하는 확률은 $\\frac{45}{120}=\\frac{3}{8}$이다."
+      },
+      "200": {
+        "q": "어느 동아리의 학생 $22$명을 대상으로 진로활동 $A$와 진로활동 $B$에 대한 선호도를 조사하였다. 이 조사에 참여한 학생은 진로활동 $A$와 진로활동 $B$ 중 하나를 선택하였고, 각각의 진로활동을 선택한 학생 수는 다음과 같다.\n(단위 : 명)\n• 1학년: 진로활동 $A$ $6$, 진로활동 $B$ $8$, 합계 $14$\n• 2학년: 진로활동 $A$ $4$, 진로활동 $B$ $4$, 합계 $8$\n• 합계: 진로활동 $A$ $10$, 진로활동 $B$ $12$, 합계 $22$\n이 조사에 참여한 학생 $22$명 중에서 임의로 선택한 한 명이 진로활동 $B$를 선택한 학생일 때, 이 학생이 1학년일 확률을 구하시오.",
+        "ans": "$\\frac{2}{3}$",
+        "sol": "진로활동 $B$를 선택한 학생은 모두 $8+4=12$명이고, 그중 1학년은 $8$명이다. 따라서 구하는 확률은 $\\frac{8}{12}=\\frac{2}{3}$이다."
+      },
+      "201": {
+        "q": "어느 인공지능 시스템에 고양이 사진 $50$장과 강아지 사진 $50$장을 입력한 후, 이 인공지능 시스템이 각각의 사진을 인식하는 실험을 실시하여 다음과 같은 결과를 얻었다.\n(단위 : 장)\n• 고양이 사진 입력: 고양이 사진으로 인식 $40$, 강아지 사진으로 인식 $10$, 합계 $50$\n• 강아지 사진 입력: 고양이 사진으로 인식 $8$, 강아지 사진으로 인식 $42$, 합계 $50$\n• 합계: 고양이 사진으로 인식 $48$, 강아지 사진으로 인식 $52$, 합계 $100$\n이 실험에서 입력된 $100$장의 사진 중에서 임의로 선택한 $1$장이 인공지능 시스템에 의해 고양이 사진으로 인식된 사진일 때, 이 사진이 고양이 사진일 확률을 구하시오.",
+        "ans": "$\\frac{5}{6}$",
+        "sol": "고양이 사진으로 인식된 사진은 모두 $40+8=48$장이고, 그중 실제 고양이 사진은 $40$장이다. 따라서 구하는 확률은 $\\frac{40}{48}=\\frac{5}{6}$이다."
+      },
+      "202": {
+        "q": "두 주머니 A, B에 흰 공과 검은 공이 섞여서 각각 $60$개씩 들어 있다. 그 수는 다음과 같다.\n(단위 : 개)\n• 주머니 A: 흰 공 $25$, 검은 공 $35$, 합계 $60$\n• 주머니 B: 흰 공 $15$, 검은 공 $45$, 합계 $60$\n두 주머니 A, B 중 임의로 택한 $1$개의 주머니에서 임의로 $1$개의 공을 꺼내는 시행을 한다. 이 시행에서 꺼낸 공이 흰 공일 때, 이 공이 주머니 A에서 꺼낸 공일 확률을 구하시오.",
+        "ans": "$\\frac{5}{8}$",
+        "sol": "주머니 A에서 흰 공을 꺼낼 확률은 $\\frac{1}{2}\\times\\frac{25}{60}$이고, 주머니 B에서 흰 공을 꺼낼 확률은 $\\frac{1}{2}\\times\\frac{15}{60}$이다. 꺼낸 공이 흰 공일 때 주머니 A에서 꺼낸 공일 확률은 $\\frac{\\frac{1}{2}\\times\\frac{25}{60}}{\\frac{1}{2}\\times\\frac{25}{60}+\\frac{1}{2}\\times\\frac{15}{60}}=\\frac{25}{25+15}=\\frac{25}{40}=\\frac{5}{8}$이다."
+      },
+      "203": {
+        "q": "다음과 같이 두 상자 A, B에는 흰 구슬과 검은 구슬이 섞여서 각각 $120$개씩 들어 있다.\n(단위 : 개)\n• 흰 구슬: 상자 A $a$, 상자 B $120-2a$\n• 검은 구슬: 상자 A $120-a$, 상자 B $2a$\n• 합계: 상자 A $120$, 상자 B $120$\n두 상자 A, B에서 각각 $1$개씩 임의로 꺼낸 구슬이 서로 같은 색일 때, 그 색이 흰색일 확률은 $\\frac{2}{9}$이다. $a$의 값을 구하시오.",
+        "ans": "36",
+        "sol": "두 구슬이 모두 흰색일 확률은 $\\frac{a(120-2a)}{120^{2}}$이고, 모두 검은색일 확률은 $\\frac{(120-a)\\times 2a}{120^{2}}$이다. 따라서 서로 같은 색일 확률은 $\\frac{a(120-2a)+(120-a)\\times 2a}{120^{2}}=\\frac{360a-4a^{2}}{120^{2}}$이고, 이때 그 색이 흰색일 확률은 $\\frac{a(120-2a)}{360a-4a^{2}}=\\frac{120-2a}{360-4a}$이다. 이것이 $\\frac{2}{9}$이므로 $9(120-2a)=2(360-4a)$, $1080-18a=720-8a$, $10a=360$, 즉 $a=36$이다."
+      },
+      "204": {
+        "q": "한 개의 주사위를 두 번 던질 때 나오는 눈의 수를 차례로 $a$, $b$라 하자. $a\\times b$가 $4$의 배수일 때, $a+b\\ge 8$일 확률을 구하시오.",
+        "ans": "$\\frac{8}{15}$",
+        "sol": "일어나는 모든 경우의 수는 $6\\times 6=36$이다. $a\\times b$가 $4$의 배수인 경우는 $a$, $b$가 모두 짝수인 경우의 $3\\times 3=9$가지와, $a$, $b$ 중 하나가 $4$이고 다른 하나가 홀수인 경우의 $3+3=6$가지로 모두 $15$가지이다. 이 가운데 $a+b\\ge 8$인 경우는 두 수가 모두 짝수일 때 $(2,6)$, $(4,4)$, $(4,6)$, $(6,2)$, $(6,4)$, $(6,6)$의 $6$가지와, 하나가 $4$이고 다른 하나가 홀수일 때 $(4,5)$, $(5,4)$의 $2$가지로 모두 $8$가지이다. 따라서 구하는 확률은 $\\frac{8}{15}$이다."
+      },
+      "205": {
+        "q": "서로 다른 다섯 개의 주사위를 동시에 던져 나온 다섯 개의 눈의 수의 곱이 홀수일 때, 이 다섯 개의 눈의 수의 합이 $13$일 확률은 $\\frac{q}{p}$이다. $p+q$의 값을 구하시오. (단, $p$와 $q$는 서로소인 자연수이다.)",
+        "ans": "32",
+        "sol": "다섯 개의 눈의 수의 곱이 홀수이므로 각 주사위의 눈은 모두 $1$, $3$, $5$ 중 하나이다. 따라서 일어나는 모든 경우의 수는 $3^{5}=243$이다. 각 눈의 수를 $x_{i}=2y_{i}+1$ ($y_{i}\\in\\{0,1,2\\}$)이라 하면 눈의 수의 합이 $13$일 때 $y_{1}+y_{2}+y_{3}+y_{4}+y_{5}=\\frac{13-5}{2}=4$이다. $y_{i}$ 중 $2$의 개수를 $k$라 하면 $k=0$일 때 $1$의 개수가 $4$개, $0$의 개수가 $1$개이므로 $\\frac{5!}{0!4!1!}=5$가지, $k=1$일 때 $1$의 개수가 $2$개, $0$의 개수가 $2$개이므로 $\\frac{5!}{1!2!2!}=30$가지, $k=2$일 때 $1$의 개수가 $0$개, $0$의 개수가 $3$개이므로 $\\frac{5!}{2!0!3!}=10$가지이다. 따라서 합이 $13$인 경우는 $5+30+10=45$가지이고, 구하는 확률은 $\\frac{45}{243}=\\frac{5}{27}$이다. 즉 $p=27$, $q=5$이므로 $p+q=32$이다."
+      },
+      "206": {
+        "q": "어느 카페의 메뉴에는 서로 다른 $4$가지의 주스와 서로 다른 $3$가지의 아이스크림이 있다. 두 학생 A, B가 이 $7$가지 중 $1$가지씩을 임의로 주문했다고 한다. A, B가 주문한 것이 서로 다를 때, A, B가 주문한 것이 모두 아이스크림일 확률을 구하시오.",
+        "ans": "$\\frac{1}{7}$",
+        "sol": "A, B가 주문한 것이 서로 다른 경우는 $7\\times 6=42$가지이다. 그중 A, B가 주문한 것이 모두 아이스크림인 경우는 아이스크림 $3$가지 중 서로 다른 것을 주문하는 경우이므로 $3\\times 2=6$가지이다. 따라서 구하는 확률은 $\\frac{6}{42}=\\frac{1}{7}$이다."
+      },
+      "207": {
+        "q": "서로 다른 두 개의 주사위를 동시에 한 번 던져 나온 두 눈의 수의 합이 짝수이면 동전을 $4$번 던지고, 홀수이면 동전을 $2$번 던진다. 이때 동전을 던져서 나온 앞면의 횟수와 뒷면의 횟수가 같을 때, 동전을 $4$번 던졌을 확률을 구하시오.",
+        "ans": "$\\frac{3}{7}$",
+        "sol": "두 눈의 수의 합이 짝수일 확률은 $\\frac{18}{36}=\\frac{1}{2}$, 홀수일 확률은 $\\frac{18}{36}=\\frac{1}{2}$이다. 동전을 $4$번 던져 앞면과 뒷면이 $2$번씩 나올 확률은 $\\frac{{}_{4}\\mathrm{C}_{2}}{2^{4}}=\\frac{6}{16}=\\frac{3}{8}$이고, 동전을 $2$번 던져 앞면과 뒷면이 $1$번씩 나올 확률은 $\\frac{2}{4}=\\frac{1}{2}$이다. 따라서 구하는 확률은 $\\frac{\\frac{1}{2}\\times\\frac{3}{8}}{\\frac{1}{2}\\times\\frac{3}{8}+\\frac{1}{2}\\times\\frac{1}{2}}=\\frac{\\frac{3}{8}}{\\frac{3}{8}+\\frac{1}{2}}=\\frac{3}{7}$이다."
+      },
+      "208": {
+        "q": "한 개의 주사위를 두 번 던져서 나오는 눈의 수를 차례로 $a$, $b$라 하자. $a\\times b$가 짝수일 때, $a+b$가 홀수일 확률을 구하시오.",
+        "ans": "$\\frac{2}{3}$",
+        "sol": "일어나는 모든 경우의 수는 $6\\times 6=36$이다. $a\\times b$가 짝수인 경우는 전체에서 $a$, $b$가 모두 홀수인 $3\\times 3=9$가지를 뺀 $36-9=27$가지이다. 이 가운데 $a+b$가 홀수인 경우는 $a$, $b$ 중 하나가 짝수이고 다른 하나가 홀수인 경우이므로 $3\\times 3\\times 2=18$가지이다. 따라서 구하는 확률은 $\\frac{18}{27}=\\frac{2}{3}$이다."
+      },
+      "209": {
+        "q": "자연수 $n$ ($n\\ge 3$)에 대하여 집합 $A=\\{(x,y)\\,|\\,1\\le x\\le y\\le n\\}$이라 하자. 집합 $A$에서 임의로 선택한 한 원소를 $(a,b)$라 할 때, $b$가 $4$의 배수일 때 $a=b$일 확률은 $\\frac{1}{10}$이다. 이 조건을 만족시키는 모든 자연수 $n$의 값의 합을 구하시오.",
+        "ans": "70",
+        "sol": "자연수 $m$을 $4m\\le n<4(m+1)$을 만족시키는 수라 하자. 그러면 $n$ 이하의 $4$의 배수는 $4$, $8$, $\\cdots$, $4m$이고, $b=4k$ ($k=1,2,\\cdots,m$)일 때 $1\\le a\\le 4k$이므로 $(a,b)$의 개수는 $\\sum_{k=1}^{m}4k=4\\times\\frac{m(m+1)}{2}=2m(m+1)$이다. 이 가운데 $a=b$인 경우는 $b=4k$마다 $1$개씩이므로 모두 $m$가지이다. 따라서 $\\frac{m}{2m(m+1)}=\\frac{1}{2(m+1)}=\\frac{1}{10}$에서 $2(m+1)=10$, $m=4$이다. 즉 $4\\times 4\\le n<4\\times 5$이므로 $n=16$, $17$, $18$, $19$이다. 따라서 구하는 합은 $16+17+18+19=70$이다."
+      },
+      "210": {
+        "q": "1부터 6까지의 자연수가 하나씩 적혀 있는 6장의 카드가 들어 있는 주머니가 있다. 이 주머니에서 임의로 3장의 카드를 동시에 꺼내어 카드에 적힌 수를 확인하고 다시 넣는 시행을 한다. 세 장의 카드에 적힌 수의 합이 3의 배수인 사건을 $A$, 세 장의 카드에 적힌 수 중 가장 큰 수가 5 이상인 사건을 $B$라 하자. 이 시행을 3번 반복했을 때, 사건 $A$가 일어난 횟수를 $a$, 사건 $B$가 일어난 횟수를 $b$라 하자. $a+b=3$일 때, 3번의 시행 모두에서 6이 적힌 카드가 나올 확률은 $\\frac{q}{p}$이다. $p+q$의 값을 구하시오. (단, $p$와 $q$는 서로소인 자연수이다.)",
+        "ans": "13",
+        "sol": "3장의 카드를 꺼내는 모든 경우의 수는 ${}_{6}\\mathrm{C}_{3}=20$이다. 1부터 6까지의 수를 3으로 나눈 나머지가 0인 수는 3, 6, 나머지가 1인 수는 1, 4, 나머지가 2인 수는 2, 5이므로 합이 3의 배수인 경우는 $2\\times 2\\times 2=8$가지이다. 또 가장 큰 수가 5 이상인 경우는 전체에서 1, 2, 3, 4 중 3장을 꺼내는 ${}_{4}\\mathrm{C}_{3}=4$가지를 뺀 16가지이고, 합이 3의 배수이면서 가장 큰 수가 5 이상인 경우는 8가지 중 5, 6을 모두 꺼내지 않은 2가지를 뺀 6가지이다. 따라서 각 시행에서 $A$, $B$가 모두 일어날 확률은 $\\frac{6}{20}=\\frac{3}{10}$, $A$만 일어날 확률은 $\\frac{8-6}{20}=\\frac{1}{10}$, $B$만 일어날 확률은 $\\frac{16-6}{20}=\\frac{1}{2}$, 둘 다 일어나지 않을 확률은 $\\frac{2}{20}=\\frac{1}{10}$이다. 한 번의 시행에서 $a+b$에 더해지는 값은 $A$, $B$가 모두 일어나면 2, 한 사건만 일어나면 1, 둘 다 일어나지 않으면 0이므로 그 확률은 각각 $\\frac{3}{10}$, $\\frac{1}{10}+\\frac{1}{2}=\\frac{3}{5}$, $\\frac{1}{10}$이다. 3번의 시행에서 $a+b=3$일 확률은 세 번 모두 1인 경우 $\\left(\\frac{3}{5}\\right)^{3}=\\frac{27}{125}$과 2, 1, 0이 한 번씩인 경우 $6\\times\\frac{3}{10}\\times\\frac{3}{5}\\times\\frac{1}{10}=\\frac{27}{250}$의 합 $\\frac{81}{250}$이다. 한편 6이 적힌 카드가 나오는 경우는 6을 포함하는 10가지이고, 그중 합이 3의 배수인 경우는 6과 더하여 3의 배수가 되는 두 수의 쌍 (1,2), (1,5), (2,4), (4,5)의 4가지이며, 6이 있으면 가장 큰 수는 항상 5 이상이다. 따라서 6이 나올 때 $a+b$에 더해지는 값은 2일 확률이 $\\frac{4}{10}=\\frac{2}{5}$, 1일 확률이 $\\frac{6}{10}=\\frac{3}{5}$이고, 6이 나올 확률은 $\\frac{10}{20}=\\frac{1}{2}$이다. 3번의 시행 모두 6이 나오고 $a+b=3$일 확률은 $\\left(\\frac{1}{2}\\times\\frac{3}{5}\\right)^{3}=\\frac{27}{1000}$이다. 따라서 구하는 확률은 $\\frac{\\frac{27}{1000}}{\\frac{81}{250}}=\\frac{27}{1000}\\times\\frac{250}{81}=\\frac{1}{12}$이다. 즉 $p=12$, $q=1$이므로 $p+q=13$이다."
+      },
+      "211": {
+        "q": "주머니에 $1$부터 $10$까지의 자연수가 하나씩 적혀 있는 $10$개의 공이 들어 있다. 이 주머니에서 임의로 $3$개의 공을 동시에 꺼낼 때, 꺼낸 $3$개의 공에 적힌 수를 작은 수부터 크기순으로 나열한 것을 각각 $a$, $b$, $c$라 하자. $a+b+c$가 짝수일 때, $a$가 홀수일 확률을 구하시오.",
+        "ans": "$\\frac{2}{3}$",
+        "sol": "일어나는 모든 경우의 수는 ${}_{10}\\mathrm{C}_{3}=120$이다. $1$부터 $10$까지의 자연수 중 홀수는 $1$, $3$, $5$, $7$, $9$의 $5$개, 짝수는 $2$, $4$, $6$, $8$, $10$의 $5$개이다. 세 수의 합이 짝수인 경우는 세 수가 모두 짝수인 ${}_{5}\\mathrm{C}_{3}=10$가지와, 홀수 $2$개와 짝수 $1$개를 꺼내는 ${}_{5}\\mathrm{C}_{2}\\times{}_{5}\\mathrm{C}_{1}=10\\times 5=50$가지로 모두 $60$가지이다. 이 가운데 $a$가 짝수인 경우는 세 수가 모두 짝수인 $10$가지와, 홀수 $2$개와 짝수 $1$개를 꺼낼 때 짝수가 가장 작은 경우이다. 짝수가 $2$이면 홀수 $2$개는 $3$, $5$, $7$, $9$ 중에서 고르므로 ${}_{4}\\mathrm{C}_{2}=6$가지, 짝수가 $4$이면 $5$, $7$, $9$ 중에서 고르므로 ${}_{3}\\mathrm{C}_{2}=3$가지, 짝수가 $6$이면 $7$, $9$ 중에서 고르므로 $1$가지, 짝수가 $8$ 또는 $10$이면 없으므로 모두 $10$가지이다. 따라서 $a$가 짝수인 경우는 $10+10=20$가지이므로 $a$가 홀수인 경우는 $60-20=40$가지이고, 구하는 확률은 $\\frac{40}{60}=\\frac{2}{3}$이다."
+      },
+      "212": {
+        "q": "주머니 $A$에는 $1$부터 $8$까지의 자연수가 하나씩 적혀 있는 $8$장의 카드가, 주머니 $B$에는 $1$부터 $5$까지의 자연수가 하나씩 적혀 있는 $5$장의 카드가, 주머니 $C$에는 $1$부터 $3$까지의 자연수가 하나씩 적혀 있는 $3$장의 카드가 들어 있다. 갑은 주머니 $A$에서, 을은 주머니 $B$에서, 병은 주머니 $C$에서 각각 임의로 $1$장의 카드를 꺼낸다. 갑이 꺼낸 카드에 적힌 수가 을이 꺼낸 카드에 적힌 수보다 클 때, 갑이 꺼낸 카드에 적힌 수가 을과 병이 꺼낸 카드에 적힌 수의 합보다 클 확률은 $k$이다. $100k$의 값을 구하시오.",
+        "ans": "60",
+        "sol": "갑, 을, 병이 꺼낸 카드에 적힌 수를 각각 $x$, $y$, $z$라 하자. $x>y$인 경우는 $y=1$일 때 $x$가 $2$부터 $8$까지의 $7$가지, $y=2$일 때 $6$가지, $y=3$일 때 $5$가지, $y=4$일 때 $4$가지, $y=5$일 때 $3$가지이고 각각 $z$의 값이 $3$가지이므로 모두 $(7+6+5+4+3)\\times 3=75$가지이다. 이 가운데 $x>y+z$인 경우는 $y=1$일 때 $z=1$, $2$, $3$에 대하여 각각 $6$, $5$, $4$가지, $y=2$일 때 각각 $5$, $4$, $3$가지, $y=3$일 때 각각 $4$, $3$, $2$가지, $y=4$일 때 각각 $3$, $2$, $1$가지, $y=5$일 때 각각 $2$, $1$, $0$가지이므로 그 합은 $15+12+9+6+3=45$이다. 따라서 $k=\\frac{45}{75}=\\frac{3}{5}$이고, $100k=60$이다."
+      },
+      "213": {
+        "q": "주머니에 $1$, $2$, $3$, $4$의 숫자가 각각 하나씩 적힌 흰 공 $4$개와 $4$, $6$, $8$, $10$의 숫자가 각각 하나씩 적힌 검은 공 $4$개가 들어 있다. 이 주머니에서 임의로 $3$개의 공을 동시에 꺼낸다. 꺼낸 $3$개의 공이 흰 공 $2$개, 검은 공 $1$개일 때, 꺼낸 검은 공에 적힌 수가 꺼낸 흰 공 $2$개에 적힌 수의 합보다 클 확률을 구하시오.",
+        "ans": "$\\frac{17}{24}$",
+        "sol": "흰 공 $2$개를 꺼내는 경우는 ${}_{4}\\mathrm{C}_{2}=6$가지이고, 검은 공 $1$개를 꺼내는 경우는 $4$가지이므로 흰 공 $2$개와 검은 공 $1$개를 꺼내는 경우는 모두 $6\\times 4=24$가지이다. 흰 공 $2$개에 적힌 수의 합은 $1+2=3$, $1+3=4$, $1+4=5$, $2+3=5$, $2+4=6$, $3+4=7$이다. 검은 공에 적힌 수가 이 합보다 큰 경우는 검은 공에 $4$가 적힌 경우 $1$가지(합 $3$), $6$이 적힌 경우 $4$가지(합 $3$, $4$, $5$, $5$), $8$이 적힌 경우 $6$가지, $10$이 적힌 경우 $6$가지이므로 모두 $1+4+6+6=17$가지이다. 따라서 구하는 확률은 $\\frac{17}{24}$이다."
+      },
+      "214": {
+        "q": "주머니 A에는 흰 공 $3$개, 검은 공 $3$개가 들어 있고, 주머니 B에는 흰 공 $2$개, 검은 공 $4$개가 들어 있다. 두 주머니 A, B와 한 개의 주사위를 사용하여 다음 시행을 한다.\n주사위를 한 번 던져 나온 눈의 수가 $5$ 이상이면 주머니 A에서 임의로 $2$개의 공을 동시에 꺼내고, 나온 눈의 수가 $4$ 이하이면 주머니 B에서 임의로 $2$개의 공을 동시에 꺼낸다.\n이 시행을 한 번 하여 주머니에서 꺼낸 $2$개의 공이 모두 흰 색일 때, 나온 눈의 수가 $5$ 이상일 확률을 구하시오.",
+        "ans": "$\\frac{3}{5}$",
+        "sol": "주사위의 눈의 수가 $5$ 이상일 확률은 $\\frac{2}{6}=\\frac{1}{3}$, $4$ 이하일 확률은 $\\frac{4}{6}=\\frac{2}{3}$이다. 주머니 A에서 꺼낸 $2$개의 공이 모두 흰 색일 확률은 $\\frac{{}_{3}\\mathrm{C}_{2}}{{}_{6}\\mathrm{C}_{2}}=\\frac{3}{15}=\\frac{1}{5}$, 주머니 B에서 꺼낸 $2$개의 공이 모두 흰 색일 확률은 $\\frac{{}_{2}\\mathrm{C}_{2}}{{}_{6}\\mathrm{C}_{2}}=\\frac{1}{15}$이다. 따라서 구하는 확률은 $\\frac{\\frac{1}{3}\\times\\frac{1}{5}}{\\frac{1}{3}\\times\\frac{1}{5}+\\frac{2}{3}\\times\\frac{1}{15}}=\\frac{\\frac{1}{15}}{\\frac{1}{15}+\\frac{2}{45}}=\\frac{3}{5}$이다."
+      },
+      "215": {
+        "q": "상자에는 딸기 맛 사탕 $4$개와 포도 맛 사탕 $8$개가 들어 있다. 두 사람 $A$와 $B$가 이 순서대로 이 상자에서 임의로 $1$개의 사탕을 각각 $1$번 꺼낼 때, $A$가 꺼낸 사탕이 딸기 맛 사탕이고, $B$가 꺼낸 사탕이 포도 맛 사탕일 확률을 구하시오. (단, 꺼낸 사탕은 상자에 다시 넣지 않는다.)",
+        "ans": "$\\frac{8}{33}$",
+        "sol": "전체 사탕은 $4+8=12$개이다. $A$가 딸기 맛 사탕을 꺼낼 확률은 $\\frac{4}{12}=\\frac{1}{3}$이고, 그때 남은 $11$개의 사탕 중 포도 맛 사탕은 $8$개이므로 $B$가 포도 맛 사탕을 꺼낼 확률은 $\\frac{8}{11}$이다. 따라서 구하는 확률은 $\\frac{4}{12}\\times\\frac{8}{11}=\\frac{32}{132}=\\frac{8}{33}$이다."
+      },
+      "216": {
+        "q": "흰 공 $n$개와 파란 공 $4$개가 들어 있는 주머니에서 갑, 을이 차례대로 공을 임의로 한 개씩 꺼낼 때, 갑이 흰 공을 꺼내고 을이 파란 공을 꺼낼 확률이 $\\frac{4}{15}$이다. 이때 모든 $n$의 값의 합을 구하시오. (단, 꺼낸 공은 다시 넣지 않는다.)",
+        "ans": "8",
+        "sol": "전체 공은 $n+4$개이고, 갑이 흰 공을 꺼낼 확률은 $\\frac{n}{n+4}$이다. 그때 남은 $n+3$개의 공 중 파란 공은 $4$개이므로 을이 파란 공을 꺼낼 확률은 $\\frac{4}{n+3}$이다. 따라서 $\\frac{n}{n+4}\\times\\frac{4}{n+3}=\\frac{4}{15}$이고, 양변을 정리하면 $15n=(n+4)(n+3)$, $n^{2}+7n+12=15n$, $n^{2}-8n+12=0$, $(n-2)(n-6)=0$이다. 즉 $n=2$ 또는 $n=6$이므로 모든 $n$의 값의 합은 $2+6=8$이다."
+      },
+      "217": {
+        "q": "1부터 8까지의 자연수가 하나씩 적혀 있는 8개의 공이 들어 있는 상자에서 임의로 1개의 공을 꺼내는 시행을 반복할 때, 짝수가 적혀 있는 공을 모두 꺼내면 시행을 멈춘다. 6번째까지 시행을 한 후 시행을 멈출 확률을 구하시오. (단, 꺼낸 공은 다시 넣지 않는다.)",
+        "ans": "$\\frac{1}{7}$",
+        "sol": "1부터 8까지의 자연수 중 짝수는 2, 4, 6, 8의 4개이다. 6번째까지 시행을 한 후 시행을 멈추려면 6번째에 꺼낸 공이 마지막 남은 짝수 공이어야 한다. 8개의 공을 꺼내는 순서에서 짝수 공 4개가 놓이는 위치를 고르는 경우의 수는 ${}_{8}\\mathrm{C}_{4}=70$이고, 6번째 위치가 짝수 공이고 앞의 5개 위치 중 3개가 짝수 공의 위치인 경우의 수는 ${}_{5}\\mathrm{C}_{3}=10$이다. 따라서 구하는 확률은 $\\frac{10}{70}=\\frac{1}{7}$이다."
+      },
+      "218": {
+        "q": "1부터 12까지의 자연수가 하나씩 적혀 있는 12개의 공이 들어 있는 주머니에서 임의로 한 개의 공을 꺼낼 때, $k$ 이상의 수가 나오는 사건을 $A_{k}$라 하고 짝수가 나오는 사건을 $B$라 하자. 두 사건 $A_{k}$와 $B$가 서로 독립이 되도록 하는 모든 자연수 $k$의 값의 합을 구하시오. (단, $1\\le k\\le 12$)",
+        "ans": "36",
+        "sol": "$\\mathrm{P}(A_{k})=\\frac{13-k}{12}$이고 $\\mathrm{P}(B)=\\frac{1}{2}$이다. 두 사건 $A_{k}$와 $B$가 서로 독립이려면 $\\mathrm{P}(A_{k}\\cap B)=\\mathrm{P}(A_{k})\\mathrm{P}(B)$이어야 한다. $k$ 이상의 수 중 홀수의 개수를 $N$이라 하면 $\\mathrm{P}(A_{k}\\cap B)=\\frac{N}{12}$이므로 $\\frac{N}{12}=\\frac{13-k}{12}\\times\\frac{1}{2}$, 즉 $2N=13-k$이다. 1부터 12까지의 홀수는 1, 3, 5, 7, 9, 11이므로 $k=1$일 때 $N=6$ ($12=12$), $k=3$일 때 $N=5$ ($10=10$), $k=5$일 때 $N=4$ ($8=8$), $k=7$일 때 $N=3$ ($6=6$), $k=9$일 때 $N=2$ ($4=4$), $k=11$일 때 $N=1$ ($2=2$)로 모두 조건을 만족시키고, 짝수인 $k$에 대해서는 성립하지 않는다. 따라서 구하는 합은 $1+3+5+7+9+11=36$이다."
+      },
+      "219": {
+        "q": "한 개의 주사위를 한 번 던진다. 홀수의 눈이 나오는 사건을 $A$, 6 이하의 자연수 $m$에 대하여 $m$ 이하의 눈이 나오는 사건을 $B$라 하자. 두 사건 $A$와 $B$가 서로 독립이 되도록 하는 모든 $m$의 값의 합을 구하시오.",
+        "ans": "12",
+        "sol": "$\\mathrm{P}(A)=\\frac{3}{6}=\\frac{1}{2}$이고, $\\mathrm{P}(B)=\\frac{m}{6}$이다. 한편 $m$ 이하의 눈 중 홀수의 개수를 $N$이라 하면 $\\mathrm{P}(A\\cap B)=\\frac{N}{6}$이다. 두 사건 $A$와 $B$가 서로 독립이려면 $\\mathrm{P}(A\\cap B)=\\mathrm{P}(A)\\mathrm{P}(B)$이므로 $\\frac{N}{6}=\\frac{1}{2}\\times\\frac{m}{6}$, 즉 $2N=m$이다. $m$ 이하의 자연수 중 홀수의 개수는 $m=1$일 때 $1$, $m=2$일 때 $1$, $m=3$일 때 $2$, $m=4$일 때 $2$, $m=5$일 때 $3$, $m=6$일 때 $3$이므로 $2N=m$을 만족시키는 $m$은 $2$, $4$, $6$이다. 따라서 구하는 합은 $2+4+6=12$이다."
+      },
+      "220": {
+        "q": "한 개의 주사위를 4번 던질 때, 3의 눈이 한 번만 나올 확률을 구하시오.",
+        "ans": "$\\frac{125}{324}$",
+        "sol": "한 개의 주사위를 4번 던질 때 일어나는 모든 경우의 수는 $6^{4}=1296$이다. 3의 눈이 한 번만 나오는 경우는 3의 눈이 나오는 횟수를 정하는 ${}_{4}\\mathrm{C}_{1}=4$가지에 대하여 $4\\times 1\\times 5^{3}=500$가지이다. 따라서 구하는 확률은 $\\frac{500}{1296}=\\frac{125}{324}$이다."
+      },
+      "221": {
+        "q": "한 개의 주사위와 8개의 동전을 동시에 던질 때, 주사위를 던져서 나온 눈의 수와 8개의 동전 중 앞면이 나온 동전의 개수가 같을 확률을 구하시오.",
+        "ans": "$\\frac{41}{256}$",
+        "sol": "일어나는 모든 경우의 수는 $6\\times 2^{8}=1536$이다. 주사위의 눈의 수가 $k$ ($k=1,2,\\cdots,6$)일 때 8개의 동전 중 앞면이 $k$개 나오는 경우의 수는 ${}_{8}\\mathrm{C}_{k}$이므로 구하는 경우의 수는 ${}_{8}\\mathrm{C}_{1}+{}_{8}\\mathrm{C}_{2}+{}_{8}\\mathrm{C}_{3}+{}_{8}\\mathrm{C}_{4}+{}_{8}\\mathrm{C}_{5}+{}_{8}\\mathrm{C}_{6}=8+28+56+70+56+28=246$이다. 따라서 구하는 확률은 $\\frac{246}{1536}=\\frac{41}{256}$이다."
+      },
+      "222": {
+        "q": "한 개의 동전을 8번 던질 때, 앞면이 뒷면보다 2번 더 많이 나올 확률을 구하시오.",
+        "ans": "$\\frac{7}{32}$",
+        "sol": "한 개의 동전을 8번 던질 때 일어나는 모든 경우의 수는 $2^{8}=256$이다. 앞면이 나온 횟수를 $h$라 하면 뒷면이 나온 횟수는 $8-h$이고, 앞면이 뒷면보다 2번 더 많이 나오려면 $h-(8-h)=2$에서 $h=5$이다. 앞면이 5번 나오는 경우의 수는 ${}_{8}\\mathrm{C}_{5}=56$이므로 구하는 확률은 $\\frac{56}{256}=\\frac{7}{32}$이다."
+      },
+      "223": {
+        "q": "좌표평면의 원점에 점 $A$가 있다. 한 개의 동전을 사용하여 다음 시행을 한다.\n동전을 한 번 던져 앞면이 나오면 점 $A$를 $x$축의 양의 방향으로 $1$만큼, 뒷면이 나오면 점 $A$를 $y$축의 양의 방향으로 $1$만큼 이동시킨다.\n이 시행을 반복하여 점 $A$의 $x$좌표 또는 $y$좌표가 처음으로 $4$가 되면 시행을 멈춘다. 점 $A$의 $y$좌표가 처음으로 $4$가 되었을 때, 점 $A$의 $x$좌표가 $2$일 확률을 구하시오.",
+        "ans": "$\\frac{5}{16}$",
+        "sol": "점 $A$의 $y$좌표가 처음으로 $4$가 될 때 시행을 멈추었으므로 마지막에 던진 동전은 뒷면이고, 그 직전에 점 $A$의 좌표는 $(k,3)$ ($k=0,1,2,3$)이다. 그 전까지 앞면은 $k$번, 뒷면은 $3$번 나왔으므로 그런 경우의 수는 ${}_{k+3}\\mathrm{C}_{3}$이고, 그 확률은 ${}_{k+3}\\mathrm{C}_{3}\\times\\left(\\frac{1}{2}\\right)^{k+3}$이다. 마지막으로 뒷면이 나올 확률은 $\\frac{1}{2}$이므로 $y$좌표가 처음으로 $4$가 되고 $x$좌표가 $k$일 확률은 ${}_{k+3}\\mathrm{C}_{3}\\times\\left(\\frac{1}{2}\\right)^{k+4}$이다. $k=0$일 때 $1\\times\\frac{1}{16}=\\frac{1}{16}$, $k=1$일 때 $4\\times\\frac{1}{32}=\\frac{1}{8}$, $k=2$일 때 $10\\times\\frac{1}{64}=\\frac{5}{32}$, $k=3$일 때 $20\\times\\frac{1}{128}=\\frac{5}{32}$이므로 $y$좌표가 처음으로 $4$가 될 확률은 $\\frac{1}{16}+\\frac{1}{8}+\\frac{5}{32}+\\frac{5}{32}=\\frac{1}{2}$이다. 따라서 구하는 확률은 $\\frac{\\frac{5}{32}}{\\frac{1}{2}}=\\frac{5}{16}$이다."
+      },
+      "224": {
+        "q": "10개의 공과 비어 있는 하나의 주머니가 있다. 두 개의 주사위를 사용하여 다음 시행을 한다.\n두 개의 주사위를 동시에 던져 나온 두 눈의 수의 곱이 홀수이면 주머니에 1개의 공을 넣고, 짝수이면 주머니에 2개의 공을 넣는다.\n이 시행을 5번 반복한 후 주머니에 들어 있는 공의 개수가 7 이하일 확률을 구하시오.",
+        "ans": "$\\frac{53}{512}$",
+        "sol": "두 주사위의 눈의 수의 곱이 홀수일 확률은 두 눈이 모두 홀수일 확률이므로 $\\frac{3}{6}\\times\\frac{3}{6}=\\frac{1}{4}$이고, 짝수일 확률은 $1-\\frac{1}{4}=\\frac{3}{4}$이다. 5번의 시행 중 곱이 홀수인 횟수를 $X$라 하면 주머니에 들어 있는 공의 개수는 $X\\times 1+(5-X)\\times 2=10-X$이다. 이것이 7 이하이려면 $10-X\\le 7$, 즉 $X\\ge 3$이다. 따라서 구하는 확률은 $\\sum_{k=3}^{5}{}_{5}\\mathrm{C}_{k}\\left(\\frac{1}{4}\\right)^{k}\\left(\\frac{3}{4}\\right)^{5-k}=\\frac{{}_{5}\\mathrm{C}_{3}\\times 1^{3}\\times 3^{2}+{}_{5}\\mathrm{C}_{4}\\times 1^{4}\\times 3+{}_{5}\\mathrm{C}_{5}\\times 1^{5}}{4^{5}}=\\frac{10\\times 9+5\\times 3+1}{1024}=\\frac{106}{1024}=\\frac{53}{512}$이다."
+      },
+      "225": {
+        "q": "두 사건 $A$, $B$가 서로 독립이고, $\\mathrm{P}(A\\cap B)=\\frac{3}{10}$, $\\mathrm{P}(A^{c}\\cap B)=\\frac{1}{5}$일 때, $\\mathrm{P}(A)$의 값을 구하시오. (단, $A^{c}$은 $A$의 여사건이다.)",
+        "ans": "$\\frac{3}{5}$",
+        "sol": "$\\mathrm{P}(B)=\\mathrm{P}(A\\cap B)+\\mathrm{P}(A^{c}\\cap B)=\\frac{3}{10}+\\frac{1}{5}=\\frac{1}{2}$이다. 두 사건 $A$, $B$가 서로 독립이므로 $\\mathrm{P}(A\\cap B)=\\mathrm{P}(A)\\mathrm{P}(B)$에서 $\\frac{3}{10}=\\mathrm{P}(A)\\times\\frac{1}{2}$, 즉 $\\mathrm{P}(A)=\\frac{3}{10}\\times 2=\\frac{3}{5}$이다."
+      },
+      "226": {
+        "q": "두 사건 $A$, $B$에 대하여 $\\mathrm{P}(A)=\\frac{3}{4}$, $\\mathrm{P}(B\\,|\\,A)=\\frac{1}{3}$, $\\mathrm{P}(A\\cup B)=1$일 때, $\\mathrm{P}(B)$의 값을 구하시오.",
+        "ans": "$\\frac{1}{2}$",
+        "sol": "조건부확률의 정의에 의하여 $\\mathrm{P}(A\\cap B)=\\mathrm{P}(A)\\mathrm{P}(B\\,|\\,A)=\\frac{3}{4}\\times\\frac{1}{3}=\\frac{1}{4}$이다. 확률의 덧셈정리에 의하여 $\\mathrm{P}(A\\cup B)=\\mathrm{P}(A)+\\mathrm{P}(B)-\\mathrm{P}(A\\cap B)$이므로 $1=\\frac{3}{4}+\\mathrm{P}(B)-\\frac{1}{4}$에서 $\\mathrm{P}(B)=1-\\frac{1}{2}=\\frac{1}{2}$이다."
+      },
+      "227": {
+        "q": "한 개의 주사위를 두 번 던질 때 나오는 눈의 수를 차례로 $a$, $b$라 하자. $a+b$가 $4$의 배수일 때, $ab=12$일 확률을 구하시오.",
+        "ans": "$\\frac{2}{9}$",
+        "sol": "일어나는 모든 경우의 수는 $6\\times 6=36$이다. $a+b$가 $4$의 배수인 경우는 $a+b=4$일 때 $(1,3)$, $(2,2)$, $(3,1)$의 $3$가지, $a+b=8$일 때 $(2,6)$, $(3,5)$, $(4,4)$, $(5,3)$, $(6,2)$의 $5$가지, $a+b=12$일 때 $(6,6)$의 $1$가지로 모두 $9$가지이다. 이 가운데 $ab=12$인 경우는 $(2,6)$, $(6,2)$의 $2$가지이다. 따라서 구하는 확률은 $\\frac{2}{9}$이다."
+      },
+      "228": {
+        "q": "집합 $\\{1,2,3,4,5\\}$의 공집합이 아닌 모든 부분집합 중에서 임의로 택한 한 집합의 원소의 개수가 홀수일 때, 이 집합의 원소의 최솟값이 $2$일 확률을 구하시오.",
+        "ans": "$\\frac{1}{4}$",
+        "sol": "원소의 개수가 홀수인 부분집합은 원소의 개수가 $1$인 것이 ${}_{5}\\mathrm{C}_{1}=5$개, $3$인 것이 ${}_{5}\\mathrm{C}_{3}=10$개, $5$인 것이 ${}_{5}\\mathrm{C}_{5}=1$개로 모두 $16$개이다. 이 가운데 원소의 최솟값이 $2$인 집합은 $2$를 포함하고 나머지 원소가 $3$, $4$, $5$ 중에서 선택되는 집합이므로 원소의 개수가 $1$인 것이 $1$개, $3$인 것이 ${}_{3}\\mathrm{C}_{2}=3$개로 모두 $4$개이다. 따라서 구하는 확률은 $\\frac{4}{16}=\\frac{1}{4}$이다."
+      },
+      "229": {
+        "q": "딸기 맛 사탕 4개와 포도 맛 사탕 6개가 들어 있는 주머니에서 임의로 1개의 사탕을 꺼내고 다시 넣지 않는 시행을 반복한다. 딸기 맛 사탕을 모두 꺼내면 시행을 멈출 때, 8번째까지 시행을 한 후 시행을 멈출 확률을 구하시오.",
+        "ans": "$\\frac{1}{6}$",
+        "sol": "전체 사탕 $10$개를 꺼내는 순서에서 딸기 맛 사탕 $4$개가 놓이는 위치를 고르는 경우의 수는 ${}_{10}\\mathrm{C}_{4}=210$이다. 8번째에 시행을 멈추려면 8번째에 꺼낸 사탕이 마지막 남은 딸기 맛 사탕이어야 하므로, 8번째 위치가 딸기 맛 사탕이고 앞의 $7$개 위치 중 $3$개가 딸기 맛 사탕의 위치인 경우의 수는 ${}_{7}\\mathrm{C}_{3}=35$이다. 따라서 구하는 확률은 $\\frac{35}{210}=\\frac{1}{6}$이다."
+      },
+      "230": {
+        "q": "숫자 $1$, $2$, $2$, $2$, $3$이 하나씩 적힌 흰 공 $5$개와 숫자 $2$, $2$, $2$, $3$, $4$가 하나씩 적힌 검은 공 $5$개가 들어 있는 주머니에서 임의로 $2$개의 공을 동시에 꺼냈더니 같은 색의 공이 나왔다. 이때 꺼낸 두 공에 적힌 수가 모두 $2$일 확률을 구하시오.",
+        "ans": "$\\frac{3}{10}$",
+        "sol": "같은 색의 공이 나오는 경우는 흰 공 $2$개를 꺼내는 ${}_{5}\\mathrm{C}_{2}=10$가지와 검은 공 $2$개를 꺼내는 ${}_{5}\\mathrm{C}_{2}=10$가지로 모두 $20$가지이다. 이 가운데 두 공에 적힌 수가 모두 $2$인 경우는 흰 공에서는 $2$가 적힌 $3$개 중 $2$개를 꺼내는 ${}_{3}\\mathrm{C}_{2}=3$가지, 검은 공에서도 $2$가 적힌 $3$개 중 $2$개를 꺼내는 ${}_{3}\\mathrm{C}_{2}=3$가지로 모두 $3+3=6$가지이다. 따라서 구하는 확률은 $\\frac{6}{20}=\\frac{3}{10}$이다."
+      },
+      "231": {
+        "q": "주머니 A에는 흰 공 $2$개와 검은 공 $3$개가 들어 있고, 주머니 B에는 흰 공 $2$개와 검은 공 $4$개가 들어 있다. 주머니 A에서 임의로 $1$개의 공을 꺼내어 주머니 B에 넣은 다음, 주머니 B에서 임의로 $2$개의 공을 동시에 꺼낼 때, 꺼낸 $2$개의 공이 모두 검은 공일 확률을 구하시오.",
+        "ans": "$\\frac{2}{5}$",
+        "sol": "주머니 A에서 흰 공을 꺼낼 확률은 $\\frac{2}{5}$, 검은 공을 꺼낼 확률은 $\\frac{3}{5}$이다. (ⅰ) 흰 공을 꺼내어 B에 넣은 경우: B에는 흰 공 $3$개, 검은 공 $4$개, 모두 $7$개가 들어 있으므로 검은 공 $2$개를 꺼낼 확률은 $\\frac{{}_{4}\\mathrm{C}_{2}}{{}_{7}\\mathrm{C}_{2}}=\\frac{6}{21}=\\frac{2}{7}$이다. (ⅱ) 검은 공을 꺼내어 B에 넣은 경우: B에는 흰 공 $2$개, 검은 공 $5$개, 모두 $7$개가 들어 있으므로 검은 공 $2$개를 꺼낼 확률은 $\\frac{{}_{5}\\mathrm{C}_{2}}{{}_{7}\\mathrm{C}_{2}}=\\frac{10}{21}$이다. 따라서 구하는 확률은 $\\frac{2}{5}\\times\\frac{2}{7}+\\frac{3}{5}\\times\\frac{10}{21}=\\frac{4}{35}+\\frac{2}{7}=\\frac{4}{35}+\\frac{10}{35}=\\frac{14}{35}=\\frac{2}{5}$이다."
+      },
+      "232": {
+        "q": "어느 농구 경기에서 A팀과 B팀은 $5$전 $3$선승제로 경기를 한다. 한 경기에서 A팀이 이길 확률은 $\\frac{1}{3}$, B팀이 이길 확률은 $\\frac{2}{3}$이고, 무승부는 없다. A팀이 $3$승 $2$패로 이길 확률을 구하시오.",
+        "ans": "$\\frac{8}{81}$",
+        "sol": "A팀이 $3$승 $2$패로 이기려면 $5$번째 경기에서 A팀이 이기고, 앞의 $4$번의 경기에서 A팀이 $2$번, B팀이 $2$번 이겨야 한다. 따라서 구하는 확률은 ${}_{4}\\mathrm{C}_{2}\\times\\left(\\frac{1}{3}\\right)^{2}\\times\\left(\\frac{2}{3}\\right)^{2}\\times\\frac{1}{3}=6\\times\\frac{1}{9}\\times\\frac{4}{9}\\times\\frac{1}{3}=\\frac{24}{243}=\\frac{8}{81}$이다."
+      },
+      "233": {
+        "q": "집합 $X=\\{1,2,3,4,5,6\\}$의 모든 부분집합 중에서 임의로 하나를 택할 때, 택한 부분집합의 원소의 개수가 $4$ 이상일 때, 이 부분집합이 $6$을 원소로 가질 확률을 구하시오.",
+        "ans": "$\\frac{8}{11}$",
+        "sol": "원소의 개수가 $4$ 이상인 부분집합은 원소의 개수가 $4$인 것이 ${}_{6}\\mathrm{C}_{4}=15$개, $5$인 것이 ${}_{6}\\mathrm{C}_{5}=6$개, $6$인 것이 ${}_{6}\\mathrm{C}_{6}=1$개로 모두 $15+6+1=22$개이다. 이 가운데 $6$을 원소로 가지는 부분집합은 $6$을 제외한 $5$개의 원소 중에서 $3$개, $4$개, $5$개를 택하여 $6$과 함께 만드는 것이므로 ${}_{5}\\mathrm{C}_{3}+{}_{5}\\mathrm{C}_{4}+{}_{5}\\mathrm{C}_{5}=10+5+1=16$개이다. 따라서 구하는 확률은 $\\frac{16}{22}=\\frac{8}{11}$이다."
+      },
+      "234": {
+        "q": "주머니에 흰 공 $4$개와 검은 공 $6$개가 들어 있다. A가 이 주머니에서 임의로 $1$개의 공을 꺼내어 확인하지 않은 채 따로 놓은 다음, B가 남아 있는 공 중에서 임의로 $1$개의 공을 꺼낼 때, B가 꺼낸 공이 흰 공일 확률을 구하시오.",
+        "ans": "$\\frac{2}{5}$",
+        "sol": "(ⅰ) A가 흰 공을 꺼낼 확률은 $\\frac{4}{10}$이고, 이때 B가 남은 $9$개의 공 중에서 흰 공을 꺼낼 확률은 $\\frac{3}{9}$이다. (ⅱ) A가 검은 공을 꺼낼 확률은 $\\frac{6}{10}$이고, 이때 B가 남은 $9$개의 공 중에서 흰 공을 꺼낼 확률은 $\\frac{4}{9}$이다. 따라서 구하는 확률은 $\\frac{4}{10}\\times\\frac{3}{9}+\\frac{6}{10}\\times\\frac{4}{9}=\\frac{12}{90}+\\frac{24}{90}=\\frac{36}{90}=\\frac{2}{5}$이다."
+      },
+      "235": {
+        "q": "어느 동아리의 전체 회원 중 남학생이 $45\\%$, 여학생이 $55\\%$이다. 남학생의 $60\\%$, 여학생의 $40\\%$가 수학 특강을 신청하였다. 이 동아리 전체 회원 중에서 임의로 선택한 $1$명이 수학 특강을 신청한 회원일 확률을 구하시오.",
+        "ans": "$\\frac{49}{100}$",
+        "sol": "전체 회원 중 남학생이면서 수학 특강을 신청한 회원의 비율은 $0.45\\times 0.6=0.27=\\frac{27}{100}$이고, 여학생이면서 신청한 회원의 비율은 $0.55\\times 0.4=0.22=\\frac{22}{100}$이다. 따라서 구하는 확률은 $\\frac{27}{100}+\\frac{22}{100}=\\frac{49}{100}$이다."
+      },
+      "236": {
+        "q": "주머니 A에는 흰 공 $4$개와 검은 공 $3$개가 들어 있고, 주머니 B에는 흰 공 $4$개와 검은 공 $4$개가 들어 있다. 두 주머니 A, B에서 각각 임의로 $2$개의 공을 동시에 꺼낼 때, 주머니 A에서는 서로 다른 색의 공이 나오고 주머니 B에서는 같은 색의 공이 나올 확률을 구하시오.",
+        "ans": "$\\frac{12}{49}$",
+        "sol": "주머니 A에서 $2$개의 공을 꺼내는 모든 경우의 수는 ${}_{7}\\mathrm{C}_{2}=21$이고, 서로 다른 색의 공이 나오는 경우는 흰 공 $1$개, 검은 공 $1$개를 꺼내는 경우이므로 $4\\times 3=12$가지이다. 따라서 그 확률은 $\\frac{12}{21}=\\frac{4}{7}$이다. 주머니 B에서 $2$개의 공을 꺼내는 모든 경우의 수는 ${}_{8}\\mathrm{C}_{2}=28$이고, 같은 색의 공이 나오는 경우는 흰 공 $2$개를 꺼내는 ${}_{4}\\mathrm{C}_{2}=6$가지와 검은 공 $2$개를 꺼내는 ${}_{4}\\mathrm{C}_{2}=6$가지로 모두 $12$가지이다. 따라서 그 확률은 $\\frac{12}{28}=\\frac{3}{7}$이다. 두 주머니에서 꺼내는 시행은 서로 영향을 주지 않으므로 구하는 확률은 $\\frac{4}{7}\\times\\frac{3}{7}=\\frac{12}{49}$이다."
+      },
+      "237": {
+        "q": "수직선 위의 원점에 점 P가 있다. 한 개의 주사위를 한 번 던져 나온 눈의 수가 $4$의 약수이면 점 P를 양의 방향으로 $2$만큼, $4$의 약수가 아니면 음의 방향으로 $1$만큼 이동시키는 시행을 한다. 이 시행을 $4$번 할 때, 점 P의 좌표가 양수일 확률을 구하시오.",
+        "ans": "$\\frac{11}{16}$",
+        "sol": "$1$부터 $6$까지의 수 중 $4$의 약수는 $1,2,4$의 $3$개이므로 양의 방향으로 $2$만큼 이동할 확률은 $\\frac{3}{6}=\\frac{1}{2}$, 음의 방향으로 $1$만큼 이동할 확률은 $\\frac{3}{6}=\\frac{1}{2}$이다. $4$번의 시행 중 양의 방향으로 이동한 횟수를 $k$라 하면 점 P의 좌표는 $2k-(4-k)=3k-4$이다. 이것이 양수이려면 $3k-4>0$, 즉 $k\\ge 2$이다. 따라서 구하는 확률은 $\\frac{{}_{4}\\mathrm{C}_{2}+{}_{4}\\mathrm{C}_{3}+{}_{4}\\mathrm{C}_{4}}{2^{4}}=\\frac{6+4+1}{16}=\\frac{11}{16}$이다."
+      },
+      "238": {
+        "q": "어느 고등학교 $1$학년 학생 $30$명을 대상으로 봉사 활동 장소에 대한 선호도를 조사하였다. 이 조사에 참여한 학생은 도서관과 양로원 중 하나를 선택하였고, 각각을 선택한 학생의 수는 다음과 같다.\n(단위 : 명)\n• 남학생: 도서관 $6$, 양로원 $10$, 합계 $16$\n• 여학생: 도서관 $8$, 양로원 $6$, 합계 $14$\n• 합계: 도서관 $14$, 양로원 $16$, 합계 $30$\n이 조사에 참여한 학생 $30$명 중에서 임의로 선택한 $1$명이 양로원을 선택한 학생일 때, 이 학생이 남학생일 확률을 구하시오.",
+        "ans": "$\\frac{5}{8}$",
+        "sol": "양로원을 선택한 학생은 남학생 $10$명과 여학생 $6$명을 합한 $10+6=16$명이고, 그중 남학생은 $10$명이다. 따라서 구하는 확률은 $\\frac{10}{16}=\\frac{5}{8}$이다."
+      },
+      "239": {
+        "q": "주머니에 흰 공 $3$개와 검은 공 $2$개가 들어 있다. 이 주머니에서 임의로 $1$개의 공을 꺼내어 확인한 후 다시 넣는 시행을 $4$번 반복할 때, 흰 공이 $2$번 이상 나올 확률을 구하시오.",
+        "ans": "$\\frac{513}{625}$",
+        "sol": "한 번의 시행에서 흰 공이 나올 확률은 $\\frac{3}{5}$, 검은 공이 나올 확률은 $\\frac{2}{5}$이다. $4$번의 시행에서 흰 공이 한 번도 나오지 않을 확률은 $\\left(\\frac{2}{5}\\right)^{4}=\\frac{16}{625}$이고, 흰 공이 정확히 $1$번 나올 확률은 ${}_{4}\\mathrm{C}_{1}\\times\\frac{3}{5}\\times\\left(\\frac{2}{5}\\right)^{3}=4\\times\\frac{3}{5}\\times\\frac{8}{125}=\\frac{96}{625}$이다. 따라서 흰 공이 $2$번 이상 나올 확률은 $1-\\frac{16}{625}-\\frac{96}{625}=\\frac{625-112}{625}=\\frac{513}{625}$이다."
+      },
+      "240": {
+        "q": "한 개의 주사위를 $3$번 던질 때, 나오는 $3$개의 눈의 수 중 최댓값이 $4$일 확률을 구하시오.",
+        "ans": "$\\frac{37}{216}$",
+        "sol": "일어나는 모든 경우의 수는 $6^{3}=216$이다. $3$개의 눈의 수가 모두 $4$ 이하인 경우의 수는 $4^{3}=64$이고, 모두 $3$ 이하인 경우의 수는 $3^{3}=27$이다. 따라서 최댓값이 $4$인 경우의 수는 $64-27=37$이다. 그러므로 구하는 확률은 $\\frac{37}{216}$이다."
+      },
+      "241": {
+        "q": "집합 $X=\\{1,2,3,4\\}$에 대하여 $X$에서 $X$로의 모든 함수 $f$ 중에서 $2f(2)=f(1)+f(3)$을 만족시키는 함수를 임의로 하나 선택한다. 선택한 함수 $f$의 함숫값 중에 $4$가 있을 확률을 구하시오.",
+        "ans": "$\\frac{17}{32}$",
+        "sol": "$f(2)$의 값에 따라 $2f(2)=f(1)+f(3)$을 만족시키는 $(f(1),f(3))$의 경우를 세면 다음과 같다. (ⅰ) $f(2)=1$: $f(1)+f(3)=2$이므로 $(f(1),f(3))=(1,1)$의 $1$가지이다. (ⅱ) $f(2)=2$: $f(1)+f(3)=4$이므로 $(1,3),(2,2),(3,1)$의 $3$가지이다. (ⅲ) $f(2)=3$: $f(1)+f(3)=6$이므로 $(2,4),(3,3),(4,2)$의 $3$가지이다. (ⅳ) $f(2)=4$: $f(1)+f(3)=8$이므로 $(4,4)$의 $1$가지이다. $f(4)$는 $4$가지 값을 모두 가질 수 있으므로 조건을 만족시키는 함수는 $(1+3+3+1)\\times 4=32$개이다. 한편 함숫값 중에 $4$가 있는 함수의 개수는 (ⅰ) $f(2)=1$일 때 $f(4)=4$인 $1$가지, (ⅱ) $f(2)=2$일 때 $(f(1),f(3))$의 $3$가지 각각에서 $f(4)=4$인 $3$가지, (ⅲ) $f(2)=3$일 때 $(f(1),f(3))=(2,4),(4,2)$이면 $f(4)$가 $4$가지씩이므로 $2\\times 4=8$가지이고 $(f(1),f(3))=(3,3)$이면 $f(4)=4$인 $1$가지로 모두 $9$가지, (ⅳ) $f(2)=4$일 때 $f(4)$가 임의의 $4$가지이므로 $4$가지로 모두 $1+3+9+4=17$가지이다. 따라서 구하는 확률은 $\\frac{17}{32}$이다."
+      },
+      "242": {
+        "q": "두 사건 $A$, $B$는 서로 독립이고 $\\mathrm{P}(A\\cap B)=\\frac{1}{6}$, $3\\mathrm{P}(A^{c}\\,|\\,B)=4\\mathrm{P}(B\\,|\\,A)$일 때, $\\mathrm{P}(A)-\\mathrm{P}(B)$의 값이 될 수 있는 모든 값의 합을 구하시오. (단, $A^{c}$은 $A$의 여사건이다.)",
+        "ans": "$\\frac{1}{4}$",
+        "sol": "$\\mathrm{P}(A)=a$, $\\mathrm{P}(B)=b$라 하자. 두 사건 $A$, $B$가 서로 독립이므로 $\\mathrm{P}(A\\cap B)=ab=\\frac{1}{6}$이고, $\\mathrm{P}(A^{c}\\,|\\,B)=1-a$, $\\mathrm{P}(B\\,|\\,A)=b$이다. 주어진 조건에서 $3(1-a)=4b$이고 $b=\\frac{1}{6a}$이므로 $3(1-a)=\\frac{4}{6a}=\\frac{2}{3a}$이다. 양변에 $3a$를 곱하면 $9a(1-a)=2$, 즉 $9a^{2}-9a+2=0$이고 $(3a-1)(3a-2)=0$에서 $a=\\frac{1}{3}$ 또는 $a=\\frac{2}{3}$이다. (ⅰ) $a=\\frac{1}{3}$일 때 $b=\\frac{1}{2}$이므로 $\\mathrm{P}(A)-\\mathrm{P}(B)=\\frac{1}{3}-\\frac{1}{2}=-\\frac{1}{6}$이다. (ⅱ) $a=\\frac{2}{3}$일 때 $b=\\frac{1}{4}$이므로 $\\mathrm{P}(A)-\\mathrm{P}(B)=\\frac{2}{3}-\\frac{1}{4}=\\frac{5}{12}$이다. 따라서 구하는 합은 $-\\frac{1}{6}+\\frac{5}{12}=-\\frac{2}{12}+\\frac{5}{12}=\\frac{3}{12}=\\frac{1}{4}$이다."
+      },
+      "243": {
+        "q": "어느 고등학교의 전체 학생 중 남학생이 $45\\%$, 여학생이 $55\\%$이다. 남학생의 $60\\%$가 여름 캠프를 선택하였고, 여학생의 $40\\%$가 여름 캠프를 선택하였다고 한다. 이 학교 전체 학생 중에서 임의로 뽑은 한 학생이 여름 캠프를 선택한 학생일 때, 이 학생이 여학생일 확률을 구하시오.",
+        "ans": "$\\frac{22}{49}$",
+        "sol": "여름 캠프를 선택한 학생 중 여학생의 비율은 $\\frac{0.55\\times 0.4}{0.45\\times 0.6+0.55\\times 0.4}=\\frac{0.22}{0.27+0.22}=\\frac{0.22}{0.49}=\\frac{22}{49}$이다."
+      },
+      "244": {
+        "q": "숫자 $1,2,3,4,5,6,7$이 하나씩 적힌 $7$장의 카드가 들어 있는 주머니에서 임의로 한 장의 카드를 꺼낸다. 꺼낸 카드에 적힌 수가 $3$의 배수이면 동전을 $5$번 던지고, $3$의 배수가 아니면 동전을 $4$번 던진다. (동전의 앞면과 뒷면이 나올 확률은 각각 $\\frac{1}{2}$이다.) 이 시행을 한 번 하여 앞면이 나온 횟수와 뒷면이 나온 횟수의 곱이 $4$일 때, 동전을 $4$번 던졌을 확률은 $\\frac{q}{p}$이다. $p+q$의 값을 구하시오. (단, $p$와 $q$는 서로소인 자연수이다.)",
+        "ans": "7",
+        "sol": "꺼낸 카드에 적힌 수가 $3$의 배수($3,6$)일 확률은 $\\frac{2}{7}$, $3$의 배수가 아닐 확률은 $\\frac{5}{7}$이다. (ⅰ) 동전을 $5$번 던진 경우: 앞면이 $h$번, 뒷면이 $t$번 나왔다고 하면 $h+t=5$, $ht=4$이므로 $(h,t)=(1,4)$ 또는 $(4,1)$이다. 이때의 경우의 수는 ${}_{5}\\mathrm{C}_{1}+{}_{5}\\mathrm{C}_{4}=5+5=10$이고, 전체 경우의 수는 $2^{5}=32$이므로 그 확률은 $\\frac{10}{32}=\\frac{5}{16}$이다. (ⅱ) 동전을 $4$번 던진 경우: $h+t=4$, $ht=4$이므로 $(h,t)=(2,2)$이다. 이때의 경우의 수는 ${}_{4}\\mathrm{C}_{2}=6$이고, 전체 경우의 수는 $2^{4}=16$이므로 그 확률은 $\\frac{6}{16}=\\frac{3}{8}$이다. 따라서 앞면과 뒷면이 나온 횟수의 곱이 $4$일 확률은 $\\frac{2}{7}\\times\\frac{5}{16}+\\frac{5}{7}\\times\\frac{3}{8}=\\frac{5}{56}+\\frac{15}{56}=\\frac{20}{56}=\\frac{5}{14}$이다. 이 가운데 동전을 $4$번 던진 경우일 확률은 $\\frac{15}{56}$이므로 구하는 확률은 $\\frac{\\frac{15}{56}}{\\frac{20}{56}}=\\frac{15}{20}=\\frac{3}{4}$이다. 따라서 $q=3$, $p=4$이므로 $p+q=7$이다."
+      },
+      "245": {
+        "q": "집합 $X=\\{1,2,3,4,5\\}$에 대하여 $X$에서 $X$로의 모든 함수 중에서 $f(1)+f(3)=5$를 만족시키는 함수 $f$를 임의로 하나 선택한다. 선택한 함수 $f$에 대하여 $f(2)=3$일 때, 이 함수 $f$가 일대일 대응일 확률을 구하시오.",
+        "ans": "$\\frac{1}{25}$",
+        "sol": "$f(1)+f(3)=5$를 만족시키는 $(f(1),f(3))$은 $(1,4),(2,3),(3,2),(4,1)$의 $4$가지이고, $f(2),f(4),f(5)$는 각각 $5$가지 값을 가질 수 있으므로 $f(2)=3$인 함수는 모두 $4\\times 5^{2}=100$개이다. 이 가운데 $f$가 일대일 대응이려면 $f(1),f(3)$이 $3$이 아니며 서로 달라야 하므로 $(f(1),f(3))=(1,4),(4,1)$의 $2$가지이다. 이때 $f(4),f(5)$는 남은 두 값 $2,5$를 서로 다르게 가져야 하므로 $2$가지이다. 따라서 일대일 대응인 함수는 $2\\times 2=4$개이고, 구하는 확률은 $\\frac{4}{100}=\\frac{1}{25}$이다."
+      },
+      "246": {
+        "q": "한 개의 동전을 두 번 던져서 앞면이 적어도 한 번 나오면 한 개의 주사위를 한 번 던져 나온 눈의 수에 $1$을 더한 값을 점수로 하고, 앞면이 한 번도 나오지 않으면 한 개의 주사위를 한 번 던져 나온 눈의 수의 $2$배를 점수로 하는 시행을 한다. 이 시행을 한 번 하여 얻는 점수가 $5$ 이하일 때, 동전의 뒷면이 적어도 한 번 나왔을 확률을 구하시오.",
+        "ans": "$\\frac{5}{7}$",
+        "sol": "동전을 두 번 던졌을 때 앞면이 적어도 한 번 나올 확률은 $\\frac{3}{4}$, 앞면이 한 번도 나오지 않을 확률은 $\\frac{1}{4}$이다. (ⅰ) 앞면이 적어도 한 번 나오는 경우: 점수가 주사위의 눈의 수에 $1$을 더한 값이므로 점수가 $5$ 이하이려면 주사위의 눈의 수가 $4$ 이하여야 하고, 그 확률은 $\\frac{4}{6}=\\frac{2}{3}$이다. (ⅱ) 앞면이 한 번도 나오지 않는 경우: 점수가 주사위의 눈의 수의 $2$배이므로 점수가 $5$ 이하이려면 주사위의 눈의 수가 $2$ 이하여야 하고, 그 확률은 $\\frac{2}{6}=\\frac{1}{3}$이다. 따라서 점수가 $5$ 이하일 확률은 $\\frac{3}{4}\\times\\frac{2}{3}+\\frac{1}{4}\\times\\frac{1}{3}=\\frac{1}{2}+\\frac{1}{12}=\\frac{7}{12}$이다. 한편 동전의 뒷면이 적어도 한 번 나오는 경우는 앞면이 한 번만 나오는 경우(확률 $\\frac{1}{2}$)와 앞면이 한 번도 나오지 않는 경우(확률 $\\frac{1}{4}$)이다. 이 가운데 점수가 $5$ 이하일 확률은 $\\frac{1}{2}\\times\\frac{2}{3}+\\frac{1}{4}\\times\\frac{1}{3}=\\frac{1}{3}+\\frac{1}{12}=\\frac{5}{12}$이다. 따라서 구하는 확률은 $\\frac{\\frac{5}{12}}{\\frac{7}{12}}=\\frac{5}{7}$이다."
+      },
+      "247": {
+        "q": "어느 고등학교의 1학년 학생 $90$명과 2학년 학생 $n$명을 대상으로 선호하는 운동 경기로 축구와 농구 중 하나만을 반드시 택하도록 했더니 조사 대상이 된 전체 학생의 $40\\%$가 축구를 택하였다. 조사 대상이 된 전체 학생 중 임의로 택한 한 명이 2학년 학생일 때, 이 학생이 축구를 택한 학생일 확률은 $\\frac{1}{3}$이고, 조사 대상이 된 전체 학생 중 임의로 택한 한 명이 축구를 택한 학생일 때, 이 학생이 1학년 학생일 확률은 $\\frac{2}{3}$이다. $n$의 값을 구하시오.",
+        "ans": "60",
+        "sol": "전체 학생 수는 $90+n$명이고, 축구를 택한 학생 수는 $\\frac{2}{5}(90+n)$명이다. 2학년 학생 중 축구를 택한 학생 수는 $\\frac{1}{3}n$명이다. 한편 축구를 택한 학생 중 1학년 학생의 비율이 $\\frac{2}{3}$이므로 2학년 학생의 비율은 $\\frac{1}{3}$이고, 따라서 축구를 택한 학생 수는 $3\\times\\frac{1}{3}n=n$명이다. 그러므로 $\\frac{2}{5}(90+n)=n$에서 $180+2n=5n$, $3n=180$, 즉 $n=60$이다."
+      },
+      "248": {
+        "q": "두 집합 $A=\\{1,2,3,4\\}$, $B=\\{-2,-1,0,1\\}$이 있다. 한 개의 주사위를 한 번 던져서 $3$의 배수의 눈이 나오면 집합 $A$에서 임의로 서로 다른 두 수를 택하여 각각 $a$, $b$라 하고, $3$의 배수의 눈이 나오지 않으면 집합 $B$에서 임의로 서로 다른 두 수를 택하여 각각 $a$, $b$라 하자. 곡선 $y=x^{2}+ax+b$가 $x$축과 만날 확률을 구하시오.",
+        "ans": "$\\frac{13}{18}$",
+        "sol": "$3$의 배수의 눈이 나오는 경우는 $3,6$의 $2$가지이므로 그 확률은 $\\frac{2}{6}=\\frac{1}{3}$이고, $3$의 배수의 눈이 나오지 않을 확률은 $\\frac{4}{6}=\\frac{2}{3}$이다. 곡선 $y=x^{2}+ax+b$가 $x$축과 만나려면 이차방정식 $x^{2}+ax+b=0$이 실근을 가져야 하므로 $a^{2}-4b\\ge 0$이다. (ⅰ) 집합 $A$에서 서로 다른 두 수를 택하는 경우는 $4\\times 3=12$가지이다. $a^{2}\\ge 4b$를 만족시키는 $(a,b)$는 $(2,1),(3,1),(3,2),(4,1),(4,2),(4,3)$의 $6$가지이므로 그 확률은 $\\frac{6}{12}=\\frac{1}{2}$이다. (ⅱ) 집합 $B$에서 서로 다른 두 수를 택하는 경우는 $4\\times 3=12$가지이다. $a^{2}\\ge 4b$를 만족시키는 $(a,b)$는 $a=-2$일 때 $3$가지, $a=-1$일 때 $(-2,0)$의 $2$가지, $a=0$일 때 $(-2,-1)$의 $2$가지, $a=1$일 때 $3$가지로 모두 $3+2+2+3=10$가지이므로 그 확률은 $\\frac{10}{12}=\\frac{5}{6}$이다. 그러므로 구하는 확률은 $\\frac{1}{3}\\times\\frac{1}{2}+\\frac{2}{3}\\times\\frac{5}{6}=\\frac{1}{6}+\\frac{5}{9}=\\frac{3}{18}+\\frac{10}{18}=\\frac{13}{18}$이다."
+      },
+      "249": {
+        "q": "집합 $\\{1,2,3,4,5,6,7\\}$의 모든 부분집합 중에서 임의로 하나를 택할 때, 택한 부분집합의 원소의 개수가 $3$인 사건을 $A$, 택한 부분집합의 최댓값이 $6$인 사건을 $B$라 하자. $\\mathrm{P}(A\\,|\\,B)$의 값을 구하시오.",
+        "ans": "$\\frac{5}{16}$",
+        "sol": "최댓값이 $6$인 부분집합은 $6$을 반드시 포함하고 $7$을 포함하지 않으며, 나머지 원소는 $\\{1,2,3,4,5\\}$에서 임의로 택하므로 $2^{5}=32$개이다. 이 가운데 원소의 개수가 $3$인 부분집합은 $6$과 $\\{1,2,3,4,5\\}$ 중에서 택한 $2$개의 수로 이루어지므로 ${}_{5}\\mathrm{C}_{2}=10$개이다. 따라서 구하는 확률은 $\\mathrm{P}(A\\,|\\,B)=\\frac{10}{32}=\\frac{5}{16}$이다."
+      },
+      "250": {
+        "q": "한 개의 주사위를 $4$번 던질 때, 나온 $4$개의 눈의 수의 곱이 $3$의 배수이지만 $9$의 배수는 아닐 확률을 구하시오.",
+        "ans": "$\\frac{32}{81}$",
+        "sol": "곱이 $3$의 배수이지만 $9$의 배수가 되려면 $4$번의 눈의 수 중 $3$의 배수인 수가 정확히 한 번 나와야 한다. $3$의 배수의 눈은 $3,6$의 $2$가지이고, $3$의 배수가 아닌 눈은 $1,2,4,5$의 $4$가지이다. 따라서 그런 경우의 수는 $3$의 배수가 나오는 위치를 택하는 $4$가지에 $2$와 $4^{3}$을 곱한 $4\\times 2\\times 4^{3}=512$이다. 전체 경우의 수는 $6^{4}=1296$이므로 구하는 확률은 $\\frac{512}{1296}=\\frac{32}{81}$이다."
+      },
+      "251": {
+        "q": "남학생이 전체 학생의 $40\\%$인 어느 고등학교의 전체 학생들에게 생활복 $A$, $B$ 디자인 중에서 하나만 반드시 선택하도록 하였더니 남학생 중 $50\\%$가 생활복 $A$ 디자인을 선택하였고, 여학생 중 $75\\%$가 생활복 $A$ 디자인을 선택하였다고 한다. 이 학교 전체 학생 중에서 임의로 뽑은 한 학생이 생활복 $A$ 디자인을 선택한 학생일 때, 이 학생이 여학생일 확률을 구하시오.",
+        "ans": "$\\frac{9}{13}$",
+        "sol": "전체 학생 중 남학생이면서 $A$ 디자인을 선택한 학생의 비율은 $0.4\\times 0.5=0.2$이고, 여학생이면서 $A$ 디자인을 선택한 학생의 비율은 $0.6\\times 0.75=0.45$이다. 따라서 구하는 확률은 $\\frac{0.45}{0.2+0.45}=\\frac{0.45}{0.65}=\\frac{45}{65}=\\frac{9}{13}$이다."
+      },
+      "252": {
+        "q": "두 사건 $A$, $B$는 서로 독립이고 $\\mathrm{P}(B)=\\frac{3}{5}$, $\\mathrm{P}(A\\cap B)=\\frac{2}{5}$일 때, $\\mathrm{P}(A\\cup B)$의 값을 구하시오.",
+        "ans": "$\\frac{13}{15}$",
+        "sol": "두 사건 $A$, $B$가 서로 독립이므로 $\\mathrm{P}(A\\cap B)=\\mathrm{P}(A)\\mathrm{P}(B)$에서 $\\frac{2}{5}=\\mathrm{P}(A)\\times\\frac{3}{5}$, 즉 $\\mathrm{P}(A)=\\frac{2}{3}$이다. 확률의 덧셈정리에 의하여 $\\mathrm{P}(A\\cup B)=\\mathrm{P}(A)+\\mathrm{P}(B)-\\mathrm{P}(A\\cap B)=\\frac{2}{3}+\\frac{3}{5}-\\frac{2}{5}=\\frac{2}{3}+\\frac{1}{5}=\\frac{10}{15}+\\frac{3}{15}=\\frac{13}{15}$이다."
+      },
+      "253": {
+        "q": "집합 $X=\\{1,2,3,4,5\\}$에 대하여 $X$에서 $X$로의 모든 함수 중에서 임의로 하나를 선택한다. 선택한 함수 $f$에 대하여 $f(1)>f(3)$일 때, $f(1)+f(2)=5$일 확률을 구하시오.",
+        "ans": "$\\frac{3}{25}$",
+        "sol": "모든 함수의 개수는 $5^{5}=3125$이다. $f(1)>f(3)$인 $(f(1),f(3))$은 $5\\times 4\\div 2=10$가지이고, 나머지 $f(2),f(4),f(5)$는 각각 $5$가지 값을 가질 수 있으므로 $f(1)>f(3)$인 함수는 $10\\times 5^{3}=1250$개이다. 한편 $f(1)>f(3)$이고 $f(1)+f(2)=5$인 경우는 $(f(1),f(2))=(2,3)$일 때 $f(3)=1$의 $1$가지, $(3,2)$일 때 $f(3)=1,2$의 $2$가지, $(4,1)$일 때 $f(3)=1,2,3$의 $3$가지로 모두 $1+2+3=6$가지이다. 이때 $f(4),f(5)$는 각각 $5$가지이므로 이러한 함수는 $6\\times 5^{2}=150$개이다. 따라서 구하는 확률은 $\\frac{150}{1250}=\\frac{3}{25}$이다."
+      },
+      "254": {
+        "q": "두 사건 $A$, $B$는 서로 독립이고 $\\mathrm{P}(A\\cap B)=\\frac{1}{6}$, $\\mathrm{P}(A^{c})=3\\mathrm{P}(A)$일 때, $\\mathrm{P}(B)$의 값을 구하시오. (단, $A^{c}$은 $A$의 여사건이다.)",
+        "ans": "$\\frac{2}{3}$",
+        "sol": "$a=\\mathrm{P}(A)$라 하면 $\\mathrm{P}(A^{c})=1-a$이고 $1-a=3a$에서 $a=\\frac{1}{4}$이다. 두 사건 $A$, $B$가 서로 독립이므로 $\\mathrm{P}(A\\cap B)=\\mathrm{P}(A)\\mathrm{P}(B)$에서 $\\frac{1}{6}=\\frac{1}{4}\\mathrm{P}(B)$, 즉 $\\mathrm{P}(B)=\\frac{1}{6}\\times 4=\\frac{2}{3}$이다."
+      },
+      "255": {
+        "q": "수직선 위의 원점에 점 P가 있다. 한 개의 주사위를 한 번 던져 나온 눈의 수가 $4$의 약수이면 점 P를 양의 방향으로 $1$만큼, $4$의 약수가 아니면 양의 방향으로 $2$만큼 이동시키는 시행을 한다. 이 시행을 반복하여 점 P의 좌표가 처음으로 $7$ 이상이 되면 이 시행을 멈춘다. $5$번 이하의 시행을 하여 멈출 확률을 구하시오.",
+        "ans": "$\\frac{13}{16}$",
+        "sol": "$1$부터 $6$까지의 수 중 $4$의 약수는 $1,2,4$의 $3$개이므로 양의 방향으로 $1$만큼 이동할 확률은 $\\frac{3}{6}=\\frac{1}{2}$, 양의 방향으로 $2$만큼 이동할 확률은 $\\frac{3}{6}=\\frac{1}{2}$이다. 각 시행에서 점 P가 양의 방향으로만 움직이므로 $5$번 이하의 시행을 하여 멈추는 것은 $5$번의 이동을 모두 더한 값이 $7$ 이상인 것과 같다. $5$번 중 $2$만큼 이동한 횟수를 $k$라 하면 좌표는 $(5-k)+2k=5+k$이므로 $5+k\\ge 7$, 즉 $k\\ge 2$이다. 따라서 구하는 확률은 $1-\\frac{{}_{5}\\mathrm{C}_{0}+{}_{5}\\mathrm{C}_{1}}{2^{5}}=1-\\frac{1+5}{32}=\\frac{26}{32}=\\frac{13}{16}$이다."
+      },
+      "256": {
+        "q": "두 상자 A, B에 각각 $10$개의 공이 들어 있다. 두 상자 A, B와 한 개의 주사위를 사용하여 다음 시행을 한다.\n주사위를 한 번 던져 나온 눈의 수가 $3$의 배수이면 상자 A에서 $2$개의 공을 꺼내어 상자 B에 넣고, $3$의 배수가 아니면 상자 B에서 $1$개의 공을 꺼내어 상자 A에 넣는다.\n이 시행을 $5$번 반복한 후 상자 A에 들어 있는 공의 개수가 상자 B에 들어 있는 공의 개수보다 많을 때, 주사위의 눈의 수 중 $3$의 배수가 정확히 $1$번 나왔을 확률을 구하시오.",
+        "ans": "$\\frac{5}{7}$",
+        "sol": "주사위를 한 번 던져 $3$의 배수가 나올 확률은 $\\frac{2}{6}=\\frac{1}{3}$, $3$의 배수가 아닐 확률은 $\\frac{4}{6}=\\frac{2}{3}$이다. $5$번의 시행 중 $3$의 배수가 나온 횟수를 $k$라 하면 상자 A의 공의 개수는 $10+(5-k)-2k=15-3k$, 상자 B의 공의 개수는 $10-(5-k)+2k=5+3k$이다. 상자 A의 공의 개수가 상자 B의 공의 개수보다 많으려면 $15-3k>5+3k$에서 $6k<10$, 즉 $k=0$ 또는 $k=1$이어야 한다. 한편 $k=0$일 확률은 $\\left(\\frac{2}{3}\\right)^{5}=\\frac{32}{243}$, $k=1$일 확률은 ${}_{5}\\mathrm{C}_{1}\\times\\frac{1}{3}\\times\\left(\\frac{2}{3}\\right)^{4}=5\\times\\frac{1}{3}\\times\\frac{16}{81}=\\frac{80}{243}$이다. 따라서 구하는 확률은 $\\frac{\\frac{80}{243}}{\\frac{32}{243}+\\frac{80}{243}}=\\frac{80}{112}=\\frac{5}{7}$이다."
+      },
+      "257": {
+        "q": "문자 A가 적힌 $3$장의 카드와 문자 B가 적힌 $3$장의 카드가 $1$번째 자리에서부터 차례로 A, A, A, B, B, B가 보이도록 놓여 있다. 이 $6$장의 카드와 한 개의 주사위를 사용하여 다음 시행을 한다.\n주사위를 한 번 던져 나온 눈의 수가 $k$일 때, $k\\le 5$이면 $k$번째 자리에 놓여 있는 카드와 $(k+1)$번째 자리에 놓여 있는 카드를 서로 바꾸어 놓고, $k=6$이면 놓여 있는 $6$장의 카드를 그대로 둔다.\n이 시행을 $3$번 반복한 후 $6$장의 카드가 $1$번째 자리에서부터 차례로 A, A, A, B, B, B가 보이도록 놓여 있을 때, $3$번째 시행에서 나온 눈의 수가 $6$일 확률을 구하시오.",
+        "ans": "$\\frac{13}{69}$",
+        "sol": "$3$번째 시행에서 $6$이 나오면 $3$번째 시행에서는 배열이 변하지 않으므로, $2$번째 시행 후의 배열이 AAABBB이어야 한다. 이제 $2$번의 시행 후 가능한 배열과 그 경우의 수를 센다. $1$번째 시행 후: AAABBB는 $k=1,2,4,5,6$을 택한 $5$가지이고, AABABB는 $k=3$을 택한 $1$가지이다. $2$번째 시행 후: AAABBB에서는 $k=1,2,4,5,6$을 택하면 AAABBB로 남고, AABABB에서는 $k=3$을 택하면 AAABBB가 된다. 따라서 $2$번째 시행 후 AAABBB가 되는 경우는 $5\\times 5+1\\times 1=26$가지이다. 한편 $2$번째 시행 후 AABABB가 되는 경우는 $5\\times 1+1\\times 3=8$가지, ABAABB가 되는 경우는 $1$가지, AABBAB가 되는 경우는 $1$가지이다. $3$번째 시행 후 AAABBB가 되는 경우는 AAABBB에서 $k=1,2,4,5,6$을 택하는 $26\\times 5=130$가지와 AABABB에서 $k=3$을 택하는 $8\\times 1=8$가지로 모두 $130+8=138$가지이다. 한편 $3$번째 시행에서 $6$이 나오고 $3$번째 시행 후 AAABBB가 되는 경우는 $2$번째 시행 후 AAABBB인 경우에서 $k=6$을 택하는 것이므로 $26$가지이다. 따라서 구하는 확률은 $\\frac{26}{138}=\\frac{13}{69}$이다."
+      },
+      "258": {
+        "q": "주머니 A에는 숫자 $1$이 적힌 공 $2$개, 숫자 $2$가 적힌 공 $3$개가 들어 있고, 주머니 B에는 숫자 $1$이 적힌 공 $4$개, 숫자 $2$가 적힌 공 $1$개가 들어 있다. 두 주머니 A, B를 이용하여 다음 시행을 한다.\n두 주머니 A, B에서 각각 공을 임의로 한 개씩 꺼내어 꺼낸 두 개의 공에 적힌 수를 확인한 후 다시 넣지 않는다.\n이 시행을 $2$번 반복할 때, 첫 번째 시행에서 확인한 두 수 중 크지 않은 수를 $a_{1}$, 두 번째 시행에서 확인한 두 수 중 크지 않은 수를 $a_{2}$라 하자. $a_{1}=a_{2}=1$일 때, 두 번째 시행 후 주머니 B에 숫자 $1$이 적힌 공 $3$개가 들어 있을 확률은 $\\frac{q}{p}$이다. $p+q$의 값을 구하시오. (단, $p$와 $q$는 서로소인 자연수이다.)",
+        "ans": "23",
+        "sol": "$a_{1}=a_{2}=1$이라는 것은 두 번의 시행 각각에서 확인한 두 수가 모두 $2$인 경우가 없다는 뜻이다. 주머니 B에서 꺼내는 공에 따라 경우를 나누면, 주머니 B에는 숫자 $1$이 적힌 공 $4$개와 숫자 $2$가 적힌 공 $1$개가 있으므로 두 번의 시행에서 B에서 꺼낸 공의 수가 모두 $1$일 확률은 $\\frac{4}{5}\\times\\frac{3}{4}=\\frac{3}{5}$이고, $1$과 $2$가 한 번씩 나올 확률은 $2\\times\\frac{4}{5}\\times\\frac{1}{4}=\\frac{2}{5}$이다. (ⅰ) B에서 $1$만 나온 경우: $a_{1}=a_{2}=1$이려면 A에서 꺼낸 공은 아무래도 좋으므로 조건을 항상 만족시킨다. (ⅱ) B에서 $1$과 $2$가 한 번씩 나온 경우: $2$가 나온 시행에서 $a=1$이어야 하므로 A에서 꺼낸 공의 수가 $1$이어야 하고, A에서 꺼낸 공이 $1$일 확률은 $\\frac{2}{5}$이다. 따라서 $a_{1}=a_{2}=1$일 확률은 $\\frac{3}{5}\\times 1+\\frac{2}{5}\\times\\frac{2}{5}=\\frac{15}{25}+\\frac{4}{25}=\\frac{19}{25}$이다. 한편 두 번째 시행 후 주머니 B에 숫자 $1$이 적힌 공 $3$개가 들어 있으려면, B에서 꺼낸 공이 숫자 $1$ 하나와 숫자 $2$ 하나여야 한다. 이때 $a_{1}=a_{2}=1$이려면 위 (ⅱ)와 같이 $2$가 나온 시행에서 A의 공이 $1$이어야 하므로 그 확률은 $\\frac{2}{5}\\times\\frac{2}{5}=\\frac{4}{25}$이다. 따라서 구하는 확률은 $\\frac{\\frac{4}{25}}{\\frac{19}{25}}=\\frac{4}{19}$이다. 그러므로 $p=19$, $q=4$이고 $p+q=23$이다."
+      },
+      "259": {
+        "q": "주머니에 숫자 $1$, $3$이 하나씩 적혀 있는 흰 공 $2$개와 숫자 $1$, $2$, $4$가 하나씩 적혀 있는 검은 공 $3$개가 들어 있다. 이 주머니를 사용하여 다음 시행을 한다.\n주머니에서 임의로 $2$개의 공을 동시에 꺼내어 꺼낸 공이 서로 같은 색이면 꺼낸 공 중 임의로 $1$개의 공을 주머니에 다시 넣고, 꺼낸 공이 서로 다른 색이면 꺼낸 공을 주머니에 다시 넣지 않는다.\n이 시행을 한 번 한 후 주머니에 들어 있는 모든 공에 적힌 수의 합이 $3$의 배수일 때, 주머니에서 꺼낸 $2$개의 공이 서로 다른 색일 확률은 $\\frac{q}{p}$이다. $p+q$의 값을 구하시오. (단, $p$와 $q$는 서로소인 자연수이다.)",
+        "ans": "7",
+        "sol": "전체 $5$개의 공에 적힌 수의 합은 $1+3+1+2+4=11$이다. 꺼낸 공이 서로 다른 색이면 $2$개의 공이 모두 주머니에 들어가지 않으므로, 남은 공의 합이 $3$의 배수이려면 꺼낸 두 공에 적힌 수의 합이 $3$으로 나눈 나머지가 $2$인 수, 즉 $2,5,8,\\cdots$이어야 한다. 그런 경우는 숫자 $1$이 적힌 흰 공과 숫자 $1$이 적힌 검은 공(합 $2$), 숫자 $1$이 적힌 흰 공과 숫자 $4$가 적힌 검은 공(합 $5$), 숫자 $3$이 적힌 흰 공과 숫자 $2$가 적힌 검은 공(합 $5$)의 $3$가지이고, 각각의 경우는 $\\frac{1}{{}_{5}\\mathrm{C}_{2}}=\\frac{1}{10}$의 확률로 일어나므로 모두 $\\frac{3}{10}$이다. 한편 꺼낸 공이 서로 같은 색이면 $1$개의 공만 주머니에 들어가지 않으므로, 남은 공의 합이 $3$의 배수이려면 주머니에 들어가지 않은 공에 적힌 수가 $11$을 $3$으로 나눈 나머지인 $2$이어야 한다. 같은 색의 공 중 숫자 $2$가 적힌 공은 검은 공 $2$뿐이므로, 검은 공 $2$개를 꺼내고 그중 숫자 $2$가 적힌 공을 주머니에 넣지 않은 경우에만 조건을 만족시킨다. 검은 공 $2$개를 꺼내는 경우는 ${}_{3}\\mathrm{C}_{2}=3$가지이고, 그중 숫자 $2$가 적힌 공이 꺼내질 확률은 $\\frac{2}{3}$이며, 꺼낸 공 중에서 숫자 $2$가 적힌 공을 넣지 않을 확률은 $\\frac{1}{2}$이므로 그 확률은 $\\frac{3}{10}\\times\\frac{2}{3}\\times\\frac{1}{2}=\\frac{1}{10}$이다. 따라서 주머니에 들어 있는 모든 공에 적힌 수의 합이 $3$의 배수일 확률은 $\\frac{3}{10}+\\frac{1}{10}=\\frac{4}{10}=\\frac{2}{5}$이고, 그중 꺼낸 $2$개의 공이 서로 다른 색일 확률은 $\\frac{3}{10}$이다. 그러므로 구하는 확률은 $\\frac{\\frac{3}{10}}{\\frac{4}{10}}=\\frac{3}{4}$이다. 따라서 $p=4$, $q=3$이고 $p+q=7$이다."
+      },
+      "260": {
+        "q": "하나의 주머니와 두 상자 A, B가 있다. 주머니에는 숫자 $1,2,3,4$가 하나씩 적힌 $4$장의 카드가 들어 있고, 상자 A에는 흰 공과 검은 공이 각각 $10$개 이상 들어 있고, 상자 B는 비어 있다. 이 주머니와 두 상자 A, B를 사용하여 다음 시행을 한다.\n주머니에서 임의로 한 장의 카드를 꺼내어 카드에 적힌 수를 확인한 후 다시 주머니에 넣는다.\n확인한 수가 $1$이면 상자 A에 있는 흰 공 $1$개를 상자 B에 넣고, 확인한 수가 $2$ 또는 $3$이면 상자 A에 있는 흰 공 $1$개와 검은 공 $1$개를 상자 B에 넣고, 확인한 수가 $4$이면 상자 A에 있는 흰 공 $2$개와 검은 공 $1$개를 상자 B에 넣는다.\n이 시행을 $5$번 반복한 후 상자 B에 들어 있는 공의 개수가 $8$일 때, 상자 B에 들어 있는 검은 공의 개수가 $2$일 확률을 구하시오.",
+        "ans": "$\\frac{1}{3}$",
+        "sol": "한 번의 시행에서 상자 B에 넣는 공의 개수와 검은 공의 개수는, 카드의 수가 $1$이면 (공 $1$개, 검은 공 $0$개), $2$ 또는 $3$이면 (공 $2$개, 검은 공 $1$개), $4$이면 (공 $3$개, 검은 공 $1$개)이다. 각 경우의 확률은 각각 $\\frac{1}{4}$, $\\frac{2}{4}=\\frac{1}{2}$, $\\frac{1}{4}$이다. $5$번의 시행 중 카드 $1$이 $a$번, 카드 $2$ 또는 $3$이 $b$번, 카드 $4$가 $c$번 나왔다고 하면 $a+b+c=5$이고, 넣은 공의 총 개수는 $a+2b+3c=8$이다. 이 연립방정식을 풀면 $b+2c=3$이므로 $(a,b,c)=(2,3,0)$ 또는 $(3,1,1)$이다. (ⅰ) $(a,b,c)=(2,3,0)$: 확률은 $\\frac{5!}{2!\\,3!}\\times\\left(\\frac{1}{4}\\right)^{2}\\times\\left(\\frac{1}{2}\\right)^{3}=10\\times\\frac{1}{16}\\times\\frac{1}{8}=\\frac{10}{128}=\\frac{5}{64}$이고, 이때 검은 공의 개수는 $b+c=3$개이다. (ⅱ) $(a,b,c)=(3,1,1)$: 확률은 $\\frac{5!}{3!\\,1!\\,1!}\\times\\left(\\frac{1}{4}\\right)^{3}\\times\\frac{1}{2}\\times\\frac{1}{4}=20\\times\\frac{1}{512}=\\frac{20}{512}=\\frac{5}{128}$이고, 이때 검은 공의 개수는 $b+c=2$개이다. 따라서 상자 B에 공이 $8$개 들어 있을 확률은 $\\frac{5}{64}+\\frac{5}{128}=\\frac{10}{128}+\\frac{5}{128}=\\frac{15}{128}$이고, 이 가운데 검은 공이 $2$개일 확률은 $\\frac{5}{128}$이다. 따라서 구하는 확률은 $\\frac{\\frac{5}{128}}{\\frac{15}{128}}=\\frac{5}{15}=\\frac{1}{3}$이다."
+      }
+    }
   }
 ]
