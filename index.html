@@ -2457,7 +2457,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.60</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.61</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -4659,6 +4659,19 @@
 
       <div class="px-3.5 py-2 bg-amber-50 border-b border-amber-200 flex-shrink-0">
         <p class="text-[10.5px] font-extrabold text-amber-900 leading-snug">📱 아이폰은 <span class="text-rose-600">[📄 프린트 / PDF 저장]</span> → 공유 시트에서 <strong>프린트</strong>(AirPrint) 또는 <strong>파일에 저장</strong>을 고르세요.</p>
+      </div>
+
+      <!-- ver.5.61: 1명씩 따로 프린트 — 대상이 2명 이상인 오답노트 미리보기에서만 보인다(1명·통계표는 숨김).
+           iOS 공유 시트는 여러 PDF를 [프린트] → Canon PRINT로 넘길 때 1개의 합본으로 자동 병합해
+           스테이플러가 한 뭉치로 찍힌다. 그래서 공유 시트에는 학생 1명분 PDF만 넘긴다. -->
+      <div id="wnPrintSeqBar" class="px-3.5 py-2.5 bg-gradient-to-br from-indigo-50 to-violet-50 border-b border-indigo-200 flex-shrink-0 hidden">
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] font-black text-indigo-900">📱 1명씩 따로 프린트</span>
+          <span id="wnPrintSeqProgress" class="ml-auto text-[10px] font-extrabold text-indigo-600 whitespace-nowrap">0/0 완료</span>
+        </div>
+        <button id="wnPrintSeqMainBtn" type="button" class="mt-1.5 w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 text-white text-[13px] font-black shadow-md transition active:scale-[0.99]">📤 다음 학생 프린트</button>
+        <div id="wnPrintSeqChips" class="mt-1.5 flex flex-wrap gap-1.5"></div>
+        <p class="mt-1.5 text-[10px] font-bold text-indigo-700/80 leading-snug">한 명분 PDF만 넘겨서 Canon PRINT가 여러 명을 한 뭉치로 합치지 않습니다. 프린트하고 돌아오면 다음 학생 버튼이 준비돼요.</p>
       </div>
 
       <div id="wnPrintPreviewBody" class="p-3 overflow-y-auto flex-1 bg-slate-100"></div>
@@ -13299,6 +13312,8 @@
             btn.classList.toggle("text-slate-500", !on);
           }
           if (opts.persist !== false) saveStorage(WN_PRINT_ORIENT_KEY, o);
+          // ver.5.61: 방향이 바뀌면 만들어 둔 학생별 PDF는 다시 만들어야 한다
+          if (wnNoteSeq) wnNoteSeq.files = [];
           return o;
         }
         window.applyWnPrintOrientation = applyWnPrintOrientation;
@@ -13647,10 +13662,11 @@
           var orient = orientation === "landscape" ? "landscape" : "portrait";
           var SZ = WN_PAGE_SIZES[orient];
           var W = SZ.w, H = SZ.h;
-          // ver.5.60: 아이폰 AirPrint 여백 축소 — 좌우 13.2mm → 5.8mm, 아래 17.6mm → 9.8mm (표가 종이 폭을 더 쓴다)
-          var MX = 34;              // 좌우 여백
+          // ver.5.61: Canon PRINT 가 인쇄할 때 자체 프린터 여백을 또 더해 여백이 이중으로 넓어 보였다 —
+          //   좌우 5.8mm → 1.7mm, 위 6.1mm → 1.7mm, 아래 9.8mm → 6.8mm 로 바짝 줄인다(표가 종이를 꽉 쓴다).
+          var MX = 10;              // 좌우 여백 (ver.5.60 34px)
           var CW = W - MX * 2;      // 표 전체 폭
-          var BOTTOM = H - 58;      // 본문이 이 선을 넘으면 새 페이지
+          var BOTTOM = H - 40;      // 본문이 이 선을 넘으면 새 페이지 (ver.5.60 H-58)
           var pages = [];
           var g = null;
           var y = 0;
@@ -13673,7 +13689,7 @@
             ctx.textBaseline = "alphabetic";
             pages.push(canvas);
             g = ctx;
-            y = 36;   // ver.5.60: 위 여백 10.5mm → 6.1mm
+            y = 10;   // ver.5.61: 위 여백 1.7mm (ver.5.60 36px)
             if (!first) {
               ctx.fillStyle = PAL.sub;
               ctx.font = wnPdfFont("700", 21);
@@ -13908,16 +13924,16 @@
             fg.strokeStyle = PAL.footRule;
             fg.lineWidth = 1.5;
             fg.beginPath();
-            // ver.5.60: 바닥 여백도 줄인다 — 줄과 쪽번호를 아래로(11mm·6.8mm → 7.8mm·3.7mm)
-            fg.moveTo(MX, H - 46);
-            fg.lineTo(MX + CW, H - 46);
+            // ver.5.61: 바닥 여백도 1~2mm 대로 — 줄 5.1mm, 쪽번호 2mm (ver.5.60 7.8mm·3.7mm)
+            fg.moveTo(MX, H - 30);
+            fg.lineTo(MX + CW, H - 30);
             fg.stroke();
             fg.fillStyle = PAL.footInk;
             fg.font = wnPdfFont("600", 18);
             fg.textAlign = "left";
-            fg.fillText("LSH수능수학연구소 · 질문 문항 통계표", MX, H - 22);
+            fg.fillText("LSH수능수학연구소 · 질문 문항 통계표", MX, H - 12);
             fg.textAlign = "right";
-            fg.fillText((pi + 1) + " / " + footerTotal, MX + CW, H - 22);
+            fg.fillText((pi + 1) + " / " + footerTotal, MX + CW, H - 12);
           }
           return pages;
         }
@@ -14150,6 +14166,7 @@
           var res = getFilteredWnStats();
           wnPrintPreviewRes = res;
           wnNoteMode = null;   // 통계표 모드 — 오답노트 문서와 섞이지 않게
+          wnNoteSeqHide();     // ver.5.61: 통계표 모드에서는 1명씩 공유 바를 숨긴다
           applyWnPrintOrientation(wnPrintOrientation, { persist: false });
           // ver.4.54: 오답노트 미리보기를 쓰고 온 뒤에도 제목이 통계표로 돌아오게
           var titleEl = document.getElementById("wnPrintPreviewTitle");
@@ -14236,6 +14253,7 @@
           var pa = document.getElementById("wrongNotePrintArea");
           if (pa && (pa.querySelector(".odn-page") || pa.querySelector(".wnq-page"))) { try { pa.innerHTML = ""; } catch (eClearNote) {} }
           wnNoteMode = null;   // ver.4.54: 다음에 열 때 통계표/오답노트가 섞이지 않게
+          wnNoteSeqHide();     // ver.5.61: 1명씩 공유 바도 함께 닫는다
           // ver.5.49: 오답노트에서 켜 두었던 색상 선택기를 통계표 범위에 맞게 되돌린다
           try { wnPrintColorSetEnabled(wnStatsPrintScopeGet() !== "stats"); } catch (eColorOff) {}
         }
@@ -14373,6 +14391,17 @@
           if (printBtn) printBtn.addEventListener("click", function () {
             if (wnNoteMode) { printWnNoteNow(); return; }
             printWnStatsNow();
+          });
+          // ver.5.61: 1명씩 순차 공유 — 큰 버튼은 아직 안 보낸 첫 학생 1명만 공유한다
+          var seqMainBtn = document.getElementById("wnPrintSeqMainBtn");
+          if (seqMainBtn) seqMainBtn.addEventListener("click", function () {
+            if (!wnNoteSeq) return;
+            var idx = wnNoteSeqNextIdx();
+            if (idx < 0) {
+              wnNoteSeqStatus("✅ 학생 " + wnNoteSeq.entries.length + "명 모두 보냈습니다. 아래 이름을 누르면 다시 보낼 수 있어요.");
+              return;
+            }
+            wnNoteSeqShareIndex(idx);
           });
           // 🖨️ 전원 출력 (학생별 제출 현황 제목 오른쪽)
           var printAllBtn = document.getElementById("wnPrintAllBtn");
@@ -14883,6 +14912,8 @@
           var bodyBox = document.getElementById("wnPrintPreviewBody");
           if (bodyBox) { try { bodyBox.scrollTop = 0; } catch (eScroll) {} }
           wnNotePreload(entries);
+          // ver.5.61: 여러 명이면 1명씩 순차 공유 바를 띄운다(1명이면 숨김)
+          wnNoteSeqInit(entries, scope);
           // ver.5.49: 오답노트도 흑백(진하게)/컬러 — 색상 선택기를 켜 두고, 흑백이면 문제·해설을 진한 흑백으로 바꿔 둔다
           try { wnPrintColorSetEnabled(true); } catch (eColorOn) {}
           if (wnPrintColorIsBw()) wnBwPreparePreview(wnNoteBwUrls(entries), null, "note");
@@ -14924,6 +14955,202 @@
           openWnNotePreview(picked, { merge: true, selected: true });
         }
         window.openWnNotePreviewSelected = openWnNotePreviewSelected;
+
+        /* ── ver.5.61: 아이폰 1명씩 순차 공유 바 ──────────────────────────────────
+           iOS 공유 시트에서 [프린트] → Canon PRINT로 넘길 때 여러 PDF를 1개의 합본으로 자동 병합해
+           스테이플러가 한 뭉치로 찍히는 문제를 피하려고, 공유 시트에는 학생 1명분 PDF만 넘긴다.
+             · 큰 버튼 = 이번 차례(아직 안 보낸 첫 학생) 1명 공유
+             · 아래 칩 = 원하는 학생을 직접 눌러 그 학생 1명분만 다시 공유(건너뛰거나 재출력할 때)
+             · 공유 시트가 열리면 ✓ 완료로 바뀌고 다음 학생으로 넘어간다(취소하면 되돌린다)
+             · navigator.canShare/share 를 못 쓰는 PC에서는 그 학생 PDF 1개를 파일로 저장한다
+           대상이 1명이거나 통계표 모드일 때는 바를 숨긴다. */
+        var wnNoteSeq = null;
+        var wnNoteSeqToken = 0;
+
+        function wnNoteSeqStatus(msg) {
+          var el = document.getElementById("wnPrintPreviewStatus");
+          if (el) el.textContent = msg;
+        }
+
+        function wnNoteSeqHide() {
+          wnNoteSeq = null;
+          var bar = document.getElementById("wnPrintSeqBar");
+          if (bar) bar.classList.add("hidden");
+          var chips = document.getElementById("wnPrintSeqChips");
+          if (chips) chips.innerHTML = "";
+        }
+
+        // 용지 방향이 바뀌면 만들어 둔 PDF는 다시 만들어야 한다
+        function wnNoteSeqInvalidate() {
+          if (!wnNoteSeq) return;
+          wnNoteSeq.files = [];
+        }
+
+        function wnNoteSeqNextIdx() {
+          var st = wnNoteSeq;
+          if (!st) return -1;
+          for (var i = 0; i < st.entries.length; i++) if (!st.done[i]) return i;
+          return -1;
+        }
+
+        function wnNoteSeqInit(entries, scope) {
+          var bar = document.getElementById("wnPrintSeqBar");
+          if (!bar) return;
+          // 1명·통계표 모드에서는 필요 없다
+          if (!entries || entries.length < 2) { wnNoteSeqHide(); return; }
+          wnNoteSeqToken += 1;
+          var done = [];
+          for (var i = 0; i < entries.length; i++) done.push(false);
+          wnNoteSeq = {
+            entries: entries.slice(0),
+            scope: scope,
+            done: done,
+            files: [],
+            token: wnNoteSeqToken
+          };
+          bar.classList.remove("hidden");
+          wnNoteSeqRender();
+          wnNoteSeqPrebuild();
+        }
+
+        function wnNoteSeqRender() {
+          var st = wnNoteSeq;
+          if (!st) return;
+          var n = st.entries.length;
+          var doneN = 0;
+          for (var i = 0; i < n; i++) if (st.done[i]) doneN += 1;
+          var prog = document.getElementById("wnPrintSeqProgress");
+          if (prog) prog.textContent = doneN + "/" + n + " 완료";
+          var idx = wnNoteSeqNextIdx();
+          var main = document.getElementById("wnPrintSeqMainBtn");
+          if (main) {
+            if (idx < 0) {
+              main.textContent = "✅ " + n + "명 모두 보냈습니다 (다시 보내려면 아래 이름을 누르세요)";
+              main.classList.add("opacity-80");
+            } else {
+              var en = st.entries[idx];
+              main.textContent = "📤 다음 학생 프린트 (" + (idx + 1) + "/" + n + " · " + (en.student || "") + ")";
+              main.classList.remove("opacity-80");
+            }
+          }
+          var chips = document.getElementById("wnPrintSeqChips");
+          if (!chips) return;
+          var html = "";
+          for (var k = 0; k < n; k++) {
+            var e = st.entries[k];
+            var on = !!st.done[k];
+            var active = (k === idx) && !on;
+            var cls = on
+              ? "bg-emerald-600 border-emerald-600 text-white"
+              : (active ? "bg-white border-indigo-500 text-indigo-700 shadow-sm" : "bg-white/80 border-indigo-200 text-indigo-600");
+            html += '<button type="button" data-seq-idx="' + k + '" class="px-2.5 h-8 inline-flex items-center gap-1 rounded-xl border text-[11px] font-extrabold whitespace-nowrap ' + cls + '">' +
+              (on ? "✓ " : "") + escapeHtml(String(e.student || ((k + 1) + "번째"))) + "</button>";
+          }
+          chips.innerHTML = html;
+          var btns = chips.querySelectorAll("button[data-seq-idx]");
+          for (var b = 0; b < btns.length; b++) {
+            (function (btn) {
+              btn.addEventListener("click", function () {
+                wnNoteSeqShareIndex(Number(btn.getAttribute("data-seq-idx")));
+              });
+            })(btns[b]);
+          }
+        }
+
+        function wnNoteSeqDone(i, on) {
+          var st = wnNoteSeq;
+          if (!st || i < 0 || i >= st.done.length) return;
+          st.done[i] = !!on;
+          wnNoteSeqRender();
+        }
+
+        // 학생 1명분 PDF(blob·file·파일명) — 한 번 만들면 기억해 두고 다시 쓴다
+        function wnNoteSeqFileFor(i) {
+          var st = wnNoteSeq;
+          if (!st) return null;
+          if (st.files[i]) return st.files[i];
+          var en = st.entries[i];
+          if (!en) return null;
+          var built = null;
+          try { built = wnNoteBuildPdfFilesPerStudent([en], st.scope); } catch (eBuild) { built = null; }
+          if (!built || !built.length) return null;
+          st.files[i] = built[0];
+          return st.files[i];
+        }
+
+        // 미리 만들어 두기 — 탭할 때 곧바로 공유 시트가 열리게(아이폰은 손가락 동작 안에서만 공유가 열린다)
+        function wnNoteSeqPrebuild() {
+          var st = wnNoteSeq;
+          if (!st) return;
+          var token = st.token;
+          var i = 0;
+          function step() {
+            if (!wnNoteSeq || wnNoteSeq.token !== token) return;
+            if (i >= st.entries.length) return;
+            var k = i;
+            i += 1;
+            if (!st.files[k] && wnNoteAllLoaded([st.entries[k]])) {
+              try { wnNoteSeqFileFor(k); } catch (eP) {}
+            }
+            setTimeout(step, 80);
+          }
+          wnNoteWhenImagesReady(st.entries, function () {
+            if (!wnNoteSeq || wnNoteSeq.token !== token) return;
+            setTimeout(step, 150);
+          });
+        }
+
+        function wnNoteSeqShareIndex(i) {
+          var st = wnNoteSeq;
+          if (!st) return;
+          var en = st.entries[i];
+          if (!en) return;
+          var n = st.entries.length;
+          var who = en.student || ((i + 1) + "번째");
+          // 이미지가 아직이면 미리 받아 두고 다시 눌러 달라고 안내한다
+          if (!wnNoteAllLoaded([en])) {
+            wnNotePreload([en]);
+            wnNoteSeqStatus("🖼️ " + who + " 문제·해설 이미지를 불러오는 중… 잠시 뒤 다시 눌러 주세요.");
+            return;
+          }
+          var item = null;
+          try { item = wnNoteSeqFileFor(i); } catch (eMake) { item = null; }
+          if (!item) {
+            wnNoteSeqStatus("⚠️ " + who + " PDF를 만들지 못했어요. [🖨️ 브라우저 인쇄]를 써 주세요.");
+            return;
+          }
+          var blob = item.blob, file = item.file, fname = item.name;
+          var canShare = false;
+          try { canShare = !!(navigator.canShare && navigator.canShare({ files: [file] })); } catch (eCan) { canShare = false; }
+          if (canShare && navigator.share) {
+            var pr = null;
+            try {
+              pr = navigator.share({ files: [file], title: "오답 다시보기 · " + who, text: who + " 오답 다시보기" });
+            } catch (eShare) { pr = null; }
+            if (pr && pr.then) {
+              // 시트가 열리면 완료로 표시하고 다음 학생으로 넘긴다(취소하면 되돌린다)
+              wnNoteSeqDone(i, true);
+              wnNoteSeqStatus("📤 " + (i + 1) + "/" + n + " " + who + " 공유 시트를 여는 중… [프린트]를 고르세요. (" + fname + ")");
+              pr.then(function () {
+                wnNoteSeqStatus("✅ " + who + " 보냈습니다. 다음 학생 버튼을 누르세요.");
+                wnNoteSeqRender();
+              }).catch(function (err) {
+                if (err && err.name === "AbortError") {
+                  wnNoteSeqDone(i, false);
+                  wnNoteSeqStatus("공유를 취소했습니다. " + who + "는 아직 완료가 아니에요.");
+                  return;
+                }
+                wnSavePdfBlob(blob, fname);
+                wnNoteSeqStatus("📄 공유가 막혀 " + fname + " 파일로 저장했어요.");
+              });
+              return;
+            }
+          }
+          // PC·공유 미지원 환경 — 그 학생 PDF 1개만 저장한다
+          wnSavePdfBlob(blob, fname);
+          wnNoteSeqDone(i, true);
+          wnNoteSeqStatus("📄 " + (i + 1) + "/" + n + " " + fname + " 파일로 저장했어요. (PC는 다운로드 폴더, 아이폰은 파일 앱 → 다운로드)");
+        }
 
         // ver.4.54: 미리보기 팝업이 열려 있으면 html.modal-lock(body position:fixed) 때문에
         //   인쇄가 1장으로 뭉개지고 아래 내용·이미지가 잘린다 — 인쇄하는 동안만 풀었다가 되돌린다.
@@ -15150,22 +15377,23 @@
           var W = SZ.w, H = SZ.h;
           var K = wnNotePxPerMm(land);
           function px(mm) { return mm * K; }
-          /* ver.5.60: 아이폰 AirPrint 는 인쇄할 때 종이 여백을 한 번 더 잡아 PDF 가 한 단계 더 축소된다.
-             PDF 안쪽 바깥 여백을 5~6mm 로 줄여 본문이 종이를 꽉 채우게 한다.
+          /* ver.5.61: 아이폰 [프린트] → Canon PRINT 로 넘기면 Canon 이 인쇄할 때 자체 프린터 여백을
+             한 번 더 잡아 여백이 이중으로 넓어 보였다. PDF 안쪽 여백을 5~6mm → 1.5~2mm 로 바짝 줄여
+             Canon PRINT 로 넘겨도 컴퓨터 인쇄(@media print)처럼 종이를 꽉 채우게 한다.
              PC [🖨️ 브라우저 인쇄]의 @media print CSS 는 그대로 둔다(컴퓨터 출력 여백이 딱 좋다는 판단). */
-          var mx = px(5);                            // 좌우 (기존 11 / 10mm)
-          var my = px(land ? 5 : 6);                 // 위 (기존 13 / 10mm)
-          var hdrBottom = px(land ? 19 : 23);        // 머리글 아래 보라 구분선 (기존 31 / 25mm)
+          var mx = px(1.5);                          // 좌우 (ver.5.60 5mm)
+          var my = px(2);                            // 위 — 단원명 박스(11.5mm)가 잘리지 않는 최소 (ver.5.60 5~6mm)
+          var hdrBottom = px(14);                    // 머리글 아래 보라 구분선 (ver.5.60 19~23mm)
           var bodyTop = hdrBottom + px(3);
-          var ftrY = px(land ? 199 : 290);           // 바닥 보라 선 (기존 282 / 190mm)
+          var ftrY = px(land ? 203 : 290);           // 바닥 보라 선 (가로 199 → 203)
           var bodyBottom = ftrY - px(3);
           var cx = W / 2;
           var colGap = px(3.5);
           var leftX = mx, leftW = cx - colGap - mx;
           var rightX = cx + colGap, rightW = W - mx - rightX;
-          // ver.5.60: 줄어든 여백만큼 본문 그림 최대 높이를 늘려 종이를 꽉 채운다(기존 114/60 · 69/38mm)
-          var probMax = px(land ? 66 : 124);
-          var solMax = px(land ? 42 : 75);
+          // ver.5.61: 줄어든 여백만큼 본문 그림 최대 높이를 늘려 종이를 꽉 채운다(ver.5.60 66/124 · 42/75mm)
+          var probMax = px(land ? 92 : 132);
+          var solMax = px(land ? 60 : 80);
           var plan = wnNotePlan(entries, scope);
           var canvases = [];
 
@@ -15622,8 +15850,9 @@
           var o = orient === "landscape" ? "landscape" : "portrait";
           var w = o === "landscape" ? 297 : 210;
           var h = o === "landscape" ? 210 : 297;
-          var marginX = forPdf ? 5 : 9;
-          var marginTop = forPdf ? 5 : 8;
+          // ver.5.61: PDF 는 Canon PRINT 여백이 더해지는 것을 감안해 2mm 로 (ver.5.60 5mm)
+          var marginX = forPdf ? 2 : 9;
+          var marginTop = forPdf ? 2 : 8;
           var headerH = 10;
           var footerH = forPdf ? 7 : 10;
           var colGap = 5;
