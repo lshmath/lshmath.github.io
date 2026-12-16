@@ -2457,7 +2457,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.58</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.59</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -4071,15 +4071,19 @@
             </div>
 
             <div id="wnStatsStudentsBlock" class="space-y-1.5 pt-1 border-t border-slate-100">
-              <div class="flex items-center justify-between gap-1.5">
-                <h5 class="text-[11px] font-black text-slate-700 whitespace-nowrap">🧑‍🎓 학생별 제출 현황</h5>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <!-- ver.4.55: 오답노트 출력 범위 — 학생별 🖨️ 출력·🖨️ 전원 출력 모두 이 값을 따른다 (기본: 문제만) -->
+              <!-- ver.5.59: 선택 출력 버튼이 늘어나 375~390px에서도 제목과 버튼 세 개가 한 줄에 넘치지 않게
+                   제목과 버튼 묶음을 각각 한 덩어리로 두고, 자리가 모자라면 버튼 묶음만 통째로 다음 줄로 내린다. -->
+              <div class="flex flex-wrap items-center justify-between gap-x-1.5 gap-y-1">
+                <h5 class="text-[11px] font-black text-slate-700 whitespace-nowrap shrink-0">🧑‍🎓 학생별 제출 현황</h5>
+                <div class="flex flex-nowrap items-center gap-1.5 shrink-0 ml-auto">
+                  <!-- ver.4.55: 오답노트 출력 범위 — 학생별 🖨️ 출력·☑️ 선택 출력·🖨️ 전원 출력 모두 이 값을 따른다 (기본: 문제만) -->
                   <select id="wnNotePrintModeSelect" title="오답노트 출력 범위 (문제만 / 해설만 / 문제+해설)" aria-label="오답노트 출력 범위" class="h-7 shrink-0 rounded-lg border border-indigo-200 bg-white px-1 text-[10px] font-extrabold text-indigo-800 leading-none">
                     <option value="problems" selected>문제만</option>
                     <option value="solutions">해설만</option>
                     <option value="both">문제+해설</option>
                   </select>
+                  <!-- ver.5.59: 체크한 학생만 오답노트로 이어서 출력 (선택 인원이 버튼에 보인다) -->
+                  <button id="wnPrintSelectedBtn" type="button" title="체크한 학생의 오답노트만 학생마다 새 페이지로 이어서 출력" aria-label="선택한 학생만 오답노트 출력" class="h-7 px-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white border border-indigo-700 text-[10px] font-extrabold whitespace-nowrap shadow-sm transition opacity-70">☑️ 선택 출력</button>
                   <button id="wnPrintAllBtn" type="button" title="문항을 낸 학생 전원의 오답노트를 이어서 출력" class="px-2.5 py-1 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 border border-indigo-200 text-[10px] font-extrabold whitespace-nowrap">🖨️ 전원 출력</button>
                 </div>
               </div>
@@ -11307,6 +11311,45 @@
 
         /* ===== ver.4.56: 학생 검색 · 전체 날짜 누적 합산 ===== */
         var wnStatsRows = [];
+        /* ver.5.59: [☑️ 선택 출력] — 체크한 학생(반·이름·교재·단원으로 구분)을 기억한다.
+           화면을 다시 그려도 체크가 유지되고, 지금 목록에 없는 학생은 syncUi에서 정리한다. */
+        var wnPrintSelectedKeys = {};
+        function wnStatsSelKey(row) {
+          if (!row) return "";
+          return String(row.student || "").trim() + "|" +
+            normalizeBookKey(row.book || "") + "|" + normalizeBookKey(row.unit || "");
+        }
+        function wnPrintSelectedCount() {
+          return Object.keys(wnPrintSelectedKeys).length;
+        }
+        /* 카드 강조·체크 상태·버튼 인원을 한 번에 맞춘다(선택이 바뀔 때마다). */
+        function wnPrintSelectedSyncUi() {
+          var box = document.getElementById("wnStatsStudentsContainer");
+          var seen = {};
+          var n = 0;
+          var cards = box ? box.querySelectorAll("[data-wn-stu-card]") : [];
+          for (var i = 0; i < cards.length; i++) {
+            var card = cards[i];
+            var key = card.getAttribute("data-wn-sel-key") || "";
+            if (key) seen[key] = true;
+            var on = !!(key && wnPrintSelectedKeys[key]);
+            if (on) n++;
+            card.className = "rounded-xl px-3 py-2 flex items-start gap-2 " +
+              (on ? "bg-indigo-50 border border-indigo-400 ring-1 ring-indigo-200" : "bg-slate-50 border border-slate-200");
+            var cb = card.querySelector("input[type=checkbox]");
+            if (cb && !cb.disabled) cb.checked = on;
+          }
+          // 지금 목록에 없는 학생의 선택은 버린다(필터를 바꿔도 버튼 인원이 어긋나지 않게)
+          var keys = Object.keys(wnPrintSelectedKeys);
+          for (var k = 0; k < keys.length; k++) {
+            if (!seen[keys[k]]) { delete wnPrintSelectedKeys[keys[k]]; n = Math.max(0, n - 1); }
+          }
+          var btn = document.getElementById("wnPrintSelectedBtn");
+          if (btn) {
+            btn.textContent = n > 0 ? ("☑️ 선택 출력 (" + n + ")") : "☑️ 선택 출력";
+            if (n > 0) btn.classList.remove("opacity-70"); else btn.classList.add("opacity-70");
+          }
+        }
 
         function wnSubGroupKey(sub) {
           return String((sub && sub.student) || "").trim() + "|" + normalizeBookKey((sub && sub.book) || "") + "|" + normalizeBookKey((sub && sub.unit) || "");
@@ -11667,7 +11710,15 @@
                   }
                   numsHtml = parts.join(", ") + "번";
                 }
-                sHtml += '<div class="rounded-xl px-3 py-2 bg-slate-50 border border-slate-200">' +
+                // ver.5.59: 선택 출력 — 학생 카드 왼쪽 체크박스로 고른 학생만 오답노트로 이어서 뽑는다.
+                var selKey = wnStatsSelKey(row);
+                var selOn = !!wnPrintSelectedKeys[selKey];
+                var canPrint = (row.count || 0) > 0;
+                sHtml += '<div class="rounded-xl px-3 py-2 flex items-start gap-2 ' + (selOn ? 'bg-indigo-50 border border-indigo-400 ring-1 ring-indigo-200' : 'bg-slate-50 border border-slate-200') + '" data-wn-stu-card="' + s + '" data-wn-sel-key="' + escapeHtml(selKey) + '">' +
+                  '<label class="mt-0.5 flex-shrink-0 select-none ' + (canPrint ? 'cursor-pointer' : 'cursor-not-allowed') + '" title="' + (canPrint ? '선택 출력에 포함' : '질문 문항이 없어 출력할 것이 없습니다') + '">' +
+                    '<input type="checkbox" data-wn-sel-key="' + escapeHtml(selKey) + '" aria-label="' + escapeHtml((row.className ? row.className + ' ' : '') + row.student) + ' 선택 출력" class="w-4 h-4 rounded border-slate-400 accent-indigo-600 ' + (canPrint ? 'cursor-pointer' : 'cursor-not-allowed opacity-40') + '"' + (selOn ? ' checked' : '') + (canPrint ? '' : ' disabled') + ' />' +
+                  '</label>' +
+                  '<div class="min-w-0 flex-1">' +
                   '<div class="flex items-start justify-between gap-2">' +
                     '<div class="min-w-0 flex-1">' +
                       '<div class="flex items-center gap-1.5 flex-wrap">' +
@@ -11685,11 +11736,14 @@
                       '<button type="button" data-wn-del-row="' + s + '" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold flex-shrink-0">삭제</button>' +
                     '</div>' +
                   '</div>' +
+                  '</div>' +
                 '</div>';
               }
               stuBox.innerHTML = sHtml;
             }
           }
+          // ver.5.59: 다시 그린 뒤 체크 표시·선택 인원을 지금 화면(rows) 기준으로 맞춘다
+          try { wnPrintSelectedSyncUi(); } catch (eSelSync) {}
         }
 
         /* ===== ver.4.10: 시트 전송 누락 방지 (keepalive + 실패 대기열 재전송) =====
@@ -12782,6 +12836,17 @@
           saveStorage("lsh_wn_subs_v1", wnSubmissions);
           renderWnStatsView();
           showToast(delSubs.length > 1 ? ("🗑️ 제출 기록 " + delSubs.length + "건을 삭제했습니다.") : "🗑️ 해당 제출 기록을 삭제했습니다.");
+        });
+
+        /* ver.5.59: 학생 카드 체크박스 — 체크/해제를 기억하고 카드·버튼 표시를 바로 맞춘다 */
+        document.getElementById("wnStatsStudentsContainer").addEventListener("change", function (e) {
+          var cb = e.target.closest("input[type=checkbox][data-wn-sel-key]");
+          if (!cb) return;
+          var key = cb.getAttribute("data-wn-sel-key") || "";
+          if (!key) return;
+          if (cb.checked) wnPrintSelectedKeys[key] = true;
+          else delete wnPrintSelectedKeys[key];
+          wnPrintSelectedSyncUi();
         });
 
         /* ===== ver.4.56: 제출 문항 수정 팝업 (선생님 통계 · 학생 내 제출 공용) ===== */
@@ -14308,6 +14373,9 @@
           // 🖨️ 전원 출력 (학생별 제출 현황 제목 오른쪽)
           var printAllBtn = document.getElementById("wnPrintAllBtn");
           if (printAllBtn) printAllBtn.addEventListener("click", openWnNotePreviewAll);
+          // ver.5.59: ☑️ 선택 출력 — 체크한 학생만 이어서 출력
+          var printSelBtn = document.getElementById("wnPrintSelectedBtn");
+          if (printSelBtn) printSelBtn.addEventListener("click", openWnNotePreviewSelected);
           // ver.4.55: 출력 범위(문제만/해설만/문제+해설) — 학생별 출력·전원 출력이 이 값을 따른다.
           //   미리보기가 떠 있는 상태에서 바꾸면 같은 대상으로 바로 다시 그린다.
           var scopeSel = document.getElementById("wnNotePrintModeSelect");
@@ -14777,7 +14845,7 @@
           var tEl = document.getElementById("wnPrintPreviewTitle");
           if (tEl) tEl.textContent = (entries.length === 1)
             ? ("인쇄 미리보기 · " + entries[0].student + (entries[0].cumulative ? " 누적 오답 다시보기" : " 오답 다시보기"))
-            : "인쇄 미리보기 · 전원 오답노트 (" + entries.length + "명)";
+            : "인쇄 미리보기 · " + ((opts && opts.selected) ? "선택 오답노트" : "전원 오답노트") + " (" + entries.length + "명)";
           var sEl = document.getElementById("wnPrintPreviewSummary");
           if (sEl) {
             var first = entries[0];
@@ -14827,6 +14895,31 @@
           }
           openWnNotePreview(subs, { merge: true });
         }
+
+        // [☑️ 선택 출력] — 학생별 목록에서 체크한 학생만. 전원 출력과 같은 방식으로
+        //   학생마다 새 페이지로 이어서 미리보기·인쇄·PDF 저장한다(문제만/해설만/문제+해설·흑백/컬러 공통).
+        function openWnNotePreviewSelected() {
+          var res = getFilteredWnStats();
+          var picked = [];
+          var pickedRows = 0;
+          for (var i = 0; i < res.rows.length; i++) {
+            var row = res.rows[i];
+            if (!wnPrintSelectedKeys[wnStatsSelKey(row)]) continue;
+            pickedRows++;
+            var rowSubs = (row.subs || []).filter(function (s) { return s && s.nums && s.nums.length > 0; });
+            for (var j = 0; j < rowSubs.length; j++) picked.push(rowSubs[j]);
+          }
+          if (!pickedRows) {
+            showToast("⚠️ 출력할 학생을 먼저 선택해 주세요.");
+            return;
+          }
+          if (!picked.length) {
+            showToast("⚠️ 선택한 학생 중 출력할 문항이 있는 학생이 없습니다.");
+            return;
+          }
+          openWnNotePreview(picked, { merge: true, selected: true });
+        }
+        window.openWnNotePreviewSelected = openWnNotePreviewSelected;
 
         // ver.4.54: 미리보기 팝업이 열려 있으면 html.modal-lock(body position:fixed) 때문에
         //   인쇄가 1장으로 뭉개지고 아래 내용·이미지가 잘린다 — 인쇄하는 동안만 풀었다가 되돌린다.
