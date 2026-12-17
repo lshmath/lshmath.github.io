@@ -2640,7 +2640,7 @@
           </div>
           <div>
             <label for="makeupNameInput" class="block text-[11px] font-bold text-slate-600 mb-1">이름</label>
-            <input id="makeupNameInput" type="text" placeholder="예: 이승환" class="block w-full h-9 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <input id="makeupNameInput" type="text" placeholder="예: 홍길동" class="block w-full h-9 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
         </div>
 
@@ -9754,9 +9754,12 @@
 
         function makeupRefreshSlotDelete() {
           var rows = makeupSlotRows();
+          // ver.5.62: 1행일 때는 ✕ 자리를 아예 비우지 않고 날짜·시간 두 칸이 카드 좌우 끝선까지 꽉 채우게 한다.
+          var multi = rows.length >= 2;
           for (var ri = 0; ri < rows.length; ri++) {
             var delBtn = rows[ri].querySelector("[data-makeup-slot-del]");
-            if (delBtn) delBtn.classList.toggle("hidden", rows.length < 2);
+            if (delBtn) delBtn.classList.toggle("hidden", !multi);
+            rows[ri].style.gridTemplateColumns = multi ? "minmax(0, 1fr) minmax(0, 1fr) 28px" : "minmax(0, 1fr) minmax(0, 1fr)";
           }
         }
 
@@ -9764,7 +9767,7 @@
           if (!makeupSlotsBox) return null;
           var row = document.createElement("div");
           row.className = "makeup-slot-row";
-          row.style.cssText = "display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) 28px;gap:6px;align-items:center;";
+          row.style.cssText = "display:grid;gap:6px;align-items:center;";
           var dateInput = document.createElement("input");
           dateInput.type = "date";
           dateInput.setAttribute("data-makeup-slot-date", "");
