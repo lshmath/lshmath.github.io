@@ -438,19 +438,39 @@
       word-break: keep-all;
       line-height: 1.85;
     }
-    /* 해설은 한 줄 = 한 단계. ▪ 를 내어쓰기(hanging indent)로 붙여 다음 줄이 글자 시작선에 맞는다. */
-    .pv-sol-step {
-      margin: 0 0 10px 0;
-      padding-left: 14px;
-      text-indent: -14px;
-    }
-    .pv-sol-step:last-child {
-      margin-bottom: 0;
-    }
-    .pv-sol-bullet {
-      color: #4f46e5;
+    /* ver.5.65: 유사문항 해설 — 단계 배지 + 둥근 수식 박스(세로줄 없음) + 경우 나누기 목록 */
+    .pv-sol-title {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 12px;
       font-weight: 700;
-      margin-right: 5px;
+      color: #4338ca;
+      background: #eef2ff;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin: 10px 0 5px 0;
+    }
+    .pv-sol-title:first-child {
+      margin-top: 0;
+    }
+    .pv-sol-math-block {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      margin: 6px 0;
+      overflow-x: auto;
+    }
+    .pv-sol-math-block .katex-display {
+      margin: 0;
+      text-align: center;
+    }
+    .pv-sol-case {
+      padding-left: 10px;
+      margin: 4px 0;
+    }
+    .pv-sol-line {
+      margin: 0 0 6px 0;
     }
     /* 문제·해설 이미지 확대 모드: 원본 크기로 보여 주고 팝업 안에서 스크롤 */
     #pvImageProblemImg.pv-img-zoom,
@@ -2498,7 +2518,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.64</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.65</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -16879,7 +16899,7 @@
         function ensurePvSimilarSets() {
           if (__pvSimilarLoaded) return Promise.resolve(PV_SIMILAR_SETS);
           if (__pvSimilarPromise) return __pvSimilarPromise;
-          __pvSimilarPromise = fetch("./data/pv-similar-sets.json?v=563", { cache: "no-cache" })
+          __pvSimilarPromise = fetch("./data/pv-similar-sets.json?v=565", { cache: "no-cache" })
             .then(function (res) { return res.json(); })
             .then(function (data) {
               PV_SIMILAR_SETS = Array.isArray(data) ? data : [];
@@ -16939,7 +16959,7 @@
           return out;
         }
 
-        // ver.5.63: 해설은 \n 기준 한 줄을 한 단계로 보고 ▪ 를 붙여 렌더링한다(빈 줄은 건너뛴다).
+        // ver.5.65: 해설 줄 단위 렌더링 — [단계 제목] 배지, $$...$$ 독립 수식 박스, • 경우 나누기 목록, 일반 문장
         function renderPvSimilarSolHtml(str) {
           var text = String(str || "");
           if (!text) return "";
@@ -16948,7 +16968,32 @@
           for (var i = 0; i < lines.length; i++) {
             var line = lines[i];
             if (!line || !line.trim()) continue;
-            out.push('<div class="pv-sol-step"><span class="pv-sol-bullet">▪</span>' + renderSimilarMathHtml(line) + "</div>");
+            var mTitle = line.match(/^\[(.+)\]$/);
+            if (mTitle) {
+              out.push('<div class="pv-sol-title">' + renderSimilarMathHtml(mTitle[1]) + "</div>");
+              continue;
+            }
+            var mBlock = line.match(/^\$\$(.*)\$\$$/);
+            if (mBlock) {
+              var inner = mBlock[1];
+              var rendered;
+              if (window.katex && typeof window.katex.renderToString === "function") {
+                try {
+                  rendered = window.katex.renderToString(inner, { throwOnError: false, displayMode: true });
+                } catch (e) {
+                  rendered = escapeHtml(inner);
+                }
+              } else {
+                rendered = escapeHtml(inner);
+              }
+              out.push('<div class="pv-sol-math-block">' + rendered + "</div>");
+              continue;
+            }
+            if (/^•\s+/.test(line)) {
+              out.push('<div class="pv-sol-case">' + renderSimilarMathHtml(line) + "</div>");
+              continue;
+            }
+            out.push('<div class="pv-sol-line">' + renderSimilarMathHtml(line) + "</div>");
           }
           return out.join("");
         }
