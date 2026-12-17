@@ -2535,7 +2535,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.71</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.72</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -21428,10 +21428,27 @@
             var splitPx = Math.min(endPx, curPx + maxSlicePx);
             if (splitPx < endPx && tr && tr.ok && tr.blank) {
               var hi = Math.floor(splitPx);
-              var lo = Math.max(Math.floor(curPx + minStepPx), hi - Math.floor(maxSlicePx * 0.28));
+              var lo = Math.max(Math.floor(curPx + minStepPx), hi - Math.floor(maxSlicePx * 0.32));
               var found = -1;
-              for (var y = hi; y >= lo; y--) {
-                if (tr.blank[y]) { found = y; break; }
+              // 최소 8px 이상 연속으로 빈 여백(줄 사이)을 찾아 그 정가운데에서 자른다 (글자 끄트머리 걸림 방지)
+              var minGapList = [8, 4, 2];
+              for (var mg = 0; mg < minGapList.length && found < 0; mg++) {
+                var need = minGapList[mg], run = 0;
+                for (var y = hi; y >= lo; y--) {
+                  if (tr.blank[y]) {
+                    run++;
+                    if (run >= need) {
+                      // 빈 구간 전체 끝(위쪽)까지 더 세어서 정가운데를 잡는다
+                      var topY = y;
+                      while (topY - 1 >= lo && tr.blank[topY - 1]) topY--;
+                      var botY = y + run - 1;
+                      found = Math.floor((topY + botY) / 2);
+                      break;
+                    }
+                  } else {
+                    run = 0;
+                  }
+                }
               }
               if (found > curPx) splitPx = found;
             }
