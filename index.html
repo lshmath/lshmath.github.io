@@ -2535,7 +2535,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.68</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.69</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -21237,10 +21237,30 @@
           "justify-content:center;text-align:center;font-size:11pt;font-weight:900;color:#3730a3;padding:1mm;}",
           ".wsp-missing{border:0.3mm dashed #cbd5e1;color:#64748b;display:flex;align-items:center;justify-content:center;",
           "font-weight:700;text-align:center;font-size:8.5pt;line-height:1.4;padding:3mm 2mm;}",
-          /* 화면 미리보기 — 지면 비율(A4)대로 보여 준다 */
+          /* 화면 미리보기 — ver.5.69: 인쇄 지면을 실물 크기(세로 210mm · 가로 297mm) 그대로 그린 뒤
+             화면 폭에 맞는 배율 --wsp-k 로 페이지 전체를 줄여 보여 준다(인쇄·PDF와 같은 비율).
+             지면 폭만 화면에 맞추고 글자를 pt 그대로 두면 폰에서 유사문항·해설 글씨만 2배 넘게 커 보인다. */
           "@media screen{#wnPrintPreviewBody .wsp-sols{display:flex;flex-direction:column;gap:10px;align-items:center;}",
-          "#wnPrintPreviewBody .odn-page.wsp-odn-page{aspect-ratio:210/292;}",
-          "#wnPrintPreviewBody .odn-doc.odn-landscape .odn-page.wsp-odn-page{aspect-ratio:297/205;}}",
+          "#wnPrintPreviewBody .wsp-sheet{position:relative;flex-shrink:0;width:calc(210mm * var(--wsp-k,1));height:calc(292mm * var(--wsp-k,1));}",
+          "#wnPrintPreviewBody .odn-doc.odn-landscape .wsp-sheet{width:calc(297mm * var(--wsp-k,1));height:calc(205mm * var(--wsp-k,1));}",
+          "#wnPrintPreviewBody .wsp-sheet>.odn-page.wsp-odn-page{position:absolute;left:0;top:0;width:210mm;height:292mm;max-width:none;aspect-ratio:auto;",
+          "padding:13mm 11mm 10mm;overflow:hidden;transform:scale(var(--wsp-k,1));transform-origin:top left;}",
+          "#wnPrintPreviewBody .odn-doc.odn-landscape .wsp-sheet>.odn-page.wsp-odn-page{width:297mm;height:205mm;padding:10mm 10mm;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-hdr{border-bottom-width:0.95mm;padding-bottom:2.2mm;margin-bottom:3.5mm;gap:2.5mm;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-logo{height:10.5mm;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-unit{font-size:12pt;padding:2mm 8mm;min-width:70mm;border-width:0.4mm;box-shadow:0.75mm 0.75mm 0 #475569;letter-spacing:0.4pt;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-meta{font-size:9.5pt;line-height:1.35;white-space:nowrap;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-col{padding:0 3.5mm;gap:3.5mm;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-col.odn-left{border-right-width:0.3mm;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-img{max-height:114mm;}",
+          "#wnPrintPreviewBody .odn-doc.odn-landscape .wsp-sheet .odn-img{max-height:60mm;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-sol-banner{font-size:10pt;padding:1.3mm 3mm;border-radius:0.8mm;letter-spacing:2pt;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-sol-label{font-size:8.5pt;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-sol-badge{font-size:7pt;padding:0.2mm 1mm;border-radius:0.6mm;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-sol-img{max-height:73mm;}",
+          "#wnPrintPreviewBody .odn-doc.odn-landscape .wsp-sheet .odn-sol-img{max-height:42mm;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-missing{font-size:8pt;padding:2.5mm 2mm;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-ftr{border-top-width:0.95mm;margin-top:2.5mm;padding-top:1.2mm;font-size:8pt;}}",
           /* 인쇄 — 문제지는 쪽마다 넘기고, 해설은 맨 뒤 별도 쪽부터 */
           "@media print{#wrongNotePrintArea .wsp-sols{page-break-before:always;break-before:page;}}"
         ].join("");
@@ -21634,14 +21654,17 @@
           return html;
         }
 
-        function wspDocHtml(plan) {
+        function wspDocHtml(plan, opts) {
+          opts = opts || {};
+          var preview = !!opts.preview;   // ver.5.69: 화면 미리보기 — 쪽마다 화면 폭에 맞춰 줄일 틀(.wsp-sheet)로 감싼다
           var total = plan.pages.length;
           var doc = '<div class="odn-doc' + (plan.orient === "landscape" ? " odn-landscape" : "") + '">';
           var solsStarted = false;
           for (var p = 0; p < total; p++) {
             var pg = plan.pages[p];
             if (pg.kind === "solutions" && !solsStarted) { doc += '<div class="wsp-sols">'; solsStarted = true; }
-            doc += wspPageHtml(pg, plan, p + 1, total);
+            var pgHtml = wspPageHtml(pg, plan, p + 1, total);
+            doc += preview ? ('<div class="wsp-sheet">' + pgHtml + "</div>") : pgHtml;
           }
           if (solsStarted) doc += "</div>";
           return doc + "</div>";
@@ -21693,6 +21716,24 @@
           }, 200);
         }
 
+        /* ── ver.5.69: 미리보기 배율 --wsp-k ──
+           지면(210mm/297mm)을 화면 폭에 맞춰 줄여 보여 주는 배율. 글자·여백은 인쇄와 같은 mm/pt 그대로 두고
+           페이지만 scale 로 줄이므로, 폰에서도 원문항 : 유사문항 : 해설의 비율이 인쇄물과 같아진다. */
+        function wspSetPreviewScale(plan) {
+          var bodyEl = document.getElementById("wnPrintPreviewBody");
+          if (!bodyEl) return;
+          var w = bodyEl.clientWidth || 0;
+          if (!w) {
+            // 미리보기 창이 아직 안 열린 순간 — 화면 폭과 max-w-2xl(672px) 기준 어림값(창을 연 뒤 다시 맞춘다)
+            var vw = window.innerWidth || 390;
+            w = Math.min(vw - 16, 672);
+          }
+          var avail = Math.max(120, w - 24);   // #wnPrintPreviewBody 좌우 p-3(12px) 만큼 뺀다
+          var pagePx = ((plan && plan.orient === "landscape") ? 297 : 210) * 96 / 25.4;
+          var k = Math.min(1, avail / pagePx);
+          bodyEl.style.setProperty("--wsp-k", String(Math.round(k * 10000) / 10000));
+        }
+
         function renderWnSimilarPrintPreview(refit) {
           var plan = wspCurrentPlan();
           wspPreviewPlan = plan;
@@ -21705,8 +21746,9 @@
             if (pa) pa.innerHTML = "";
             return;
           }
-          if (bodyEl) bodyEl.innerHTML = wspDocHtml(plan);
+          if (bodyEl) bodyEl.innerHTML = wspDocHtml(plan, { preview: true });
           if (pa) pa.innerHTML = wspDocHtml(plan);
+          wspSetPreviewScale(plan);
           var problems = 0, sols = 0;
           for (var i = 0; i < plan.pages.length; i++) {
             if (plan.pages[i].kind === "solutions") sols += 1;
@@ -21778,10 +21820,14 @@
           wspWaitFonts();
           var modal = document.getElementById("wnPrintPreviewModal");
           if (modal) modal.classList.remove("hidden");
+          wspSetPreviewScale(plan);   // 창이 보이기 시작하면 실제 폭으로 배율을 다시 맞춘다
           var bodyBox = document.getElementById("wnPrintPreviewBody");
           if (bodyBox) { try { bodyBox.scrollTop = 0; } catch (e3) {} }
         }
         window.wspOpenPrintPreview = wspOpenPrintPreview;
+        window.addEventListener("resize", function () {
+          if (wspPreviewOn && wspPreviewPlan) wspSetPreviewScale(wspPreviewPlan);
+        });
 
         /* ── 명조체(Noto Serif KR)가 늦게 도착하면 줄 수가 달라져 지면 계산이 어긋난다.
            글꼴이 다 올라온 뒤 한 번 다시 그려 쪽 나눔을 바로잡는다. ── */
