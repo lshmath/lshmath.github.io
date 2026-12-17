@@ -459,7 +459,7 @@
       border-radius: 10px;
       padding: 8px 12px;
       margin: 6px 0;
-      overflow-x: auto;
+      overflow-x: visible;
     }
     .pv-sol-math-block .katex-display {
       margin: 0;
@@ -471,6 +471,19 @@
     }
     .pv-sol-line {
       margin: 0 0 6px 0;
+    }
+    /* ver.5.66: 모바일은 수식 박스 여백을 줄이고 글자를 살짝 작게 — 옆으로 스크롤하지 않고 줄바꿈으로 보여 준다 */
+    @media (max-width: 480px) {
+      .pv-sol-math-block {
+        font-size: 0.92em;
+        padding: 8px 8px;
+      }
+    }
+    /* 아주 좁은 화면(≤340px)에서는 줄바꿈으로도 다 담기지 않는 수식이 잘리지 않도록 옆스크롤을 남겨 둔다 */
+    @media (max-width: 340px) {
+      .pv-sol-math-block {
+        overflow-x: auto;
+      }
     }
     /* 문제·해설 이미지 확대 모드: 원본 크기로 보여 주고 팝업 안에서 스크롤 */
     #pvImageProblemImg.pv-img-zoom,
@@ -2518,7 +2531,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.65</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.66</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -16899,7 +16912,7 @@
         function ensurePvSimilarSets() {
           if (__pvSimilarLoaded) return Promise.resolve(PV_SIMILAR_SETS);
           if (__pvSimilarPromise) return __pvSimilarPromise;
-          __pvSimilarPromise = fetch("./data/pv-similar-sets.json?v=565", { cache: "no-cache" })
+          __pvSimilarPromise = fetch("./data/pv-similar-sets.json?v=566", { cache: "no-cache" })
             .then(function (res) { return res.json(); })
             .then(function (data) {
               PV_SIMILAR_SETS = Array.isArray(data) ? data : [];
