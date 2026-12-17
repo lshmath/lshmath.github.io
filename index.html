@@ -2535,7 +2535,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.69</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.70</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -21257,10 +21257,12 @@
           "#wnPrintPreviewBody .wsp-sheet .odn-sol-banner{font-size:10pt;padding:1.3mm 3mm;border-radius:0.8mm;letter-spacing:2pt;}",
           "#wnPrintPreviewBody .wsp-sheet .odn-sol-label{font-size:8.5pt;}",
           "#wnPrintPreviewBody .wsp-sheet .odn-sol-badge{font-size:7pt;padding:0.2mm 1mm;border-radius:0.6mm;}",
-          "#wnPrintPreviewBody .wsp-sheet .odn-sol-img{max-height:73mm;}",
-          "#wnPrintPreviewBody .odn-doc.odn-landscape .wsp-sheet .odn-sol-img{max-height:42mm;}",
+          "#wnPrintPreviewBody .wsp-sheet .odn-sol-img{max-height:none;}",
+          "#wnPrintPreviewBody .odn-doc.odn-landscape .wsp-sheet .odn-sol-img{max-height:none;}",
           "#wnPrintPreviewBody .wsp-sheet .odn-missing{font-size:8pt;padding:2.5mm 2mm;}",
           "#wnPrintPreviewBody .wsp-sheet .odn-ftr{border-top-width:0.95mm;margin-top:2.5mm;padding-top:1.2mm;font-size:8pt;}}",
+          ".wsp-sols .odn-sol-img{max-height:none;}",
+          "#wrongNotePrintArea .wsp-sols .odn-sol-img{max-height:none;}",
           /* 인쇄 — 문제지는 쪽마다 넘기고, 해설은 맨 뒤 별도 쪽부터 */
           "@media print{#wrongNotePrintArea .wsp-sols{page-break-before:always;break-before:page;}}"
         ].join("");
@@ -21391,14 +21393,14 @@
           if (it.a) {
             var bw = wnNoteImgSrc(it.a);
             return '<img class="odn-sol-img' + (bw.wait ? " wnq-bw-wait" : "") + '" src="' + escapeAttr(bw.src) +
-              '" style="height:' + (Math.round(wspOrigSolH(it, M) * 10) / 10) + 'mm" alt="' +
+              '" style="height:' + (Math.round(wspOrigSolH(it, M) * 10) / 10) + 'mm;max-height:none" alt="' +
               escapeAttr(it.num + "번 원문항 해설") + '" />';
           }
           if (it.quick) return '<div class="wsp-ans-box" style="height:' + WSP_MM.ansBoxH + 'mm">정답 ' + escapeHtml(it.quick) + "</div>";
           return '<div class="wsp-missing">원문항 해설이 없습니다.</div>';
         }
         function wspOrigSolH(it, M) {
-          if (it.a) return Math.min(M.land ? 42 : 73, M.colW * wnStatsImgAspect(it.a, 0.4));
+          if (it.a) return Math.min(Math.max(40, M.solAvail - M.capH - 4), M.colW * wnStatsImgAspect(it.a, 0.4));
           if (it.quick) return WSP_MM.ansBoxH;
           return 12;
         }
