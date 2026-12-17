@@ -3271,7 +3271,7 @@
           </div>
           <div id="pvLoginStatsList" class="max-h-[44vh] overflow-y-auto divide-y divide-slate-100"></div>
         </div>
-        <p id="pvLoginStatsNote" class="text-[9px] font-bold text-slate-400 leading-snug">로그인·자동 접속할 때마다 1회씩 기록합니다. (선생님 9037 제외)</p>
+        <p id="pvLoginStatsNote" class="text-[9px] font-bold text-slate-400 leading-snug">로그인·자동 접속할 때마다 1회씩 기록합니다. (선생님 계정 제외)</p>
         <p class="text-[10px] font-black text-indigo-600 leading-snug">상단 방문자 숫자(👥)를 길게 누르면 비번 입력 후 이 창이 열립니다.</p>
       </div>
     </div>
@@ -17484,11 +17484,14 @@
               .catch(function () { return "error"; });
           }
           if (!pvCredentialOk(nm, code)) return Promise.resolve("invalid");
+          // ver.5.64: 선생님 세션 뒤에 학생이 로그인하면 자동으로 열어 둔 잠금을 먼저 되돌린다.
+          var prevWasTeacher = !!(pvStudent && pvStudent.teacher);
           return pvJson(base, { action: "loginVideos", name: nm, last4: code })
             .then(function (v) {
               if (pvLoginUnsupported(v)) return pvLoginStudentLegacy(nm, code);
               var res = pvApplyVideos(v);
               if (res !== "ok") return res;
+              if (prevWasTeacher) { try { resetTeacherAutoUnlock(); } catch (ePrevReset) {} }
               var s = (v && v.student && typeof v.student === "object") ? v.student : null;
               pvStudent = {
                 teacher: false,
@@ -17609,6 +17612,7 @@
         // 예전 경로(서버가 loginVideos를 모를 때만) — 학생: studentLogin → getVideos(skipLoginLog)
         function pvLoginStudentLegacy(nm, code) {
           var base = pvApiBaseOk();
+          var prevWasTeacher = !!(pvStudent && pvStudent.teacher);
           return pvJson(base, { action: "studentLogin", name: nm, last4: code })
             .then(function (data) {
               if (!data || typeof data !== "object") return "error";
@@ -17621,6 +17625,7 @@
               return pvJson(base, { action: "getVideos", name: nm, last4: code, skipLoginLog: true, fv: 2 }).then(function (v) {
                 var res = pvApplyVideos(v);
                 if (res !== "ok") return res;
+                if (prevWasTeacher) { try { resetTeacherAutoUnlock(); } catch (ePrevReset2) {} }
                 var s = (v && v.student && typeof v.student === "object") ? v.student : null;
                 pvStudent = {
                   teacher: false,
@@ -18636,7 +18641,7 @@
           if (totalTabEl) totalTabEl.textContent = "📊 누적 방문자 (" + inClass.length + "명)";
           if (noteEl) {
             var extra = Number(sm.excludedRecords) || 0;
-            noteEl.textContent = "로그인·자동 접속할 때마다 1회씩 기록합니다. (선생님 9037 제외)" + (extra ? " · 명단 외 기록 " + extra + "회는 누적에만 포함" : "");
+            noteEl.textContent = "로그인·자동 접속할 때마다 1회씩 기록합니다. (선생님 계정 제외)" + (extra ? " · 명단 외 기록 " + extra + "회는 누적에만 포함" : "");
           }
           var rows = (pvLoginStatsTab === "today") ? todayRows.slice() : inClass.slice();
           if (pvLoginStatsSort === "count") {
