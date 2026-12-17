@@ -1372,12 +1372,18 @@
     }
     html.view-pc #wnStatsSearchRow > div { grid-column: 19 / 25; grid-row: 2;
     }
-    html.view-pc #wnStatsSubTypeRow:not(.hidden) { grid-column: 1 / 7; grid-row: 3; display: flex; gap: 6px;
-    }
     html.view-pc #wnStatsHideVideoBtn { grid-column: 1 / 25; grid-row: 3;
     }
-    html.view-pc #wnStatsSubTypeRow:not(.hidden) ~ #wnStatsHideVideoBtn { grid-column: 7 / 25;
-    }
+    html.view-pc #wnStatsFilterRow1.has-subtype #wnStatsSubjectSelect { grid-column: 1 / 4; grid-row: 2; }
+    html.view-pc #wnStatsFilterRow1.has-subtype #wnStatsExamTypeSelect,
+    html.view-pc #wnStatsFilterRow1.has-subtype #wnStatsKindSelect { grid-column: 4 / 8; grid-row: 2; }
+    html.view-pc #wnStatsFilterRow1.has-subtype.has-year #wnStatsKindSelect { grid-column: 4 / 6; grid-row: 2; }
+    html.view-pc #wnStatsFilterRow1.has-subtype.has-year #wnStatsYearSelect { grid-column: 6 / 8; grid-row: 2; }
+    html.view-pc #wnStatsFilterRow1.has-subtype #wnStatsBookSelect { grid-column: 8 / 11; grid-row: 2; }
+    html.view-pc #wnStatsFilterRow1.has-subtype #wnStatsUnitSelect { grid-column: 11 / 14; grid-row: 2; }
+    html.view-pc #wnStatsFilterRow1.has-subtype ~ #wnStatsFilterRow2 #wnStatsClassSelect { grid-column: 14 / 17; grid-row: 2; }
+    html.view-pc #wnStatsFilterRow1.has-subtype ~ #wnStatsFilterRow2 #wnStatsDateInput { grid-column: 17 / 20; grid-row: 2; }
+    html.view-pc #wnStatsFilterRow1.has-subtype ~ #wnStatsSearchRow > div { grid-column: 20 / 25; grid-row: 2; }
     html.view-pc #wnStatsSummaryBanner { grid-column: 1 / 25; grid-row: 4;
     }
     html.view-pc #wnStatsRankBlock { grid-column: 1 / 13; grid-row: 5;
@@ -1750,12 +1756,18 @@
       }
       html:not(.view-mobile) #wnStatsSearchRow > div { grid-column: 19 / 25; grid-row: 2;
       }
-      html:not(.view-mobile) #wnStatsSubTypeRow:not(.hidden) { grid-column: 1 / 7; grid-row: 3; display: flex; gap: 6px;
-      }
       html:not(.view-mobile) #wnStatsHideVideoBtn { grid-column: 1 / 25; grid-row: 3;
       }
-      html:not(.view-mobile) #wnStatsSubTypeRow:not(.hidden) ~ #wnStatsHideVideoBtn { grid-column: 7 / 25;
-      }
+      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype #wnStatsSubjectSelect { grid-column: 1 / 4; grid-row: 2; }
+      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype #wnStatsExamTypeSelect,
+      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype #wnStatsKindSelect { grid-column: 4 / 8; grid-row: 2; }
+      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype.has-year #wnStatsKindSelect { grid-column: 4 / 6; grid-row: 2; }
+      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype.has-year #wnStatsYearSelect { grid-column: 6 / 8; grid-row: 2; }
+      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype #wnStatsBookSelect { grid-column: 8 / 11; grid-row: 2; }
+      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype #wnStatsUnitSelect { grid-column: 11 / 14; grid-row: 2; }
+      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype ~ #wnStatsFilterRow2 #wnStatsClassSelect { grid-column: 14 / 17; grid-row: 2; }
+      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype ~ #wnStatsFilterRow2 #wnStatsDateInput { grid-column: 17 / 20; grid-row: 2; }
+      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype ~ #wnStatsSearchRow > div { grid-column: 20 / 25; grid-row: 2; }
       html:not(.view-mobile) #wnStatsSummaryBanner { grid-column: 1 / 25; grid-row: 4;
       }
       html:not(.view-mobile) #wnStatsRankBlock { grid-column: 1 / 13; grid-row: 5;
@@ -2549,7 +2561,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.73</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.74</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -4127,19 +4139,11 @@
           <div id="wnSubStats" class="space-y-3">
             <div id="wnStatsFilterRow1" class="grid grid-cols-3 gap-1.5">
               <select id="wnStatsSubjectSelect" class="w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
+              <select id="wnStatsExamTypeSelect" aria-label="모의고사 종류" class="hidden w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
+              <select id="wnStatsKindSelect" aria-label="교재 종류" class="hidden w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
+              <select id="wnStatsYearSelect" aria-label="년도 선택" class="hidden w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
               <select id="wnStatsBookSelect" class="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
               <select id="wnStatsUnitSelect" class="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
-            </div>
-            <div id="wnStatsSubTypeRow" class="hidden flex items-center gap-1.5">
-              <div id="wnStatsExamTypeWrap" class="hidden flex-1 min-w-0">
-                <select id="wnStatsExamTypeSelect" aria-label="모의고사 종류" class="w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
-              </div>
-              <div id="wnStatsKindWrap" class="hidden flex-1 min-w-0">
-                <select id="wnStatsKindSelect" aria-label="교재 종류" class="w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
-              </div>
-              <div id="wnStatsYearWrap" class="hidden flex-1 min-w-0">
-                <select id="wnStatsYearSelect" aria-label="년도 선택" class="w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
-              </div>
             </div>
 
             <div id="wnStatsFilterRow2" class="grid grid-cols-2 gap-2">
@@ -4238,19 +4242,11 @@
           <div id="wnSubSimilar" class="hidden space-y-3">
             <div id="wnSimFilterRow1" class="grid grid-cols-3 gap-1.5">
               <select id="wnSimSubjectSelect" aria-label="과목" class="w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
+              <select id="wnSimExamTypeSelect" aria-label="모의고사 종류" class="hidden w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
+              <select id="wnSimKindSelect" aria-label="교재 종류" class="hidden w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
+              <select id="wnSimYearSelect" aria-label="년도 선택" class="hidden w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
               <select id="wnSimBookSelect" aria-label="교재" class="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
               <select id="wnSimUnitSelect" aria-label="단원" class="w-full min-w-0 rounded-xl border border-slate-300 bg-slate-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
-            </div>
-            <div id="wnSimSubTypeRow" class="hidden flex items-center gap-1.5">
-              <div id="wnSimExamTypeWrap" class="hidden flex-1 min-w-0">
-                <select id="wnSimExamTypeSelect" aria-label="모의고사 종류" class="w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
-              </div>
-              <div id="wnSimKindWrap" class="hidden flex-1 min-w-0">
-                <select id="wnSimKindSelect" aria-label="교재 종류" class="w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
-              </div>
-              <div id="wnSimYearWrap" class="hidden flex-1 min-w-0">
-                <select id="wnSimYearSelect" aria-label="년도 선택" class="w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
-              </div>
             </div>
 
             <div id="wnSimFilterRow2" class="grid grid-cols-2 gap-2">
@@ -10739,7 +10735,7 @@
         // 교재 선택 드롭다운 id → 그 위에 붙는 모의고사 종류 드롭다운 id
         var MOCK_TYPE_UI = {
           wnBookSelect: { select: "wnExamTypeSelect", wrap: "wnExamTypeWrap" },
-          wnStatsBookSelect: { select: "wnStatsExamTypeSelect", wrap: "wnStatsExamTypeWrap" },
+          wnStatsBookSelect: { select: "wnStatsExamTypeSelect", wrap: "wnStatsExamTypeSelect" },
           pvBookSelect: { select: "pvExamTypeSelect", wrap: "pvExamTypeWrap" }
         };
 
@@ -10852,7 +10848,7 @@
         ];
         var TEXTBOOK_TYPE_UI = {
           wnBookSelect: { kindSelect: "wnKindSelect", kindWrap: "wnKindWrap", yearSelect: "wnYearSelect", yearWrap: "wnYearWrap" },
-          wnStatsBookSelect: { kindSelect: "wnStatsKindSelect", kindWrap: "wnStatsKindWrap", yearSelect: "wnStatsYearSelect", yearWrap: "wnStatsYearWrap" },
+          wnStatsBookSelect: { kindSelect: "wnStatsKindSelect", kindWrap: "wnStatsKindSelect", yearSelect: "wnStatsYearSelect", yearWrap: "wnStatsYearSelect" },
           pvBookSelect: { kindSelect: "pvKindSelect", kindWrap: "pvKindWrap", yearSelect: "pvYearSelect", yearWrap: "pvYearWrap" }
         };
 
@@ -11298,15 +11294,7 @@
             if (subject === TEXTBOOK_SUBJECT) names = filterBooksByTextbookKind(names, tbSel.kind, tbSel.year);
           }
           if (bookSelId === "wnStatsBookSelect") {
-            var stRow = document.getElementById("wnStatsSubTypeRow");
-            if (stRow) {
-              var stShow = [ "wnStatsExamTypeWrap", "wnStatsKindWrap", "wnStatsYearWrap" ].some(function (wid) {
-                var el = document.getElementById(wid);
-                return el && !el.classList.contains("hidden");
-              });
-              if (stShow) stRow.classList.remove("hidden");
-              else stRow.classList.add("hidden");
-            }
+            layoutFilterRow1("wnStatsFilterRow1", "wnStatsSubjectSelect", "wnStatsExamTypeSelect", "wnStatsKindSelect", "wnStatsYearSelect", "wnStatsBookSelect", "wnStatsUnitSelect");
           }
           if (bookSelId === "wnBookSelect") updateWnStepNumbers();
           var bookEntries = buildBookOptionEntries(names, subject, function (n) { return getUnitsForBook(n).length; });
@@ -11324,6 +11312,37 @@
           setSelectOptions(unitSel, unitEntries, keepUnit, "등록된 단원이 없습니다");
 
           if (typeof onUnitChange === "function") onUnitChange();
+        }
+
+        function layoutFilterRow1(rowId, subjId, examId, kindId, yearId, bookId, unitId) {
+          var row = document.getElementById(rowId);
+          if (!row) return;
+          var examEl = document.getElementById(examId);
+          var kindEl = document.getElementById(kindId);
+          var yearEl = document.getElementById(yearId);
+          var subjEl = document.getElementById(subjId);
+          var bookEl = document.getElementById(bookId);
+          var unitEl = document.getElementById(unitId);
+          var hasExam = examEl && !examEl.classList.contains("hidden");
+          var hasKind = kindEl && !kindEl.classList.contains("hidden");
+          var hasYear = yearEl && !yearEl.classList.contains("hidden");
+          var hasSub = hasExam || hasKind;
+          row.classList.remove("grid-cols-2", "grid-cols-3", "grid-cols-6", "has-subtype", "has-year");
+          [subjEl, examEl, kindEl, yearEl, bookEl, unitEl].forEach(function (el) {
+            if (el) el.classList.remove("col-span-2", "col-span-3");
+          });
+          if (!hasSub) {
+            row.classList.add("grid-cols-3");
+          } else if (hasYear) {
+            row.classList.add("grid-cols-6", "has-subtype", "has-year");
+            if (subjEl) subjEl.classList.add("col-span-2");
+            if (kindEl) kindEl.classList.add("col-span-2");
+            if (yearEl) yearEl.classList.add("col-span-2");
+            if (bookEl) bookEl.classList.add("col-span-3");
+            if (unitEl) unitEl.classList.add("col-span-3");
+          } else {
+            row.classList.add("grid-cols-2", "has-subtype");
+          }
         }
 
         function updateWnStepNumbers() {
@@ -20994,19 +21013,17 @@
           var subj = sSel.value;
           var books = wspBookList(subj);
 
-          var examWrap = document.getElementById("wnSimExamTypeWrap");
-          var kindWrap = document.getElementById("wnSimKindWrap");
+          var examSel = document.getElementById("wnSimExamTypeSelect");
           var kindSel = document.getElementById("wnSimKindSelect");
-          var yearWrap = document.getElementById("wnSimYearWrap");
           var yearSel = document.getElementById("wnSimYearSelect");
-          if (examWrap) examWrap.classList.add("hidden");
-          if (kindWrap) kindWrap.classList.add("hidden");
-          if (yearWrap) yearWrap.classList.add("hidden");
+          if (examSel) examSel.classList.add("hidden");
+          if (kindSel) kindSel.classList.add("hidden");
+          if (yearSel) yearSel.classList.add("hidden");
 
           if (subj === MOCK_SUBJECT) {
-            var seriesKey = syncMockSeriesSelect("wnSimExamTypeSelect", "wnSimExamTypeWrap", subj, books);
+            var seriesKey = syncMockSeriesSelect("wnSimExamTypeSelect", "wnSimExamTypeSelect", subj, books);
             if (seriesKey) books = filterMockBooksByName(books, seriesKey);
-          } else if (subj === TEXTBOOK_SUBJECT && kindSel && kindWrap) {
+          } else if (subj === TEXTBOOK_SUBJECT && kindSel) {
             var availKinds = TEXTBOOK_KINDS.filter(function (k) {
               return books.some(function (bn) { return textbookKindOfBook(bn).key === k.key; });
             });
@@ -21015,30 +21032,23 @@
               var prevKind = String(kindSel.value || "");
               var wantKind = availKinds.some(function (k) { return k.key === prevKind; }) ? prevKind : availKinds[0].key;
               var pickedKind = setSelectOptions(kindSel, kEntries, wantKind, "");
-              kindWrap.classList.remove("hidden");
+              kindSel.classList.remove("hidden");
               var kindObj = getTextbookKindByKey(pickedKind) || availKinds[0];
               var pickedYear = "";
-              if (kindObj && kindObj.byYear && yearSel && yearWrap) {
+              if (kindObj && kindObj.byYear && yearSel) {
                 var years = getTextbookYears(books, kindObj);
                 if (years.length) {
                   var yEntries = years.map(function (y) { return { value: y, label: textbookYearLabel(y) }; });
                   var prevYear = String(yearSel.value || "");
                   var wantYear = years.indexOf(prevYear) !== -1 ? prevYear : years[0];
                   pickedYear = setSelectOptions(yearSel, yEntries, wantYear, "");
-                  yearWrap.classList.remove("hidden");
+                  yearSel.classList.remove("hidden");
                 }
               }
               books = filterBooksByTextbookKind(books, pickedKind, pickedYear);
             }
           }
-          var simSubRow = document.getElementById("wnSimSubTypeRow");
-          if (simSubRow) {
-            var simShow = [examWrap, kindWrap, yearWrap].some(function (el) {
-              return el && !el.classList.contains("hidden");
-            });
-            if (simShow) simSubRow.classList.remove("hidden");
-            else simSubRow.classList.add("hidden");
-          }
+          layoutFilterRow1("wnSimFilterRow1", "wnSimSubjectSelect", "wnSimExamTypeSelect", "wnSimKindSelect", "wnSimYearSelect", "wnSimBookSelect", "wnSimUnitSelect");
 
           var bookEntries = buildBookOptionEntries(books, subj, function (n) { return wspUnitList(n).length; });
           var keepB = bookEntries.some(function (e) { return e.value === prevB; }) ? prevB : "";
