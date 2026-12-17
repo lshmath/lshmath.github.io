@@ -293,39 +293,9 @@
     .odn-img.wnq-bw-wait, .odn-sol-img.wnq-bw-wait { filter: grayscale(1) contrast(1.5) brightness(0.9); }
     .wnq-missing { border: 0.3mm dashed #cbd5e1; color: #64748b; display: flex; align-items: center; justify-content: center; font-weight: 700; text-align: center; }
 
-    /* ── ver.5.67: 📝 유사출력 — 원문항(좌)+유사(우) / 유사문항만 · 해설 뒤 분리 ── */
-    .wsp-page { position: relative; overflow: hidden; box-sizing: border-box; background: #ffffff; color: #0f172a; text-align: left;
-      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif; }
-    .wsp-row { position: absolute; left: 0; overflow: hidden; }
-    .wsp-label { font-weight: 900; color: #0f172a; overflow: hidden; white-space: nowrap; }
-    .wsp-body, .wsp-sol { color: #0f172a; word-break: keep-all; overflow-wrap: anywhere; }
-    .wsp-sol { color: #1e293b; }
-    .wsp-body .katex, .wsp-sol .katex { font-size: 1.02em; }
-    .wsp-sol .pv-sol-title { font-family: inherit; font-size: 0.9em; font-weight: 800; color: #4338ca; background: #eef2ff;
-      display: inline-block; padding: 0.4mm 1.8mm; border-radius: 1mm; margin: 1.4mm 0 0.7mm 0; }
-    .wsp-sol .pv-sol-title:first-child { margin-top: 0; }
-    .wsp-sol .pv-sol-math-block { background: #f8fafc; border: 0.25mm solid #e2e8f0; border-radius: 1.2mm;
-      padding: 1mm 1.8mm; margin: 0.9mm 0; }
-    .wsp-sol .pv-sol-math-block .katex-display { margin: 0; text-align: center; }
-    .wsp-sol .pv-sol-case { padding-left: 2.2mm; margin: 0.5mm 0; }
-    .wsp-sol .pv-sol-line { margin: 0.5mm 0; }
-    .wsp-ans { font-weight: 900; color: #4338ca; }
-    .wsp-quick { border: 0.3mm solid #c7d2fe; background: #eef2ff; border-radius: 2mm; display: flex; align-items: center;
-      justify-content: center; text-align: center; font-weight: 900; color: #3730a3; }
-    .wsp-missing { border: 0.3mm dashed #cbd5e1; color: #64748b; display: flex; align-items: center; justify-content: center;
-      font-weight: 700; text-align: center; font-size: 3mm; }
-    @media print {
-      /* 문제 페이지는 쪽마다 넘기고, 해설은 맨 뒤 별도 페이지부터 (page-break-before) */
-      #wrongNotePrintArea .wsp-page { page-break-after: always; break-after: page; page-break-inside: avoid; break-inside: avoid; }
-      #wrongNotePrintArea .wsp-page:last-child { page-break-after: auto; break-after: auto; }
-      #wrongNotePrintArea .wsp-sols { page-break-before: always; break-before: page; }
-      #wrongNotePrintArea .wsp-page, #wrongNotePrintArea .wsp-page * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-    }
-    @media screen {
-      #wnPrintPreviewBody .wsp-doc { display: flex; flex-direction: column; gap: 10px; align-items: center; }
-      #wnPrintPreviewBody .wsp-sols { display: flex; flex-direction: column; gap: 10px; align-items: center; }
-      #wnPrintPreviewBody .wsp-sheet { position: relative; overflow: hidden; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 8px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.10); flex-shrink: 0; }
-    }
+    /* ── ver.5.68: 📝 유사출력 — 「오답 다시보기」(.odn-page) 양식 그대로 · 1단 1문제 · 일정 크기 해설 ──
+       지면 여백·비율·보라색 구분선·가운데 실선은 ver.4.54 오답 다시보기의 CSS(.odn-*)를 그대로 쓴다.
+       유사출력에만 필요한 규칙은 아래 WSP_CSS_RULES 한 곳에 두고, 미리보기·인쇄·PDF(캔버스)가 같은 규칙을 쓴다. */
 
     /* ── ver.4.54: 학생별「오답 다시보기」 출력물 (문제 1단 1문제 · 2단 · 정답과 해설) ── */
     /* 인쇄 영역은 화면에서는 보이지 않게 화면 밖에 두되 display:none 은 쓰지 않는다.
@@ -2565,7 +2535,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.67</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.68</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -4239,7 +4209,7 @@
             </div>
           </div>
 
-          <!-- SUB-TAB 1-2: 유사출력 (ver.5.67) — 질문 순위에서 고른 문항을 원문항+유사문항 시험지로 출력 -->
+          <!-- SUB-TAB 1-2: 유사출력 (ver.5.68) — 질문 순위에서 고른 문항을 오답 다시보기 양식 시험지로 출력 -->
           <div id="wnSubSimilar" class="hidden space-y-3">
             <div id="wnSimFilterRow1" class="grid grid-cols-3 gap-1.5">
               <select id="wnSimSubjectSelect" aria-label="과목" class="w-full min-w-0 rounded-xl border border-purple-300 bg-purple-50 px-1.5 py-2 text-[11px] font-bold text-slate-800"></select>
@@ -14622,7 +14592,7 @@
           }
           // 인쇄용으로 넣어 둔 문서(오답노트·문제+해설)를 비운다 — 다음 인쇄와 섞이지 않게, 메모리도 돌려준다
           var pa = document.getElementById("wrongNotePrintArea");
-          if (pa && (pa.querySelector(".odn-page") || pa.querySelector(".wnq-page") || pa.querySelector(".wsp-page"))) { try { pa.innerHTML = ""; } catch (eClearNote) {} }
+          if (pa && (pa.querySelector(".odn-page") || pa.querySelector(".wnq-page"))) { try { pa.innerHTML = ""; } catch (eClearNote) {} }
           wnNoteMode = null;   // ver.4.54: 다음에 열 때 통계표/오답노트가 섞이지 않게
           wnNoteSeqHide();     // ver.5.61: 1명씩 공유 바도 함께 닫는다
           // ver.5.49: 오답노트에서 켜 두었던 색상 선택기를 통계표 범위에 맞게 되돌린다
@@ -17023,7 +16993,7 @@
         function ensurePvSimilarSets() {
           if (__pvSimilarLoaded) return Promise.resolve(PV_SIMILAR_SETS);
           if (__pvSimilarPromise) return __pvSimilarPromise;
-          __pvSimilarPromise = fetch("./data/pv-similar-sets.json?v=567", { cache: "no-cache" })
+          __pvSimilarPromise = fetch("./data/pv-similar-sets.json?v=568", { cache: "no-cache" })
             .then(function (res) { return res.json(); })
             .then(function (data) {
               PV_SIMILAR_SETS = Array.isArray(data) ? data : [];
@@ -20854,23 +20824,19 @@
         })();
 
         /* =========================================================================
-           ver.5.67 — 📝 유사출력
+           ver.5.68 — 📝 유사출력
            질문 통계(질문 순위)에서 고른 문항을 '원문항(좌) + 유사(우)' 또는 '유사문항만' 시험지로 출력한다.
            · 앞 페이지 = 문제, 맨 뒤 별도 페이지 = 해설(뒤 분리 · page-break-before: always)
            · 유사문항 = KaTeX 텍스트(data/pv-similar-sets.json), 원문항 = 교재 이미지 세트(data/pv-image-sets.json)
            · 특정 학생을 고르면 그 학생이 틀린 문항만 남고, 인쇄 머리글에 학생 이름이 들어간다.
            ========================================================================= */
-        var WSP_PREVIEW_SCALE = 0.42;
         var WSP_LAYOUTS = ["pair", "similar"];
-        var WSP_LABEL_H = 4.8;      // 번호 줄 높이(mm)
-        var WSP_ROW_GAP = 3.6;      // 세트 사이 여백(mm)
-        var WSP_Q_FONT = { pair: 3.7, similar: 3.9 };
-        var WSP_S_FONT = { pair: 3.15, similar: 3.35 };
         var wspState = { layout: "pair", phase: "both", picked: {}, extra: [] };
         var wspRankCache = [];
         var wspPreviewOn = false;     // 인쇄 미리보기 모달이 유사출력 문서를 보여 주는 중
         var wspPreviewPlan = null;
         var wspMeasureEl = null;
+        var wspMmHost = null;         // 인쇄 지면(mm)을 재현해 높이를 재는 격리된 틀
         var wspDataAsked = false;
         var wspBuildKey = "";
         var wspKatexCssText = "";
@@ -21206,22 +21172,117 @@
           return out;
         }
 
-        /* ── 지면 계산 (mm) ── */
-        function wspLayoutOf(orient) {
-          var o = orient === "landscape" ? "landscape" : "portrait";
-          var w = o === "landscape" ? 297 : 210;
-          var h = o === "landscape" ? 210 : 297;
-          var marginX = 9, marginTop = 8, headerH = 10, footerH = 10;
-          var contentW = w - marginX * 2;
-          var contentTop = marginTop + headerH + 3.5;
-          return {
-            orient: o, w: w, h: h, marginX: marginX, marginTop: marginTop,
-            headerH: headerH, footerH: footerH, contentW: contentW,
-            contentTop: contentTop, contentH: h - footerH - contentTop
-          };
-        }
+        /* ── ver.5.68: 지면(mm) 계산 ──
+           「오답 다시보기」와 똑같은 여백을 쓴다: 세로 A4 13mm 11mm 10mm · 지면 292mm,
+           가로 A4 10mm 10mm · 지면 205mm(#wrongNotePrintArea .odn-page 규칙과 같은 값). */
+        var WSP_MM = {
+          pageW: 210, pageH: 292, padX: 11, padT: 13, padB: 10,
+          landW: 297, landH: 205, landPadX: 10, landPadT: 10, landPadB: 10,
+          gutter: 3.5,        // 단 안쪽 여백(.odn-col padding) — 인쇄에서는 좌우 모두 3.5mm 들어간다
+          colPad: 3.5,
+          qPt: 10.5,          // 유사문항 본문(문제지) — pt 고정
+          qLh: 1.75,
+          sPt: 10,            // 해설 본문 — 문항마다 크기를 바꾸지 않는다(축소 금지)
+          sLh: 1.6,
+          rowGap: 5.25,       // 해설 세트 사이(점선 0.25mm + 위아래 여백)
+          ansBoxH: 12         // 원문항 '정답 ②' 상자 높이(mm)
+        };
 
-        function wspMeasureHeight(html, widthMm, cls, fontMm, lh) {
+        /* 유사출력 전용 CSS — 미리보기·인쇄·PDF 세 곳이 같은 규칙을 쓰도록 한 곳에 모은다 */
+        var WSP_CSS_RULES = [
+          /* .odn-mm — 화면에서 인쇄 지면(mm)을 그대로 재현하는 측정용 틀(화면 밖) */
+          ".odn-mm{position:absolute;left:-20000px;top:0;visibility:hidden;pointer-events:none;z-index:-1;}",
+          ".odn-mm .odn-page{width:210mm;height:292mm;box-sizing:border-box;padding:13mm 11mm 10mm;display:flex;flex-direction:column;",
+          "justify-content:space-between;background:#fff;color:#0f172a;text-align:left;border:none;box-shadow:none;border-radius:0;",
+          "font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;}",
+          ".odn-mm.odn-land .odn-page{width:297mm;height:205mm;padding:10mm 10mm;}",
+          ".odn-mm .odn-hdr{border-bottom-width:0.95mm;padding-bottom:2.2mm;margin-bottom:3.5mm;gap:2.5mm;}",
+          ".odn-mm .odn-logo{height:10.5mm;}",
+          ".odn-mm .odn-unit{font-size:12pt;padding:2mm 8mm;min-width:70mm;border-width:0.4mm;box-shadow:0.75mm 0.75mm 0 #475569;letter-spacing:0.4pt;}",
+          ".odn-mm .odn-meta{font-size:9.5pt;line-height:1.35;white-space:nowrap;}",
+          ".odn-mm .odn-col{padding:0 3.5mm;gap:3.5mm;}",
+          ".odn-mm .odn-col.odn-left{border-right-width:0.3mm;padding-left:0;}",
+          ".odn-mm .odn-col.odn-right{padding-right:0;}",
+          ".odn-mm .odn-img{max-height:114mm;}",
+          ".odn-mm.odn-land .odn-img{max-height:60mm;}",
+          ".odn-mm .odn-sol-img{max-height:73mm;}",
+          ".odn-mm.odn-land .odn-sol-img{max-height:42mm;}",
+          ".odn-mm .odn-sol-banner{font-size:10pt;padding:1.3mm 3mm;border-radius:0.8mm;letter-spacing:2pt;}",
+          ".odn-mm .odn-ftr{border-top-width:0.95mm;margin-top:2.5mm;padding-top:1.2mm;font-size:8pt;}",
+          /* 지면 안 배치 */
+          ".wsp-banner{margin-bottom:2.5mm;}",
+          ".wsp-sim-tag{font-size:8.5pt;line-height:1.3;font-weight:900;color:#4338ca;white-space:nowrap;}",
+          ".wsp-sim-body{font-family:'Noto Serif KR','Noto Serif CJK KR','NanumMyeongjo','Batang',serif;color:#0f172a;",
+          "font-size:10.5pt;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;}",
+          ".wsp-sim-body .katex{font-size:1.04em;}",
+          ".wsp-sol-flow{flex:1 1 auto;}",
+          ".wsp-sol-row{display:grid;grid-template-columns:1fr 1fr;align-items:start;}",
+          ".wsp-sol-row+.wsp-sol-row{border-top:0.25mm dashed #cbd5e1;padding-top:2.5mm;margin-top:2.5mm;}",
+          ".wsp-sol-cols{display:grid;grid-template-columns:1fr 1fr;align-items:start;}",
+          ".wsp-sol-block+.wsp-sol-block{border-top:0.25mm dashed #cbd5e1;padding-top:2.5mm;margin-top:2.5mm;}",
+          ".wsp-sol-cap{font-size:8.5pt;line-height:1.3;font-weight:900;color:#0f172a;margin-bottom:1.4mm;}",
+          ".wsp-sol-cap.sim{color:#4338ca;}",
+          ".wsp-sol-text{font-size:10pt;line-height:1.6;color:#1e293b;word-break:keep-all;overflow-wrap:anywhere;}",
+          ".wsp-sol-text .katex{font-size:1.03em;}",
+          ".wsp-sol-text .pv-sol-title{font-family:'Noto Sans KR',sans-serif;font-size:0.92em;font-weight:800;color:#4338ca;",
+          "background:#eef2ff;display:inline-block;padding:0.3mm 1.6mm;border-radius:0.8mm;margin:1.2mm 0 0.6mm 0;line-height:1.35;}",
+          ".wsp-sol-text .pv-sol-title:first-child{margin-top:0;}",
+          ".wsp-sol-text .pv-sol-math-block{font-size:inherit;background:#f8fafc;border:0.25mm solid #e2e8f0;border-radius:1mm;",
+          "padding:0.9mm 1.5mm;margin:0.8mm 0;overflow:hidden;}",
+          ".wsp-sol-text .pv-sol-math-block .katex-display{margin:0;text-align:center;}",
+          ".wsp-sol-text .pv-sol-case{padding-left:2mm;margin:0.4mm 0;}",
+          ".wsp-sol-text .pv-sol-line{margin:0.4mm 0;}",
+          ".wsp-ans-line{font-size:10pt;line-height:1.6;font-weight:900;color:#4338ca;margin:0 0 0.8mm 0;}",
+          ".wsp-ans-box{border:0.3mm solid #c7d2fe;background:#eef2ff;border-radius:1.5mm;display:flex;align-items:center;",
+          "justify-content:center;text-align:center;font-size:11pt;font-weight:900;color:#3730a3;padding:1mm;}",
+          ".wsp-missing{border:0.3mm dashed #cbd5e1;color:#64748b;display:flex;align-items:center;justify-content:center;",
+          "font-weight:700;text-align:center;font-size:8.5pt;line-height:1.4;padding:3mm 2mm;}",
+          /* 화면 미리보기 — 지면 비율(A4)대로 보여 준다 */
+          "@media screen{#wnPrintPreviewBody .wsp-sols{display:flex;flex-direction:column;gap:10px;align-items:center;}",
+          "#wnPrintPreviewBody .odn-page.wsp-odn-page{aspect-ratio:210/292;}",
+          "#wnPrintPreviewBody .odn-doc.odn-landscape .odn-page.wsp-odn-page{aspect-ratio:297/205;}}",
+          /* 인쇄 — 문제지는 쪽마다 넘기고, 해설은 맨 뒤 별도 쪽부터 */
+          "@media print{#wrongNotePrintArea .wsp-sols{page-break-before:always;break-before:page;}}"
+        ].join("");
+        (function injectWspCss() {
+          if (document.getElementById("wspOdnCss")) return;
+          var st = document.createElement("style");
+          st.id = "wspOdnCss";
+          st.textContent = WSP_CSS_RULES;
+          document.head.appendChild(st);
+        })();
+
+        /* PDF(캔버스)는 #wrongNotePrintArea 밖에서 그리므로, 인쇄 규칙(.odn-*)을 같은 값으로 다시 적는다 */
+        var WSP_PDF_ODN_CSS = [
+          ".odn-page{box-sizing:border-box;background:#fff;color:#0f172a;text-align:left;display:flex;flex-direction:column;",
+          "justify-content:space-between;font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;}",
+          ".odn-page.wsp-port{width:210mm;height:292mm;padding:13mm 11mm 10mm;}",
+          ".odn-page.wsp-land{width:297mm;height:205mm;padding:10mm 10mm;}",
+          ".odn-hdr{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;border-bottom:0.95mm solid #6b21a8;",
+          "padding-bottom:2.2mm;margin-bottom:3.5mm;gap:2.5mm;box-sizing:border-box;}",
+          ".odn-logo{height:10.5mm;width:auto;max-width:100%;object-fit:contain;object-position:left center;display:block;}",
+          ".odn-unit{background:#e2e8f0;border:0.4mm solid #334155;box-shadow:0.75mm 0.75mm 0 #475569;padding:2mm 8mm;min-width:70mm;",
+          "text-align:center;font-size:12pt;font-weight:900;color:#0f172a;letter-spacing:0.4pt;white-space:nowrap;box-sizing:border-box;}",
+          ".odn-meta{text-align:right;font-size:9.5pt;font-weight:800;color:#0f172a;line-height:1.35;white-space:nowrap;}",
+          ".odn-body{display:grid;grid-template-columns:1fr 1fr;flex:1;align-items:stretch;}",
+          ".odn-col{display:flex;flex-direction:column;gap:3.5mm;padding:0 3.5mm;min-width:0;box-sizing:border-box;}",
+          ".odn-col.odn-left{border-right:0.3mm solid #94a3b8;padding-left:0;}",
+          ".odn-col.odn-right{padding-right:0;}",
+          ".odn-img{width:100%;max-height:114mm;object-fit:contain;object-position:left top;display:block;}",
+          ".wsp-land .odn-img{max-height:60mm;}",
+          ".odn-sol-img{width:100%;max-height:73mm;object-fit:contain;object-position:left top;display:block;}",
+          ".wsp-land .odn-sol-img{max-height:42mm;}",
+          ".odn-sol-banner{background:linear-gradient(90deg,#0f766e,#1d4ed8);color:#fff;font-size:10pt;font-weight:900;",
+          "letter-spacing:2pt;padding:1.3mm 3mm;border-radius:0.8mm;text-align:center;}",
+          ".odn-ftr{border-top:0.95mm solid #6b21a8;margin-top:2.5mm;padding-top:1.2mm;text-align:center;font-size:8pt;",
+          "font-weight:700;color:#475569;}"
+        ].join("");
+        function wspPdfCss() { return WSP_PDF_ODN_CSS + WSP_CSS_RULES; }
+
+        function wspPt2mm(pt) { return pt * 25.4 / 72; }
+
+        /* ── 글자 높이 재기 — 인쇄와 같은 mm 폭·글자 크기로 잰다 ── */
+        function wspMeasureBox(cls, widthMm, fontMm, lh) {
           if (!wspMeasureEl || !wspMeasureEl.parentNode) {
             wspMeasureEl = document.createElement("div");
             wspMeasureEl.id = "wspMeasureBox";
@@ -21229,266 +21290,381 @@
               "font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;";
             document.body.appendChild(wspMeasureEl);
           }
-          wspMeasureEl.className = cls || "wsp-body";
+          wspMeasureEl.className = cls || "wsp-sim-body";
           wspMeasureEl.style.width = widthMm + "mm";
           wspMeasureEl.style.fontSize = fontMm + "mm";
           wspMeasureEl.style.lineHeight = String(lh || 1.6);
-          wspMeasureEl.innerHTML = html || "";
-          var hpx = wspMeasureEl.getBoundingClientRect().height;
-          return hpx * 25.4 / 96;
+          return wspMeasureEl;
+        }
+        function wspMeasureHeight(html, widthMm, cls, fontMm, lh) {
+          var el = wspMeasureBox(cls, widthMm, fontMm, lh);
+          el.innerHTML = html || "";
+          return el.getBoundingClientRect().height * 25.4 / 96;
         }
 
-        function wspSolBodyHtml(sim) {
-          if (!sim) return "";
-          var out = "";
-          if (sim.ans) out += '<div style="font-weight:900;color:#4338ca;">정답 ' + renderSimilarMathHtml(sim.ans) + "</div>";
-          if (sim.sol) out += '<div style="margin-top:0.8mm;">' + renderPvSimilarSolHtml(sim.sol) + "</div>";
+        /* ── 지면 실측 — 헤더·배너·꼬리를 그려 놓고 남는 높이를 잰다 ── */
+        function wspMetrics(orient) {
+          var land = orient === "landscape";
+          var pageW = land ? WSP_MM.landW : WSP_MM.pageW;
+          var padX = land ? WSP_MM.landPadX : WSP_MM.padX;
+          // 한 단의 글 폭 = (지면폭 - 좌우 여백) / 2 - 단 안쪽 여백(3.5mm) * 2. 인쇄 규칙
+          // #wrongNotePrintArea .odn-col{padding:0 3.5mm} 이 .odn-col.odn-left/.odn-right 의 0 보다 세서
+          // 양쪽 모두 3.5mm 가 들어간다 — 실제 지면(87.0mm)에 맞춰 0.4mm 여유를 둔다
+          var colW = Math.round(((pageW - padX * 2) / 2 - WSP_MM.colPad * 2 - 0.4) * 100) / 100;
+          if (!wspMmHost || !wspMmHost.parentNode) {
+            wspMmHost = document.createElement("div");
+            wspMmHost.id = "wspMmProbe";
+            document.body.appendChild(wspMmHost);
+          }
+          wspMmHost.className = "odn-mm" + (land ? " odn-land" : "");
+          wspMmHost.innerHTML = '<div class="odn-page">' +
+            '<div>' + wspOdnHeaderHtml({ unitLabel: "00. 단원", bookLabel: "교재", dateLabel: "" }, "problems") +
+              '<div class="wsp-banner"><div class="odn-sol-banner">정 답 과  해 설</div></div></div>' +
+            '<div class="odn-ftr">- 1 / 1 -</div></div>';
+          var host = wspMmHost;
+          var hdrEl = host.querySelector(".odn-hdr");
+          var bannerEl = host.querySelector(".wsp-banner");
+          var ftrEl = host.querySelector(".odn-ftr");
+          var mm = 25.4 / 96;
+          var hdrBottom = hdrEl ? hdrEl.getBoundingClientRect().bottom : 0;
+          var bannerBottom = bannerEl ? bannerEl.getBoundingClientRect().bottom : hdrBottom;
+          var ftrTop = ftrEl ? ftrEl.getBoundingClientRect().top : 0;
+          var capH = wspMeasureHeight("7번 유사문항 해설", colW, "wsp-sol-cap", wspPt2mm(8.5), 1.3) + 1.4;
+          var tagH = wspMeasureHeight("[7번 유사문항]", colW, "wsp-sim-tag", wspPt2mm(8.5), 1.3) + WSP_MM.gutter;
+          var ansH = wspMeasureHeight("정답 ①", colW, "wsp-ans-line", wspPt2mm(WSP_MM.sPt), WSP_MM.sLh) + 0.8;
+          return {
+            orient: land ? "landscape" : "portrait", land: land,
+            w: land ? WSP_MM.landW : WSP_MM.pageW,
+            h: land ? WSP_MM.landH : WSP_MM.pageH,
+            colW: colW,
+            // 아래 2mm 는 여유 — 마지막 줄의 수식이 줄 상자보다 조금 내려와도 꼬리줄에 닿지 않게
+            probAvail: Math.max(60, (ftrTop - hdrBottom) * mm - 2),
+            solAvail: Math.max(60, (ftrTop - bannerBottom) * mm - 2),
+            capH: capH, tagH: tagH, ansH: ansH
+          };
+        }
+
+        /* ── 머리글 — 오답 다시보기와 같은 .odn-hdr · .odn-logo(실제 로고) · .odn-unit · .odn-meta ── */
+        function wspOdnHeaderHtml(plan, kind) {
+          var unit = plan.unitLabel || plan.bookLabel || "유사문항";
+          var line1 = (kind === "solutions" ? "유사문항 해설" : "유사문항 문제") + (plan.student ? " · " + plan.student : "");
+          var bits = [];
+          if (plan.bookLabel && plan.bookLabel !== unit) bits.push(plan.bookLabel);
+          if (plan.className) bits.push(plan.className);
+          if (plan.dateLabel) bits.push(plan.dateLabel);
+          var line2 = bits.length ? bits.join(" · ") : "LSH수능수학연구소";
+          return '<div class="odn-hdr">' +
+            '<div><img class="odn-logo" src="' + WN_NOTE_LOGO_SRC + '" alt="LSH수능수학연구소" /></div>' +
+            '<div class="odn-unit">' + escapeHtml(unit) + "</div>" +
+            '<div class="odn-meta"><div>' + escapeHtml(line1) + "</div><div>" + escapeHtml(line2) + "</div></div>" +
+          "</div>";
+        }
+
+        /* ── 원문항 — 테두리 박스도, 위쪽 라벨도 없이 이미지 그대로 ── */
+        function wspOrigQImgHtml(it) {
+          if (!it.q) return '<div class="wsp-missing">' + escapeHtml(String(it.num)) + "번 원문항 문제 이미지가 없습니다.</div>";
+          var bw = wnNoteImgSrc(it.q);
+          return '<img class="odn-img' + (bw.wait ? " wnq-bw-wait" : "") + '" src="' + escapeAttr(bw.src) +
+            '" alt="' + escapeAttr(it.num + "번 원문항") + '" />';
+        }
+        function wspOrigSolHtml(it, M) {
+          if (it.a) {
+            var bw = wnNoteImgSrc(it.a);
+            return '<img class="odn-sol-img' + (bw.wait ? " wnq-bw-wait" : "") + '" src="' + escapeAttr(bw.src) +
+              '" style="height:' + (Math.round(wspOrigSolH(it, M) * 10) / 10) + 'mm" alt="' +
+              escapeAttr(it.num + "번 원문항 해설") + '" />';
+          }
+          if (it.quick) return '<div class="wsp-ans-box" style="height:' + WSP_MM.ansBoxH + 'mm">정답 ' + escapeHtml(it.quick) + "</div>";
+          return '<div class="wsp-missing">원문항 해설이 없습니다.</div>';
+        }
+        function wspOrigSolH(it, M) {
+          if (it.a) return Math.min(M.land ? 42 : 73, M.colW * wnStatsImgAspect(it.a, 0.4));
+          if (it.quick) return WSP_MM.ansBoxH;
+          return 12;
+        }
+
+        /* ── 유사문항 본문(문제지) — 줄 단위로만 끊는다. 글자 크기는 그대로(10.5pt) ── */
+        function wspSimQBodyHtml(it) {
+          var sim = it && it.sim;
+          if (!sim || !sim.q) return '<div class="wsp-missing">' + escapeHtml(String(it ? it.num : "")) + "번 유사문항이 없습니다.</div>";
+          return "<b>" + escapeHtml(String(it.num)) + ".</b> " + renderSimilarMathHtml(sim.q);
+        }
+        function wspSimQChunks(it, M) {
+          var body = wspSimQBodyHtml(it);
+          return wspChunkInline(body, M.colW, "wsp-sim-body", wspPt2mm(WSP_MM.qPt), WSP_MM.qLh, Math.max(30, M.probAvail - M.tagH));
+        }
+
+        /* ── 유사문항 해설 — 덩어리(줄) 단위로 나눈다. 글자 크기는 그대로(10pt) ── */
+        function wspSimSolParts(it, M) {
+          var sim = it && it.sim;
+          if (!sim) return { ansHtml: "", chunks: ['<div class="wsp-missing">유사문항 해설이 없습니다.</div>'], h: [12] };
+          var ansHtml = sim.ans ? '<div class="wsp-ans-line">정답 ' + renderSimilarMathHtml(sim.ans) + "</div>" : "";
+          var textHtml = sim.sol ? renderPvSimilarSolHtml(sim.sol) : "";
+          var maxH = Math.max(20, M.solAvail - M.capH - (ansHtml ? M.ansH : 0));
+          var chunks = textHtml ? wspChunkBlocks(textHtml, M.colW, "wsp-sol-text", wspPt2mm(WSP_MM.sPt), WSP_MM.sLh, maxH) : [""];
+          var hs = [];
+          for (var i = 0; i < chunks.length; i++) {
+            hs.push(chunks[i] ? wspMeasureHeight(chunks[i], M.colW, "wsp-sol-text", wspPt2mm(WSP_MM.sPt), WSP_MM.sLh) : 0);
+          }
+          return { ansHtml: ansHtml, chunks: chunks, h: hs };
+        }
+
+        /* html 을 maxH(mm) 안에 들어가게 여러 덩어리로 나눈다 — 축소하지 않고 다음 쪽으로 넘기기 위해서 */
+        function wspChunkBlocks(html, widthMm, cls, fontMm, lh, maxH) {
+          var box = wspMeasureBox(cls, widthMm, fontMm, lh);
+          box.innerHTML = html || "";
+          var kids = [], i;
+          for (i = 0; i < box.children.length; i++) kids.push(box.children[i]);
+          if (!kids.length) return [html || ""];
+          var mm = 25.4 / 96, hs = [], total = 0;
+          for (i = 0; i < kids.length; i++) {
+            var h = kids[i].getBoundingClientRect().height * mm;
+            try {
+              var cs = window.getComputedStyle(kids[i]);
+              h += (parseFloat(cs.marginTop) || 0) * mm + (parseFloat(cs.marginBottom) || 0) * mm;
+            } catch (eM) {}
+            hs.push(h);
+            total += h;
+          }
+          if (total <= maxH) return [html || ""];
+          // 쪽을 가득 채우는 식으로 나누고, 넘치는 나머지는 다음 쪽으로 넘긴다
+          var out = [], cur = "", curH = 0;
+          for (i = 0; i < kids.length; i++) {
+            if (curH > 0 && curH + hs[i] > maxH) {
+              out.push(cur);
+              cur = "";
+              curH = 0;
+            }
+            cur += kids[i].outerHTML;
+            curH += hs[i];
+          }
+          if (cur || !out.length) out.push(cur);
           return out;
         }
-
-        function wspHeaderTexts(plan, kind) {
-          var title;
-          if (plan.layoutName === "pair") {
-            title = kind === "solutions" ? "유사문항 출력 · 해설 (원문항 + 유사문항)" : "유사문항 출력 · 문제 (원문항 + 유사문항)";
-          } else {
-            title = kind === "solutions" ? "유사문항 출력 · 정답·해설 (유사문항만)" : "유사문항 출력 · 문제 (유사문항만)";
+        function wspChunkInline(html, widthMm, cls, fontMm, lh, maxH) {
+          var box = wspMeasureBox(cls, widthMm, fontMm, lh);
+          var mm = 25.4 / 96;
+          box.innerHTML = html || "";
+          if (box.getBoundingClientRect().height * mm <= maxH) return [html || ""];
+          var parts = String(html || "").split(/<br\s*\/?>/i);
+          if (parts.length < 2) return [html || ""];
+          var out = [], cur = "", i;
+          for (i = 0; i < parts.length; i++) {
+            var next = cur + (cur ? "<br>" : "") + parts[i];
+            box.innerHTML = next;
+            if (cur && box.getBoundingClientRect().height * mm > maxH) {
+              out.push(cur);
+              cur = parts[i];
+            } else {
+              cur = next;
+            }
           }
-          var parts = [];
-          if (plan.bookLabel) parts.push(plan.bookLabel);
-          if (plan.unitLabel) parts.push(plan.unitLabel);
-          var meta = parts.join(" · ");
-          var extra = [];
-          if (plan.className) extra.push(plan.className);
-          if (plan.dateLabel) extra.push(plan.dateLabel);
-          if (plan.student) extra.push("👤 " + plan.student);
-          if (extra.length) meta += "   |   " + extra.join(" · ");
-          return { title: escapeHtml(title), meta: escapeHtml(meta) };
+          if (cur) out.push(cur);
+          return out.length ? out : [html || ""];
         }
 
+        /* ── 출력 계획 — 1단 1문제(문제지) + 별도 해설 쪽(뒤 분리) ── */
         function wspPlanDoc(opts) {
           opts = opts || {};
           var layoutName = WSP_LAYOUTS.indexOf(opts.layout) !== -1 ? opts.layout : wspState.layout;
           var phase = opts.phase === "problems" ? "problems" : "both";
-          var L = wspLayoutOf(opts.orient || wnPrintOrientation);
+          var orient = opts.orient === "landscape" ? "landscape" : "portrait";
+          var M = wspMetrics(orient);
           var items = opts.items || [];
-          var qFont = WSP_Q_FONT[layoutName] || 3.7;
-          var sFont = WSP_S_FONT[layoutName] || 3.2;
           var plan = {
-            layoutName: layoutName, phase: phase, layout: L, items: items,
+            layoutName: layoutName, phase: phase, orient: orient, items: items,
+            layout: { orient: orient, w: M.w, h: M.h },
             bookLabel: opts.bookLabel || "", unitLabel: opts.unitLabel || "",
             className: opts.className || "", dateLabel: opts.dateLabel || "",
             student: opts.student || "", pages: []
           };
           if (!items.length) return plan;
+
+          /* 문제지 */
+          var i, k, it;
           if (layoutName === "pair") {
-            var gapLR = 5;
-            var leftW = Math.round((L.contentW - gapLR) * 0.46 * 100) / 100;
-            var rightW = Math.round((L.contentW - gapLR - leftW) * 100) / 100;
-            plan.leftW = leftW;
-            plan.rightW = rightW;
-            plan.gapLR = gapLR;
-            var page = null, y = 0, i, it;
             for (i = 0; i < items.length; i++) {
               it = items[i];
-              var imgH = it.q ? (leftW * wnStatsImgAspect(it.q, 0.5)) : 20;
-              var textH = (it.sim && it.sim.q) ? wspMeasureHeight(renderSimilarMathHtml(it.sim.q), rightW, "wsp-body", qFont, 1.62) : 0;
-              var bodyH = Math.max(imgH, textH, 6);
-              var scale = 1;
-              var fullH = WSP_LABEL_H + bodyH;
-              if (fullH > L.contentH) { scale = L.contentH / fullH; fullH = L.contentH; }
-              if (!page || y + fullH > L.contentH + 0.01) {
-                page = { kind: "problems", rows: [] };
-                plan.pages.push(page);
-                y = L.contentTop;
-              }
-              page.rows.push({ item: it, y: y, h: fullH, bodyH: bodyH, imgH: imgH, textH: textH, scale: scale, leftW: leftW, rightW: rightW, gapLR: gapLR });
-              y += fullH + WSP_ROW_GAP;
-            }
-            if (phase === "both") {
-              page = null;
-              y = 0;
-              for (i = 0; i < items.length; i++) {
-                it = items[i];
-                var solImgH = it.a ? (leftW * wnStatsImgAspect(it.a, 0.34)) : 24;
-                var solHtml = wspSolBodyHtml(it.sim);
-                var solTextH = solHtml ? wspMeasureHeight(solHtml, rightW, "wsp-sol", sFont, 1.55) : 0;
-                var bodyH2 = Math.max(solImgH, solTextH, 6);
-                var scale2 = 1;
-                var fullH2 = WSP_LABEL_H + bodyH2;
-                if (fullH2 > L.contentH) { scale2 = L.contentH / fullH2; fullH2 = L.contentH; }
-                if (!page || y + fullH2 > L.contentH + 0.01) {
-                  page = { kind: "solutions", rows: [] };
-                  plan.pages.push(page);
-                  y = L.contentTop;
-                }
-                page.rows.push({ item: it, y: y, h: fullH2, bodyH: bodyH2, imgH: solImgH, textH: solTextH, scale: scale2, leftW: leftW, rightW: rightW, gapLR: gapLR });
-                y += fullH2 + WSP_ROW_GAP;
+              var qChunks = wspSimQChunks(it, M);
+              var imgHtml = wspOrigQImgHtml(it);
+              for (k = 0; k < qChunks.length; k++) {
+                plan.pages.push({
+                  kind: "problems", layout: "pair",
+                  left: k === 0 ? { imgHtml: imgHtml } : null,
+                  right: { num: it.num, bodyHtml: qChunks[k], cont: k > 0 }
+                });
               }
             }
           } else {
-            var gapCol = 5;
-            var colW = Math.round((L.contentW - gapCol) / 2 * 100) / 100;
-            plan.colW = colW;
-            plan.gapCol = gapCol;
-            var fillCols = function (kind) {
-              var isSol = kind === "solutions";
-              var fnt = isSol ? sFont : qFont;
-              var lh = isSol ? 1.55 : 1.62;
-              var p = { kind: kind, cols: [[], []], used: [0, 0] };
-              plan.pages.push(p);
-              var col = 0;
-              for (var n = 0; n < items.length; n++) {
-                var item = items[n];
-                var body = isSol ? wspSolBodyHtml(item.sim) : renderSimilarMathHtml(item.sim ? item.sim.q : "");
-                var textH = wspMeasureHeight(body, colW, isSol ? "wsp-sol" : "wsp-body", fnt, lh);
-                var sc = 1;
-                var fh = WSP_LABEL_H + textH + 1.2;
-                if (fh > L.contentH) { sc = L.contentH / fh; fh = L.contentH; }
-                if (p.used[col] + fh > L.contentH + 0.01) {
-                  if (col === 0) {
-                    col = 1;
-                  } else {
-                    p = { kind: kind, cols: [[], []], used: [0, 0] };
-                    plan.pages.push(p);
-                    col = 0;
-                  }
+            var page = null;
+            for (i = 0; i < items.length; i++) {
+              it = items[i];
+              var chunks = wspSimQChunks(it, M);
+              if (chunks.length > 1) {
+                page = null;
+                for (k = 0; k < chunks.length; k++) {
+                  plan.pages.push({
+                    kind: "problems", layout: "similar",
+                    left: { num: it.num, bodyHtml: chunks[k], cont: k > 0 }, right: null
+                  });
                 }
-                p.cols[col].push({ item: item, y: L.contentTop + p.used[col], h: fh, textH: textH, scale: sc, body: body });
-                p.used[col] += fh + WSP_ROW_GAP;
+                continue;
               }
+              if (!page || page.slot >= 2) {
+                page = { kind: "problems", layout: "similar", left: null, right: null, slot: 0 };
+                plan.pages.push(page);
+              }
+              var slot = { num: it.num, bodyHtml: chunks[0], cont: false };
+              if (page.slot === 0) { page.left = slot; page.slot = 1; }
+              else { page.right = slot; page.slot = 2; }
+            }
+          }
+
+          if (phase !== "both") return plan;
+
+          /* 해설 — 맨 뒤 별도 쪽. 축소 없이 10pt 고정 */
+          if (layoutName === "pair") {
+            var rows = [];
+            for (i = 0; i < items.length; i++) {
+              it = items[i];
+              var parts = wspSimSolParts(it, M);
+              var leftHtml = '<div class="wsp-sol-cap">' + escapeHtml(String(it.num)) + "번 원문항 해설</div>" + wspOrigSolHtml(it, M);
+              var leftH = M.capH + wspOrigSolH(it, M);
+              var rightCap = '<div class="wsp-sol-cap sim">' + escapeHtml(String(it.num)) + "번 유사문항 해설</div>";
+              var firstH = M.capH + (parts.ansHtml ? M.ansH : 0) + parts.h[0];
+              rows.push({
+                h: Math.max(leftH, firstH), leftHtml: leftHtml,
+                rightHtml: rightCap + parts.ansHtml + '<div class="wsp-sol-text">' + parts.chunks[0] + "</div>"
+              });
+              for (k = 1; k < parts.chunks.length; k++) {
+                rows.push({
+                  h: M.capH + parts.h[k], leftHtml: "",
+                  rightHtml: '<div class="wsp-sol-cap sim">' + escapeHtml(String(it.num)) + "번 유사문항 해설 (계속)</div>" +
+                    '<div class="wsp-sol-text">' + parts.chunks[k] + "</div>"
+                });
+              }
+            }
+            var cur = null, used = 0;
+            for (i = 0; i < rows.length; i++) {
+              var r = rows[i];
+              var gap = (cur && cur.rows.length) ? WSP_MM.rowGap : 0;
+              if (!cur || (cur.rows.length && used + gap + r.h > M.solAvail + 0.01)) {
+                cur = { kind: "solutions", layout: "pair", rows: [] };
+                plan.pages.push(cur);
+                used = 0;
+                gap = 0;
+              }
+              cur.rows.push(r);
+              used += gap + r.h;
+            }
+          } else {
+            var sp = null;
+            var placeBlock = function (blk) {
+              for (var c = 0; c < 2; c++) {
+                if (!sp) { sp = { kind: "solutions", layout: "similar", cols: [[], []], used: [0, 0] }; plan.pages.push(sp); }
+                var add = (sp.cols[c].length ? WSP_MM.rowGap : 0) + blk.h;
+                if (sp.used[c] + add <= M.solAvail + 0.01) {
+                  sp.cols[c].push(blk);
+                  sp.used[c] += add;
+                  return;
+                }
+              }
+              sp = { kind: "solutions", layout: "similar", cols: [[], []], used: [0, 0] };
+              plan.pages.push(sp);
+              sp.cols[0].push(blk);
+              sp.used[0] = blk.h;
             };
-            fillCols("problems");
-            if (phase === "both") fillCols("solutions");
+            for (i = 0; i < items.length; i++) {
+              it = items[i];
+              var p2 = wspSimSolParts(it, M);
+              for (k = 0; k < p2.chunks.length; k++) {
+                var capText = String(it.num) + "번 정답·해설" + (k > 0 ? " (계속)" : "");
+                placeBlock({
+                  h: M.capH + (k === 0 && p2.ansHtml ? M.ansH : 0) + p2.h[k],
+                  html: '<div class="wsp-sol-cap sim">' + escapeHtml(capText) + "</div>" +
+                    (k === 0 ? p2.ansHtml : "") + '<div class="wsp-sol-text">' + p2.chunks[k] + "</div>"
+                });
+              }
+            }
           }
           return plan;
         }
 
-        function wspPairRowHtml(row, plan, kind) {
-          var L = plan.layout;
-          var it = row.item;
-          var labelH = WSP_LABEL_H;
-          var leftW = row.leftW, rightW = row.rightW, gapLR = row.gapLR;
-          var innerH = labelH + row.bodyH;
-          var leftLabel = kind === "solutions"
-            ? (it.num + "번 원문항 해설")
-            : (it.num + "번 원문항" + (it.count ? " · " + it.count + "명" : ""));
-          var rightLabel = kind === "solutions" ? (it.num + "번 유사문항 해설") : (it.num + "번 유사문항");
-          var html = '<div class="wsp-row" style="left:' + L.marginX + 'mm;top:' + row.y + 'mm;width:' + L.contentW + 'mm;height:' + row.h + 'mm;">' +
-            '<div style="position:absolute;left:0;top:0;width:' + L.contentW + 'mm;height:' + innerH + 'mm;' +
-              (row.scale !== 1 ? "transform:scale(" + row.scale + ");transform-origin:top left;" : "") + '">' +
-              '<div class="wsp-label" style="position:absolute;left:0;top:0;width:' + leftW + 'mm;height:' + labelH +
-                'mm;line-height:' + labelH + 'mm;font-size:3.05mm;">' + escapeHtml(leftLabel) + "</div>" +
-              '<div class="wsp-label" style="position:absolute;left:' + (leftW + gapLR) + 'mm;top:0;width:' + rightW +
-                'mm;height:' + labelH + 'mm;line-height:' + labelH + 'mm;font-size:3.05mm;color:#4338ca;">' + escapeHtml(rightLabel) + "</div>";
-          if (kind === "problems") {
-            html += '<div style="position:absolute;left:0;top:' + labelH + 'mm;width:' + leftW + 'mm;height:' + row.bodyH + 'mm;">' +
-              wnqImgHtml(it.q, 0, row.imgH, leftW, it.num + "번 원문항", it.num + "번") + "</div>" +
-              '<div class="wsp-body" style="position:absolute;left:' + (leftW + gapLR) + 'mm;top:' + labelH + 'mm;width:' + rightW +
-                'mm;font-size:' + WSP_Q_FONT[plan.layoutName] + 'mm;line-height:1.62;">' +
-                renderSimilarMathHtml(it.sim ? it.sim.q : "") + "</div>";
-          } else {
-            var leftInner;
-            if (it.a) {
-              leftInner = wnqImgHtml(it.a, 0, row.imgH, leftW, it.num + "번 해설", it.num + "번 해설");
-            } else if (it.quick) {
-              leftInner = '<div class="wsp-quick" style="width:' + leftW + 'mm;height:' + Math.min(row.imgH, 24) + 'mm;font-size:6mm;">정답 ' +
-                escapeHtml(it.quick) + "</div>";
+        /* ── 쪽 HTML ── */
+        function wspSlotHtml(slot) {
+          if (!slot) return "";
+          if (slot.imgHtml) return slot.imgHtml;
+          return '<div class="wsp-sim-tag">[' + escapeHtml(String(slot.num)) + "번 유사문항" + (slot.cont ? " (계속)" : "") + "]</div>" +
+            '<div class="wsp-sim-body">' + slot.bodyHtml + "</div>";
+        }
+
+        function wspPageHtml(pg, plan, pageNo, total) {
+          var land = plan.orient === "landscape";
+          var html = '<div class="odn-page wsp-odn-page ' + (land ? "wsp-land" : "wsp-port") + '">';
+          if (pg.kind === "solutions") {
+            html += wspOdnHeaderHtml(plan, "solutions") +
+              '<div class="wsp-banner"><div class="odn-sol-banner">정 답 과  해 설</div></div>' +
+              '<div class="wsp-sol-flow">';
+            if (pg.layout === "pair") {
+              for (var i = 0; i < pg.rows.length; i++) {
+                var r = pg.rows[i];
+                html += '<div class="wsp-sol-row">' +
+                  '<div class="odn-col odn-left" style="gap:0">' + (r.leftHtml || "") + "</div>" +
+                  '<div class="odn-col odn-right" style="gap:0">' + (r.rightHtml || "") + "</div>" +
+                "</div>";
+              }
             } else {
-              leftInner = '<div class="wsp-missing" style="width:' + leftW + 'mm;height:' + Math.min(row.imgH, 20) +
-                'mm;">원문항 해설 이미지 없음</div>';
+              html += '<div class="wsp-sol-cols">';
+              for (var c = 0; c < 2; c++) {
+                html += '<div class="odn-col ' + (c === 0 ? "odn-left" : "odn-right") + '" style="gap:0">';
+                for (var k = 0; k < pg.cols[c].length; k++) html += '<div class="wsp-sol-block">' + pg.cols[c][k].html + "</div>";
+                html += "</div>";
+              }
+              html += "</div>";
             }
-            html += '<div style="position:absolute;left:0;top:' + labelH + 'mm;width:' + leftW + 'mm;height:' + row.bodyH + 'mm;">' + leftInner + "</div>" +
-              '<div class="wsp-sol" style="position:absolute;left:' + (leftW + gapLR) + 'mm;top:' + labelH + 'mm;width:' + rightW +
-                'mm;font-size:' + WSP_S_FONT[plan.layoutName] + 'mm;line-height:1.55;">' + wspSolBodyHtml(it.sim) + "</div>";
-          }
-          html += "</div></div>";
-          return html;
-        }
-
-        function wspColBlockHtml(entry, plan, kind, colIndex) {
-          var L = plan.layout;
-          var it = entry.item;
-          var x = L.marginX + colIndex * (plan.colW + plan.gapCol);
-          var innerH = WSP_LABEL_H + entry.textH + 1.2;
-          var isSol = kind === "solutions";
-          var label = isSol
-            ? (it.num + "번 정답·해설")
-            : (it.num + "번 유사문항" + (it.count ? " · " + it.count + "명" : ""));
-          var html = '<div class="wsp-row" style="left:' + x + 'mm;top:' + entry.y + 'mm;width:' + plan.colW + 'mm;height:' + entry.h + 'mm;">' +
-            '<div style="position:absolute;left:0;top:0;width:' + plan.colW + 'mm;height:' + innerH + 'mm;' +
-              (entry.scale !== 1 ? "transform:scale(" + entry.scale + ");transform-origin:top left;" : "") + '">' +
-              '<div class="wsp-label" style="height:' + WSP_LABEL_H + 'mm;line-height:' + WSP_LABEL_H + 'mm;font-size:3.05mm;' +
-                (isSol ? "color:#4338ca;" : "") + '">' + escapeHtml(label) + "</div>" +
-              '<div class="' + (isSol ? "wsp-sol" : "wsp-body") + '" style="position:absolute;left:0;top:' + WSP_LABEL_H +
-                'mm;width:' + plan.colW + 'mm;font-size:' + (isSol ? WSP_S_FONT[plan.layoutName] : WSP_Q_FONT[plan.layoutName]) +
-                'mm;line-height:' + (isSol ? 1.55 : 1.62) + ';">' + (entry.body || "") + "</div>" +
-            "</div></div>";
-          return html;
-        }
-
-        function wspPageHtml(pg, plan, pageNo, total, opts) {
-          opts = opts || {};
-          var L = plan.layout;
-          var preview = !!opts.preview;
-          var head = wspHeaderTexts(plan, pg.kind);
-          var inner = '<div class="wsp-page" style="width:' + L.w + 'mm;height:' + L.h + 'mm;' +
-            (preview ? "transform:scale(" + WSP_PREVIEW_SCALE + ");transform-origin:top left;" : "") + '">';
-          inner += '<div style="position:absolute;left:' + L.marginX + 'mm;top:' + L.marginTop + 'mm;width:' + L.contentW +
-            'mm;height:' + L.headerH + 'mm;border-bottom:0.6mm solid #6b21a8;box-sizing:border-box;">' +
-            '<div style="font-size:4.1mm;font-weight:900;line-height:' + (L.headerH - 2.6) + 'mm;color:#0f172a;white-space:nowrap;overflow:hidden;">' +
-              head.title + "</div>" +
-            '<div style="position:absolute;right:0;bottom:1.2mm;font-size:2.85mm;font-weight:700;color:#475569;white-space:nowrap;overflow:hidden;max-width:186mm;">' +
-              head.meta + "</div>" +
-            "</div>";
-          if (plan.layoutName === "pair") {
-            inner += '<div style="position:absolute;left:' + (L.marginX + plan.leftW + plan.gapLR / 2) + 'mm;top:' + L.contentTop +
-              'mm;height:' + L.contentH + 'mm;border-left:0.25mm dashed #cbd5e1;"></div>';
-            for (var r = 0; r < pg.rows.length; r++) inner += wspPairRowHtml(pg.rows[r], plan, pg.kind);
+            html += "</div>";
           } else {
-            inner += '<div style="position:absolute;left:' + (L.marginX + plan.colW + plan.gapCol / 2) + 'mm;top:' + L.contentTop +
-              'mm;height:' + L.contentH + 'mm;border-left:0.25mm dashed #cbd5e1;"></div>';
-            for (var c = 0; c < 2; c++) {
-              for (var k = 0; k < pg.cols[c].length; k++) inner += wspColBlockHtml(pg.cols[c][k], plan, pg.kind, c);
-            }
+            html += wspOdnHeaderHtml(plan, "problems") +
+              '<div class="odn-body">' +
+                '<div class="odn-col odn-left">' + wspSlotHtml(pg.left) + "</div>" +
+                '<div class="odn-col odn-right">' + wspSlotHtml(pg.right) + "</div>" +
+              "</div>";
           }
-          inner += '<div style="position:absolute;left:0;right:0;bottom:2.6mm;text-align:center;font-size:2.85mm;font-weight:700;color:#475569;">- ' +
-            pageNo + " / " + total + " -</div>";
-          inner += "</div>";
-          if (!preview) return inner;
-          return '<div class="wsp-sheet" style="width:' + (L.w * WSP_PREVIEW_SCALE) + 'mm;height:' + (L.h * WSP_PREVIEW_SCALE) + 'mm;">' + inner + "</div>";
+          html += '<div class="odn-ftr">- ' + pageNo + " / " + total + " -</div></div>";
+          return html;
         }
 
-        function wspDocHtml(plan, opts) {
-          opts = opts || {};
+        function wspDocHtml(plan) {
           var total = plan.pages.length;
-          var doc = '<div class="wsp-doc">';
+          var doc = '<div class="odn-doc' + (plan.orient === "landscape" ? " odn-landscape" : "") + '">';
           var solsStarted = false;
-          for (var p = 0; p < plan.pages.length; p++) {
+          for (var p = 0; p < total; p++) {
             var pg = plan.pages[p];
             if (pg.kind === "solutions" && !solsStarted) { doc += '<div class="wsp-sols">'; solsStarted = true; }
-            doc += wspPageHtml(pg, plan, p + 1, total, opts);
+            doc += wspPageHtml(pg, plan, p + 1, total);
           }
           if (solsStarted) doc += "</div>";
-          doc += "</div>";
-          return doc;
+          return doc + "</div>";
         }
 
         function wspCurrentPlan() {
           var f = wspFilters();
+          var today = new Date();
+          var todayLabel = today.getFullYear() + "." + ("0" + (today.getMonth() + 1)).slice(-2) + "." + ("0" + today.getDate()).slice(-2);
           return wspPlanDoc({
             layout: wspState.layout, phase: wspState.phase, orient: wnPrintOrientation,
             items: wspItemsForDoc(),
-            bookLabel: f.book ? formatBookShortName(f.book) : "",
+            bookLabel: f.book ? String(f.book) : "",
             unitLabel: f.unit,
             className: f.classNameFilter,
-            dateLabel: f.dateFilter ? wnDateShort(f.dateFilter) : "",
+            dateLabel: f.dateFilter ? wnDateShort(f.dateFilter) : todayLabel,
             student: f.student
           });
         }
 
         function wspImagesReady(area) {
           if (!area) return true;
-          var imgs = area.querySelectorAll("img.wnq-img");
+          var imgs = area.querySelectorAll("img.odn-img, img.odn-sol-img, img.wnq-img");
           for (var i = 0; i < imgs.length; i++) {
             if (!imgs[i].complete || !imgs[i].naturalWidth) return false;
           }
@@ -21529,8 +21705,8 @@
             if (pa) pa.innerHTML = "";
             return;
           }
-          if (bodyEl) bodyEl.innerHTML = wspDocHtml(plan, { preview: true });
-          if (pa) pa.innerHTML = wspDocHtml(plan, { preview: false });
+          if (bodyEl) bodyEl.innerHTML = wspDocHtml(plan);
+          if (pa) pa.innerHTML = wspDocHtml(plan);
           var problems = 0, sols = 0;
           for (var i = 0; i < plan.pages.length; i++) {
             if (plan.pages[i].kind === "solutions") sols += 1;
@@ -21599,6 +21775,7 @@
           if (statusEl) statusEl.textContent = "";
           wspPreviewPlan = plan;
           renderWnSimilarPrintPreview(false);
+          wspWaitFonts();
           var modal = document.getElementById("wnPrintPreviewModal");
           if (modal) modal.classList.remove("hidden");
           var bodyBox = document.getElementById("wnPrintPreviewBody");
@@ -21606,13 +21783,28 @@
         }
         window.wspOpenPrintPreview = wspOpenPrintPreview;
 
+        /* ── 명조체(Noto Serif KR)가 늦게 도착하면 줄 수가 달라져 지면 계산이 어긋난다.
+           글꼴이 다 올라온 뒤 한 번 다시 그려 쪽 나눔을 바로잡는다. ── */
+        var wspFontRerender = false;
+        function wspWaitFonts() {
+          if (wspFontRerender) return;
+          if (!document.fonts || !document.fonts.status || document.fonts.status === "loaded") return;
+          wspFontRerender = true;
+          try {
+            document.fonts.ready.then(function () {
+              wspFontRerender = false;
+              if (wspPreviewOn) renderWnSimilarPrintPreview(false);
+            })["catch"](function () { wspFontRerender = false; });
+          } catch (eFont) { wspFontRerender = false; }
+        }
+
         function printWnSimilarNow() {
           var plan = wspPreviewPlan || wspCurrentPlan();
           if (!plan.items.length) { showToast("출력할 문항을 먼저 체크해 주세요."); return; }
           applyWnPrintOrientation(wnPrintOrientation, { persist: false });
           var printArea = document.getElementById("wrongNotePrintArea");
           if (!printArea) { showToast("⚠️ 인쇄 영역을 찾지 못했어요."); return; }
-          if (!printArea.querySelector(".wsp-page")) printArea.innerHTML = wspDocHtml(plan, { preview: false });
+          if (!printArea.querySelector(".odn-page")) printArea.innerHTML = wspDocHtml(plan);
           if (!wspImagesReady(printArea)) {
             showToast("🖼️ 원문항 이미지를 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.");
             return;
@@ -21644,26 +21836,7 @@
         }
 
         /* ── PDF 저장/공유 — 지면 HTML을 150dpi 그림으로 그려 A4 PDF로 묶는다 ── */
-        var WSP_PDF_CSS = ".wsp-page{position:relative;overflow:hidden;box-sizing:border-box;background:#ffffff;color:#0f172a;text-align:left;" +
-          "font-family:'Noto Sans KR','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;}" +
-          ".wsp-row{position:absolute;left:0;overflow:hidden;}" +
-          ".wsp-label{font-weight:900;color:#0f172a;overflow:hidden;white-space:nowrap;}" +
-          ".wsp-body,.wsp-sol{color:#0f172a;word-break:keep-all;overflow-wrap:anywhere;}" +
-          ".wsp-sol{color:#1e293b;}.wsp-body .katex,.wsp-sol .katex{font-size:1.02em;}" +
-          ".wsp-sol .pv-sol-title{font-family:inherit;font-size:0.9em;font-weight:800;color:#4338ca;background:#eef2ff;display:inline-block;" +
-          "padding:0.4mm 1.8mm;border-radius:1mm;margin:1.4mm 0 0.7mm 0;}" +
-          ".wsp-sol .pv-sol-title:first-child{margin-top:0;}" +
-          ".wsp-sol .pv-sol-math-block{background:#f8fafc;border:0.25mm solid #e2e8f0;border-radius:1.2mm;padding:1mm 1.8mm;margin:0.9mm 0;}" +
-          ".wsp-sol .pv-sol-math-block .katex-display{margin:0;text-align:center;}" +
-          ".wsp-sol .pv-sol-case{padding-left:2.2mm;margin:0.5mm 0;}" +
-          ".wsp-sol .pv-sol-line{margin:0.5mm 0;}" +
-          ".wsp-quick{border:0.3mm solid #c7d2fe;background:#eef2ff;border-radius:2mm;display:flex;align-items:center;justify-content:center;" +
-          "text-align:center;font-weight:900;color:#3730a3;}" +
-          ".wsp-missing{border:0.3mm dashed #cbd5e1;color:#64748b;display:flex;align-items:center;justify-content:center;font-weight:700;" +
-          "text-align:center;font-size:3mm;}" +
-          ".wnq-img{display:block;object-fit:contain;object-position:left top;}" +
-          ".wnq-missing{border:0.3mm dashed #cbd5e1;color:#64748b;display:flex;align-items:center;justify-content:center;font-weight:700;text-align:center;}" +
-          ".wsp-quick div,.wsp-missing div{display:block;}";
+
 
         function wspEnsureKatexCss() {
           if (wspKatexCssText) return Promise.resolve(wspKatexCssText);
@@ -21743,7 +21916,7 @@
               '<foreignObject x="0" y="0" width="' + pxW + '" height="' + pxH + '">' +
               '<div xmlns="http://www.w3.org/1999/xhtml" style="width:' + pxW + 'px;height:' + pxH +
                 'px;overflow:hidden;background:#ffffff;">' +
-                "<style>" + wspXmlText(katexCss || "") + WSP_PDF_CSS + "</style>" +
+                "<style>" + wspXmlText(katexCss || "") + wspPdfCss() + "</style>" +
                 '<div style="width:' + baseW + 'px;height:' + baseH + 'px;transform:scale(' + k +
                   ');transform-origin:top left;">' + xhtml + "</div>" +
               "</div></foreignObject></svg>";
@@ -21787,7 +21960,7 @@
           var k = 150 / 96;
           var pxW = Math.round(Math.round(L.w * 96 / 25.4) * k);
           var pxH = Math.round(Math.round(L.h * 96 / 25.4) * k);
-          var urls = [];
+          var urls = [WN_NOTE_LOGO_SRC];   // 머리글 로고도 그림 안에 넣어야 PDF 에서 깨지지 않는다
           for (var i = 0; i < plan.items.length; i++) {
             if (plan.items[i].q) urls.push(plan.items[i].q);
             if (plan.items[i].a) urls.push(plan.items[i].a);
