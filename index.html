@@ -610,6 +610,14 @@
       width: clamp(9px, 2.6vw, 12px);
       height: clamp(9px, 2.6vw, 12px);
     }
+    /* ver.5.64: 방문자 배지 길게 누르기 — 아이폰 사파리 선택·콜아웃 메뉴(길게 누르면 뜨는 메뉴) 방지 */
+    #todayVisitorBadgeBtn {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      user-select: none;
+      touch-action: manipulation;
+    }
     #headerRightGroup {
       gap: clamp(3px, 1.2vw, 6px);
     }
@@ -1911,7 +1919,7 @@
               <button id="csatDdayPillBtn" type="button" class="px-2 py-0.5 rounded-full bg-slate-900 border border-amber-400/70 text-amber-300 text-[10px] font-black tracking-tight shadow-sm whitespace-nowrap flex-shrink-0 hover:opacity-90 active:scale-95 transition" title="터치하면 2028/2029/2030 수능 전환">
                 수능 D-363
               </button>
-              <button id="todayVisitorBadgeBtn" type="button" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 text-[10px] font-black leading-none shadow-sm hover:bg-emerald-100 active:scale-95 transition whitespace-nowrap flex-shrink-0" title="오늘 방문한 학생 수 (터치하면 누적 방문수 표시)">
+              <button id="todayVisitorBadgeBtn" type="button" class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-300 text-emerald-700 text-[10px] font-black leading-none shadow-sm hover:bg-emerald-100 active:scale-95 transition whitespace-nowrap flex-shrink-0 select-none" title="오늘 방문한 학생 수 (터치하면 누적 방문수 · 길게 누르면 로그인 통계)">
                 <svg class="w-3 h-3 fill-current" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 10a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8a7 7 0 0 1 14 0H3z"/></svg>
                 <span id="todayVisitorCountText">-</span>
               </button>
@@ -2490,7 +2498,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.63</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.64</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3209,6 +3217,63 @@
       <button id="verifyAdminPinBtn" type="button" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-xs shadow-md transition">
         확인하고 공지 수정하기
       </button>
+    </div>
+  </div>
+
+  <!-- MODAL 12-E: 로그인 통계 (ver.5.64 — 상단 방문자 숫자(👥)를 길게 누르면 선생님 비번 확인 후 열린다) -->
+  <div id="loginStatsModal" class="fixed inset-0 z-[95] hidden bg-black/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4" role="dialog" aria-modal="true" aria-label="로그인 통계">
+    <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-indigo-200 flex flex-col max-h-[92vh]">
+      <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-4 py-3 text-white flex items-center justify-between gap-2 flex-shrink-0">
+        <div class="min-w-0">
+          <h3 class="text-sm font-black leading-tight">📊 로그인 통계</h3>
+          <p class="text-[10px] font-bold text-indigo-100 leading-tight">자동 접속 포함 · 선생님 전용</p>
+        </div>
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <button id="pvLoginStatsRefreshBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white/20 hover:bg-white/30 text-[11px] font-black whitespace-nowrap transition" title="통계를 다시 불러옵니다">🔄 새로고침</button>
+          <button id="closeLoginStatsBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+      </div>
+      <div class="p-3 space-y-2.5 overflow-y-auto flex-1 bg-slate-50/70">
+        <!-- 오늘 / 누적 구분 탭 (ver.5.64) -->
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-200/70">
+          <button id="loginStatsTodayTabBtn" type="button" class="py-1.5 rounded-xl text-[11px] font-black transition bg-white text-emerald-700 shadow-sm">🟢 오늘 방문자 (0명)</button>
+          <button id="loginStatsTotalTabBtn" type="button" class="py-1.5 rounded-xl text-[11px] font-black transition text-slate-600">📊 누적 방문자 (0명)</button>
+        </div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-2 py-1.5">
+            <p class="text-[9px] font-black text-emerald-700">오늘 접속</p>
+            <p id="pvLoginStatsToday" class="text-base font-black text-emerald-700 leading-tight">-</p>
+          </div>
+          <div class="rounded-xl border border-indigo-100 bg-white px-2 py-1.5">
+            <p class="text-[9px] font-black text-slate-500">누적 횟수</p>
+            <p id="pvLoginStatsTotal" class="text-base font-black text-slate-800 leading-tight">-</p>
+          </div>
+          <div class="rounded-xl border border-rose-100 bg-white px-2 py-1.5">
+            <p class="text-[9px] font-black text-slate-500">미접속</p>
+            <p id="pvLoginStatsMissing" class="text-base font-black text-rose-600 leading-tight">-</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <select id="pvLoginStatsClassSelect" class="w-full rounded-xl border border-indigo-200 bg-white px-2 py-1.5 text-[11px] font-extrabold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">전체 반</option>
+          </select>
+          <select id="pvLoginStatsSortSelect" class="w-full rounded-xl border border-indigo-200 bg-white px-2 py-1.5 text-[11px] font-extrabold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="recent">최근 로그인 순</option>
+            <option value="count">누적 횟수 많은 순</option>
+            <option value="name">이름순</option>
+          </select>
+        </div>
+        <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
+          <div class="grid grid-cols-[1fr_4.2rem_5.2rem] gap-1 px-2.5 py-1.5 bg-slate-800 text-white">
+            <span class="text-[10px] font-black">학생 (반)</span>
+            <span class="text-[10px] font-black text-center">누적</span>
+            <span class="text-[10px] font-black text-right">최근 로그인</span>
+          </div>
+          <div id="pvLoginStatsList" class="max-h-[44vh] overflow-y-auto divide-y divide-slate-100"></div>
+        </div>
+        <p id="pvLoginStatsNote" class="text-[9px] font-bold text-slate-400 leading-snug">로그인·자동 접속할 때마다 1회씩 기록합니다. (선생님 9037 제외)</p>
+        <p class="text-[10px] font-black text-indigo-600 leading-snug">상단 방문자 숫자(👥)를 길게 누르면 비번 입력 후 이 창이 열립니다.</p>
+      </div>
     </div>
   </div>
 
@@ -4405,46 +4470,6 @@
             <button id="pvStudentRefreshBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-700 text-[11px] font-extrabold hover:bg-emerald-100 transition">🔄 새로고침</button>
           </div>
 
-          <!-- 📊 로그인 통계 (ver.5.55) — 자동 접속 포함 · 30분 묶음 없이 접속할 때마다 1회 -->
-          <div id="pvLoginStatsBox" class="rounded-2xl border border-indigo-200 bg-indigo-50/70 p-2.5 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <p class="text-[11px] font-black text-indigo-900">📊 로그인 통계 <span class="text-[9px] font-bold text-indigo-500">(자동 접속 포함)</span></p>
-              <button id="pvLoginStatsRefreshBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-indigo-200 text-indigo-700 text-[11px] font-extrabold hover:bg-indigo-100 transition">🔄 새로고침</button>
-            </div>
-            <div class="grid grid-cols-3 gap-1.5">
-              <div class="rounded-xl border border-indigo-100 bg-white px-2 py-1.5">
-                <p class="text-[9px] font-black text-slate-500">오늘 접속</p>
-                <p id="pvLoginStatsToday" class="text-base font-black text-indigo-700 leading-tight">-</p>
-              </div>
-              <div class="rounded-xl border border-indigo-100 bg-white px-2 py-1.5">
-                <p class="text-[9px] font-black text-slate-500">누적 횟수</p>
-                <p id="pvLoginStatsTotal" class="text-base font-black text-slate-800 leading-tight">-</p>
-              </div>
-              <div class="rounded-xl border border-indigo-100 bg-white px-2 py-1.5">
-                <p class="text-[9px] font-black text-slate-500">미접속</p>
-                <p id="pvLoginStatsMissing" class="text-base font-black text-rose-600 leading-tight">-</p>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-1.5">
-              <select id="pvLoginStatsClassSelect" class="w-full rounded-xl border border-indigo-200 bg-white px-2 py-1.5 text-[11px] font-extrabold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                <option value="all">전체 반</option>
-              </select>
-              <select id="pvLoginStatsSortSelect" class="w-full rounded-xl border border-indigo-200 bg-white px-2 py-1.5 text-[11px] font-extrabold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                <option value="count">누적 횟수 많은 순</option>
-                <option value="recent">최근 로그인 순</option>
-                <option value="name">이름순</option>
-              </select>
-            </div>
-            <div class="rounded-xl overflow-hidden border border-slate-200 bg-white">
-              <div class="grid grid-cols-[1fr_4.2rem_5.2rem] gap-1 px-2.5 py-1.5 bg-slate-800 text-white">
-                <span class="text-[10px] font-black">학생 (반)</span>
-                <span class="text-[10px] font-black text-center">누적</span>
-                <span class="text-[10px] font-black text-right">최근 로그인</span>
-              </div>
-              <div id="pvLoginStatsList" class="max-h-64 overflow-y-auto divide-y divide-slate-100"></div>
-            </div>
-            <p id="pvLoginStatsNote" class="text-[9px] font-bold text-slate-400 leading-snug">로그인·자동 접속할 때마다 1회씩 기록합니다. (선생님 9037 제외)</p>
-          </div>
 
           <div class="rounded-2xl border border-slate-200 bg-slate-50 p-2.5 space-y-2">
             <p class="text-[11px] font-black text-slate-700">➕ 수강생 등록</p>
@@ -5682,11 +5707,70 @@
         }
         trackDailyVisitors();
 
-        document.getElementById("todayVisitorBadgeBtn").addEventListener("click", function () {
-          var tMsg = typeof visitorStats.today === "number" ? ("오늘 " + visitorStats.today + "명") : "오늘 방문 집계 중";
-          var totMsg = typeof visitorStats.total === "number" ? (" · 누적 " + visitorStats.total.toLocaleString() + "명") : "";
-          showToast("👥 " + tMsg + totMsg + " (1일 1기기 기준)");
-        });
+        // === ver.5.64: 방문자 배지 — 짧게 탭하면 토스트, 600ms 이상 길게 누르면 선생님 비번 확인 후 로그인 통계 창 ===
+        (function () {
+          var badgeBtn = document.getElementById("todayVisitorBadgeBtn");
+          if (!badgeBtn) return;
+          var VISITOR_LONG_PRESS_MS = 600;
+          var longPressTimer = null;
+          var longPressAt = 0;
+          var startX = 0;
+          var startY = 0;
+
+          function startPress(x, y) {
+            startX = (typeof x === "number") ? x : 0;
+            startY = (typeof y === "number") ? y : 0;
+            cancelPress();
+            longPressTimer = setTimeout(function () {
+              longPressTimer = null;
+              longPressAt = Date.now();
+              // 길게 누르기 발동 — 이어지는 click 1회는 토스트를 띄우지 않는다(아래 click 처리에서 무시).
+              try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
+              requestLoginStatsModal();
+            }, VISITOR_LONG_PRESS_MS);
+          }
+
+          function cancelPress() {
+            if (longPressTimer) {
+              clearTimeout(longPressTimer);
+              longPressTimer = null;
+            }
+          }
+
+          // 모바일 터치
+          badgeBtn.addEventListener("touchstart", function (e) {
+            var t = e.touches && e.touches[0];
+            if (!t) return;
+            startPress(t.clientX, t.clientY);
+          }, { passive: true });
+          badgeBtn.addEventListener("touchmove", function (e) {
+            var t = e.touches && e.touches[0];
+            if (!t) return;
+            if (Math.abs(t.clientX - startX) > 10 || Math.abs(t.clientY - startY) > 10) cancelPress();
+          }, { passive: true });
+          badgeBtn.addEventListener("touchend", cancelPress);
+          badgeBtn.addEventListener("touchcancel", cancelPress);
+          // PC 마우스
+          badgeBtn.addEventListener("mousedown", function (e) {
+            if (typeof e.button === "number" && e.button !== 0) return;
+            startPress(e.clientX, e.clientY);
+          });
+          badgeBtn.addEventListener("mouseup", cancelPress);
+          badgeBtn.addEventListener("mouseleave", cancelPress);
+          // 아이폰 사파리에서 길게 누를 때 뜨는 메뉴 차단
+          badgeBtn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+          badgeBtn.addEventListener("click", function () {
+            // 길게 누르기 직후 따라오는 click(1초 안)은 무시한다.
+            if (longPressAt && (Date.now() - longPressAt) < 1200) {
+              longPressAt = 0;
+              return;
+            }
+            var tMsg = typeof visitorStats.today === "number" ? ("오늘 " + visitorStats.today + "명") : "오늘 방문 집계 중";
+            var totMsg = typeof visitorStats.total === "number" ? (" · 누적 " + visitorStats.total.toLocaleString() + "명") : "";
+            showToast("👥 " + tMsg + totMsg + " (1일 1기기 기준)");
+          });
+        })();
 
         renderTheme();
         renderIconStyle();
@@ -6007,10 +6091,16 @@
           var pinDescEl = document.getElementById("adminPinDescText");
           var pinOkEl = document.getElementById("verifyAdminPinBtn");
           var isCalAction = (pendingAdminAction === "calendar");
-          if (pinDescEl) pinDescEl.textContent = isCalAction ? "학원 일정은 선생님만 추가·삭제할 수 있습니다." : "공지사항은 관리자만 수정할 수 있습니다.";
-          if (pinOkEl) pinOkEl.textContent = isCalAction ? "확인하고 일정 편집하기" : "확인하고 공지 수정하기";
-          // 달력 모달(z-60) 위로 관리자 PIN 창이 떠야 입력할 수 있다.
-          if (adminPinModal) adminPinModal.style.zIndex = isCalAction ? "80" : "";
+          var isLoginStatsAction = (pendingAdminAction === "loginstats");
+          if (pinDescEl) pinDescEl.textContent = isCalAction ? "학원 일정은 선생님만 추가·삭제할 수 있습니다." : (isLoginStatsAction ? "로그인 통계는 선생님만 볼 수 있습니다." : "공지사항은 관리자만 수정할 수 있습니다.");
+          if (pinOkEl) pinOkEl.textContent = isCalAction ? "확인하고 일정 편집하기" : (isLoginStatsAction ? "확인하고 로그인 통계 열기" : "확인하고 공지 수정하기");
+          // 달력 모달(z-60) 위로 관리자 PIN 창이 떠야 입력할 수 있다. (로그인 통계 창 z-95보다 위)
+          if (adminPinModal) adminPinModal.style.zIndex = isCalAction ? "80" : (isLoginStatsAction ? "96" : "");
+          // 이미 선생님 인증이 된 상태(관리자 잠금해제 또는 이번 화면에서 비번 확인 완료)면 바로 연다.
+          if (isLoginStatsAction && (isAdminUnlocked || getTeacherPin())) {
+            openLoginStatsModal();
+            return;
+          }
           if (isAdminUnlocked && (pendingAdminAction === "memo" || pendingAdminAction === "counsel" || pendingAdminAction === "makeup")) {
             renderMemos();
             renderCounselings();
@@ -6062,6 +6152,9 @@
             } else if (pendingAdminAction === "calendar") {
               if (typeof window.__renderAcademyCalendarHook === "function") window.__renderAcademyCalendarHook();
               showToast("🔓 선생님 인증 완료! 일정을 추가할 수 있습니다.");
+            } else if (pendingAdminAction === "loginstats") {
+              openLoginStatsModal();
+              showToast("📊 로그인 통계를 열었습니다.");
             } else {
               actuallyOpenNoticeEditor();
             }
@@ -18332,23 +18425,38 @@
               pvStudentList = data.students;
               setAdminPhoneStudents(data.students);
               renderPvStudentList(data.students);
-              loadPvLoginStats();
             })
             .catch(function () { if (sumEl) sumEl.textContent = "명단을 불러오지 못했습니다."; });
         }
 
-        // ===== 📊 로그인 통계 (ver.5.55) =====
+        // ===== 📊 로그인 통계 (ver.5.55 · 오늘/누적 구분 ver.5.64) =====
         // 서버(getLoginStats)가 '수강생' 재원생과 '로그인기록' 탭을 합산해 준다.
-        // 필터(반)·정렬은 받은 목록으로 화면에서 바로 한다.
+        // 반 필터·정렬·탭(오늘/누적)은 받은 목록으로 화면에서 바로 한다.
         var pvLoginStatsData = null;
         var pvLoginStatsClass = "all";
-        var pvLoginStatsSort = "count";
+        var pvLoginStatsSort = "recent";
+        var pvLoginStatsTab = "today"; // 'today' 오늘 방문자 / 'total' 누적 방문자
+        var PV_LS_TAB_ON_TODAY = "py-1.5 rounded-xl text-[11px] font-black transition bg-white text-emerald-700 shadow-sm";
+        var PV_LS_TAB_ON_TOTAL = "py-1.5 rounded-xl text-[11px] font-black transition bg-white text-indigo-700 shadow-sm";
+        var PV_LS_TAB_OFF = "py-1.5 rounded-xl text-[11px] font-black transition text-slate-600";
 
         // '2026-12-15 21:04:05' → '12/15 21:04'
         function pvLoginStatsTime(s) {
           var t = String(s || "");
           if (t.length < 16) return t;
           return t.slice(5, 10).replace("-", "/") + " " + t.slice(11, 16);
+        }
+
+        // '2026-12-17 10:42:05' → '오늘 10:42'
+        function pvLoginStatsTodayTime(s) {
+          var t = String(s || "");
+          if (t.length < 16) return t;
+          return "오늘 " + t.slice(11, 16);
+        }
+
+        // 로그인 기록의 날짜(앞 10자리 'YYYY-MM-DD')가 오늘(KST)인지
+        function pvLoginStatsIsToday(s) {
+          return String((s && s.lastAt) || "").slice(0, 10) === getKstDateKey();
         }
 
         function pvLoginStatsFillClasses(classes) {
@@ -18367,56 +18475,101 @@
           sel.value = pvLoginStatsClass;
         }
 
+        function setLoginStatsTab(tab) {
+          pvLoginStatsTab = (tab === "total") ? "total" : "today";
+          renderPvLoginStats();
+        }
+
+        function openLoginStatsModal() {
+          var m = document.getElementById("loginStatsModal");
+          if (!m) return;
+          m.classList.remove("hidden");
+          renderPvLoginStats();
+          loadPvLoginStats();
+        }
+
+        function closeLoginStatsModal() {
+          var m = document.getElementById("loginStatsModal");
+          if (m) m.classList.add("hidden");
+        }
+
+        // 상단 방문자 배지 길게 누르기 → 선생님 비번 확인(이미 인증됐으면 바로) → 로그인 통계 창
+        function requestLoginStatsModal() {
+          if (isAdminUnlocked || getTeacherPin()) { openLoginStatsModal(); return; }
+          requestAdminPin("loginstats");
+        }
+
         function renderPvLoginStats() {
           var listEl = document.getElementById("pvLoginStatsList");
           var todayEl = document.getElementById("pvLoginStatsToday");
           var totalEl = document.getElementById("pvLoginStatsTotal");
           var missEl = document.getElementById("pvLoginStatsMissing");
           var noteEl = document.getElementById("pvLoginStatsNote");
+          var todayTabEl = document.getElementById("loginStatsTodayTabBtn");
+          var totalTabEl = document.getElementById("loginStatsTotalTabBtn");
           if (!listEl) return;
+          if (todayTabEl) todayTabEl.className = (pvLoginStatsTab === "today") ? PV_LS_TAB_ON_TODAY : PV_LS_TAB_OFF;
+          if (totalTabEl) totalTabEl.className = (pvLoginStatsTab === "total") ? PV_LS_TAB_ON_TOTAL : PV_LS_TAB_OFF;
           var d = pvLoginStatsData;
           if (!d || !Array.isArray(d.students)) {
             if (todayEl) todayEl.textContent = "-";
             if (totalEl) totalEl.textContent = "-";
             if (missEl) missEl.textContent = "-";
+            if (todayTabEl) todayTabEl.textContent = "🟢 오늘 방문자 (-)";
+            if (totalTabEl) totalTabEl.textContent = "📊 누적 방문자 (-)";
             listEl.innerHTML = '<p class="text-[11px] font-bold text-slate-400 text-center py-3">통계를 불러오지 못했습니다. 새로고침을 눌러 주세요.</p>';
             return;
           }
           var sm = d.summary || {};
-          if (todayEl) todayEl.textContent = (Number(sm.todayStudents) || 0) + "명";
-          if (totalEl) totalEl.textContent = (Number(sm.totalRecords) || 0) + "회";
-          if (missEl) missEl.textContent = (Number(sm.missing) || 0) + "명";
+          var inClass = d.students.filter(function (s) {
+            return (pvLoginStatsClass === "all") || (String(s.className || "") === pvLoginStatsClass);
+          });
+          var todayRows = inClass.filter(pvLoginStatsIsToday);
+          var totalCount = 0;
+          var missCount = 0;
+          for (var i = 0; i < inClass.length; i++) {
+            var c = Number(inClass[i].count) || 0;
+            totalCount += c;
+            if (!c) missCount++;
+          }
+          if (todayEl) todayEl.textContent = todayRows.length + "명";
+          if (totalEl) totalEl.textContent = totalCount + "회";
+          if (missEl) missEl.textContent = missCount + "명";
+          if (todayTabEl) todayTabEl.textContent = "🟢 오늘 방문자 (" + todayRows.length + "명)";
+          if (totalTabEl) totalTabEl.textContent = "📊 누적 방문자 (" + inClass.length + "명)";
           if (noteEl) {
             var extra = Number(sm.excludedRecords) || 0;
             noteEl.textContent = "로그인·자동 접속할 때마다 1회씩 기록합니다. (선생님 9037 제외)" + (extra ? " · 명단 외 기록 " + extra + "회는 누적에만 포함" : "");
           }
-          var rows = d.students.slice();
-          if (pvLoginStatsClass !== "all") {
-            rows = rows.filter(function (s) { return String(s.className || "") === pvLoginStatsClass; });
-          }
+          var rows = (pvLoginStatsTab === "today") ? todayRows.slice() : inClass.slice();
           if (pvLoginStatsSort === "count") {
             rows.sort(function (a, b) { return (b.count - a.count) || String(a.name).localeCompare(String(b.name), "ko"); });
-          } else if (pvLoginStatsSort === "recent") {
+          } else if (pvLoginStatsSort === "name") {
+            rows.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "ko"); });
+          } else {
+            // 최근 로그인 순 (오늘 방문자 탭 기본)
             rows.sort(function (a, b) {
               var x = String(a.lastAt || ""), y = String(b.lastAt || "");
               if (x === y) return (b.count - a.count) || String(a.name).localeCompare(String(b.name), "ko");
               return x > y ? -1 : 1;
             });
-          } else {
-            rows.sort(function (a, b) { return String(a.name).localeCompare(String(b.name), "ko"); });
           }
           if (!rows.length) {
-            listEl.innerHTML = '<p class="text-[11px] font-bold text-slate-400 text-center py-3">' + (pvLoginStatsClass === "all" ? "재원생이 없습니다." : "이 반에 재원생이 없습니다.") + '</p>';
+            var emptyMsg = (pvLoginStatsTab === "today")
+              ? "오늘 아직 접속한 학생이 없습니다.<br />누적 방문자 탭에서 전체 기록을 볼 수 있습니다."
+              : (pvLoginStatsClass === "all" ? "재원생이 없습니다." : "이 반에 재원생이 없습니다.");
+            listEl.innerHTML = '<p class="text-[11px] font-bold text-slate-400 text-center py-3 leading-relaxed">' + emptyMsg + '</p>';
             return;
           }
           listEl.innerHTML = rows.map(function (s) {
             var cnt = Number(s.count) || 0;
             var zero = (cnt === 0);
+            var timeText = zero ? "기록 없음" : (pvLoginStatsTab === "today" ? pvLoginStatsTodayTime(s.lastAt) : pvLoginStatsTime(s.lastAt));
             return '<div class="grid grid-cols-[1fr_4.2rem_5.2rem] items-center gap-1 px-2.5 py-1.5 ' + (zero ? 'bg-rose-50' : '') + '">'
               + '<div class="min-w-0"><p class="text-[11px] font-black text-slate-800 truncate">' + pvEscText(s.name) + '</p>'
               + '<p class="text-[9px] font-bold text-slate-400 truncate">' + pvEscText(s.className || "반 미지정") + '</p></div>'
               + '<div class="text-center"><span class="inline-block px-1.5 py-0.5 rounded-md text-[10px] font-black ' + (zero ? 'bg-rose-100 text-rose-600' : 'bg-indigo-100 text-indigo-700') + '">' + cnt + '회</span></div>'
-              + '<p class="text-[10px] font-bold text-right ' + (zero ? 'text-rose-400' : 'text-slate-500') + '">' + (zero ? "기록 없음" : pvEscText(pvLoginStatsTime(s.lastAt))) + '</p>'
+              + '<p class="text-[10px] font-bold text-right ' + (zero ? 'text-rose-400' : (pvLoginStatsTab === "today" ? 'text-emerald-600' : 'text-slate-500')) + '">' + pvEscText(timeText) + '</p>'
               + '</div>';
           }).join("");
         }
@@ -18784,7 +18937,21 @@
         var pvLoginStatsClassSelect = document.getElementById("pvLoginStatsClassSelect");
         if (pvLoginStatsClassSelect) pvLoginStatsClassSelect.addEventListener("change", function () { pvLoginStatsClass = this.value || "all"; renderPvLoginStats(); });
         var pvLoginStatsSortSelect = document.getElementById("pvLoginStatsSortSelect");
-        if (pvLoginStatsSortSelect) pvLoginStatsSortSelect.addEventListener("change", function () { pvLoginStatsSort = this.value || "count"; renderPvLoginStats(); });
+        if (pvLoginStatsSortSelect) pvLoginStatsSortSelect.addEventListener("change", function () { pvLoginStatsSort = this.value || "recent"; renderPvLoginStats(); });
+
+        // ver.5.64: 오늘/누적 탭 · 닫기(✕·배경 클릭)
+        var loginStatsTodayTabBtn = document.getElementById("loginStatsTodayTabBtn");
+        if (loginStatsTodayTabBtn) loginStatsTodayTabBtn.addEventListener("click", function () { setLoginStatsTab("today"); });
+        var loginStatsTotalTabBtn = document.getElementById("loginStatsTotalTabBtn");
+        if (loginStatsTotalTabBtn) loginStatsTotalTabBtn.addEventListener("click", function () { setLoginStatsTab("total"); });
+        var closeLoginStatsBtn = document.getElementById("closeLoginStatsBtn");
+        if (closeLoginStatsBtn) closeLoginStatsBtn.addEventListener("click", closeLoginStatsModal);
+        var loginStatsModalEl = document.getElementById("loginStatsModal");
+        if (loginStatsModalEl) {
+          loginStatsModalEl.addEventListener("click", function (e) {
+            if (e.target === loginStatsModalEl) closeLoginStatsModal();
+          });
+        }
 
         // ===== 앱 진입 필수 로그인 팝업 이벤트 (ver.5.55) =====
         var pvGateOpenBtn = document.getElementById("pvRequireLoginBtn");
