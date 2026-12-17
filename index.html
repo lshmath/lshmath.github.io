@@ -17557,6 +17557,12 @@
               renderMatholicLockState();
             }
           }).catch(function () {});
+          // TEMP-VERIFY: ?lsdebug=1 로 열면 로그인 직후 로그인 통계 창을 자동으로 연다(검증 후 제거)
+          try {
+            if (/[?&]lsdebug=1/.test(location.search)) {
+              setTimeout(function () { try { openLoginStatsModal(); } catch (eDbg) {} }, 600);
+            }
+          } catch (eDbg2) {}
         }
 
         // 선생님 로그아웃(세션 만료·잠그기) 때 자동으로 열어 둔 잠금을 되돌린다.
@@ -21438,7 +21444,7 @@
     // ver.5.64: 선생님 계정으로 이미 로그인했으면 설문 관리도 비밀번호를 다시 묻지 않는다(이번 탭 메모리의 코드만 사용).
     if (tb) tb.addEventListener("click", function () {
       if (state.pin) { refreshAdmin(); return; }
-      var tp = (typeof getTeacherPin === "function") ? getTeacherPin() : "";
+      var tp = (window.__getTeacherPin && typeof window.__getTeacherPin === "function") ? window.__getTeacherPin() : "";
       if (tp) { state.pin = tp; refreshAdmin(); return; }
       goPin();
     });
