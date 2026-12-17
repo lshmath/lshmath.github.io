@@ -2457,7 +2457,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.61</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.62</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -2644,20 +2644,28 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <div class="min-w-0 overflow-hidden">
-            <label for="makeupDateInput" class="block text-[11px] font-bold text-slate-600 mb-1">보충 날짜 선택</label>
-            <input id="makeupDateInput" type="date" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <!-- ver.5.62: ① 결석 날짜 선택 (결석 없는 추가 보충 체크 시 입력 잠금) -->
+        <div class="min-w-0">
+          <label class="block text-[11px] font-bold text-slate-600 mb-1">결석 날짜 선택</label>
+          <label class="flex items-center gap-1.5 mb-1.5 cursor-pointer select-none">
+            <input id="makeupNoAbsenceCheck" type="checkbox" class="w-4 h-4 flex-shrink-0 accent-indigo-600 rounded cursor-pointer" />
+            <span class="text-[11px] font-extrabold text-slate-700">결석 없는 추가 보충</span>
+          </label>
+          <input id="makeupAbsentDateInput" type="date" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 transition focus:outline-none focus:ring-2 focus:ring-indigo-500 disabled:cursor-not-allowed" />
+        </div>
+
+        <!-- ver.5.62: ② 보충 날짜 · 시간 (여러 날짜 추가 가능) -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="block text-[11px] font-bold text-slate-600">보충 날짜 · 시간 선택 (다중 선택 가능)</span>
+            <button id="makeupAddSlotBtn" type="button" class="px-2 py-1 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-100 hover:bg-indigo-100 text-[10px] font-extrabold whitespace-nowrap flex-shrink-0 transition">+ 날짜 추가</button>
           </div>
-          <div class="min-w-0 overflow-hidden">
-            <label for="makeupTimeInput" class="block text-[11px] font-bold text-slate-600 mb-1">보충 시간 선택</label>
-            <input id="makeupTimeInput" type="time" value="17:00" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
+          <div id="makeupSlotsContainer" class="space-y-1.5"></div>
         </div>
 
         <div>
-          <label for="makeupNoteInput" class="block text-[11px] font-bold text-slate-600 mb-1">보충 사유 / 단원 메모 (선택)</label>
-          <input id="makeupNoteInput" type="text" placeholder="예: 결석 일자 작성 / 보충 주제" class="block w-full h-9 rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <label for="makeupNoteInput" class="block text-[11px] font-bold text-slate-600 mb-1">보충 사유</label>
+          <input id="makeupNoteInput" type="text" placeholder="결석 사유 / 보충 주제" class="block w-full h-9 rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         </div>
 
         <p class="text-[10px] leading-snug text-slate-500 font-bold text-center">
@@ -2668,55 +2676,6 @@
         <button id="submitMakeupBtn" type="button" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:opacity-95 text-white text-xs sm:text-sm font-black shadow-md transition">
           📚 보충 신청하기
         </button>
-      </div>
-
-      <!-- 수업 일정 변경 신청 (보조 · 접힘) : 보충 신청 탭 안쪽에만 조용히 둔다 -->
-      <div class="rounded-3xl bg-white/95 border border-slate-200 shadow-sm overflow-hidden">
-        <button id="scheduleChangeToggleBtn" type="button" aria-expanded="false" aria-controls="scheduleChangePanel" class="w-full flex items-center justify-between gap-2 px-4 py-3 text-left hover:bg-slate-50 transition">
-          <span class="flex items-center gap-1.5 min-w-0">
-            <span class="text-[13px]">🔁</span>
-            <span class="text-[11px] font-extrabold text-slate-600 whitespace-nowrap">수업 일정 변경 신청</span>
-          </span>
-          <span id="scheduleChangeToggleLabel" class="text-[10px] font-extrabold text-slate-400 whitespace-nowrap">입력하기 ▾</span>
-        </button>
-
-        <div id="scheduleChangePanel" class="hidden px-4 pb-4 pt-3 space-y-3 border-t border-slate-100 bg-slate-50/60">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="schGradeInput" class="block text-[11px] font-bold text-slate-600 mb-1">학년</label>
-              <input id="schGradeInput" type="text" placeholder="예: 고3" class="block w-full h-9 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-            <div>
-              <label for="schNameInput" class="block text-[11px] font-bold text-slate-600 mb-1">이름</label>
-              <input id="schNameInput" type="text" placeholder="예: 이승환" class="block w-full h-9 rounded-xl border border-slate-200 px-3 py-2 text-xs font-bold text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-            </div>
-          </div>
-
-          <div class="rounded-2xl bg-white border border-slate-200 p-2.5 space-y-2">
-            <p class="text-[10px] font-extrabold text-slate-500">결석일 선택</p>
-            <div class="grid grid-cols-2 gap-2.5">
-              <div class="min-w-0 overflow-hidden">
-                <input id="schPrevDateInput" type="date" aria-label="결석일" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              </div>
-              <div class="min-w-0 overflow-hidden">
-                <input id="schPrevTimeInput" type="time" value="17:00" aria-label="결석일 수업 시간" class="block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2.5 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <label for="schReasonInput" class="block text-[11px] font-bold text-slate-600 mb-1">사유 (필수)</label>
-            <input id="schReasonInput" type="text" placeholder="예: 학교 일정, 학원 시험 (필수)" class="block w-full h-9 rounded-xl border border-slate-200 px-3 py-2 text-xs font-medium text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          </div>
-
-          <button id="submitScheduleChangeBtn" type="button" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-[11px] sm:text-xs font-black shadow-sm transition">
-            🔁 수업 일정 변경 신청 보내기
-          </button>
-          <p class="text-[10px] leading-snug text-slate-500 font-bold text-center">
-            입력하신 내용은 <span class="text-slate-700">수업 일정 조정·학습 관리</span> 목적으로만 사용됩니다.
-            <button type="button" data-open-privacy class="underline decoration-slate-300 underline-offset-2 text-slate-700 font-extrabold hover:text-slate-900">[내용 보기]</button>
-          </p>
-        </div>
       </div>
 
       <!-- My Submitted Makeup Requests -->
@@ -3036,8 +2995,30 @@
         <input id="pvRequireLast4Input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="비밀번호" class="mt-2.5 block h-[42px] w-full rounded-[14px] border-0 bg-white/95 px-3 text-center text-[15px] font-medium text-slate-800 placeholder:font-medium placeholder:text-slate-400 shadow-[0_1px_2px_rgba(15,23,42,0.06)] focus:outline-none focus:ring-2 focus:ring-sky-400" />
         <p id="pvRequireLoginError" class="mt-2 mb-0 hidden text-[11px] font-bold leading-snug text-rose-600"></p>
         <button id="pvRequireLoginBtn" type="button" class="mt-3 block h-[44px] w-full rounded-[15px] bg-white text-[16px] font-extrabold text-blue-800 shadow-[0_4px_0_rgba(59,130,246,0.4),0_2px_6px_rgba(15,23,42,0.12)] transition hover:bg-sky-50 active:translate-y-[2px] active:shadow-[0_2px_0_rgba(59,130,246,0.4)]">시작하기</button>
+        <!-- ver.5.62: 확인 중 대기 안내 + 경과 시간 카운트 (성공·실패·오류 후 숨김) -->
+        <div id="pvRequireLoginWaitBox" class="mx-1 mt-2.5 hidden text-center">
+          <p class="m-0 text-[11px] font-bold leading-snug text-slate-700">최대 1분 정도 걸릴 수 있어요.</p>
+          <p id="pvRequireLoginElapsed" class="m-0 mt-0.5 text-[12px] font-extrabold leading-snug text-blue-800 tabular-nums">경과 시간 0초</p>
+        </div>
         <div class="mx-1 mt-3.5 mb-2.5 h-px bg-white/80"></div>
         <img src="assets/lsh-logo-transparent.png" alt="LSH 수능수학연구소" class="mx-auto block h-auto w-[162px]" />
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 12-D: 보충 확정·예고 문자 일정 선택 (ver.5.62 — 여러 날짜 신청에서 보낼 일정만 고른다) -->
+  <div id="makeupSmsSelectModal" class="fixed inset-0 z-[97] hidden bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-[320px] max-w-full box-border rounded-3xl bg-white p-4 shadow-2xl border border-slate-100 space-y-2.5">
+      <div class="flex items-start justify-between gap-2">
+        <h3 id="makeupSmsSelectTitle" class="text-sm font-black text-slate-900 leading-snug">📩 확정 문자 보내기</h3>
+        <button id="makeupSmsSelectCloseBtn" type="button" aria-label="닫기" class="px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 text-[13px] font-extrabold flex-shrink-0 transition">✕</button>
+      </div>
+      <p id="makeupSmsSelectName" class="text-[11px] font-extrabold text-indigo-700"></p>
+      <p class="text-[11px] font-bold text-slate-500 leading-snug">문자에 넣을 보충 일정을 선택해 주세요. (여러 개 선택 가능)</p>
+      <div id="makeupSmsSelectList" class="space-y-1.5 max-h-[38vh] overflow-y-auto"></div>
+      <div class="flex gap-2 pt-0.5">
+        <button id="makeupSmsSelectCancelBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">취소</button>
+        <button id="makeupSmsSelectSendBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black shadow-sm transition">📩 문자 보내기</button>
       </div>
     </div>
   </div>
@@ -6391,6 +6372,28 @@
           return formatSmsDate(m[1] + "-" + m[2] + "-" + m[3]) + (m[4] ? " " + m[4] : "");
         }
 
+        // ver.5.62: 신청문의 `보충 희망:` 줄(여러 날짜, 쉼표 구분)이나 옛 `보충 일시:` 줄에서 일정 배열을 뽑는다.
+        // 문자용 표기(12/18(금) 17:00)로 맞춰 돌려준다.
+        function makeupSlotsFromSummary(summary) {
+          var text = String(summary || "");
+          var m = /보충 희망:\s*([^\n]+)/.exec(text);
+          if (!m) m = /보충 일시:\s*([^\n]+)/.exec(text);
+          if (!m) return [];
+          var parts = m[1].split(",").map(function (x) { return x.trim(); }).filter(function (x) { return !!x; });
+          var out = [];
+          for (var i = 0; i < parts.length; i++) {
+            var p = parts[i];
+            var d = /^(\d{4})[-.\/](\d{1,2})[-.\/](\d{1,2})\s*(?:\(\s*[일월화수목금토]\s*\))?\s*([0-9]{1,2}:[0-9]{2})?/.exec(p);
+            if (d) {
+              var ymd = d[1] + "-" + (String(d[2]).length < 2 ? "0" : "") + d[2] + "-" + (String(d[3]).length < 2 ? "0" : "") + d[3];
+              out.push(formatSmsDate(ymd) + (d[4] ? " " + d[4] : ""));
+            } else {
+              out.push(p);
+            }
+          }
+          return out;
+        }
+
         function isCanceledRequest(item) {
           var t = String((item && item.title) || "");
           var s = String((item && item.summary) || "");
@@ -9738,10 +9741,93 @@
 
         // === MAKEUP CLASS REQUEST TAB (보충 신청, 선생님 코드는 서버에서 확인) ===
         /* makeup shares unified isAdminUnlocked */
-        var makeupDateInput = document.getElementById("makeupDateInput");
-        if (makeupDateInput && !makeupDateInput.value) {
-          makeupDateInput.value = getKstDateKey();
+        // ver.5.62: 보충 날짜·시간 다중 슬롯 — 기본 1행, [+ 날짜 추가]로 행을 늘리고 2행 이상이면 ✕로 지운다.
+        var makeupSlotsBox = document.getElementById("makeupSlotsContainer");
+        var makeupAbsentEl = document.getElementById("makeupAbsentDateInput");
+        var makeupNoAbsenceEl = document.getElementById("makeupNoAbsenceCheck");
+        var MAKEUP_SLOT_INPUT_CLASS = "block w-full min-w-0 max-w-full h-9 appearance-none box-border rounded-xl border border-slate-200 px-2 py-1.5 text-xs font-bold text-slate-800 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-indigo-500";
+
+        function makeupSlotRows() {
+          if (!makeupSlotsBox) return [];
+          return Array.prototype.slice.call(makeupSlotsBox.querySelectorAll(".makeup-slot-row"));
         }
+
+        function makeupRefreshSlotDelete() {
+          var rows = makeupSlotRows();
+          for (var ri = 0; ri < rows.length; ri++) {
+            var delBtn = rows[ri].querySelector("[data-makeup-slot-del]");
+            if (delBtn) delBtn.classList.toggle("hidden", rows.length < 2);
+          }
+        }
+
+        function makeupAddSlotRow(dateVal, timeVal) {
+          if (!makeupSlotsBox) return null;
+          var row = document.createElement("div");
+          row.className = "makeup-slot-row";
+          row.style.cssText = "display:grid;grid-template-columns:minmax(0, 1fr) minmax(0, 1fr) 28px;gap:6px;align-items:center;";
+          var dateInput = document.createElement("input");
+          dateInput.type = "date";
+          dateInput.setAttribute("data-makeup-slot-date", "");
+          dateInput.setAttribute("aria-label", "보충 날짜");
+          dateInput.className = MAKEUP_SLOT_INPUT_CLASS;
+          if (dateVal) dateInput.value = dateVal;
+          var timeInput = document.createElement("input");
+          timeInput.type = "time";
+          timeInput.setAttribute("data-makeup-slot-time", "");
+          timeInput.setAttribute("aria-label", "보충 시간");
+          timeInput.className = MAKEUP_SLOT_INPUT_CLASS;
+          timeInput.value = timeVal || "17:00";
+          var delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.setAttribute("data-makeup-slot-del", "");
+          delBtn.setAttribute("aria-label", "이 날짜 지우기");
+          delBtn.className = "w-[28px] h-9 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100 text-[13px] font-extrabold leading-none transition hidden";
+          delBtn.textContent = "✕";
+          row.appendChild(dateInput);
+          row.appendChild(timeInput);
+          row.appendChild(delBtn);
+          makeupSlotsBox.appendChild(row);
+          makeupRefreshSlotDelete();
+          return row;
+        }
+
+        function makeupResetSlots() {
+          if (!makeupSlotsBox) return;
+          makeupSlotsBox.innerHTML = "";
+          makeupAddSlotRow(getKstDateKey(), "17:00");
+        }
+
+        // '결석 없는 추가 보충'을 체크하면 결석 날짜 입력을 잠그고 값을 무시한다.
+        function makeupApplyNoAbsence() {
+          var checked = !!(makeupNoAbsenceEl && makeupNoAbsenceEl.checked);
+          if (!makeupAbsentEl) return;
+          makeupAbsentEl.disabled = checked;
+          makeupAbsentEl.classList.toggle("opacity-50", checked);
+        }
+
+        if (makeupNoAbsenceEl) makeupNoAbsenceEl.addEventListener("change", makeupApplyNoAbsence);
+        if (makeupSlotsBox) {
+          makeupSlotsBox.addEventListener("click", function (e) {
+            var del = (e.target && e.target.closest) ? e.target.closest("[data-makeup-slot-del]") : null;
+            if (!del) return;
+            if (makeupSlotRows().length < 2) return;
+            var row = del.parentNode;
+            if (row && row.parentNode) row.parentNode.removeChild(row);
+            makeupRefreshSlotDelete();
+          });
+        }
+        var makeupAddSlotBtnEl = document.getElementById("makeupAddSlotBtn");
+        if (makeupAddSlotBtnEl) {
+          makeupAddSlotBtnEl.addEventListener("click", function () {
+            makeupAddSlotRow("", "17:00");
+            var rows = makeupSlotRows();
+            var lastRow = rows.length ? rows[rows.length - 1] : null;
+            var lastDate = lastRow ? lastRow.querySelector("[data-makeup-slot-date]") : null;
+            if (lastDate) lastDate.focus();
+          });
+        }
+        makeupResetSlots();
+        makeupApplyNoAbsence();
 
         function renderMakeups() {
           var totalM = state.makeups.length;
@@ -9803,9 +9889,25 @@
             var mmIsChange = mm.kind === "change";
             var mmAbsentDate = mmIsChange ? (mm.absentDate || mm.prevDate || mm.date || "") : "";
             var mmAbsentTime = mmIsChange ? (mm.absentTime || mm.prevTime || mm.timeSlot || "") : "";
-            var mmWhen = mmIsChange
-              ? '결석일: ' + escapeHtml(dateWithDow(mmAbsentDate) || "-") + (mmAbsentTime ? ' ' + escapeHtml(mmAbsentTime) : "")
-              : '일시: ' + escapeHtml(dateWithDow(mm.date)) + ' ' + escapeHtml(mm.timeSlot);
+            // ver.5.62: 새 신청은 여러 날짜(slots)를 모두 보여 준다. 예전 항목은 기존 한 줄 그대로.
+            var mmSlotText = "";
+            if (!mmIsChange) {
+              if (mm.slots && mm.slots.length) {
+                mmSlotText = mm.slots.map(function (sl) { return dateWithDow(sl.date) + (sl.time ? " " + sl.time : ""); }).join(", ");
+              } else {
+                mmSlotText = (dateWithDow(mm.date) || "") + (mm.timeSlot ? " " + mm.timeSlot : "");
+              }
+            }
+            var mmWhen;
+            if (mmIsChange) {
+              mmWhen = '결석일: ' + escapeHtml(dateWithDow(mmAbsentDate) || "-") + (mmAbsentTime ? ' ' + escapeHtml(mmAbsentTime) : "");
+            } else if (mm.noAbsence) {
+              mmWhen = '추가 보충: ' + escapeHtml(mmSlotText);
+            } else if (mm.absentDate) {
+              mmWhen = '결석 ' + escapeHtml(mm.absentDate) + ' → 보충 ' + escapeHtml(mmSlotText);
+            } else {
+              mmWhen = '일시: ' + escapeHtml(mmSlotText);
+            }
             html += '<div class="rounded-2xl p-3 ' + (mmIsChange ? 'bg-sky-50/70 border border-sky-200' : 'bg-indigo-50/70 border border-indigo-200') + ' flex items-start justify-between gap-2">' +
               '<div class="min-w-0 flex-1 space-y-0.5">' +
                 '<div class="flex items-center gap-1.5 flex-wrap">' +
@@ -9826,25 +9928,47 @@
         document.getElementById("submitMakeupBtn").addEventListener("click", function () {
           var gradeEl = document.getElementById("makeupGradeInput");
           var nameEl = document.getElementById("makeupNameInput");
-          var dateEl = document.getElementById("makeupDateInput");
-          var timeEl = document.getElementById("makeupTimeInput");
+          var absentEl = document.getElementById("makeupAbsentDateInput");
+          var noAbsenceEl = document.getElementById("makeupNoAbsenceCheck");
           var noteEl = document.getElementById("makeupNoteInput");
 
-          var grade = gradeEl.value.trim();
-          var name = nameEl.value.trim();
-          var dateVal = dateEl.value.trim();
-          var timeVal = timeEl.value.trim();
-          var note = noteEl.value.trim();
+          var grade = gradeEl ? gradeEl.value.trim() : "";
+          var name = nameEl ? nameEl.value.trim() : "";
+          var noAbsence = !!(noAbsenceEl && noAbsenceEl.checked);
+          var absentDate = (!noAbsence && absentEl) ? absentEl.value.trim() : "";
+          var note = noteEl ? noteEl.value.trim() : "";
 
-          if (!grade) { showToast("🎓 학년을 입력해 주세요!"); gradeEl.focus(); return; }
-          if (!name) { showToast("✏️ 이름을 입력해 주세요!"); nameEl.focus(); return; }
-          if (!dateVal) { showToast("📅 보충 날짜를 선택해 주세요!"); dateEl.focus(); return; }
-          if (!timeVal) { showToast("🕒 보충 시간을 선택해 주세요!"); timeEl.focus(); return; }
+          if (!grade) { showToast("🎓 학년을 입력해 주세요!"); if (gradeEl) gradeEl.focus(); return; }
+          if (!name) { showToast("✏️ 이름을 입력해 주세요!"); if (nameEl) nameEl.focus(); return; }
+          if (!noAbsence && !absentDate) {
+            showToast("📅 결석 날짜를 선택하거나 '결석 없는 추가 보충'을 체크해 주세요!");
+            if (absentEl) absentEl.focus();
+            return;
+          }
+
+          // 보충 날짜·시간 행이 모두 빈 값 없이 채워졌는지 확인
+          var slotRows = makeupSlotRows();
+          var slotList = [];
+          for (var sr = 0; sr < slotRows.length; sr++) {
+            var sDateEl = slotRows[sr].querySelector("[data-makeup-slot-date]");
+            var sTimeEl = slotRows[sr].querySelector("[data-makeup-slot-time]");
+            var sDate = sDateEl ? sDateEl.value.trim() : "";
+            var sTime = sTimeEl ? sTimeEl.value.trim() : "";
+            if (!sDate) { showToast("📅 보충 날짜를 모두 선택해 주세요!"); if (sDateEl) sDateEl.focus(); return; }
+            if (!sTime) { showToast("🕒 보충 시간을 모두 선택해 주세요!"); if (sTimeEl) sTimeEl.focus(); return; }
+            slotList.push({ date: sDate, time: sTime });
+          }
+          if (!slotList.length) { showToast("📅 보충 날짜를 하나 이상 선택해 주세요!"); return; }
 
           var now = new Date();
           var createdStr = (now.getMonth() + 1) + "/" + now.getDate() + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
           var newId = "mk_" + Date.now();
-          var summary = "학생: " + grade + " " + name + "\n보충 일시: " + dateWithDow(dateVal) + " " + timeVal + (note ? ("\n메모: " + note) : "");
+          var absentLabel = noAbsence ? "결석 없는 추가 보충" : dateWithDow(absentDate);
+          var slotLabels = slotList.map(function (s) { return dateWithDow(s.date) + " " + s.time; });
+          var summary = "학생: " + grade + " " + name +
+            "\n결석 날짜: " + absentLabel +
+            "\n보충 희망: " + slotLabels.join(", ") +
+            (note ? ("\n보충 사유: " + note) : "");
 
           var makeupTitle = "📚 새 보충 신청 (" + grade + " · " + name + ")";
           state.makeups.unshift({
@@ -9863,8 +9987,11 @@
             id: newId,
             grade: grade,
             name: name,
-            date: dateWithDow(dateVal),
-            timeSlot: timeVal,
+            noAbsence: noAbsence,
+            absentDate: noAbsence ? "" : dateWithDow(absentDate),
+            slots: slotList.map(function (s) { return { date: dateWithDow(s.date), time: s.time }; }),
+            date: dateWithDow(slotList[0].date),
+            timeSlot: slotList[0].time,
             note: note,
             time: createdStr
           });
@@ -9872,115 +9999,19 @@
 
           sendTeacherAlert("📚 새 보충 신청이 도착했어요.", ["books", "clock3"]);
 
-          gradeEl.value = "";
-          nameEl.value = "";
-          noteEl.value = "";
+          if (gradeEl) gradeEl.value = "";
+          if (nameEl) nameEl.value = "";
+          if (noteEl) noteEl.value = "";
+          if (absentEl) absentEl.value = "";
+          if (noAbsenceEl) noAbsenceEl.checked = false;
+          makeupApplyNoAbsence();
+          makeupResetSlots();
           renderMakeups();
           renderMyMakeups();
           showToast("✅ 보충 신청이 완료되었습니다!");
           // ver.4.69: 보충 신청 성공 → 공용 "저장되었습니다." 확인 팝업
           try { window.showSavedModal("저장되었습니다."); } catch (eSavedMakeup) {}
         });
-
-        // === ver.4.15: 수업 일정 변경 신청 (보충 신청 탭 안쪽 보조·접힘) ===
-        // 결석일 + 사유(필수)만 받는다. 변경 희망 일정은 받지 않는다(보강 일정은 선생님이 조정).
-        // 접수는 기존 보충신청 시트 경로(__postSheetHook)로 title/summary 앞에 [일정변경] 구분만 붙여 남긴다.
-        // (Apps Script 수정 불필요)
-        var schToggleBtn = document.getElementById("scheduleChangeToggleBtn");
-        var schPanel = document.getElementById("scheduleChangePanel");
-        var schToggleLabel = document.getElementById("scheduleChangeToggleLabel");
-
-        function setScheduleChangeOpen(open) {
-          if (!schPanel || !schToggleBtn) return;
-          schPanel.classList.toggle("hidden", !open);
-          schToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
-          if (schToggleLabel) schToggleLabel.textContent = open ? "접기 ▴" : "입력하기 ▾";
-        }
-
-        if (schToggleBtn) {
-          schToggleBtn.addEventListener("click", function () {
-            var willOpen = schPanel ? schPanel.classList.contains("hidden") : false;
-            if (willOpen) {
-              // 위쪽 보충 신청 폼에 이미 적은 학년·이름이 있으면 그대로 가져와 두 번 쓰지 않게 한다.
-              var gv = document.getElementById("makeupGradeInput");
-              var nv = document.getElementById("makeupNameInput");
-              var sg = document.getElementById("schGradeInput");
-              var sn = document.getElementById("schNameInput");
-              if (sg && !sg.value && gv && gv.value) sg.value = gv.value.trim();
-              if (sn && !sn.value && nv && nv.value) sn.value = nv.value.trim();
-              var pd = document.getElementById("schPrevDateInput");
-              if (pd && !pd.value) pd.value = getKstDateKey();
-            }
-            setScheduleChangeOpen(willOpen);
-          });
-        }
-
-        var schSubmitBtn = document.getElementById("submitScheduleChangeBtn");
-        if (schSubmitBtn) {
-          schSubmitBtn.addEventListener("click", function () {
-            var gradeEl = document.getElementById("schGradeInput");
-            var nameEl = document.getElementById("schNameInput");
-            var absentDateEl = document.getElementById("schPrevDateInput");
-            var absentTimeEl = document.getElementById("schPrevTimeInput");
-            var reasonEl = document.getElementById("schReasonInput");
-
-            var grade = gradeEl.value.trim();
-            var name = nameEl.value.trim();
-            var absentDate = absentDateEl.value.trim();
-            var absentTime = absentTimeEl.value.trim();
-            var reason = reasonEl.value.trim();
-
-            if (!grade) { showToast("🎓 학년을 입력해 주세요!"); gradeEl.focus(); return; }
-            if (!name) { showToast("✏️ 이름을 입력해 주세요!"); nameEl.focus(); return; }
-            if (!absentDate) { showToast("📅 결석일을 선택해 주세요!"); absentDateEl.focus(); return; }
-            if (!absentTime) { showToast("🕒 결석일 수업 시간을 선택해 주세요!"); absentTimeEl.focus(); return; }
-            if (!reason) { showToast("✏️ 사유를 입력해 주세요! (필수)"); reasonEl.focus(); return; }
-
-            var now = new Date();
-            var createdStr = (now.getMonth() + 1) + "/" + now.getDate() + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-            var newId = "sch_" + Date.now();
-            var schTitle = "[일정변경] 수업 일정 변경 신청 (" + grade + " · " + name + ")";
-            var summary = "[일정변경] 학생: " + grade + " " + name +
-              "\n결석일: " + dateWithDow(absentDate) + " " + absentTime +
-              "\n사유: " + reason;
-
-            state.makeups.unshift({
-              id: newId,
-              title: schTitle,
-              summary: summary,
-              time: createdStr,
-              done: false
-            });
-            saveStorage("lsh_makeups_v1", state.makeups);
-            if (typeof window.__postSheetHook === "function") {
-              window.__postSheetHook({ action: "addMakeup", id: newId, date: getKstDateKey(), time: createdStr, title: schTitle, summary: summary });
-            }
-
-            state.myMakeups.unshift({
-              id: newId,
-              kind: "change",
-              grade: grade,
-              name: name,
-              absentDate: dateWithDow(absentDate),
-              absentTime: absentTime,
-              note: reason,
-              time: createdStr
-            });
-            saveStorage("lsh_my_makeups_v1", state.myMakeups);
-
-            sendTeacherAlert("🔄 수업 일정 변경 신청이 도착했어요.", ["repeat", "calendar"]);
-
-            gradeEl.value = "";
-            nameEl.value = "";
-            reasonEl.value = "";
-            setScheduleChangeOpen(false);
-            renderMakeups();
-            renderMyMakeups();
-            showToast("✅ 수업 일정 변경 신청이 접수되었습니다!");
-            // ver.4.69: 일정 변경 신청 성공 → 공용 "저장되었습니다." 확인 팝업
-            try { window.showSavedModal("저장되었습니다."); } catch (eSavedSch) {}
-          });
-        }
 
         document.getElementById("myMakeupListContainer").addEventListener("click", function (e) {
           var btn = e.target.closest("[data-my-makeup-cancel]");
@@ -9996,9 +10027,17 @@
             var createdStr = (now.getMonth() + 1) + "/" + now.getDate() + " " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
             // ver.4.14: 일정 변경 신청을 취소한 경우에도 구분([일정변경])을 유지한다.
             var isChangeTarget = target.kind === "change";
-            var cancelSummary = isChangeTarget
-              ? "[일정변경][취소됨] " + target.grade + " " + target.name + "\n결석일: " + (dateWithDow(target.absentDate || target.prevDate || target.date || "") || "-") + " " + (target.absentTime || target.prevTime || target.timeSlot || "") + "\n사유: " + (target.note || "-")
-              : "[취소됨] " + target.grade + " " + target.name + "\n기존 보충 일시: " + (dateWithDow(target.date || "") || "-") + " " + (target.timeSlot || "");
+            var cancelSummary;
+            if (isChangeTarget) {
+              cancelSummary = "[일정변경][취소됨] " + target.grade + " " + target.name + "\n결석일: " + (dateWithDow(target.absentDate || target.prevDate || target.date || "") || "-") + " " + (target.absentTime || target.prevTime || target.timeSlot || "") + "\n사유: " + (target.note || "-");
+            } else if (target.slots && target.slots.length) {
+              // ver.5.62: 여러 날짜 신청은 결석 날짜 + 보충 희망 전체를 남긴다.
+              cancelSummary = "[취소됨] " + target.grade + " " + target.name +
+                "\n결석 날짜: " + (target.noAbsence ? "결석 없는 추가 보충" : (dateWithDow(target.absentDate || "") || "-")) +
+                "\n보충 희망: " + target.slots.map(function (sl) { return dateWithDow(sl.date) + (sl.time ? " " + sl.time : ""); }).join(", ");
+            } else {
+              cancelSummary = "[취소됨] " + target.grade + " " + target.name + "\n기존 보충 일시: " + (dateWithDow(target.date || "") || "-") + " " + (target.timeSlot || "");
+            }
             var cancelTitle = (isChangeTarget ? "❌ 일정 변경 신청 취소 (" : "❌ 보충 신청 취소 (") + target.grade + " · " + target.name + ")";
             state.makeups.unshift({
               id: "mkc_" + Date.now(),
@@ -10029,6 +10068,67 @@
           }
         });
 
+        // ver.5.62: 확정/예고 문자 — 신청에 날짜가 2개 이상이면 보낼 일정을 골라 문자 문구를 만든다.
+        var makeupSmsSelectModal = document.getElementById("makeupSmsSelectModal");
+        var makeupSmsSelectList = document.getElementById("makeupSmsSelectList");
+        var makeupSmsSelectTitle = document.getElementById("makeupSmsSelectTitle");
+        var makeupSmsSelectNameEl = document.getElementById("makeupSmsSelectName");
+        var makeupSmsCtx = null;
+
+        function makeupSmsBody(name, when, isNotice) {
+          return isNotice
+            ? "[LSH수능수학연구소] " + name + " 학생, 다가오는 보충 수업" + (when ? "(" + when + ")" : "") + " 안내드립니다. 시간 맞춰 등원해 주세요!"
+            : "[LSH수능수학연구소] " + name + " 학생, 보충 수업" + (when ? "(" + when + ")" : "") + "이 확정되었습니다.";
+        }
+
+        function openMakeupSmsSelect(name, isNotice, slots) {
+          if (!makeupSmsSelectModal || !makeupSmsSelectList) {
+            sendStudentSms(name, makeupSmsBody(name, slots.join(", "), isNotice));
+            return;
+          }
+          makeupSmsCtx = { name: name, isNotice: !!isNotice };
+          if (makeupSmsSelectTitle) makeupSmsSelectTitle.textContent = isNotice ? "📩 예고 문자 보내기" : "📩 확정 문자 보내기";
+          if (makeupSmsSelectNameEl) makeupSmsSelectNameEl.textContent = name + " 학생";
+          var html = "";
+          for (var i = 0; i < slots.length; i++) {
+            var val = escapeHtml(slots[i]).replace(/"/g, "&quot;");
+            html += '<label class="flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 cursor-pointer select-none">' +
+              '<input type="checkbox" data-makeup-sms-slot value="' + val + '"' + (i === 0 ? " checked" : "") + ' class="w-4 h-4 flex-shrink-0 accent-emerald-600 rounded cursor-pointer" />' +
+              '<span class="text-[11px] font-extrabold text-slate-700 leading-snug break-words">' + escapeHtml(slots[i]) + '</span>' +
+            '</label>';
+          }
+          makeupSmsSelectList.innerHTML = html;
+          makeupSmsSelectModal.classList.remove("hidden");
+        }
+
+        function closeMakeupSmsSelect() {
+          if (makeupSmsSelectModal) makeupSmsSelectModal.classList.add("hidden");
+          makeupSmsCtx = null;
+        }
+
+        function sendMakeupSmsSelected() {
+          if (!makeupSmsCtx) { closeMakeupSmsSelect(); return; }
+          var picked = [];
+          var boxes = makeupSmsSelectList ? makeupSmsSelectList.querySelectorAll("[data-makeup-sms-slot]") : [];
+          for (var i = 0; i < boxes.length; i++) { if (boxes[i].checked) picked.push(boxes[i].value); }
+          if (!picked.length) { showToast("📩 보낼 보충 일정을 하나 이상 선택해 주세요!"); return; }
+          var ctx = makeupSmsCtx;
+          closeMakeupSmsSelect();
+          sendStudentSms(ctx.name, makeupSmsBody(ctx.name, picked.join(", "), ctx.isNotice));
+        }
+
+        (function bindMakeupSmsSelectModal() {
+          var sendBtn = document.getElementById("makeupSmsSelectSendBtn");
+          var cancelBtn = document.getElementById("makeupSmsSelectCancelBtn");
+          var closeBtn = document.getElementById("makeupSmsSelectCloseBtn");
+          if (sendBtn) sendBtn.addEventListener("click", sendMakeupSmsSelected);
+          if (cancelBtn) cancelBtn.addEventListener("click", closeMakeupSmsSelect);
+          if (closeBtn) closeBtn.addEventListener("click", closeMakeupSmsSelect);
+          if (makeupSmsSelectModal) {
+            makeupSmsSelectModal.addEventListener("click", function (e) { if (e.target === makeupSmsSelectModal) closeMakeupSmsSelect(); });
+          }
+        })();
+
         document.getElementById("makeupListContainer").addEventListener("click", function (e) {
           var smsBtn = e.target.closest("[data-makeup-sms]");
           var noticeBtn = e.target.closest("[data-makeup-notice]");
@@ -10042,11 +10142,10 @@
             if (!mkItem) return;
             var mkName = makeupNameFromSummary(mkItem.summary);
             if (!mkName) { showToast("📱 신청 내용에서 학생 이름을 찾지 못했습니다."); return; }
-            var mkWhen = makeupWhenFromSummary(mkItem.summary);
-            var mkBody = isNotice
-              ? "[LSH수능수학연구소] " + mkName + " 학생, 다가오는 보충 수업" + (mkWhen ? "(" + mkWhen + ")" : "") + " 안내드립니다. 시간 맞춰 등원해 주세요!"
-              : "[LSH수능수학연구소] " + mkName + " 학생, 보충 수업" + (mkWhen ? "(" + mkWhen + ")" : "") + "이 확정되었습니다.";
-            sendStudentSms(mkName, mkBody);
+            var mkSlots = makeupSlotsFromSummary(mkItem.summary);
+            if (mkSlots.length >= 2) { openMakeupSmsSelect(mkName, isNotice, mkSlots); return; }
+            var mkWhen = mkSlots.length ? mkSlots[0] : makeupWhenFromSummary(mkItem.summary);
+            sendStudentSms(mkName, makeupSmsBody(mkName, mkWhen, isNotice));
             return;
           }
           var tBtn = e.target.closest("[data-makeup-toggle]");
@@ -17328,6 +17427,29 @@
         var pvGateCodeEl = document.getElementById("pvRequireLast4Input");
         var pvGateBtn = document.getElementById("pvRequireLoginBtn");
         var pvGateErrEl = document.getElementById("pvRequireLoginError");
+        // ver.5.62: '확인 중' 대기 안내 + 경과 시간 카운트
+        var pvGateWaitBox = document.getElementById("pvRequireLoginWaitBox");
+        var pvGateElapsedEl = document.getElementById("pvRequireLoginElapsed");
+        var pvGateTimerId = null;
+        var pvGateElapsedSec = 0;
+
+        function pvGateTimerStart() {
+          pvGateElapsedSec = 0;
+          if (pvGateElapsedEl) pvGateElapsedEl.textContent = "경과 시간 0초";
+          if (pvGateWaitBox) pvGateWaitBox.classList.remove("hidden");
+          if (pvGateBtn) pvGateBtn.classList.add("opacity-75", "cursor-wait");
+          if (pvGateTimerId) clearInterval(pvGateTimerId);
+          pvGateTimerId = setInterval(function () {
+            pvGateElapsedSec += 1;
+            if (pvGateElapsedEl) pvGateElapsedEl.textContent = "경과 시간 " + pvGateElapsedSec + "초";
+          }, 1000);
+        }
+
+        function pvGateTimerStop() {
+          if (pvGateTimerId) { clearInterval(pvGateTimerId); pvGateTimerId = null; }
+          if (pvGateWaitBox) pvGateWaitBox.classList.add("hidden");
+          if (pvGateBtn) pvGateBtn.classList.remove("opacity-75", "cursor-wait");
+        }
 
         function pvGateShow(msg) {
           if (!pvGateModal) return;
@@ -17366,7 +17488,9 @@
           }
           pvGateError("");
           if (pvGateBtn) { pvGateBtn.disabled = true; pvGateBtn.textContent = "확인 중"; }
+          pvGateTimerStart();
           pvLogin(nameVal, codeVal).then(function (res) {
+            pvGateTimerStop();
             if (pvGateBtn) { pvGateBtn.disabled = false; pvGateBtn.textContent = "시작하기"; }
             if (res === "ok") {
               if (pvGateNameEl) pvGateNameEl.value = "";
@@ -17390,6 +17514,11 @@
             } else {
               pvGateError("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.");
             }
+          }).catch(function () {
+            // ver.5.62: 통신 오류로 끝나도 카운트·버튼 잠금이 남지 않게 정리한다.
+            pvGateTimerStop();
+            if (pvGateBtn) { pvGateBtn.disabled = false; pvGateBtn.textContent = "시작하기"; }
+            pvGateError("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.");
           });
         }
 
