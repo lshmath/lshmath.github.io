@@ -2535,7 +2535,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.70</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.71</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -15161,6 +15161,7 @@
             info.w = W;
             info.srcW = W;
             info.srcH = H;
+            info.blank = blank;
           } catch (eTrim) {
             info.ok = false;
             info.top = 0;
@@ -21389,20 +21390,65 @@
           return '<img class="odn-img' + (bw.wait ? " wnq-bw-wait" : "") + '" src="' + escapeAttr(bw.src) +
             '" alt="' + escapeAttr(it.num + "번 원문항") + '" />';
         }
-        function wspOrigSolHtml(it, M) {
-          if (it.a) {
-            var bw = wnNoteImgSrc(it.a);
-            return '<img class="odn-sol-img' + (bw.wait ? " wnq-bw-wait" : "") + '" src="' + escapeAttr(bw.src) +
-              '" style="height:' + (Math.round(wspOrigSolH(it, M) * 10) / 10) + 'mm;max-height:none" alt="' +
-              escapeAttr(it.num + "번 원문항 해설") + '" />';
+        /* ver.5.71: 원문항 해설은 길이에 관계없이 모두 단 폭(100%)에 맞춰 그린다.
+           한 쪽에 다 안 들어가는 긴 해설(예: 20·30번)은 빈 줄(blank) 경계에서 여러 쪽으로 나눈다. */
+        function wspOrigSolChunks(it, M) {
+          if (!it.a) {
+            if (it.quick) return { chunks: ['<div class="wsp-ans-box" style="height:' + WSP_MM.ansBoxH + 'mm">정답 ' + escapeHtml(it.quick) + "</div>"], h: [WSP_MM.ansBoxH] };
+            return { chunks: ['<div class="wsp-missing">원문항 해설이 없습니다.</div>'], h: [12] };
           }
-          if (it.quick) return '<div class="wsp-ans-box" style="height:' + WSP_MM.ansBoxH + 'mm">정답 ' + escapeHtml(it.quick) + "</div>";
-          return '<div class="wsp-missing">원문항 해설이 없습니다.</div>';
-        }
-        function wspOrigSolH(it, M) {
-          if (it.a) return Math.min(Math.max(40, M.solAvail - M.capH - 4), M.colW * wnStatsImgAspect(it.a, 0.4));
-          if (it.quick) return WSP_MM.ansBoxH;
-          return 12;
+          var bw = wnNoteImgSrc(it.a);
+          var maxSliceH = Math.max(40, M.solAvail - M.capH - 4);
+          var tr = wnNoteImgTrim(it.a);
+          var rec = wnNoteLoadImage(it.a);
+          var fullW = (tr && tr.srcW) ? tr.srcW : (rec && rec.done && rec.ok && rec.img ? rec.img.naturalWidth : 0);
+          var fullHpx = (tr && tr.srcH) ? tr.srcH : (rec && rec.done && rec.ok && rec.img ? rec.img.naturalHeight : 0);
+          if (!fullW || !fullHpx) {
+            var estH = Math.min(maxSliceH, M.colW * 0.4);
+            return {
+              chunks: ['<img class="odn-sol-img' + (bw.wait ? " wnq-bw-wait" : "") + '" src="' + escapeAttr(bw.src) +
+                '" style="height:' + (Math.round(estH * 10) / 10) + 'mm;max-height:none" alt="' + escapeAttr(it.num + "번 원문항 해설") + '" />'],
+              h: [estH]
+            };
+          }
+          var mmPerPx = M.colW / fullW;
+          var fullHmm = fullHpx * mmPerPx;
+          var startPx = (tr && tr.ok) ? tr.top : 0;
+          var endPx = (tr && tr.ok) ? tr.bottom : fullHpx;
+          var maxSlicePx = maxSliceH / mmPerPx;
+          if (endPx - startPx <= maxSlicePx && startPx === 0 && endPx === fullHpx) {
+            return {
+              chunks: ['<img class="odn-sol-img' + (bw.wait ? " wnq-bw-wait" : "") + '" src="' + escapeAttr(bw.src) +
+                '" style="width:100%;height:' + (Math.round(fullHmm * 100) / 100) + 'mm;max-height:none" alt="' + escapeAttr(it.num + "번 원문항 해설") + '" />'],
+              h: [fullHmm]
+            };
+          }
+          var outChunks = [], outH = [], curPx = startPx, minStepPx = Math.max(20, maxSlicePx * 0.35);
+          while (curPx < endPx) {
+            var splitPx = Math.min(endPx, curPx + maxSlicePx);
+            if (splitPx < endPx && tr && tr.ok && tr.blank) {
+              var hi = Math.floor(splitPx);
+              var lo = Math.max(Math.floor(curPx + minStepPx), hi - Math.floor(maxSlicePx * 0.28));
+              var found = -1;
+              for (var y = hi; y >= lo; y--) {
+                if (tr.blank[y]) { found = y; break; }
+              }
+              if (found > curPx) splitPx = found;
+            }
+            var sliceHmm = Math.max(2, (splitPx - curPx) * mmPerPx);
+            var topOffMm = curPx * mmPerPx;
+            outChunks.push(
+              '<div style="width:100%;height:' + (Math.round(sliceHmm * 100) / 100) + 'mm;overflow:hidden;position:relative">' +
+                '<img class="odn-sol-img' + (bw.wait ? " wnq-bw-wait" : "") + '" src="' + escapeAttr(bw.src) +
+                '" style="width:100%;height:' + (Math.round(fullHmm * 100) / 100) + 'mm;max-height:none;position:relative;top:-' +
+                (Math.round(topOffMm * 100) / 100) + 'mm;display:block" alt="' + escapeAttr(it.num + "번 원문항 해설") + '" />' +
+              '</div>'
+            );
+            outH.push(sliceHmm);
+            if (splitPx <= curPx) break;
+            curPx = splitPx;
+          }
+          return { chunks: outChunks, h: outH };
         }
 
         /* ── 유사문항 본문(문제지) — 줄 단위로만 끊는다. 글자 크기는 그대로(10.5pt) ── */
@@ -21549,21 +21595,27 @@
             var rows = [];
             for (i = 0; i < items.length; i++) {
               it = items[i];
+              var origParts = wspOrigSolChunks(it, M);
               var parts = wspSimSolParts(it, M);
-              var leftHtml = '<div class="wsp-sol-cap">' + escapeHtml(String(it.num)) + "번 원문항 해설</div>" + wspOrigSolHtml(it, M);
-              var leftH = M.capH + wspOrigSolH(it, M);
-              var rightCap = '<div class="wsp-sol-cap sim">' + escapeHtml(String(it.num)) + "번 유사문항 해설</div>";
-              var firstH = M.capH + (parts.ansHtml ? M.ansH : 0) + parts.h[0];
-              rows.push({
-                h: Math.max(leftH, firstH), leftHtml: leftHtml,
-                rightHtml: rightCap + parts.ansHtml + '<div class="wsp-sol-text">' + parts.chunks[0] + "</div>"
-              });
-              for (k = 1; k < parts.chunks.length; k++) {
-                rows.push({
-                  h: M.capH + parts.h[k], leftHtml: "",
-                  rightHtml: '<div class="wsp-sol-cap sim">' + escapeHtml(String(it.num)) + "번 유사문항 해설 (계속)</div>" +
-                    '<div class="wsp-sol-text">' + parts.chunks[k] + "</div>"
-                });
+              var maxK = Math.max(origParts.chunks.length, parts.chunks.length);
+              for (k = 0; k < maxK; k++) {
+                var lHtml = "", lH = 0, rHtml = "", rH = 0;
+                if (k < origParts.chunks.length) {
+                  lHtml = '<div class="wsp-sol-cap">' + escapeHtml(String(it.num)) + (k > 0 ? "번 원문항 해설 (계속)" : "번 원문항 해설") + "</div>" + origParts.chunks[k];
+                  lH = M.capH + origParts.h[k];
+                }
+                if (k < parts.chunks.length) {
+                  if (k === 0) {
+                    rHtml = '<div class="wsp-sol-cap sim">' + escapeHtml(String(it.num)) + "번 유사문항 해설</div>" +
+                      parts.ansHtml + '<div class="wsp-sol-text">' + parts.chunks[0] + "</div>";
+                    rH = M.capH + (parts.ansHtml ? M.ansH : 0) + parts.h[0];
+                  } else {
+                    rHtml = '<div class="wsp-sol-cap sim">' + escapeHtml(String(it.num)) + "번 유사문항 해설 (계속)</div>" +
+                      '<div class="wsp-sol-text">' + parts.chunks[k] + "</div>";
+                    rH = M.capH + parts.h[k];
+                  }
+                }
+                rows.push({ h: Math.max(lH, rH), leftHtml: lHtml, rightHtml: rHtml });
               }
             }
             var cur = null, used = 0;
