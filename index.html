@@ -117,6 +117,9 @@
       max-width: 100% !important;
       width: 100% !important;
       box-sizing: border-box;
+      /* ver.5.77: 오른쪽 달력·시계 아이콘 자리를 비워 날짜 숫자와 겹치지 않게 한다 */
+      padding-left: 8px !important;
+      padding-right: 26px !important;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -163,18 +166,20 @@
       justify-content: center;
       font-family: "Noto Sans KR", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Malgun Gothic", sans-serif;
     }
-    /* 달력·시계 아이콘은 오른쪽에 붙여 두어 값이 정확히 가운데에 오게 한다(PC 크롬) */
+    /* 달력·시계 아이콘은 오른쪽에 붙여 두어 값이 정확히 가운데에 오게 한다(PC 크롬)
+       ver.5.77: 오른쪽 여백 26px 안(7px)에 두어 숫자와 겹치지 않게 한다 */
     input[type="date"]::-webkit-calendar-picker-indicator,
     input[type="time"]::-webkit-calendar-picker-indicator {
       position: absolute;
-      right: 6px;
+      right: 7px;
       top: 50%;
       transform: translateY(-50%);
       width: 14px;
       height: 14px;
       padding: 0;
       margin: 0;
-      opacity: 0.45;
+      opacity: 0.55;
+      pointer-events: auto;
     }
     /* 모달·팝업이 열려 있는 동안 배경 스크롤 잠금 (ver.4.44) */
     html.modal-lock { overflow: hidden !important; }
@@ -1348,7 +1353,8 @@
     }
     html.view-pc #wnTeacherDashView > div:first-child { grid-column: 1 / 9; grid-row: 1;
     }
-    html.view-pc #wnSubStats:not(.hidden) { display: contents !important;
+    html.view-pc #wnSubStats:not(.hidden),
+    html.view-pc #wnSubSimilar:not(.hidden) { display: contents !important;
     }
     html.view-pc #wnStatsFilterRow1,
     html.view-pc #wnStatsFilterRow2,
@@ -1360,37 +1366,51 @@
     /* ver.5.53: 인쇄 세부 선택(표 항목·문항 단계·색상)은 화면에서 감춤 — 미리보기 모달에서 고른다 */
     html.view-pc #wnStatsPrintRow2 { display: none !important;
     }
-    html.view-pc #wnStatsSubjectSelect { grid-column: 1 / 5; grid-row: 2;
+    /* ver.5.77: 질문 통계·유사출력 PC 필터를 2줄로 — 1줄(과목·종류·교재·단원 자동 확장·줄바꿈), 2줄(반·날짜 180px 이상·학생 검색/선택) */
+    html.view-pc #wnStatsFilterRow1,
+    html.view-pc #wnSimFilterRow1 {
+      grid-column: 1 / 25 !important;
+      grid-row: 2 !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+      align-items: center !important;
     }
-    html.view-pc #wnStatsBookSelect { grid-column: 5 / 9; grid-row: 2;
+    html.view-pc #wnStatsFilterRow1 > select,
+    html.view-pc #wnSimFilterRow1 > select {
+      width: auto !important;
+      flex: 0 0 auto !important;
+      height: 36px !important;
+      padding: 0 28px 0 10px !important;
+      font-size: 12px !important;
     }
-    html.view-pc #wnStatsUnitSelect { grid-column: 9 / 13; grid-row: 2;
+    html.view-pc #wnStatsUnitSelect,
+    html.view-pc #wnSimUnitSelect {
+      flex: 1 0 auto !important;
+      min-width: 220px !important;
+      max-width: 100% !important;
+      width: auto !important;
     }
-    html.view-pc #wnStatsClassSelect { grid-column: 13 / 16; grid-row: 2;
+    /* 2줄: 반 · 날짜(180px 이상) · 학생 검색/선택 */
+    html.view-pc #wnStatsClassSelect { grid-column: 1 / 6 !important; grid-row: 3 !important; }
+    html.view-pc #wnStatsDateInput { grid-column: 6 / 12 !important; grid-row: 3 !important; }
+    html.view-pc #wnStatsSearchRow > div { grid-column: 12 / 25 !important; grid-row: 3 !important; }
+    /* 그 아래 블록은 한 칸씩 내려 grid-row가 겹치지 않게 한다 */
+    html.view-pc #wnStatsHideVideoBtn { grid-column: 1 / 25 !important; grid-row: 4 !important; }
+    html.view-pc #wnStatsSummaryBanner { grid-column: 1 / 25 !important; grid-row: 5 !important; }
+    html.view-pc #wnStatsRankBlock { grid-column: 1 / 13 !important; grid-row: 6 !important; }
+    html.view-pc #wnStatsStudentsBlock { grid-column: 13 / 25 !important; grid-row: 6 !important; }
+    /* 유사출력(#wnSubSimilar) 하위 블록 — 질문 통계와 같은 줄 구조로 겹치지 않게 배치 */
+    html.view-pc #wnSimFilterRow2,
+    html.view-pc #wnSimFilterRow2 > div { display: contents !important;
     }
-    html.view-pc #wnStatsDateInput { grid-column: 16 / 19; grid-row: 2;
+    html.view-pc #wnSimToolbarRow { grid-column: 9 / 25 !important; grid-row: 1 !important; justify-content: flex-end !important; flex-wrap: nowrap !important; gap: 8px !important;
     }
-    html.view-pc #wnStatsSearchRow > div { grid-column: 19 / 25; grid-row: 2;
-    }
-    html.view-pc #wnStatsHideVideoBtn { grid-column: 1 / 25; grid-row: 3;
-    }
-    html.view-pc #wnStatsFilterRow1.has-subtype #wnStatsSubjectSelect { grid-column: 1 / 4; grid-row: 2; }
-    html.view-pc #wnStatsFilterRow1.has-subtype #wnStatsExamTypeSelect,
-    html.view-pc #wnStatsFilterRow1.has-subtype #wnStatsKindSelect { grid-column: 4 / 8; grid-row: 2; }
-    html.view-pc #wnStatsFilterRow1.has-subtype.has-year #wnStatsKindSelect { grid-column: 4 / 6; grid-row: 2; }
-    html.view-pc #wnStatsFilterRow1.has-subtype.has-year #wnStatsYearSelect { grid-column: 6 / 8; grid-row: 2; }
-    html.view-pc #wnStatsFilterRow1.has-subtype #wnStatsBookSelect { grid-column: 8 / 11; grid-row: 2; }
-    html.view-pc #wnStatsFilterRow1.has-subtype #wnStatsUnitSelect { grid-column: 11 / 14; grid-row: 2; }
-    html.view-pc #wnStatsFilterRow1.has-subtype ~ #wnStatsFilterRow2 #wnStatsClassSelect { grid-column: 14 / 17; grid-row: 2; }
-    html.view-pc #wnStatsFilterRow1.has-subtype ~ #wnStatsFilterRow2 #wnStatsDateInput { grid-column: 17 / 20; grid-row: 2; }
-    html.view-pc #wnStatsFilterRow1.has-subtype ~ #wnStatsSearchRow > div { grid-column: 20 / 25; grid-row: 2; }
-    html.view-pc #wnStatsSummaryBanner { grid-column: 1 / 25; grid-row: 4;
-    }
-    html.view-pc #wnStatsRankBlock { grid-column: 1 / 13; grid-row: 5;
-    }
-    html.view-pc #wnStatsStudentsBlock { grid-column: 13 / 25; grid-row: 5;
-    }
-    html.view-pc #wnSubSimilar:not(.hidden),
+    html.view-pc #wnSimClassSelect { grid-column: 1 / 6 !important; grid-row: 3 !important; }
+    html.view-pc #wnSimDateInput { grid-column: 6 / 12 !important; grid-row: 3 !important; }
+    html.view-pc #wnSimStudentWrap { grid-column: 12 / 25 !important; grid-row: 3 !important; }
+    html.view-pc #wnSimOptionsBlock { grid-column: 1 / 25 !important; grid-row: 4 !important; }
+    html.view-pc #wnSimPickBlock { grid-column: 1 / 25 !important; grid-row: 5 !important; }
     html.view-pc #wnSubBooks:not(.hidden),
     html.view-pc #wnSubSheets:not(.hidden) { grid-column: 1 / 25; grid-row: 2 / 7;
     }
@@ -1403,7 +1423,16 @@
     html.view-pc #wnStatsClassSelect,
     html.view-pc #wnStatsDateInput,
     html.view-pc #wnStatsStudentSearch,
-    html.view-pc #wnStatsStudentSelect { height: 36px !important; font-size: 12px !important;
+    html.view-pc #wnStatsStudentSelect,
+    html.view-pc #wnSimSubjectSelect,
+    html.view-pc #wnSimExamTypeSelect,
+    html.view-pc #wnSimKindSelect,
+    html.view-pc #wnSimYearSelect,
+    html.view-pc #wnSimBookSelect,
+    html.view-pc #wnSimUnitSelect,
+    html.view-pc #wnSimClassSelect,
+    html.view-pc #wnSimDateInput,
+    html.view-pc #wnSimStudentSelect { height: 36px !important; font-size: 12px !important;
     }
     html.view-pc #wnStatsRankContainer,
     html.view-pc #wnStatsStudentsContainer { max-height: 430px !important;
@@ -1734,7 +1763,8 @@
       }
       html:not(.view-mobile) #wnTeacherDashView > div:first-child { grid-column: 1 / 9; grid-row: 1;
       }
-      html:not(.view-mobile) #wnSubStats:not(.hidden) { display: contents !important;
+      html:not(.view-mobile) #wnSubStats:not(.hidden),
+      html:not(.view-mobile) #wnSubSimilar:not(.hidden) { display: contents !important;
       }
       html:not(.view-mobile) #wnStatsFilterRow1,
       html:not(.view-mobile) #wnStatsFilterRow2,
@@ -1743,39 +1773,54 @@
       }
       html:not(.view-mobile) #wnStatsToolbarRow { grid-column: 9 / 25; grid-row: 1; justify-content: flex-end !important; flex-wrap: nowrap !important; gap: 8px !important;
       }
+      /* ver.5.53: 인쇄 세부 선택(표 항목·문항 단계·색상)은 화면에서 감춤 — 미리보기 모달에서 고른다 */
       html:not(.view-mobile) #wnStatsPrintRow2 { display: none !important;
       }
-      html:not(.view-mobile) #wnStatsSubjectSelect { grid-column: 1 / 5; grid-row: 2;
+      /* ver.5.77: 질문 통계·유사출력 PC 필터를 2줄로 — 1줄(과목·종류·교재·단원 자동 확장·줄바꿈), 2줄(반·날짜 180px 이상·학생 검색/선택) */
+      html:not(.view-mobile) #wnStatsFilterRow1,
+      html:not(.view-mobile) #wnSimFilterRow1 {
+        grid-column: 1 / 25 !important;
+        grid-row: 2 !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 8px !important;
+        align-items: center !important;
       }
-      html:not(.view-mobile) #wnStatsBookSelect { grid-column: 5 / 9; grid-row: 2;
+      html:not(.view-mobile) #wnStatsFilterRow1 > select,
+      html:not(.view-mobile) #wnSimFilterRow1 > select {
+        width: auto !important;
+        flex: 0 0 auto !important;
+        height: 36px !important;
+        padding: 0 28px 0 10px !important;
+        font-size: 12px !important;
       }
-      html:not(.view-mobile) #wnStatsUnitSelect { grid-column: 9 / 13; grid-row: 2;
+      html:not(.view-mobile) #wnStatsUnitSelect,
+      html:not(.view-mobile) #wnSimUnitSelect {
+        flex: 1 0 auto !important;
+        min-width: 220px !important;
+        max-width: 100% !important;
+        width: auto !important;
       }
-      html:not(.view-mobile) #wnStatsClassSelect { grid-column: 13 / 16; grid-row: 2;
+      /* 2줄: 반 · 날짜(180px 이상) · 학생 검색/선택 */
+      html:not(.view-mobile) #wnStatsClassSelect { grid-column: 1 / 6 !important; grid-row: 3 !important; }
+      html:not(.view-mobile) #wnStatsDateInput { grid-column: 6 / 12 !important; grid-row: 3 !important; }
+      html:not(.view-mobile) #wnStatsSearchRow > div { grid-column: 12 / 25 !important; grid-row: 3 !important; }
+      /* 그 아래 블록은 한 칸씩 내려 grid-row가 겹치지 않게 한다 */
+      html:not(.view-mobile) #wnStatsHideVideoBtn { grid-column: 1 / 25 !important; grid-row: 4 !important; }
+      html:not(.view-mobile) #wnStatsSummaryBanner { grid-column: 1 / 25 !important; grid-row: 5 !important; }
+      html:not(.view-mobile) #wnStatsRankBlock { grid-column: 1 / 13 !important; grid-row: 6 !important; }
+      html:not(.view-mobile) #wnStatsStudentsBlock { grid-column: 13 / 25 !important; grid-row: 6 !important; }
+      /* 유사출력(#wnSubSimilar) 하위 블록 — 질문 통계와 같은 줄 구조로 겹치지 않게 배치 */
+      html:not(.view-mobile) #wnSimFilterRow2,
+      html:not(.view-mobile) #wnSimFilterRow2 > div { display: contents !important;
       }
-      html:not(.view-mobile) #wnStatsDateInput { grid-column: 16 / 19; grid-row: 2;
+      html:not(.view-mobile) #wnSimToolbarRow { grid-column: 9 / 25 !important; grid-row: 1 !important; justify-content: flex-end !important; flex-wrap: nowrap !important; gap: 8px !important;
       }
-      html:not(.view-mobile) #wnStatsSearchRow > div { grid-column: 19 / 25; grid-row: 2;
-      }
-      html:not(.view-mobile) #wnStatsHideVideoBtn { grid-column: 1 / 25; grid-row: 3;
-      }
-      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype #wnStatsSubjectSelect { grid-column: 1 / 4; grid-row: 2; }
-      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype #wnStatsExamTypeSelect,
-      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype #wnStatsKindSelect { grid-column: 4 / 8; grid-row: 2; }
-      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype.has-year #wnStatsKindSelect { grid-column: 4 / 6; grid-row: 2; }
-      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype.has-year #wnStatsYearSelect { grid-column: 6 / 8; grid-row: 2; }
-      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype #wnStatsBookSelect { grid-column: 8 / 11; grid-row: 2; }
-      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype #wnStatsUnitSelect { grid-column: 11 / 14; grid-row: 2; }
-      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype ~ #wnStatsFilterRow2 #wnStatsClassSelect { grid-column: 14 / 17; grid-row: 2; }
-      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype ~ #wnStatsFilterRow2 #wnStatsDateInput { grid-column: 17 / 20; grid-row: 2; }
-      html:not(.view-mobile) #wnStatsFilterRow1.has-subtype ~ #wnStatsSearchRow > div { grid-column: 20 / 25; grid-row: 2; }
-      html:not(.view-mobile) #wnStatsSummaryBanner { grid-column: 1 / 25; grid-row: 4;
-      }
-      html:not(.view-mobile) #wnStatsRankBlock { grid-column: 1 / 13; grid-row: 5;
-      }
-      html:not(.view-mobile) #wnStatsStudentsBlock { grid-column: 13 / 25; grid-row: 5;
-      }
-      html:not(.view-mobile) #wnSubSimilar:not(.hidden),
+      html:not(.view-mobile) #wnSimClassSelect { grid-column: 1 / 6 !important; grid-row: 3 !important; }
+      html:not(.view-mobile) #wnSimDateInput { grid-column: 6 / 12 !important; grid-row: 3 !important; }
+      html:not(.view-mobile) #wnSimStudentWrap { grid-column: 12 / 25 !important; grid-row: 3 !important; }
+      html:not(.view-mobile) #wnSimOptionsBlock { grid-column: 1 / 25 !important; grid-row: 4 !important; }
+      html:not(.view-mobile) #wnSimPickBlock { grid-column: 1 / 25 !important; grid-row: 5 !important; }
       html:not(.view-mobile) #wnSubBooks:not(.hidden),
       html:not(.view-mobile) #wnSubSheets:not(.hidden) { grid-column: 1 / 25; grid-row: 2 / 7;
       }
@@ -1788,7 +1833,16 @@
       html:not(.view-mobile) #wnStatsClassSelect,
       html:not(.view-mobile) #wnStatsDateInput,
       html:not(.view-mobile) #wnStatsStudentSearch,
-      html:not(.view-mobile) #wnStatsStudentSelect { height: 36px !important; font-size: 12px !important;
+      html:not(.view-mobile) #wnStatsStudentSelect,
+      html:not(.view-mobile) #wnSimSubjectSelect,
+      html:not(.view-mobile) #wnSimExamTypeSelect,
+      html:not(.view-mobile) #wnSimKindSelect,
+      html:not(.view-mobile) #wnSimYearSelect,
+      html:not(.view-mobile) #wnSimBookSelect,
+      html:not(.view-mobile) #wnSimUnitSelect,
+      html:not(.view-mobile) #wnSimClassSelect,
+      html:not(.view-mobile) #wnSimDateInput,
+      html:not(.view-mobile) #wnSimStudentSelect { height: 36px !important; font-size: 12px !important;
       }
       html:not(.view-mobile) #wnStatsRankContainer,
       html:not(.view-mobile) #wnStatsStudentsContainer { max-height: 430px !important;
@@ -2103,22 +2157,18 @@
       <!-- ===== ver.4.57 PC 전용 퀵 타일 (1024px 이상에서만 보임 · 모바일 화면은 그대로) =====
            PC에서는 소개영상 오른쪽 2×2 바둑판(상담번호 / PGA NEO 학원 / 와이파이 / 매쓰홀릭)으로 배치된다.
            ver.4.60: 상단 2칸은 버튼을 빼고 아이콘·제목·번호만 가운데 정렬했다. -->
+      <!-- ver.5.77: PC 첫 화면 연락처 타일 — 전화기·메시지 아이콘과 '상담번호'·'PGA NEO 학원' 문구 대신
+           전화번호 가로 폭(176px)에 맞춘 로고를 번호 바로 위에 둔다. 클릭 복사·전화 연결은 그대로. -->
       <div id="pcPhoneTile" class="pc-only pc-tile">
         <a class="pc-tile-center" href="tel:010-5608-3301" data-copy-phone="010-5608-3301" aria-label="상담번호 010-5608-3301 복사하기 (누르면 클립보드에 복사)">
-          <span class="pc-tile-ico" style="background:#d1fae5;color:#059669" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-          </span>
-          <span class="pc-tile-label">상담번호</span>
+          <img src="assets/lsh-logo.jpg" alt="LSH 수능수학연구소" style="width:176px;height:auto;max-height:32px;object-fit:contain;display:block;margin-bottom:6px;" />
           <span class="pc-tile-num">010-5608-3301</span>
         </a>
       </div>
 
       <div id="pcContactTile" class="pc-only pc-tile">
         <a class="pc-tile-center" href="tel:02-2646-8767" data-copy-phone="02-2646-8767" aria-label="PGA NEO 학원 02-2646-8767 복사하기 (누르면 클립보드에 복사)">
-          <span class="pc-tile-ico" style="background:#fef3c7;color:#b45309" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6.4 10a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0zM10.9 10a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0zM15.4 10a1.1 1.1 0 1 0 2.2 0 1.1 1.1 0 1 0-2.2 0z"/></svg>
-          </span>
-          <span class="pc-tile-label">PGA NEO 학원</span>
+          <img src="assets/pga-logo.jpg" alt="PGA NEO 학원" style="width:176px;height:auto;max-height:32px;object-fit:contain;display:block;margin-bottom:6px;" />
           <span class="pc-tile-num">02-2646-8767</span>
         </a>
       </div>
@@ -2563,7 +2613,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.76</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.77</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -4261,7 +4311,7 @@
             </div>
 
             <!-- 반별 재원생·제출 학생 명단 — 특정 학생을 고르면 그 학생이 틀린 문항만 보인다 -->
-            <div class="relative flex-1 min-w-0">
+            <div id="wnSimStudentWrap" class="relative flex-1 min-w-0">
               <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] leading-none select-none">👤</span>
               <select id="wnSimStudentSelect" aria-label="학생 이름 선택" class="w-full rounded-xl border border-purple-300 bg-purple-50 py-2 pr-7 pl-7 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-purple-500"></select>
             </div>
@@ -4279,7 +4329,7 @@
             </div>
 
             <!-- 출력 옵션 2줄: ①구성 ②해설 -->
-            <div class="space-y-1.5">
+            <div id="wnSimOptionsBlock" class="space-y-1.5">
               <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="출력 구성">
                 <button id="wnSimLayoutPair" type="button" aria-pressed="true" class="h-9 rounded-xl border text-[10px] font-extrabold leading-none transition whitespace-nowrap bg-purple-600 border-purple-600 text-white shadow-sm">원문항(좌) + 유사(우)</button>
                 <button id="wnSimLayoutSim" type="button" aria-pressed="false" class="h-9 rounded-xl border text-[10px] font-extrabold leading-none transition whitespace-nowrap bg-white border-slate-300 text-slate-500">유사문항만</button>
@@ -4290,7 +4340,7 @@
               </div>
             </div>
 
-            <div class="space-y-1.5 pt-1 border-t border-slate-100">
+            <div id="wnSimPickBlock" class="space-y-1.5 pt-1 border-t border-slate-100">
               <div class="flex flex-wrap items-center justify-between gap-x-1.5 gap-y-1">
                 <h5 class="text-[11px] font-black text-slate-700 whitespace-nowrap shrink-0">🔥 출력 문항 선택 (질문 순위 · 체크)</h5>
                 <div class="flex flex-nowrap items-center gap-1.5 shrink-0 ml-auto">
@@ -11331,20 +11381,22 @@
           var hasSub = hasExam || hasKind;
           row.classList.remove("grid-cols-2", "grid-cols-3", "grid-cols-6", "has-subtype", "has-year");
           [subjEl, examEl, kindEl, yearEl, bookEl, unitEl].forEach(function (el) {
-            if (el) el.classList.remove("col-span-2", "col-span-3");
+            if (el) el.classList.remove("col-span-2", "col-span-3", "col-span-full");
           });
           if (!hasSub) {
-            row.classList.add("grid-cols-3");
+            // ver.5.77: 모바일 단원명이 길어도 잘리지 않게 단원명은 항상 가로 1줄 전체(col-span-full)
+            row.classList.add("grid-cols-2");
           } else if (hasYear) {
             row.classList.add("grid-cols-6", "has-subtype", "has-year");
             if (subjEl) subjEl.classList.add("col-span-2");
             if (kindEl) kindEl.classList.add("col-span-2");
             if (yearEl) yearEl.classList.add("col-span-2");
-            if (bookEl) bookEl.classList.add("col-span-3");
-            if (unitEl) unitEl.classList.add("col-span-3");
+            if (bookEl) bookEl.classList.add("col-span-full");
           } else {
             row.classList.add("grid-cols-2", "has-subtype");
+            if (bookEl) bookEl.classList.add("col-span-full");
           }
+          if (unitEl) unitEl.classList.add("col-span-full");
         }
 
         function updateWnStepNumbers() {
