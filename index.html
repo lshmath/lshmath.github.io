@@ -2563,7 +2563,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.75</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.76</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -15830,8 +15830,8 @@
              Canon PRINT 로 넘겨도 컴퓨터 인쇄(@media print)처럼 종이를 꽉 채우게 한다.
              PC [🖨️ 브라우저 인쇄]의 @media print CSS 는 그대로 둔다(컴퓨터 출력 여백이 딱 좋다는 판단). */
           var mx = px(1.5);                          // 좌우 (ver.5.60 5mm)
-          var my = px(2);                            // 위 — 단원명 박스(11.5mm)가 잘리지 않는 최소 (ver.5.60 5~6mm)
-          var hdrBottom = px(14);                    // 머리글 아래 보라 구분선 (ver.5.60 19~23mm)
+          var my = px(2.5);                          // 위 — 로고·단원명 상자 상단 여유 (ver.5.76 2→2.5mm)
+          var hdrBottom = px(16.8);                  // 머리글 아래 보라 구분선 — 단원명 상자 그림자와 2.6mm 간격 확보 (ver.5.76)
           var bodyTop = hdrBottom + px(3);
           var ftrY = px(land ? 203 : 290);           // 바닥 보라 선 (가로 199 → 203)
           var bodyBottom = ftrY - px(3);
@@ -15862,7 +15862,7 @@
             g.font = unitFont;
             var tw = g.measureText(unitTxt).width;
             var boxW = Math.max(px(land ? 78 : 70), tw + px(14));   // ver.5.50: 70/62 → 78/70
-            var boxH = px(11.5);   // ver.5.50: 9mm → 11.5mm
+            var boxH = px(10.5);   // ver.5.76: 11.5mm → 10.5mm (로고와 높이 통일)
             var boxX = cx - boxW / 2;
             var logoH = px(10.5);   // ver.5.50: 로고 8.5mm → 10.5mm
             var boxY = my + (logoH - boxH) / 2;
