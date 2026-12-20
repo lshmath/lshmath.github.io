@@ -2616,7 +2616,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.81</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.82</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -22842,6 +22842,17 @@
   </div>
 </div>
 
+<!-- ===== 설문 사진 크게 보기 (ver.5.82) ===== -->
+<div id="surveyZoomModal" class="fixed inset-0 z-[120] hidden bg-black/90 backdrop-blur-sm flex flex-col items-center justify-center p-3" role="dialog" aria-modal="true" aria-label="사진 크게 보기">
+  <button id="svZoomCloseBtn" type="button" aria-label="닫기" class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/15 text-xl font-black text-white transition hover:bg-white/25">✕</button>
+  <img id="svZoomImg" src="" alt="" class="max-h-[74vh] max-w-full rounded-2xl object-contain shadow-2xl">
+  <p id="svZoomCap" class="mt-3 text-center text-[14px] font-black text-white"></p>
+  <div class="mt-3 flex items-center gap-2">
+    <button id="svZoomPickBtn" type="button" class="rounded-xl bg-indigo-600 px-5 py-2.5 text-[13px] font-black text-white shadow-md transition hover:bg-indigo-700">이 표지로 선택</button>
+    <button id="svZoomCloseBtn2" type="button" class="rounded-xl bg-white/15 px-4 py-2.5 text-[13px] font-extrabold text-white transition hover:bg-white/25">닫기</button>
+  </div>
+</div>
+
   <!-- 설문조사 스크립트 (ver.4.44) -->
   <script>
 // ===== 설문조사 게시판 (ver.4.42) =====
@@ -22853,6 +22864,7 @@
 
   var API = "https://script.google.com/macros/s/AKfycbwZET2yb5RePq-NmYlV9PATvysB313wLq5K86GbDEIPd2ijpW3uYl3-aztG9IABO2TK/exec";
   var modal, body, badge, titleEl;
+  var zoomModal = null, zoomImg = null, zoomCap = null, zoomCtx = null;   // ver.5.82 사진 크게 보기
   var state = {
     view: "list",
     surveys: [],
@@ -23019,6 +23031,8 @@
       html += "</select>";
     } else if (f.type === "radio" && Array.isArray(f.optionImages) && f.optionImages.length) {
       // ver.5.81: 사진 선택지 — 보기마다 사진이 붙은 라디오 카드(optionImages 배열이 있을 때만)
+      // ver.5.82: 사진을 누르면 크게 보기(#surveyZoomModal) — 거기서 '이 표지로 선택' 가능
+      html += '<p class="text-[10px] text-slate-400 font-bold leading-snug">🔍 사진을 누르면 크게 볼 수 있어요.</p>';
       html += '<div class="grid grid-cols-2 gap-2.5">';
       (f.options || []).forEach(function (o, oi) {
         var cid = "svradio_" + idx + "_" + Math.random().toString(36).slice(2, 7);
@@ -23026,9 +23040,10 @@
         html += '<label for="' + cid + '" class="relative block cursor-pointer">' +
           '<input id="' + cid + '" type="radio" name="' + esc(f.key) + '" value="' + esc(o) + '" class="peer sr-only">' +
           '<span class="block rounded-2xl border-2 border-slate-200 bg-white p-1.5 shadow-sm transition peer-checked:border-indigo-600 peer-checked:ring-2 peer-checked:ring-indigo-200">' +
-          (img ? '<img src="' + esc(img) + '" alt="' + esc(o) + '" loading="lazy" class="w-full rounded-xl" style="aspect-ratio:3 / 4;object-fit:cover;">' : '') +
+          (img ? '<img src="' + esc(img) + '" alt="' + esc(o) + '" loading="lazy" data-sv-act="zoom" data-sv-src="' + esc(img) + '" data-sv-cap="' + esc(o) + '" data-sv-key="' + esc(f.key) + '" data-sv-val="' + esc(o) + '" class="w-full rounded-xl cursor-zoom-in" style="aspect-ratio:3 / 4;object-fit:cover;">' : '') +
           '<span class="block text-center text-[12px] font-black text-slate-700 mt-1.5 leading-tight">' + esc(o) + "</span>" +
           "</span>" +
+          '<span class="pointer-events-none absolute left-2 top-2 rounded-full bg-black/55 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white shadow">🔍</span>' +
           '<span class="pointer-events-none absolute right-2 top-2 hidden h-5 w-5 items-center justify-center rounded-full bg-indigo-600 text-[11px] font-black text-white shadow peer-checked:flex">✓</span></label>';
       });
       html += "</div>";
@@ -23449,6 +23464,34 @@
     }).catch(function () { toast("인터넷 연결을 확인해 주세요."); });
   }
 
+  // ---------- 사진 크게 보기 (ver.5.82) ----------
+  function openZoom(src, cap, key, val) {
+    if (!zoomModal || !zoomImg || !src) return;
+    zoomImg.src = src;
+    zoomImg.alt = cap || "사진";
+    if (zoomCap) zoomCap.textContent = cap || "";
+    zoomCtx = { key: key || "", val: val || "" };
+    zoomModal.classList.remove("hidden");
+  }
+  function closeZoom() {
+    if (!zoomModal) return;
+    zoomModal.classList.add("hidden");
+    zoomCtx = null;
+  }
+  function pickZoom() {
+    if (zoomCtx && body) {
+      var list = body.querySelectorAll('input[type="radio"][name="' + String(zoomCtx.key).replace(/"/g, "") + '"]');
+      for (var i = 0; i < list.length; i++) {
+        if (list[i].value === zoomCtx.val) {
+          list[i].checked = true;
+          try { list[i].dispatchEvent(new Event("change", { bubbles: true })); } catch (err) {}
+          break;
+        }
+      }
+    }
+    closeZoom();
+  }
+
   // ---------- 이벤트 위임 ----------
   function onClick(e) {
     var t = e.target;
@@ -23457,6 +23500,7 @@
       var act = el.getAttribute("data-sv-act");
       var id = el.getAttribute("data-sv-id");
       e.preventDefault();
+      if (act === "zoom") { openZoom(el.getAttribute("data-sv-src") || "", el.getAttribute("data-sv-cap") || "", el.getAttribute("data-sv-key") || "", el.getAttribute("data-sv-val") || ""); return; }
       if (act === "open") return openSurvey(id);
       if (act === "back") return goList();
       if (act === "pin-check") return checkPin();
@@ -23577,6 +23621,14 @@
     if (openBtn) openBtn.addEventListener("click", function (e) { e.preventDefault(); openModal(); });
     refreshCardSummary();
     modal.addEventListener("click", onClick);
+    zoomModal = $("surveyZoomModal"); zoomImg = $("svZoomImg"); zoomCap = $("svZoomCap");
+    if (zoomModal) {
+      zoomModal.addEventListener("click", function (e) { if (e.target === zoomModal) closeZoom(); });
+      var zc1 = $("svZoomCloseBtn"), zc2 = $("svZoomCloseBtn2"), zp = $("svZoomPickBtn");
+      if (zc1) zc1.addEventListener("click", closeZoom);
+      if (zc2) zc2.addEventListener("click", closeZoom);
+      if (zp) zp.addEventListener("click", pickZoom);
+    }
     var cb = $("closeSurveyBtn"), fb = $("surveyCloseFootBtn"), tb = $("surveyTeacherBtn");
     if (cb) cb.addEventListener("click", closeModal);
     if (fb) fb.addEventListener("click", closeModal);
@@ -23588,7 +23640,9 @@
       goPin();
     });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal();
+      if (e.key !== "Escape") return;
+      if (zoomModal && !zoomModal.classList.contains("hidden")) { closeZoom(); return; }
+      if (!modal.classList.contains("hidden")) closeModal();
     });
   }
 
