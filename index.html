@@ -2616,7 +2616,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.84</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.85</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -17345,6 +17345,9 @@
         /* ver.5.84: 고3(모의고사) '교육청, 평가원(재배열)' 7회차 문제 이미지 연결 — 재배열 PDF 7개를 문항별(1~30번) 300dpi로 잘라
            Drive 'App 문제 이미지/2026년 모의고사(재배열)/{월}/전문항/p001~p030.png'로 올리고 pv-image-sets.json 에 7세트 추가(210장).
            해설 PDF가 없어 items[번호] = [문제ID] 한 칸만 둔다 → 앱에서 해설은 '해설 준비 중'으로 표시. */
+        /* ver.5.85: 고3(모의고사) '교육청, 평가원(재배열)' 7회차 해설 이미지 210장 연결 — 해설 PDF(해설만) 7개에서 1~30번 해설을 300dpi로 크롭
+           (단/페이지를 넘는 84문항은 읽기 순서로 조각을 세로로 이어 붙임, 이음 99곳)해 Drive 'App 문제 이미지/2026년 모의고사(재배열)/{월}/전문항/s001~s030.png'로 올리고
+           pv-image-sets.json 재배열 7세트 items[번호] = [문제ID, 해설ID] 두 칸으로 갱신(210장, anyone/reader·lh3 =w1600 200 확인). */
         var PV_IMAGE_SETS = [];
         var __pvImageSetsPromise = null;
         var __pvImageSetsLoaded = false;
