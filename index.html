@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.5.88: 고3(모의고사) '교육청, 평가원(재배열)' 7회차 유사문항 210건 연결 — data/pv-similar-sets.json에 재배열 7세트(전문항 1~30번) 추가, 재배열.xlsx 매핑(기존→재배열)대로 기존 2026년 모의고사·수능 확률과 통계 유사문항(q·ans·sol)을 재배열 번호로 옮겨 28→35세트(신규 210문항), 롱프레스 유사문항·📝 유사출력 매칭(book "YYYY년 MM월 모의고사(재배열)", unit "전문항") -->
   <!-- ver.5.87: STEP 5 앱 진입 로그인 자동 조회 연동 — 첫 화면 로그인(이름+휴대폰 뒷4자리) 계정으로 성적 자동 조회, 성적이 없으면 "아직 등록된 시험 성적이 없어요." 안내, '계정 전환'으로 직접 로그아웃한 뒤 같은 탭에서는 자동 재조회하지 않음(scoreManualLogout) · 홈 STEP 5 카드 안내문 "내 점수·과목별 오답·문항별 정오표를 바로 확인하세요" -->
   <!-- ver.5.86: STEP 5 성적 확인 개편 — 시험 정보 2줄(중복 제거) · 학생 화면은 내 점수와 맞음/틀림만(반 평균·최고점·등수·비교 문구 제거) · 과목별 오답 통계 3칸(대수·미적분1·확률과 통계) · 문항별 정오표·오답률 30문항 자동 확장 -->
   <!-- ver.4.36 [보안 8번] 보안 규칙(CSP) — 이 페이지가 실제로 쓰는 출처만 허용한다.
@@ -2618,7 +2619,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.87</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.88</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -17424,7 +17425,8 @@
         /* ===== ver.5.58: 유사문항(숫자 변형 · 주관식) — data/pv-similar-sets.json =====
            긴 누르기 팝업에서 같은 번호의 "숫자만 바꾼 주관식" 문항과 정답·해설을 인디고 박스로 보여 준다.
            본문은 KaTeX 텍스트라 이미지 세트와 따로, 필요할 때 한 번만 받아 쓴다(fetch 1회 · Promise 캐시).
-           - GROWELL 대수 · 01.지수와 로그 1~71번 (원본: work/similar_growell_alg_01/pv-similar-sets.json) */
+           - GROWELL 대수 · 01.지수와 로그 1~71번 (원본: work/similar_growell_alg_01/pv-similar-sets.json)
+           - ver.5.88: 2026년 모의고사·수능(재배열) 7세트 · 전문항 1~30번 추가 (재배열.xlsx 매핑대로 기존 번호 → 재배열 번호) */
         var PV_SIMILAR_SETS = [];
         var __pvSimilarLoaded = false;
         var __pvSimilarPromise = null;
@@ -17435,7 +17437,7 @@
         function ensurePvSimilarSets() {
           if (__pvSimilarLoaded) return Promise.resolve(PV_SIMILAR_SETS);
           if (__pvSimilarPromise) return __pvSimilarPromise;
-          __pvSimilarPromise = fetch("./data/pv-similar-sets.json?v=568", { cache: "no-cache" })
+          __pvSimilarPromise = fetch("./data/pv-similar-sets.json?v=588", { cache: "no-cache" })
             .then(function (res) { return res.json(); })
             .then(function (data) {
               PV_SIMILAR_SETS = Array.isArray(data) ? data : [];
