@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.5.87: STEP 5 앱 진입 로그인 자동 조회 연동 — 첫 화면 로그인(이름+휴대폰 뒷4자리) 계정으로 성적 자동 조회, 성적이 없으면 "아직 등록된 시험 성적이 없어요." 안내, '계정 전환'으로 직접 로그아웃한 뒤 같은 탭에서는 자동 재조회하지 않음(scoreManualLogout) · 홈 STEP 5 카드 안내문 "내 점수·과목별 오답·문항별 정오표를 바로 확인하세요" -->
   <!-- ver.5.86: STEP 5 성적 확인 개편 — 시험 정보 2줄(중복 제거) · 학생 화면은 내 점수와 맞음/틀림만(반 평균·최고점·등수·비교 문구 제거) · 과목별 오답 통계 3칸(대수·미적분1·확률과 통계) · 문항별 정오표·오답률 30문항 자동 확장 -->
   <!-- ver.4.36 [보안 8번] 보안 규칙(CSP) — 이 페이지가 실제로 쓰는 출처만 허용한다.
        script: Tailwind CDN·KaTeX(jsdelivr) / style: 위 둘 + Google Fonts / img: Drive 문제·해설 이미지, 유튜브 썸네일
@@ -2374,7 +2375,7 @@
                 <span class="px-2 py-0.5 rounded-full bg-emerald-400/95 text-slate-900 text-[10px] font-extrabold">OPEN · 성적 &amp; 통계</span>
               </div>
               <h4 class="text-lg font-black tracking-tight mt-1">시험 성적 &amp; 오답 분석</h4>
-              <p class="text-xs text-slate-200 font-medium mt-0.5 leading-snug">이름·비밀번호로 내 성적·등수·문항별 정오표를 바로 확인하세요</p>
+              <p class="text-xs text-slate-200 font-medium mt-0.5 leading-snug">내 점수·과목별 오답·문항별 정오표를 바로 확인하세요</p>
             </div>
           </div>
 
@@ -2617,7 +2618,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.86</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.87</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -4943,6 +4944,9 @@
 
         <!-- STUDENT VIEW -->
         <div id="scoreStudentView" class="space-y-3">
+
+          <!-- ver.5.87: 앱 진입 로그인 계정 자동 조회 안내 -->
+          <div id="scoreEntryNotice" class="hidden rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-2 text-[11px] font-extrabold text-indigo-700 leading-snug"></div>
 
           <!-- login -->
           <div id="scoreLoginBox" class="space-y-3">
@@ -20144,6 +20148,35 @@
         var scoreTeacherExam = "";
         // ver.4.36 [보안 7번]: 성적 조회 비밀번호(뒷4자리)는 이 탭에만 보관한다.
         var scoreLoginInfo = loadSession("lsh_score_login_v1", null);
+        // ver.5.87: 앱 진입 필수 로그인(pvStudent: 이름 + 휴대폰 뒷4자리)을 STEP 5 자동 조회에 연결한다.
+        //   · 성적 조회 계정이 없거나 앱 진입 로그인과 다르면 앱 진입 로그인으로 자동 조회(scoreRunLogin(name, code, true)).
+        //   · '계정 전환'으로 직접 로그아웃하면 이 탭이 닫힐 때까지 다시 자동 조회하지 않는다(scoreManualLogout, sessionStorage).
+        var scoreManualLogout = !!loadSession("lsh_score_manual_logout_v1", false);
+        function scoreSetManualLogout(on) {
+          scoreManualLogout = !!on;
+          if (on) saveSession("lsh_score_manual_logout_v1", true);
+          else dropSession("lsh_score_manual_logout_v1");
+        }
+        // 앱 진입 로그인 계정 — 학생(이름 + 4자리)만. 선생님 세션(teacher:true)은 이름·코드가 없어 null.
+        function scoreEntryCred() {
+          if (!pvStudent || pvStudent.teacher) return null;
+          var nm = String(pvStudent.name || "").trim();
+          var code = String(pvStudent.last4 || "").trim();
+          if (!nm || !/^[0-9]{4}$/.test(code)) return null;
+          return { name: nm, code: code };
+        }
+        function scoreSameCred(a, b) {
+          return !!(a && b
+            && String(a.name || "").trim() === String(b.name || "").trim()
+            && String(a.code || "").trim() === String(b.code || "").trim());
+        }
+        function scoreEntryNotice(msg) {
+          var el = scoreEl("scoreEntryNotice");
+          if (!el) return;
+          if (!msg) { el.classList.add("hidden"); el.textContent = ""; return; }
+          el.textContent = msg;
+          el.classList.remove("hidden");
+        }
         // ver.4.33: 선생님 화면은 저장된 플래그가 아니라 이번 화면에서 입력한 비밀번호로만 열린다.
         var scoreTeacherUnlocked = false;
         var scoreTeacherPin = "";
@@ -20306,6 +20339,7 @@
 
         function scoreRenderStudent() {
           if (!scoreMyRows || !scoreMyRows.length) return;
+          scoreEntryNotice("");
           scoreEl("scoreLoginBox").classList.add("hidden");
           scoreEl("scoreResultBox").classList.remove("hidden");
           var login = scoreLoginInfo || {};
@@ -20381,7 +20415,7 @@
           scoreEl("scoreWrongWrap").innerHTML = scoreRenderWrongList(row);
         }
 
-        function scoreRunLogin(name, code, silent) {
+        function scoreRunLogin(name, code, silent, autoEntry) {
           if (!name || !code) {
             scoreMsg("scoreLoginError", "이름과 비밀번호를 모두 입력해 주세요.");
             return Promise.resolve();
@@ -20392,28 +20426,45 @@
           return scoreLoginRequest(name, code)
             .then(function (data) {
               if (data && (data.error === "locked" || data.error === "rate_limited")) {
+                if (silent) {
+                  scoreEntryNotice("");
+                  scoreEl("scoreResultBox").classList.add("hidden");
+                  scoreEl("scoreLoginBox").classList.remove("hidden");
+                }
                 scoreMsg("scoreLoginError", data.message || "잠시 후 다시 시도해 주세요.");
                 return;
               }
               if (data && data.ok && Array.isArray(data.scores) && data.scores.length) {
                 scoreLoginInfo = { name: name, code: code };
                 saveSession("lsh_score_login_v1", scoreLoginInfo);
+                scoreEntryNotice("");
                 scoreMyRows = data.scores;
                 scoreMyActiveExam = "";
                 scoreRenderStudent();
               } else if (silent) {
                 scoreEl("scoreLoginBox").classList.remove("hidden");
                 scoreEl("scoreResultBox").classList.add("hidden");
-                if (scoreLoginInfo) {
-                  scoreEl("scoreNameInput").value = scoreLoginInfo.name || "";
-                  scoreEl("scorePinInput").value = "";
+                var pre = autoEntry ? { name: name } : (scoreLoginInfo || { name: name });
+                scoreEl("scoreNameInput").value = (pre && pre.name) || "";
+                scoreEl("scorePinInput").value = "";
+                if (autoEntry) {
+                  // ver.5.87: 앱 진입 로그인 계정에 등록된 성적이 없을 때 — 빨간 오류 대신 깔끔한 안내만.
+                  scoreMsg("scoreLoginError", "");
+                  scoreEntryNotice("아직 등록된 시험 성적이 없어요.");
+                } else {
+                  scoreEntryNotice("");
+                  scoreMsg("scoreLoginError", "저장된 계정으로 조회되지 않았어요. 이름과 비밀번호를 다시 입력해 주세요.");
                 }
-                scoreMsg("scoreLoginError", "저장된 계정으로 조회되지 않았어요. 이름과 비밀번호를 다시 입력해 주세요.");
               } else {
                 scoreMsg("scoreLoginError", "이름 또는 코드가 맞지 않아요.");
               }
             })
             .catch(function () {
+              if (silent) {
+                scoreEntryNotice("");
+                scoreEl("scoreResultBox").classList.add("hidden");
+                scoreEl("scoreLoginBox").classList.remove("hidden");
+              }
               scoreMsg("scoreLoginError", "성적 데이터를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.");
             })
             .then(function () {
@@ -20563,16 +20614,38 @@
           });
         }
 
+        // ver.5.87: STEP 5 학생 화면을 열 때 — 앱 진입 로그인 계정(이름 + 4자리)이 저장된 성적 계정보다 우선한다.
+        //   · scoreLoginInfo가 없거나 앱 진입 로그인과 다르고, '계정 전환'으로 로그아웃하지 않았으면 자동 조회.
+        //   · 자동 조회 중에는 안내 줄에 "내 성적을 불러오는 중…"을 띄우고 로그인 폼을 숨긴다.
+        function scoreOpenStudentAuto() {
+          var entry = scoreEntryCred();
+          if (entry && !scoreManualLogout && !scoreSameCred(scoreLoginInfo, entry)) {
+            scoreEl("scoreResultBox").classList.add("hidden");
+            scoreEl("scoreLoginBox").classList.add("hidden");
+            scoreMsg("scoreLoginError", "");
+            scoreEntryNotice("내 성적을 불러오는 중…");
+            return scoreRunLogin(entry.name, entry.code, true, true);
+          }
+          if (scoreLoginInfo && scoreLoginInfo.name && scoreLoginInfo.code) {
+            scoreEl("scoreResultBox").classList.add("hidden");
+            scoreEl("scoreLoginBox").classList.add("hidden");
+            scoreMsg("scoreLoginError", "");
+            scoreEntryNotice("내 성적을 불러오는 중…");
+            return scoreRunLogin(scoreLoginInfo.name, scoreLoginInfo.code, true, false);
+          }
+          scoreEntryNotice("");
+          scoreEl("scoreResultBox").classList.add("hidden");
+          scoreEl("scoreLoginBox").classList.remove("hidden");
+          return Promise.resolve();
+        }
+
         function openScoreModal(view) {
           scoreEl("scoreModal").classList.remove("hidden");
           scoreSetView(view === "teacher" ? "teacher" : "student");
           if (view === "teacher") {
             scoreRenderTeacher();
-          } else if (scoreLoginInfo && scoreLoginInfo.name && scoreLoginInfo.code) {
-            scoreRunLogin(scoreLoginInfo.name, scoreLoginInfo.code, true);
           } else {
-            scoreEl("scoreLoginBox").classList.remove("hidden");
-            scoreEl("scoreResultBox").classList.add("hidden");
+            scoreOpenStudentAuto();
           }
         }
 
@@ -20590,7 +20663,8 @@
         });
         document.getElementById("scoreTabStudentBtn").addEventListener("click", function () {
           scoreSetView("student");
-          if (scoreLoginInfo && scoreLoginInfo.name && !scoreMyRows) scoreRunLogin(scoreLoginInfo.name, scoreLoginInfo.code, true);
+          if (scoreMyRows && scoreMyRows.length) return;
+          scoreOpenStudentAuto();
         });
         document.getElementById("scoreTabTeacherBtn").addEventListener("click", function () {
           scoreSetView("teacher");
@@ -20606,9 +20680,12 @@
           }
         });
         document.getElementById("scoreLogoutBtn").addEventListener("click", function () {
+          // ver.5.87: '계정 전환'으로 직접 로그아웃 → 같은 탭 안에서는 앱 진입 로그인으로 다시 자동 조회하지 않는다.
+          scoreSetManualLogout(true);
           scoreLoginInfo = null;
           scoreMyRows = null;
           saveSession("lsh_score_login_v1", null);
+          scoreEntryNotice("");
           scoreEl("scoreNameInput").value = "";
           scoreEl("scorePinInput").value = "";
           scoreMsg("scoreLoginError", "");
