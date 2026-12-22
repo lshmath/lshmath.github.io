@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.5.86: STEP 5 성적 확인 개편 — 시험 정보 2줄(중복 제거) · 학생 화면은 내 점수와 맞음/틀림만(반 평균·최고점·등수·비교 문구 제거) · 과목별 오답 통계 3칸(대수·미적분1·확률과 통계) · 문항별 정오표·오답률 30문항 자동 확장 -->
   <!-- ver.4.36 [보안 8번] 보안 규칙(CSP) — 이 페이지가 실제로 쓰는 출처만 허용한다.
        script: Tailwind CDN·KaTeX(jsdelivr) / style: 위 둘 + Google Fonts / img: Drive 문제·해설 이미지, 유튜브 썸네일
        connect: Apps Script(오답노트 서버)·ntfy 알림·방문자 수 / frame: 유튜브 소개영상 -->
@@ -2616,7 +2617,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.85</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.86</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -4955,7 +4956,7 @@
             </div>
             <button id="scoreLoginBtn" type="button" class="w-full py-3 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-sm font-black shadow-md hover:from-indigo-700 hover:to-violet-700 transition">📊 성적 조회하기</button>
             <div id="scoreLoginError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-[11px] font-extrabold text-rose-600"></div>
-            <p class="text-[10px] text-slate-400 font-bold leading-snug">선생님이 안내한 이름과 4자리 비밀번호를 입력하면 시험지별 성적·등수·문항별 정오표를 볼 수 있어요. 성공한 기록은 이 탭에서만 유지되고, 탭을 닫으면 다시 입력해야 합니다.</p>
+            <p class="text-[10px] text-slate-400 font-bold leading-snug">선생님이 안내한 이름과 4자리 비밀번호를 입력하면 시험지별 내 점수·문항별 정오표를 볼 수 있어요. 성공한 기록은 이 탭에서만 유지되고, 탭을 닫으면 다시 입력해야 합니다.</p>
           </div>
 
           <!-- result -->
@@ -4972,26 +4973,18 @@
 
             <div id="scoreExamMeta" class="rounded-xl bg-indigo-50/70 border border-indigo-100 px-3 py-2 text-[10px] font-extrabold text-indigo-700 leading-snug"></div>
 
-            <div class="grid grid-cols-2 gap-2">
-              <div class="rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white p-3 shadow-sm">
-                <div class="text-[10px] font-extrabold text-indigo-100">내 점수</div>
-                <div class="mt-0.5 flex items-baseline gap-0.5"><span id="scoreMyScore" class="text-2xl font-black leading-none">-</span><span id="scoreMyMax" class="text-[11px] font-bold text-indigo-100">/100</span></div>
-              </div>
-              <div class="rounded-2xl bg-white border border-slate-200 p-3 shadow-sm">
-                <div class="text-[10px] font-extrabold text-slate-400">반 평균</div>
-                <div class="mt-0.5 flex items-baseline gap-0.5"><span id="scoreClassAvg" class="text-2xl font-black leading-none text-slate-800">-</span><span class="text-[11px] font-bold text-slate-400">점</span></div>
-              </div>
-              <div class="rounded-2xl bg-white border border-slate-200 p-3 shadow-sm">
-                <div class="text-[10px] font-extrabold text-slate-400">최고점</div>
-                <div class="mt-0.5 flex items-baseline gap-0.5"><span id="scoreTopScore" class="text-2xl font-black leading-none text-amber-500">-</span><span class="text-[11px] font-bold text-slate-400">점</span></div>
-              </div>
-              <div class="rounded-2xl bg-white border border-slate-200 p-3 shadow-sm">
-                <div class="text-[10px] font-extrabold text-slate-400">등수</div>
-                <div class="mt-0.5 flex items-baseline gap-0.5"><span id="scoreMyRank" class="text-2xl font-black leading-none text-emerald-600">-</span><span id="scoreRankTotal" class="text-[11px] font-bold text-slate-400">/ -등</span></div>
+            <div class="rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white px-4 py-3.5 shadow-sm">
+              <div class="text-[10px] font-extrabold text-indigo-100">내 점수</div>
+              <div class="mt-1 flex items-end justify-between gap-2">
+                <div class="flex items-baseline gap-1"><span id="scoreMyScore" class="text-3xl font-black leading-none">-</span><span id="scoreMyMax" class="text-[12px] font-bold text-indigo-100">/100점</span></div>
+                <div class="flex items-center gap-1.5 pb-0.5">
+                  <span class="rounded-lg bg-white/20 px-2 py-1 text-[10px] font-extrabold leading-none text-white">맞음 <span id="scoreCorrectCount" class="text-[12px] font-black">-</span>개</span>
+                  <span class="rounded-lg bg-rose-500/90 px-2 py-1 text-[10px] font-extrabold leading-none text-white">틀림 <span id="scoreWrongCount" class="text-[12px] font-black">-</span>개</span>
+                </div>
               </div>
             </div>
 
-            <div id="scoreCompareLine" class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] font-extrabold text-slate-600"></div>
+            <div id="scoreSubjectWrap" class="hidden"></div>
 
             <div id="scoreOxTableWrap"></div>
             <div id="scoreWrongWrap"></div>
@@ -5019,6 +5012,7 @@
               <select id="scoreTeacherExamSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
             </div>
             <div id="scoreTeacherSummary" class="grid grid-cols-4 gap-1.5"></div>
+            <div id="scoreTeacherSubject" class="hidden"></div>
             <div id="scoreTeacherChart" class="space-y-1"></div>
             <div id="scoreTeacherTable" class="space-y-1"></div>
           </div>
@@ -20223,14 +20217,64 @@
           return rank;
         }
 
+        // ===== ver.5.86 (STEP 5): 30문항 자동 확장 + 과목별 오답 통계 =====
+        // 2026년 수능 모의고사(재배열) 1~30번 실제 과목 구분 (crops/수능 q01~q30 이미지로 검증)
+        //   대수 11문항 / 미적분1 11문항 / 확률과 통계 8문항
+        var SCORE_SUBJECT_MAPS = {
+          "2026년 수능 모의고사(재배열)": [
+            { key: "algebra", name: "대수", qs: [1, 5, 10, 11, 15, 17, 19, 22, 24, 27, 30] },
+            { key: "calculus", name: "미적분1", qs: [2, 4, 7, 8, 14, 16, 18, 20, 23, 25, 28] },
+            { key: "stats", name: "확률과 통계", qs: [3, 6, 9, 12, 13, 21, 26, 29] }
+          ]
+        };
+        function scoreSubjectSpecFor(examName) {
+          var key = String(examName || "").trim();
+          return SCORE_SUBJECT_MAPS[key] || null;
+        }
+        // 오답번호(M열)와 문항별정오(N열, ox) 둘 중 하나라도 틀림이면 오답으로 본다.
+        function scoreRowWrongSet(row) {
+          var set = {};
+          var wrong = (row && Array.isArray(row.wrong)) ? row.wrong : [];
+          wrong.forEach(function (q) { var n = Number(q) || 0; if (n > 0) set[n] = true; });
+          var ox = String((row && row.ox) || "");
+          for (var i = 0; i < ox.length; i++) { if (ox.charAt(i) === "X") set[i + 1] = true; }
+          return set;
+        }
+        // 시험 문항 수: ox 길이 / 최대 오답번호 / 기본 20 중 가장 큰 값 (30문항 시험이면 30)
+        function scoreQuestionCount(row) {
+          var ox = String((row && row.ox) || "");
+          var maxWrong = 0;
+          var wrong = (row && Array.isArray(row.wrong)) ? row.wrong : [];
+          wrong.forEach(function (q) { var n = Number(q) || 0; if (n > maxWrong) maxWrong = n; });
+          return Math.max(ox.length, maxWrong, 20);
+        }
+        function scoreSubjectSummary(spec, rows) {
+          var list = rows || [];
+          return spec.map(function (sub) {
+            var wrongSum = 0;
+            list.forEach(function (r) {
+              var set = scoreRowWrongSet(r);
+              sub.qs.forEach(function (q) { if (set[q]) wrongSum++; });
+            });
+            return {
+              key: sub.key,
+              name: sub.name,
+              total: sub.qs.length,
+              wrongSum: wrongSum,
+              avgWrong: list.length ? Math.round((wrongSum / list.length) * 10) / 10 : 0
+            };
+          });
+        }
+
         function scoreRenderOxTable(row) {
           var ox = String(row.ox || "");
+          var qCount = scoreQuestionCount(row);
           var html = '<div class="rounded-2xl border border-slate-200 bg-white p-3">'
             + '<div class="flex items-center justify-between mb-2">'
-            + '<span class="text-[11px] font-extrabold text-slate-700">문항별 정오표 (1~20번)</span>'
+            + '<span class="text-[11px] font-extrabold text-slate-700">문항별 정오표 (1~' + qCount + '번)</span>'
             + '<span class="text-[10px] font-bold text-slate-400">O 맞음 · X 틀림</span>'
             + '</div><div class="grid grid-cols-5 gap-1.5">';
-          for (var i = 0; i < 20; i++) {
+          for (var i = 0; i < qCount; i++) {
             var ch = ox.charAt(i) || "O";
             var isWrong = ch === "X";
             html += '<div class="rounded-xl border px-1 py-1.5 text-center '
@@ -20284,32 +20328,54 @@
           var row = scoreMyRows.filter(function (r) { return r.exam === scoreMyActiveExam; })[0] || scoreMyRows[0];
           var score = Number(row.score) || 0;
           var max = Number(row.max) || 100;
-          var avg = Number(row.avg) || 0;
-          var top = Number(row.top) || 0;
-          var rank = Number(row.rank) || 0;
-          var total = Number(row.total) || 0;
+          var qCount = scoreQuestionCount(row);
+          var wrongSet = scoreRowWrongSet(row);
+          var wrongCount = 0;
+          for (var k in wrongSet) { if (wrongSet[k] && Number(k) <= qCount) wrongCount++; }
+          var correctCount = Math.max(qCount - wrongCount, 0);
 
           scoreEl("scoreMyScore").textContent = String(score);
-          scoreEl("scoreMyMax").textContent = "/" + max;
-          scoreEl("scoreClassAvg").textContent = String(avg);
-          scoreEl("scoreTopScore").textContent = String(top);
-          scoreEl("scoreMyRank").textContent = rank ? String(rank) : "-";
-          scoreEl("scoreRankTotal").textContent = total ? "/ " + total + "등" : "";
+          scoreEl("scoreMyMax").textContent = "/" + max + "점";
+          scoreEl("scoreCorrectCount").textContent = String(correctCount);
+          scoreEl("scoreWrongCount").textContent = String(wrongCount);
 
+          // 시험 정보 2줄 — 1줄(진하게): 시험명, 2줄(작고 연하게): 교재(다를 때만) · 단원 · 반 · 응시일
+          var examTitle = row.exam || row.book || "";
           var meta = [];
-          if (row.exam) meta.push("시험지 " + row.exam);
-          if (row.book) meta.push(row.book);
+          if (row.book && row.book !== row.exam) meta.push(row.book);
           if (row.unit) meta.push(row.unit);
           if (row.className) meta.push((row.className.indexOf("반") === -1 ? row.className + "반" : row.className));
           if (row.date) meta.push(row.date + " 응시");
-          scoreEl("scoreExamMeta").textContent = meta.join(" · ");
+          var metaHtml = examTitle ? '<div class="text-[12px] font-black text-indigo-800 leading-snug">' + escapeHtml(examTitle) + '</div>' : "";
+          if (meta.length) metaHtml += '<div class="' + (examTitle ? "mt-0.5 " : "") + 'text-[10px] font-bold text-indigo-500/80 leading-snug">' + escapeHtml(meta.join(" · ")) + '</div>';
+          scoreEl("scoreExamMeta").innerHTML = metaHtml;
 
-          var diff = Math.round((score - avg) * 10) / 10;
-          var compareText;
-          if (diff > 0) compareText = "반 평균보다 " + diff + "점 높아요. 이 흐름 그대로 가요!";
-          else if (diff === 0) compareText = "반 평균과 같은 점수예요. 한 문제만 더 잡으면 올라갑니다.";
-          else compareText = "반 평균보다 " + Math.abs(diff) + "점 낮아요. 틀린 문항부터 다시 보면 금방 올라갑니다.";
-          scoreEl("scoreCompareLine").textContent = "📈 " + compareText;
+          // 과목별 오답 3칸 카드
+          var subWrap = scoreEl("scoreSubjectWrap");
+          var spec = scoreSubjectSpecFor(row.exam || row.book);
+          if (spec) {
+            var subCards = spec.map(function (sub) {
+              var nums = [];
+              sub.qs.forEach(function (q) { if (wrongSet[q]) nums.push(q); });
+              var got = sub.qs.length - nums.length;
+              var none = nums.length === 0;
+              return '<div class="rounded-xl border ' + (none ? "border-emerald-200 bg-emerald-50" : "border-rose-200 bg-rose-50") + ' px-1.5 py-2 text-center">'
+                + '<div class="text-[10px] font-extrabold text-slate-600 leading-tight">' + escapeHtml(sub.name) + '</div>'
+                + '<div class="mt-0.5 text-[15px] font-black leading-tight ' + (none ? "text-emerald-600" : "text-rose-600") + '">' + (none ? "전부 맞음" : nums.length + "개 틀림") + '</div>'
+                + '<div class="mt-0.5 text-[9px] font-bold text-slate-500 leading-tight">' + got + '/' + sub.qs.length + ' 맞음</div>'
+                + '<div class="mt-1 text-[9px] font-extrabold leading-snug ' + (none ? "text-emerald-600" : "text-rose-500") + '">' + (none ? "오답 없음" : nums.join(", ")) + '</div>'
+                + '</div>';
+            }).join("");
+            subWrap.innerHTML = '<div class="rounded-2xl border border-slate-200 bg-white p-3">'
+              + '<div class="flex items-center justify-between mb-2">'
+              + '<span class="text-[11px] font-extrabold text-slate-700">과목별 오답</span>'
+              + '<span class="text-[10px] font-bold text-slate-400">틀린 문항 번호</span>'
+              + '</div><div class="grid grid-cols-3 gap-1.5">' + subCards + '</div></div>';
+            subWrap.classList.remove("hidden");
+          } else {
+            subWrap.innerHTML = "";
+            subWrap.classList.add("hidden");
+          }
 
           scoreEl("scoreOxTableWrap").innerHTML = scoreRenderOxTable(row);
           scoreEl("scoreWrongWrap").innerHTML = scoreRenderWrongList(row);
@@ -20363,12 +20429,12 @@
           var max = n ? Math.max.apply(null, scores) : 0;
           var min = n ? Math.min.apply(null, scores) : 0;
           var qCount = 20;
+          rows.forEach(function (r) { var c = scoreQuestionCount(r); if (c > qCount) qCount = c; });
           var per = [];
           for (var q = 1; q <= qCount; q++) {
             var names = [];
             rows.forEach(function (r) {
-              var w = Array.isArray(r.wrong) ? r.wrong : [];
-              if (w.indexOf(q) !== -1) names.push(r.name);
+              if (scoreRowWrongSet(r)[q]) names.push(r.name);
             });
             per.push({ q: q, n: names.length, names: names });
           }
@@ -20411,6 +20477,31 @@
                 + '<div class="text-[9px] font-extrabold text-slate-400">' + c.label + '</div>'
                 + '<div class="text-sm font-black leading-tight ' + c.cls + '">' + c.val + '</div></div>';
             }).join("");
+
+            var subjectSpec = scoreSubjectSpecFor(scoreTeacherExam);
+            var subjectBox = scoreEl("scoreTeacherSubject");
+            if (subjectSpec) {
+              var subStats = scoreSubjectSummary(subjectSpec, examRows);
+              subjectBox.innerHTML = '<div class="rounded-2xl border border-slate-200 bg-white p-3">'
+                + '<div class="flex items-center justify-between mb-2">'
+                + '<span class="text-[11px] font-extrabold text-slate-700">과목별 평균 오답</span>'
+                + '<span class="text-[10px] font-bold text-slate-400">응시 ' + st.n + '명 · 오답 합계</span></div>'
+                + '<div class="grid grid-cols-3 gap-1.5">'
+                + subStats.map(function (s) {
+                  var avgText = String(Math.round(s.avgWrong * 10) / 10);
+                  return '<div class="rounded-xl border border-slate-200 bg-slate-50 px-1.5 py-2 text-center">'
+                    + '<div class="text-[10px] font-extrabold text-slate-600 leading-tight">' + escapeHtml(s.name) + '</div>'
+                    + '<div class="mt-0.5 text-[15px] font-black leading-tight ' + (s.avgWrong > 0 ? "text-indigo-600" : "text-emerald-600") + '">평균 ' + avgText + '개</div>'
+                    + '<div class="mt-0.5 text-[9px] font-bold text-slate-500 leading-tight">합계 ' + s.wrongSum + '개</div>'
+                    + '<div class="mt-0.5 text-[9px] font-bold text-slate-400 leading-tight">' + s.total + '문항</div>'
+                    + '</div>';
+                }).join("")
+                + '</div></div>';
+              subjectBox.classList.remove("hidden");
+            } else {
+              subjectBox.innerHTML = "";
+              subjectBox.classList.add("hidden");
+            }
 
             var perSorted = st.per.slice().sort(function (a, b) { return (b.n - a.n) || (a.q - b.q); });
             var topRank = perSorted.slice(0, 3).map(function (x) { return x.q; });
