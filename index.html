@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.5.90: 이미 로그인한 학생 화면 실시간 해설 공개 반영 — 롱프레스 팝업을 열 때와 다른 탭·앱에서 돌아올 때(visibilitychange)도 콘텐츠 공개 규칙을 조용히 다시 확인하고, 규칙이 실제로 바뀐 경우에만 번호판·팝업을 다시 그린다 · 서버: doPost getContentVisibility 라우트 추가 + getVideos 응답에 contentVisibility 포함 -->
   <!-- ver.5.89: 해설·유사문항 분리 공개 관리 — 🎛 선생님 공개 관리에 [▶ 풀이영상] / [📖 원문항 해설] / [🧩 유사문항] 전환 탭 추가, 대상별 단원 전체·구간·개별 번호 공개↔숨김(서버 콘텐츠공개 시트 · getContentVisibility/setContentVisibility · 선생님 PIN 검증) · 원문항 해설은 GROWELL 계열 기본 숨김(학생은 문제·빠른 정답만, 해설 보기 잠금) · 유사문항은 기본 공개·숨김 번호는 롱프레스 팝업과 📝 유사출력에서 제외 -->
   <!-- ver.5.88: 고3(모의고사) '교육청, 평가원(재배열)' 7회차 유사문항 210건 연결 — data/pv-similar-sets.json에 재배열 7세트(전문항 1~30번) 추가, 재배열.xlsx 매핑(기존→재배열)대로 기존 2026년 모의고사·수능 확률과 통계 유사문항(q·ans·sol)을 재배열 번호로 옮겨 28→35세트(신규 210문항), 롱프레스 유사문항·📝 유사출력 매칭(book "YYYY년 MM월 모의고사(재배열)", unit "전문항") -->
   <!-- ver.5.87: STEP 5 앱 진입 로그인 자동 조회 연동 — 첫 화면 로그인(이름+휴대폰 뒷4자리) 계정으로 성적 자동 조회, 성적이 없으면 "아직 등록된 시험 성적이 없어요." 안내, '계정 전환'으로 직접 로그아웃한 뒤 같은 탭에서는 자동 재조회하지 않음(scoreManualLogout) · 홈 STEP 5 카드 안내문 "내 점수·과목별 오답·문항별 정오표를 바로 확인하세요" -->
@@ -2620,7 +2621,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.89</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.90</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -17939,6 +17940,8 @@
           modal.classList.remove("hidden");
           var body = document.getElementById("pvImageBody");
           if (body) { try { body.scrollTo({ top: 0 }); } catch (err) {} }
+          // ver.5.90: 롱프레스 팝업을 열 때도 공개 규칙을 확인 — 선생님이 수업 중 해설을 열면 팝업만 열어도 바로 '해설 보기'가 열린다(바뀐 경우에만 다시 그림).
+          try { pvContentVisibilityRefresh(); } catch (eCvPop) {}
         }
 
         function closePvImageModal() {
@@ -18693,8 +18696,12 @@
 
         function pvApplyContentRules(rules) {
           if (!Array.isArray(rules)) return;
+          // ver.5.90: 규칙 내용이 그대로면 다시 그리지 않는다 — 팝업을 열 때마다 확인해도 깜빡임·반복 호출이 없다.
+          var cvBefore = JSON.stringify(pvContentRules);
+          var cvAfter = JSON.stringify(rules);
           pvContentRules = rules;
           try { saveSession("lsh_pv_contentrules_v1", pvContentRules); } catch (eCvSave) {}
+          if (cvBefore === cvAfter) return;
           try { renderPvNumberGrid(); } catch (eCvGrid) {}
           try {
             var imgModalCv = document.getElementById("pvImageModal");
@@ -18712,6 +18719,13 @@
             return false;
           }).catch(function () { return false; });
         }
+
+        // ver.5.90: 다른 탭·앱을 보다가 돌아오면 공개 규칙을 조용히 다시 확인한다(수업 중 해설 공개를 놓치지 않도록).
+        document.addEventListener("visibilitychange", function () {
+          if (document.visibilityState !== "visible") return;
+          if (typeof pvStudent === "undefined" || !pvStudent) return;
+          try { pvContentVisibilityRefresh(); } catch (eCvVis) {}
+        });
 
         function pvVisModeLabel(mode) {
           if (mode === "sol") return "원문항 해설";
