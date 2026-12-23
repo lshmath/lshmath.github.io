@@ -18797,7 +18797,7 @@
               var pvWord = body.hidden ? "숨김" : "공개";
               pvSetVisibilityStatus("");
               renderPvNumberGrid();
-              showToast((body.hidden ? "🙈 " : "👁 ") + "[" + pvVisModeLabel(type) + "] " + pvWord + "으로 저장했습니다.");
+              showToast((body.hidden ? "🙈 " : "👁 ") + "[" + pvVisModeLabel(type) + "] " + pvWord + (body.hidden ? "으로" : "로") + " 저장했습니다.");
               return true;
             }
             if (res && (res.error === "unauthorized" || res.error === "forbidden")) {
