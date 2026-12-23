@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.5.89: 해설·유사문항 분리 공개 관리 — 🎛 선생님 공개 관리에 [▶ 풀이영상] / [📖 원문항 해설] / [🧩 유사문항] 전환 탭 추가, 대상별 단원 전체·구간·개별 번호 공개↔숨김(서버 콘텐츠공개 시트 · getContentVisibility/setContentVisibility · 선생님 PIN 검증) · 원문항 해설은 GROWELL 계열 기본 숨김(학생은 문제·빠른 정답만, 해설 보기 잠금) · 유사문항은 기본 공개·숨김 번호는 롱프레스 팝업과 📝 유사출력에서 제외 -->
   <!-- ver.5.88: 고3(모의고사) '교육청, 평가원(재배열)' 7회차 유사문항 210건 연결 — data/pv-similar-sets.json에 재배열 7세트(전문항 1~30번) 추가, 재배열.xlsx 매핑(기존→재배열)대로 기존 2026년 모의고사·수능 확률과 통계 유사문항(q·ans·sol)을 재배열 번호로 옮겨 28→35세트(신규 210문항), 롱프레스 유사문항·📝 유사출력 매칭(book "YYYY년 MM월 모의고사(재배열)", unit "전문항") -->
   <!-- ver.5.87: STEP 5 앱 진입 로그인 자동 조회 연동 — 첫 화면 로그인(이름+휴대폰 뒷4자리) 계정으로 성적 자동 조회, 성적이 없으면 "아직 등록된 시험 성적이 없어요." 안내, '계정 전환'으로 직접 로그아웃한 뒤 같은 탭에서는 자동 재조회하지 않음(scoreManualLogout) · 홈 STEP 5 카드 안내문 "내 점수·과목별 오답·문항별 정오표를 바로 확인하세요" -->
   <!-- ver.5.86: STEP 5 성적 확인 개편 — 시험 정보 2줄(중복 제거) · 학생 화면은 내 점수와 맞음/틀림만(반 평균·최고점·등수·비교 문구 제거) · 과목별 오답 통계 3칸(대수·미적분1·확률과 통계) · 문항별 정오표·오답률 30문항 자동 확장 -->
@@ -2619,7 +2620,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.88</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.89</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -4551,9 +4552,15 @@
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-[11px] font-black text-violet-900 leading-tight">🎛 선생님 공개 관리</p>
-              <p class="text-[10px] font-bold text-violet-600 leading-tight">편집을 켜면 번호를 눌러 공개 ↔ 숨김</p>
+              <p id="pvVisSubTitle" class="text-[10px] font-bold text-violet-600 leading-tight">▶ 풀이영상 — 편집을 켜면 번호를 눌러 공개 ↔ 숨김</p>
             </div>
             <button id="pvEditToggleBtn" type="button" class="px-2.5 py-1.5 rounded-xl bg-white border border-violet-300 text-violet-700 text-[11px] font-black whitespace-nowrap shadow-sm transition">편집 꺼짐 OFF</button>
+          </div>
+          <!-- ver.5.89: 관리 대상 전환 — 풀이영상(video) / 원문항 해설(sol) / 유사문항(similar) -->
+          <div id="pvVisModeTabs" class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-white border border-violet-200">
+            <button id="pvVisModeVideoBtn" type="button" data-pv-vis-mode="video" class="py-1.5 rounded-lg text-[10px] font-black bg-orange-500 text-white shadow-sm transition whitespace-nowrap">▶ 풀이영상</button>
+            <button id="pvVisModeSolBtn" type="button" data-pv-vis-mode="sol" class="py-1.5 rounded-lg text-[10px] font-black text-slate-600 transition whitespace-nowrap">📖 원문항 해설</button>
+            <button id="pvVisModeSimilarBtn" type="button" data-pv-vis-mode="similar" class="py-1.5 rounded-lg text-[10px] font-black text-slate-600 transition whitespace-nowrap">🧩 유사문항</button>
           </div>
           <div class="grid grid-cols-2 gap-1.5">
             <button id="pvUnitShowBtn" type="button" class="py-1.5 rounded-xl bg-emerald-500 text-white text-[10px] font-black shadow-sm active:scale-95 transition">단원 전체 공개</button>
@@ -4566,6 +4573,7 @@
             <button id="pvRangeShowBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-white border border-emerald-300 text-emerald-700 text-[10px] font-black active:scale-95 transition">구간 공개</button>
             <button id="pvRangeHideBtn" type="button" class="flex-1 py-1.5 rounded-lg bg-white border border-violet-300 text-violet-700 text-[10px] font-black active:scale-95 transition">구간 숨김</button>
           </div>
+          <p id="pvVisSummary" class="hidden text-[10px] font-bold text-violet-700 leading-snug"></p>
           <p id="pvVisibilityStatus" class="hidden text-[10px] font-bold text-violet-700 leading-snug"></p>
         </div>
 
@@ -4575,11 +4583,11 @@
         <!-- Legend & Sheet Info -->
         <div class="flex items-center justify-between gap-2 px-1 text-[10px] font-bold text-slate-500">
           <div class="flex items-center gap-2">
-            <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-gradient-to-br from-amber-500 to-red-500 inline-block"></span> ▶ 영상 있음</span>
-            <span id="pvLegendHiddenItem" class="hidden inline-flex items-center gap-1"><span class="w-3 h-3 rounded border border-dashed border-violet-500 bg-violet-100 inline-block"></span> 숨김</span>
+            <span id="pvLegendPublicItem" class="inline-flex items-center gap-1"><span id="pvLegendPublicSwatch" class="w-3 h-3 rounded bg-gradient-to-br from-amber-500 to-red-500 inline-block"></span> <span id="pvLegendPublicText">▶ 영상 있음</span></span>
+            <span id="pvLegendHiddenItem" class="hidden inline-flex items-center gap-1"><span class="w-3 h-3 rounded border border-dashed border-violet-500 bg-violet-100 inline-block"></span> <span id="pvLegendHiddenText">숨김</span></span>
             <span class="inline-flex items-center gap-1"><span class="w-3 h-3 rounded bg-white border border-slate-300 inline-block"></span> 미등록</span>
           </div>
-          <span class="text-slate-400">구글 시트 [풀이영상] 연동</span>
+          <span id="pvLegendSheetLabel" class="text-slate-400">구글 시트 [풀이영상] 연동</span>
         </div>
 
         <!-- Student Video Issue Report Trigger & Collapsible Form -->
@@ -4757,6 +4765,8 @@
             <span id="pvImageSolutionLabel" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black">해설</span>
             <span id="pvImageNumBadge2" class="text-[10px] font-extrabold text-slate-400">1번 해설</span>
           </div>
+          <!-- ver.5.89: 원문항 해설 숨김 안내(학생 화면) -->
+          <p id="pvImageSolutionLockNote" class="hidden rounded-xl bg-amber-50 border border-amber-200 px-3 py-2 text-[11px] font-extrabold text-amber-800 text-center leading-snug">🔒 해설은 선생님 수업 후에 공개됩니다.<br /><span class="text-[10px] font-bold text-amber-700">지금은 빠른 정답만 볼 수 있어요.</span></p>
           <div id="pvImageAnswerCard" class="hidden rounded-2xl bg-white border border-emerald-200 px-4 py-6 text-center">
             <p class="text-[10px] font-black tracking-wide text-emerald-600">빠른 정답</p>
             <p id="pvImageAnswerText" class="mt-1.5 text-3xl font-black text-slate-800 leading-none">-</p>
@@ -17540,7 +17550,7 @@
           var btn = document.getElementById("pvImageSimilarToggleBtn");
           if (!btn) return;
           if (!pvSimilarItem) {
-            btn.textContent = "준비 중";
+            btn.textContent = pvSimilarHiddenNow ? "수업 후 공개" : "준비 중";
             btn.disabled = true;
             btn.classList.add("opacity-50");
             return;
@@ -17552,7 +17562,15 @@
 
         // 열린 팝업의 현재 번호 기준으로 유사문항 유무를 다시 판정한다.
         function updatePvSimilarAvailability(book, unit, num) {
-          pvSimilarItem = __pvSimilarLoaded ? getPvSimilarItem(book, unit, num) : null;
+          // ver.5.89: 유사문항 공개 관리 — 숨김 처리된 번호는 학생 화면에서 감춘다.
+          var hidSimNow = pvIsHiddenForStudent("similar", book, unit, num);
+          pvSimilarHiddenNow = hidSimNow;
+          pvSimilarItem = (!hidSimNow && __pvSimilarLoaded) ? getPvSimilarItem(book, unit, num) : null;
+          if (hidSimNow) {
+            pvSimilarOpen = false;
+            var simBoxH = document.getElementById("pvImageSimilarBox");
+            if (simBoxH) simBoxH.classList.add("hidden");
+          }
           var qEl = document.getElementById("pvSimilarQuestion");
           var ansEl = document.getElementById("pvSimilarAns");
           var solEl = document.getElementById("pvSimilarSol");
@@ -17803,6 +17821,11 @@
           var pair = getPvImagePair(getPvImageSet(bookSel ? bookSel.value : "", unitSel ? unitSel.value : ""), pvImageCurrentNum);
           var hasImg = !!(pair && pair.a);
           var hasAns = !!(pair && pair.ans);
+          // ver.5.89: 숨김 처리된 원문항 해설은 열지 않는다(문제·빠른 정답만).
+          if (pvIsHiddenForStudent("sol", bookSel ? bookSel.value : "", unitSel ? unitSel.value : "", pvImageCurrentNum)) {
+            pvImageSolutionOpen = false;
+            return;
+          }
           // 해설 이미지가 없고 정답만 있는 교재도 같은 버튼으로 연다. (ver.4.65)
           pvImageSolutionOpen = !!open && (hasImg || hasAns);
           if (solBox) solBox.classList.toggle("hidden", !pvImageSolutionOpen);
@@ -17860,7 +17883,8 @@
           var subEl = document.getElementById("pvImageSubTitle");
           var numBadge1 = document.getElementById("pvImageNumBadge1");
           var numBadge2 = document.getElementById("pvImageNumBadge2");
-          var hasSolImg = !!pair.a;
+          var solHiddenNow = pvIsHiddenForStudent("sol", book, unit, pvImageCurrentNum);
+          var hasSolImg = !!pair.a && !solHiddenNow;
           var hasAnswer = !!pair.ans;
           if (titleEl) titleEl.textContent = pvImageCurrentNum + "번 문제 · " + (hasSolImg ? "해설" : (hasAnswer ? "정답" : "해설"));
           if (subEl) subEl.textContent = "📘 " + book + " · " + unit;
@@ -17882,7 +17906,25 @@
           var solStatus = document.getElementById("pvImageSolutionStatus");
           if (solStatus) solStatus.classList.add("hidden");
           var toggleBtn = document.getElementById("pvImageSolutionToggleBtn");
-          if (toggleBtn) toggleBtn.textContent = (hasSolImg || hasAnswer) ? "해설 보기" : "해설 준비 중";
+          if (toggleBtn) {
+            toggleBtn.disabled = false;
+            toggleBtn.classList.remove("opacity-50");
+            if (solHiddenNow) {
+              toggleBtn.textContent = "🔒 해설 수업 후 공개";
+              toggleBtn.disabled = true;
+              toggleBtn.classList.add("opacity-50");
+            } else {
+              toggleBtn.textContent = (hasSolImg || hasAnswer) ? "해설 보기" : "해설 준비 중";
+            }
+          }
+          // ver.5.89: 해설 숨김 상태 — 문제와 빠른 정답은 그대로 보여 주고 해설 보기 버튼만 잠근다.
+          var lockNoteEl = document.getElementById("pvImageSolutionLockNote");
+          if (lockNoteEl) lockNoteEl.classList.toggle("hidden", !solHiddenNow);
+          if (solHiddenNow && hasAnswer) {
+            if (solBox) solBox.classList.remove("hidden");
+            if (ansCardEl) ansCardEl.classList.remove("hidden");
+            if (solImgWrapEl) solImgWrapEl.classList.add("hidden");
+          }
           // ver.5.58: 유사문항 상태를 초기화하고 이 번호에 유사문항이 있는지 확인한다(없으면 하단 버튼 비활성).
           resetPvSimilarState();
           updatePvSimilarAvailability(book, unit, pvImageCurrentNum);
@@ -17909,6 +17951,10 @@
           if (solImg) solImg.removeAttribute("src");
           var ansCard = document.getElementById("pvImageAnswerCard");
           if (ansCard) ansCard.classList.add("hidden");
+          var lockNoteC = document.getElementById("pvImageSolutionLockNote");
+          if (lockNoteC) lockNoteC.classList.add("hidden");
+          var togBtnC = document.getElementById("pvImageSolutionToggleBtn");
+          if (togBtnC) { togBtnC.disabled = false; togBtnC.classList.remove("opacity-50"); togBtnC.textContent = "해설 보기"; }
           pvImageSolutionOpen = false;
           resetPvSimilarState();
         }
@@ -18020,6 +18066,8 @@
             pvVideos = vids;
             saveSession("lsh_pv_videos_v1", pvVideos);
             pvVideoCountRemote = pvVideos.length;
+            // ver.5.89: 로그인·getVideos·getAll 응답에 함께 온 콘텐츠 공개 규칙(sol·similar)을 반영한다.
+            if (Array.isArray(data.contentVisibility)) { try { pvApplyContentRules(data.contentVisibility); } catch (eCvApply) {} }
             if (pvStudent && !pvStudent.teacher) {
               var s = (data.student && typeof data.student === "object") ? data.student : null;
               if (s && s.name) {
@@ -18145,6 +18193,7 @@
         // 선생님 로그아웃(세션 만료·잠그기) 때 자동으로 열어 둔 잠금을 되돌린다.
         function resetTeacherAutoUnlock() {
           isAdminUnlocked = false;
+          pvVisMode = "video";
           try { renderMemos(); } catch (e1) {}
           try { renderCounselings(); } catch (e2) {}
           try { if (typeof window.__renderMakeupsHook === "function") window.__renderMakeupsHook(); } catch (e3) {}
@@ -18599,6 +18648,181 @@
         var pvEditMode = false;
         function isPvTeacher() { return !!(pvStudent && pvStudent.teacher === true); }
 
+        // ===== ver.5.89: 콘텐츠 공개 관리 — 풀이영상(video) / 원문항 해설(sol) / 유사문항(similar) =====
+        var pvVisMode = "video";             // 'video' | 'sol' | 'similar'
+        var pvContentRules = [];             // [{type, book, unit, mode, num, startNum, endNum, hidden}]
+        var pvSimilarHiddenNow = false;      // 지금 열린 롱프레스 팝업의 유사문항이 숨김인지
+        try {
+          var __cvCached = loadSession("lsh_pv_contentrules_v1", []);
+          if (Array.isArray(__cvCached)) pvContentRules = __cvCached;
+        } catch (eCvCache) {}
+
+        // GROWELL 계열(GROWELL 대수 · GROWELL 미적분1 · GROWELL 확률과 통계)은 원문항 해설 기본 숨김
+        function pvIsGrowellBook(book) {
+          var k = normalizeBookKey(book);
+          return k.indexOf("growell") === 0;
+        }
+
+        // 규칙 적용: 기본값 → unit → range → item 순(뒤 단계가 우선). 같은 단계는 배열 순서대로 덮어쓴다.
+        function pvContentRuleHidden(type, book, unit, num) {
+          var n = Number(num) || 0;
+          var bk = normalizeBookKey(book);
+          var uk = normalizeBookKey(unit);
+          var res = (type === "sol") ? pvIsGrowellBook(book) : false;
+          if (!bk || !uk || !n) return res;
+          var modes = ["unit", "range", "item"];
+          for (var mi = 0; mi < modes.length; mi++) {
+            var md = modes[mi];
+            for (var i = 0; i < pvContentRules.length; i++) {
+              var r = pvContentRules[i];
+              if (!r || r.type !== type || r.mode !== md) continue;
+              if (normalizeBookKey(r.book) !== bk || normalizeBookKey(r.unit) !== uk) continue;
+              if (md === "range" && !(n >= (Number(r.startNum) || 0) && n <= (Number(r.endNum) || 0))) continue;
+              if (md === "item" && (Number(r.num) || 0) !== n) continue;
+              res = (r.hidden === true);
+            }
+          }
+          return res;
+        }
+
+        // 학생 화면용 — 선생님은 공개 상태와 관계없이 미리 볼 수 있다.
+        function pvIsHiddenForStudent(type, book, unit, num) {
+          if (isPvTeacher()) return false;
+          return pvContentRuleHidden(type, book, unit, num);
+        }
+
+        function pvApplyContentRules(rules) {
+          if (!Array.isArray(rules)) return;
+          pvContentRules = rules;
+          try { saveSession("lsh_pv_contentrules_v1", pvContentRules); } catch (eCvSave) {}
+          try { renderPvNumberGrid(); } catch (eCvGrid) {}
+          try {
+            var imgModalCv = document.getElementById("pvImageModal");
+            if (imgModalCv && !imgModalCv.classList.contains("hidden") && pvImageCurrentNum) {
+              openPvImageModal(pvImageCurrentNum);
+            }
+          } catch (eCvModal) {}
+        }
+
+        function pvContentVisibilityRefresh() {
+          var base = pvApiBaseOk();
+          if (!base) return Promise.resolve(false);
+          return pvJson(base, { action: "getContentVisibility" }).then(function (res) {
+            if (res && res.ok === true && Array.isArray(res.rules)) { pvApplyContentRules(res.rules); return true; }
+            return false;
+          }).catch(function () { return false; });
+        }
+
+        function pvVisModeLabel(mode) {
+          if (mode === "sol") return "원문항 해설";
+          if (mode === "similar") return "유사문항";
+          return "풀이영상";
+        }
+
+        function updatePvVisModeTabs() {
+          var defs = [
+            { id: "pvVisModeVideoBtn", mode: "video", on: "py-1.5 rounded-lg text-[10px] font-black bg-orange-500 text-white shadow-sm transition whitespace-nowrap", off: "py-1.5 rounded-lg text-[10px] font-black text-slate-600 transition whitespace-nowrap" },
+            { id: "pvVisModeSolBtn", mode: "sol", on: "py-1.5 rounded-lg text-[10px] font-black bg-emerald-600 text-white shadow-sm transition whitespace-nowrap", off: "py-1.5 rounded-lg text-[10px] font-black text-slate-600 transition whitespace-nowrap" },
+            { id: "pvVisModeSimilarBtn", mode: "similar", on: "py-1.5 rounded-lg text-[10px] font-black bg-indigo-600 text-white shadow-sm transition whitespace-nowrap", off: "py-1.5 rounded-lg text-[10px] font-black text-slate-600 transition whitespace-nowrap" }
+          ];
+          for (var i = 0; i < defs.length; i++) {
+            var el = document.getElementById(defs[i].id);
+            if (!el) continue;
+            el.className = (pvVisMode === defs[i].mode) ? defs[i].on : defs[i].off;
+          }
+          var sub = document.getElementById("pvVisSubTitle");
+          if (sub) {
+            sub.textContent = pvVisMode === "sol"
+              ? "📖 원문항 해설 — 수업 후 열어 줄 해설을 단원·구간·번호별로 공개 ↔ 숨김"
+              : (pvVisMode === "similar"
+                ? "🧩 유사문항 — 단원·구간·번호별로 공개 ↔ 숨김"
+                : "▶ 풀이영상 — 편집을 켜면 번호를 눌러 공개 ↔ 숨김");
+          }
+          var legendPub = document.getElementById("pvLegendPublicSwatch");
+          var legendPubText = document.getElementById("pvLegendPublicText");
+          var legendHiddenText = document.getElementById("pvLegendHiddenText");
+          var legendSheet = document.getElementById("pvLegendSheetLabel");
+          if (pvVisMode === "sol") {
+            if (legendPub) legendPub.className = "w-3 h-3 rounded bg-gradient-to-br from-emerald-500 to-teal-600 inline-block";
+            if (legendPubText) legendPubText.textContent = "공개";
+            if (legendHiddenText) legendHiddenText.textContent = "숨김(수업 전)";
+            if (legendSheet) legendSheet.textContent = "구글 시트 [콘텐츠공개] 연동";
+          } else if (pvVisMode === "similar") {
+            if (legendPub) legendPub.className = "w-3 h-3 rounded bg-gradient-to-br from-indigo-500 to-violet-600 inline-block";
+            if (legendPubText) legendPubText.textContent = "공개";
+            if (legendHiddenText) legendHiddenText.textContent = "숨김";
+            if (legendSheet) legendSheet.textContent = "구글 시트 [콘텐츠공개] 연동";
+          } else {
+            if (legendPub) legendPub.className = "w-3 h-3 rounded bg-gradient-to-br from-amber-500 to-red-500 inline-block";
+            if (legendPubText) legendPubText.textContent = "▶ 영상 있음";
+            if (legendHiddenText) legendHiddenText.textContent = "숨김";
+            if (legendSheet) legendSheet.textContent = "구글 시트 [풀이영상] 연동";
+          }
+        }
+
+        function pvSetVisMode(mode) {
+          if (mode !== "video" && mode !== "sol" && mode !== "similar") mode = "video";
+          pvVisMode = mode;
+          pvSetVisibilityStatus("");
+          updatePvVisibilityPanel();
+          renderPvNumberGrid();
+        }
+
+        // 서버 setContentVisibility 호출 — 선생님 코드(pin)를 함께 보낸다. 성공하면 최신 규칙 목록을 돌려받는다.
+        function pvSetContentVisibility(opts) {
+          var o = opts || {};
+          var base = pvApiBaseOk();
+          var pin = getTeacherPin();
+          if (!isPvTeacher()) return Promise.resolve(false);
+          if (!base) { pvSetVisibilityStatus("구글 시트 연결을 확인해 주세요."); return Promise.resolve(false); }
+          if (!pin) { pvSetVisibilityStatus("선생님 코드가 만료됐습니다. 다시 로그인해 주세요."); lockPvVideos(); return Promise.resolve(false); }
+          var bookSel = document.getElementById("pvBookSelect");
+          var unitSel = document.getElementById("pvUnitSelect");
+          var book = bookSel ? String(bookSel.value || "") : "";
+          var unit = unitSel ? String(unitSel.value || "") : "";
+          if (!book || !unit) { showToast("교재·단원을 먼저 선택해 주세요."); return Promise.resolve(false); }
+          var type = String(o.type || pvVisMode);
+          if (type !== "sol" && type !== "similar") return Promise.resolve(false);
+          var mode = String(o.mode || "item");
+          var body = { action: "setContentVisibility", pin: pin, type: type, book: book, unit: unit, mode: mode, hidden: !!o.hidden };
+          if (mode === "item") body.num = Number(o.num) || 0;
+          if (mode === "range") { body.startNum = Number(o.startNum) || 0; body.endNum = Number(o.endNum) || 0; }
+          if (mode === "item" && !body.num) return Promise.resolve(false);
+          if (mode === "range" && (!body.startNum || !body.endNum)) return Promise.resolve(false);
+          pvSetVisibilityStatus("저장 중…");
+          return pvJson(base, body).then(function (res) {
+            if (res && res.ok === true) {
+              if (Array.isArray(res.rules)) pvContentRules = res.rules;
+              try { saveSession("lsh_pv_contentrules_v1", pvContentRules); } catch (eCvSave2) {}
+              var pvWord = body.hidden ? "숨김" : "공개";
+              pvSetVisibilityStatus("");
+              renderPvNumberGrid();
+              showToast((body.hidden ? "🙈 " : "👁 ") + "[" + pvVisModeLabel(type) + "] " + pvWord + "으로 저장했습니다.");
+              return true;
+            }
+            if (res && (res.error === "unauthorized" || res.error === "forbidden")) {
+              pvSetVisibilityStatus("선생님 코드가 맞지 않습니다. 다시 로그인해 주세요.");
+              lockPvVideos();
+            } else if (res && (res.error === "locked" || res.error === "rate_limited")) {
+              pvSetVisibilityStatus("잠시 후 다시 시도해 주세요.");
+            } else {
+              pvSetVisibilityStatus("저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+            }
+            return false;
+          }).catch(function () {
+            pvSetVisibilityStatus("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.");
+            return false;
+          });
+        }
+
+        // 선택한 관리 대상(video | sol | similar)에 맞게 공개/숨김을 적용한다.
+        function pvApplyVisibility(opts) {
+          if (pvVisMode === "video") return pvSetVideoVisibility(opts);
+          var o = opts || {};
+          o.type = pvVisMode;
+          return pvSetContentVisibility(o);
+        }
+
         function updatePvVisibilityPanel() {
           var panel = document.getElementById("pvVisibilityPanel");
           if (!panel) return;
@@ -18606,6 +18830,7 @@
           panel.classList.toggle("hidden", !show);
           var legend = document.getElementById("pvLegendHiddenItem");
           if (legend) legend.classList.toggle("hidden", !isPvTeacher());
+          updatePvVisModeTabs();
           var btn = document.getElementById("pvEditToggleBtn");
           if (btn) {
             btn.textContent = pvEditMode ? "편집 켜짐 ON" : "편집 꺼짐 OFF";
@@ -18695,6 +18920,7 @@
           // ver.4.80: 한 번호에 영상이 여러 개일 수 있으므로 num -> [영상, 영상, ...] 로 모은다.
           // ver.5.13: 숨김(hidden) 영상은 선생님 화면에만 보이고, 학생 화면에서는 아예 그리지 않는다(서버에서도 제외).
           var teacherView = isPvTeacher();
+          var visMode = teacherView ? pvVisMode : "video";
           var videoMap = {};
           var videoCount = 0;
           for (var i = 0; i < pvVideos.length; i++) {
@@ -18756,16 +18982,78 @@
           var end = Math.min(start + 299, Math.max(start, Number(unitObj.end) || start));
           var frag = document.createDocumentFragment();
           var rendered = 0;
+          var visPubCount = 0;
+          var visHidCount = 0;
 
           for (var n = start; n <= end; n++) {
             var vItems = videoMap[n];
-            if (pvOnlyVideoMode && (!vItems || !vItems.length)) continue;
+            if (pvOnlyVideoMode && visMode === "video" && (!vItems || !vItems.length)) continue;
             rendered++;
             // ver.5.39: 세트 labels(필1·1·2·3·필2…)가 있으면 버튼 글자만 라벨로, 링크 대상·저장 번호는 숫자 그대로.
             var gridLabel = (imgSet && imgSet.labels && imgSet.labels.length && imgSet.labels[n - start] !== undefined && imgSet.labels[n - start] !== null && String(imgSet.labels[n - start]) !== "")
               ? escapeHtml(String(imgSet.labels[n - start])) : String(n);
 
-            if (vItems && vItems.length) {
+            if (visMode === "sol" || visMode === "similar") {
+              // ver.5.89: 원문항 해설(sol) / 유사문항(similar) 공개 관리 번호판
+              var cellBtn = document.createElement("button");
+              cellBtn.type = "button";
+              var cellHtml = gridLabel;
+              var cellCls = "py-2 rounded-xl border border-slate-200 bg-white text-slate-300 text-xs font-bold hover:bg-slate-100 transition";
+              var isHid = false;
+              var canToggle = false;
+              if (visMode === "sol") {
+                var pairV = getPvImagePair(imgSet, n);
+                canToggle = !!(pairV && pairV.q);
+                if (canToggle) {
+                  isHid = pvContentRuleHidden("sol", curBook, curUnit, n);
+                  if (isHid) visHidCount++; else visPubCount++;
+                  cellHtml = gridLabel + '<span class="text-[9px] opacity-90"> ' + (isHid ? "숨김" : "해설") + '</span>';
+                  cellCls = isHid
+                    ? "relative py-2 px-1 rounded-xl border-2 border-dashed border-violet-400 bg-violet-100 text-violet-700 text-xs font-black shadow-sm hover:bg-violet-200 active:scale-95 transition flex items-center justify-center gap-0.5 text-center"
+                    : "relative py-2 px-1 rounded-xl border border-emerald-700 bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-xs font-black shadow-sm hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-0.5 text-center";
+                }
+              } else {
+                var simIt = __pvSimilarLoaded ? getPvSimilarItem(curBook, curUnit, n) : null;
+                canToggle = !!simIt;
+                if (canToggle) {
+                  isHid = pvContentRuleHidden("similar", curBook, curUnit, n);
+                  if (isHid) visHidCount++; else visPubCount++;
+                  cellHtml = gridLabel + '<span class="text-[9px] opacity-90"> ' + (isHid ? "숨김" : "유사") + '</span>';
+                  cellCls = isHid
+                    ? "relative py-2 px-1 rounded-xl border-2 border-dashed border-violet-400 bg-violet-100 text-violet-700 text-xs font-black shadow-sm hover:bg-violet-200 active:scale-95 transition flex items-center justify-center gap-0.5 text-center"
+                    : "relative py-2 px-1 rounded-xl border border-indigo-700 bg-gradient-to-br from-indigo-500 to-violet-600 text-white text-xs font-black shadow-sm hover:opacity-95 active:scale-95 transition flex items-center justify-center gap-0.5 text-center";
+                }
+              }
+              cellBtn.innerHTML = cellHtml;
+              cellBtn.className = cellCls;
+              bindPvImageLongPress(cellBtn, n, imgSet);
+              (function (el, clickedNum, canTog, currentlyHidden) {
+                el.addEventListener("click", function (e) {
+                  if (pvTapSuppressed(el)) { e.preventDefault(); e.stopPropagation(); return; }
+                  if (teacherView && pvEditMode) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    if (!canTog) {
+                      showToast(clickedNum + "번은 " + (pvVisMode === "sol" ? "문제·해설 이미지" : "유사문항") + "이 없어 설정할 수 없습니다.");
+                      return;
+                    }
+                    pvSetContentVisibility({ type: pvVisMode, mode: "item", num: clickedNum, hidden: !currentlyHidden });
+                    return;
+                  }
+                  var vv = videoMap[clickedNum];
+                  if (vv && vv.length) {
+                    if (vv.length > 1) { openPvVideoPicker(clickedNum, vv); }
+                    else { try { window.open(buildProblemVideoUrl(vv[0].url, vv[0].startSec), "_blank", "noopener,noreferrer"); } catch (eOp) {} }
+                    pvLastClickedNum = clickedNum;
+                    var rSel2 = document.getElementById("pvReportNumSelect");
+                    if (rSel2) rSel2.value = String(clickedNum);
+                  } else {
+                    showToast(clickedNum + "번 풀이 영상은 아직 등록되지 않았습니다.");
+                  }
+                });
+              })(cellBtn, n, canToggle, isHid);
+              frag.appendChild(cellBtn);
+            } else if (vItems && vItems.length) {
               var vItem = vItems[0];
               var multi = vItems.length > 1;
               var allHidden = vItems.every(function (x) { return x.hidden === true; });
@@ -18822,18 +19110,51 @@
             }
           }
 
+          // ver.5.89: 풀이영상 모드 요약(공개/숨김 개수)
+          if (visMode === "video") {
+            var vUnitNums = 0, vHidNums = 0;
+            for (var vk in videoMap) {
+              if (!Object.prototype.hasOwnProperty.call(videoMap, vk)) continue;
+              var arrK = videoMap[vk] || [];
+              if (!arrK.length) continue;
+              vUnitNums++;
+              var allHk = arrK.every(function (x) { return x.hidden === true; });
+              if (allHk) vHidNums++;
+            }
+            visPubCount = vUnitNums - vHidNums;
+            visHidCount = vHidNums;
+          }
+
           if (rendered === 0) {
             grid.innerHTML = '<p class="col-span-5 text-center text-xs text-slate-400 py-8 font-bold">등록된 풀이 영상이 없습니다.<br/><span class="text-[10px] font-normal">구글 시트 [풀이영상] 탭에 링크를 입력하면 표시됩니다.</span></p>';
           } else {
             grid.appendChild(frag);
           }
           populatePvReportNumSelect();
+          // ver.5.89: 공개 관리 요약 줄(선생님 화면에서만)
+          var sumEl = document.getElementById("pvVisSummary");
+          if (sumEl) {
+            if (!teacherView) { sumEl.classList.add("hidden"); sumEl.textContent = ""; }
+            else {
+              var cvModeIcon = visMode === "sol" ? "📖 [원문항 해설]" : (visMode === "similar" ? "🧩 [유사문항]" : "▶ [풀이영상]");
+              sumEl.textContent = cvModeIcon + (pvEditMode ? " 편집 중" : "") + " · 공개 " + visPubCount + "개 / 숨김 " + visHidCount + "개";
+              sumEl.classList.remove("hidden");
+            }
+          }
           // ver.4.82: 이미지 목록을 아직 안 받았으면, 받은 뒤 한 번 다시 그려 긴 누르기(문제·해설)를 붙인다.
           if (!__pvImageSetsLoaded) {
             ensurePvImageSets().then(function () {
               if (!__pvImageSetsLoaded) return;
               var g2 = document.getElementById("pvNumberGrid");
               if (g2) renderPvNumberGrid();
+            });
+          }
+          // ver.5.89: 유사문항 목록도 아직이면 받은 뒤 한 번 다시 그린다.
+          if (!__pvSimilarLoaded) {
+            ensurePvSimilarSets().then(function () {
+              if (!__pvSimilarLoaded) return;
+              var g3 = document.getElementById("pvNumberGrid");
+              if (g3) renderPvNumberGrid();
             });
           }
         }
@@ -19573,6 +19894,7 @@
             });
           }
           syncFromGoogleSheetsDirect();
+          try { pvContentVisibilityRefresh(); } catch (eCvOpen) {}
           syncPvReportsFromNtfy();
           requestAnimationFrame(pvFixModalHeight);
         }
@@ -19697,20 +20019,34 @@
           pvEditToggleBtn.addEventListener("click", function () {
             pvEditMode = !pvEditMode;
             updatePvVisibilityPanel();
-            showToast(pvEditMode ? "🎛 편집 켜짐 — 번호를 누르면 공개 ↔ 숨김" : "편집을 껐습니다.");
+            renderPvNumberGrid();
+            showToast(pvEditMode ? ("🎛 편집 켜짐 — 번호를 누르면 [" + pvVisModeLabel(pvVisMode) + "] 공개 ↔ 숨김") : "편집을 껐습니다.");
           });
+        }
+        // ver.5.89: 관리 대상 전환 탭(풀이영상 / 원문항 해설 / 유사문항)
+        var pvVisModeBtns = document.querySelectorAll("[data-pv-vis-mode]");
+        for (var viB = 0; viB < pvVisModeBtns.length; viB++) {
+          pvVisModeBtns[viB].addEventListener("click", function () {
+            if (!isPvTeacher()) return;
+            pvSetVisMode(this.getAttribute("data-pv-vis-mode"));
+          });
+        }
+        function pvUnitConfirmText(hidden) {
+          if (pvVisMode === "sol") return hidden ? "이 단원의 원문항 해설을 모두 숨길까요?\n학생 화면에서는 해설이 보이지 않습니다." : "이 단원의 원문항 해설을 모두 공개할까요?";
+          if (pvVisMode === "similar") return hidden ? "이 단원의 유사문항을 모두 숨길까요?\n학생 화면에서는 유사문항이 보이지 않습니다." : "이 단원의 유사문항을 모두 공개할까요?";
+          return hidden ? "이 단원에 등록된 영상을 모두 숨길까요?\n학생 화면에서는 보이지 않습니다." : "이 단원에 등록된 영상을 모두 공개할까요?";
         }
         var pvUnitShowBtn = document.getElementById("pvUnitShowBtn");
         if (pvUnitShowBtn) pvUnitShowBtn.addEventListener("click", function () {
           if (!isPvTeacher()) return;
-          if (!window.confirm("이 단원에 등록된 영상을 모두 공개할까요?")) return;
-          pvSetVideoVisibility({ mode: "unit", hidden: false });
+          if (!window.confirm(pvUnitConfirmText(false))) return;
+          pvApplyVisibility({ mode: "unit", hidden: false });
         });
         var pvUnitHideBtn = document.getElementById("pvUnitHideBtn");
         if (pvUnitHideBtn) pvUnitHideBtn.addEventListener("click", function () {
           if (!isPvTeacher()) return;
-          if (!window.confirm("이 단원에 등록된 영상을 모두 숨길까요?\n학생 화면에서는 보이지 않습니다.")) return;
-          pvSetVideoVisibility({ mode: "unit", hidden: true });
+          if (!window.confirm(pvUnitConfirmText(true))) return;
+          pvApplyVisibility({ mode: "unit", hidden: true });
         });
         function pvRangeValue(id) {
           var el = document.getElementById(id);
@@ -19722,7 +20058,7 @@
           var e = pvRangeValue("pvRangeEndInput");
           if (!s || !e) { showToast("시작 번호와 끝 번호를 입력해 주세요."); return; }
           if (s > e) { var t = s; s = e; e = t; }
-          pvSetVideoVisibility({ mode: "range", startNum: s, endNum: e, hidden: hidden });
+          pvApplyVisibility({ mode: "range", startNum: s, endNum: e, hidden: hidden });
         }
         var pvRangeShowBtn = document.getElementById("pvRangeShowBtn");
         if (pvRangeShowBtn) pvRangeShowBtn.addEventListener("click", function () { pvRangeSubmit(false); });
@@ -19977,6 +20313,7 @@
                 renderPvLockState();
                 populatePvBookUnitSelects(true);
                 populatePvReportNumSelect();
+                try { pvContentVisibilityRefresh(); } catch (eCvRef) {}
               } else if (res === "blocked") {
                 pvHandleBlocked();
                 showToast("🔒 " + PV_BLOCKED_MESSAGE);
@@ -19989,6 +20326,7 @@
         }
 
         updatePvCardBadge();
+        if (pvStudent) { try { pvContentVisibilityRefresh(); } catch (eCvBoot) {} }
 
         // 페이지를 열 때 한 번: 저장된 수강생이 아직 재원인지·영상 목록이 최신인지 조용히 확인한다.
         if (pvStudent) {
@@ -21654,6 +21992,11 @@
         }
 
         // 질문 순위 — 통계와 같은 규칙(전체 날짜=누적 1줄, 날짜 지정=그날 1줄)
+        // ver.5.89: 유사문항 공개 관리 — 숨김 처리한 번호는 유사출력 대상에서도 제외한다(학생 화면).
+        function wspHasSimilarFor(book, unit, num) {
+          if (pvIsHiddenForStudent("similar", book, unit, num)) return false;
+          return !!getPvSimilarItem(book, unit, num);
+        }
         function wspBuildRank(f) {
           f = f || wspFilters();
           var subs = wspCollectSubs(f);
@@ -21666,7 +22009,7 @@
               num: Number(it.num) || 0,
               count: Number(it.count) || 0,
               students: it.students || [],
-              hasSimilar: !!getPvSimilarItem(f.book, f.unit, it.num),
+              hasSimilar: wspHasSimilarFor(f.book, f.unit, it.num),
               extra: false
             });
           }
@@ -21676,7 +22019,7 @@
             var found = false;
             for (var q = 0; q < out.length; q++) { if (out[q].num === n) { found = true; break; } }
             if (found) continue;
-            out.push({ num: n, count: 0, students: [], hasSimilar: !!getPvSimilarItem(f.book, f.unit, n), extra: true });
+            out.push({ num: n, count: 0, students: [], hasSimilar: wspHasSimilarFor(f.book, f.unit, n), extra: true });
           }
           return out;
         }
@@ -21807,6 +22150,7 @@
           for (var i = 0; i < wspRankCache.length; i++) {
             var row = wspRankCache[i];
             if (!row.hasSimilar || !wspState.picked[row.num]) continue;
+            if (pvIsHiddenForStudent("similar", f.book, f.unit, row.num)) continue;
             var pair = wnNoteImagePair(f.book, f.unit, row.num);
             var quick = "";
             if (set && set.answers) {
