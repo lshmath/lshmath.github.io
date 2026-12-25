@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.5.96: 오답 다시보기 머리글 제목 '전문항' → 시험지 이름 — 시험지(2028학년도 평가원 예시문항 · 2026년 모의고사(재배열) 7회차)처럼 단원이 '전문항' 하나뿐인 교재는 머리글 가운데 제목 상자에 '전문항' 대신 교재(시험지) 이름을 보여 준다. 공통 헬퍼 wnNoteTitleText(unit, bookLabel, fallback)를 만들어 오답 다시보기 머리글(wnNoteHeaderHtml)·아이폰 PDF 캔버스(wnNoteBuildPdfCanvasPages)·유사출력 머리글(wspOdnHeaderHtml)에 적용, 미리보기 요약 줄(전문항 · 6, 9, 11…)도 같은 헬퍼 사용. 유사출력은 제목 상자=교재명이 되면 메타에서 교재명 중복을 뺀다. 좁은 화면(≤720px) 미리보기에서는 긴 시험지 이름 때문에 로고·메타가 눌리지 않도록 제목 상자만 두 줄 허용(odn-unit-sheet·word-break: keep-all). 표시만 바꾸고 시트·pv-image-sets.json 데이터의 unit: "전문항"은 그대로 -->
   <!-- ver.5.95: 로그인 인트로 영상 종료 동기화 — 로그인 시간이 아니라 영상에 맞춘다("영상 끝나면 바로 접속되는 것처럼"). 인트로 영상 loop 제거(1회 재생) · '시작하기' 클릭 시 로그인 확인(pvLogin)과 영상 재생을 동시에 시작해 introDone·loginDone을 함께 추적. 로그인 성공이 먼저 끝나면 캡션을 숨기고 영상이 끝날 때까지 오버레이를 유지하다 ended 즉시 닫아 앱 화면으로 들어간다. 영상이 먼저 끝나면(로그인 6초 초과) 마지막 프레임(로고)에서 멈춘 채 '로그인 확인 중… / 경과 시간 X초'를 계속 보여 주다가 로그인 응답 즉시 닫는다. 로그인 실패(이름/뒷4자리 오류·승인 대기·잠금·네트워크 오류)는 기다리지 않고 즉시 닫아 에러를 보여 준다. 안전장치: play() 거부·영상 error·최대 7.5초 타임아웃이면 introDone 처리(오버레이에 갇히지 않음) -->
   <!-- ver.5.94: 수강생 관리 개편 — 등록 항목을 이름·반 드롭다운·핸드폰 번호로 바꾸고 핸드폰 번호 끝 4자리를 로그인용 뒷 4자리로 실시간 자동 추출(✓ 자동 적용 표시), 반 드롭다운은 반목록+수강생 반에 '+ 새 반 추가…'(반목록 시트 addClass) 포함. 이름 검색·반 드롭다운 필터 추가, 반을 고르면 체크박스(기본 전체 선택)+노란 일괄 상태 변경 바(일괄 재원 / 일괄 승인 대기만) 표시. 각 행 '번호' 버튼을 '수정'으로 바꿔 파란 인라인 수정 폼(이름·반 드롭다운·핸드폰 번호·뒷 4자리 자동 적용)에서 updateStudent로 저장. 사용자 노출 문구의 '차단'을 '승인 대기'(노란 배지·토글 버튼은 재원)로 통일 -->
   <!-- ver.5.93: PC 가로 로그인 인트로 영상 — PC 가로 화면(min-width:768px + landscape)에서는 새 가로 영상(assets/login-intro-wide.mp4, 1280×720·6초·무음·반복)을 화면 가운데 적당한 크기(min(84vw,760px)·최대 75vh, 배경 #07150B)로, 모바일 세로 화면에서는 기존 세로 영상(assets/login-intro.mp4)을 전체 화면으로 재생한다. 화면에 맞는 영상 하나만 불러오고(이중 다운로드 방지), 표시 시점·창 크기 변경 때 다시 판별하며, 오버레이를 hidden↔flex로 토글해 정가운데 정렬 -->
@@ -344,6 +345,8 @@
       .odn-hdr { gap: 6px; }
       .odn-logo { height: 30px; }
       .odn-unit { padding: 6px 14px; min-width: 150px; font-size: 13px; }
+      /* ver.5.96: 시험지 이름('전문항' 대신 교재명)이 길어도 로고·메타가 눌리지 않게 제목 상자만 두 줄 허용 */
+      .odn-unit.odn-unit-sheet { white-space: normal; word-break: keep-all; text-wrap: balance; line-height: 1.24; padding: 5px 10px; min-width: 150px; max-width: 150px; }
       .odn-meta { white-space: normal; font-size: 10.5px; line-height: 1.28; text-wrap: balance; }
     }
     .odn-body { display: grid; grid-template-columns: 1fr 1fr; flex: 1; align-items: stretch; }
@@ -2626,7 +2629,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.95</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.96</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -15344,11 +15347,22 @@
           return out;
         }
 
+        // ver.5.96: 시험지(예시문항·모의고사 재배열)처럼 단원이 '전문항' 하나뿐인 교재는 머리글 제목 상자에
+        // '전문항' 대신 교재(시험지) 이름을 보여 준다. (ver.5.96 — 표시만, 데이터의 unit은 그대로)
+        function wnNoteTitleText(unit, bookLabel, fallback) {
+          var u = String(unit || "").trim();
+          var b = String(bookLabel || "").trim();
+          if (u && u !== "전문항") return u;
+          if (b) return b;
+          return fallback || "오답 다시보기";
+        }
+
         function wnNoteHeaderHtml(en) {
-          var unit = en.unit || en.bookLabel || "오답 다시보기";
+          var unit = wnNoteTitleText(en.unit, en.bookLabel);
+          var sheetCls = (String(en.unit || "").trim() === "전문항" && String(en.bookLabel || "").trim() === String(unit)) ? " odn-unit-sheet" : "";
           return '<div class="odn-hdr">' +
             '<div><img class="odn-logo" src="' + WN_NOTE_LOGO_SRC + '" alt="LSH수능수학연구소" /></div>' +
-            '<div class="odn-unit">' + escapeHtml(unit) + '</div>' +
+            '<div class="odn-unit' + sheetCls + '">' + escapeHtml(unit) + '</div>' +
             '<div class="odn-meta' + (en.cumulative ? ' odn-meta-wide' : '') + '"><div>' + escapeHtml(en.metaLabel || (en.dateLabel + ' 오답 다시보기')) + '</div><div>' + escapeHtml(en.student) + '</div></div>' +
           '</div>';
         }
@@ -15670,7 +15684,7 @@
             var first = entries[0];
             var numsTxt = first.items.map(function (it) { return it.num; }).join(", ");
             var firstLine = (entries.length === 1)
-              ? (first.unit || first.bookLabel) + " · " +
+              ? wnNoteTitleText(first.unit, first.bookLabel) + " · " +
                 (first.cumulative
                   ? ("누적 " + first.items.length + "문항 (" + (first.dates || []).map(wnDateShort).join(" · ") + ")")
                   : (numsTxt + "번")) +
@@ -16215,7 +16229,7 @@
             g.fillRect(0, 0, W, H);
 
             // 가운데 단원명 박스 — 크기를 먼저 정해 로고가 겹치지 않게 한다
-            var unitTxt = en.unit || en.bookLabel || "오답 다시보기";
+            var unitTxt = wnNoteTitleText(en.unit, en.bookLabel);
             var unitFont = wnPdfFont("900", Math.round(px(4.3)));   // ver.5.50: 3.9mm → 4.3mm
             g.font = unitFont;
             var tw = g.measureText(unitTxt).width;
@@ -23042,10 +23056,10 @@
 
         /* ── 머리글 — 오답 다시보기와 같은 .odn-hdr · .odn-logo(실제 로고) · .odn-unit · .odn-meta ── */
         function wspOdnHeaderHtml(plan, kind) {
-          var unit = plan.unitLabel || plan.bookLabel || "유사문항";
+          var unit = wnNoteTitleText(plan.unitLabel, plan.bookLabel, "유사문항");
           var line1 = (kind === "solutions" ? "유사문항 해설" : "유사문항 문제") + (plan.student ? " · " + plan.student : "");
           var bits = [];
-          if (plan.bookLabel && plan.bookLabel !== unit) bits.push(plan.bookLabel);
+          if (plan.bookLabel && String(plan.bookLabel).trim() !== unit) bits.push(plan.bookLabel);
           if (plan.className) bits.push(plan.className);
           if (plan.dateLabel) bits.push(plan.dateLabel);
           var line2 = bits.length ? bits.join(" · ") : "LSH수능수학연구소";
