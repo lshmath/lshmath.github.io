@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.5.95: 로그인 인트로 영상 종료 동기화 — 로그인 시간이 아니라 영상에 맞춘다("영상 끝나면 바로 접속되는 것처럼"). 인트로 영상 loop 제거(1회 재생) · '시작하기' 클릭 시 로그인 확인(pvLogin)과 영상 재생을 동시에 시작해 introDone·loginDone을 함께 추적. 로그인 성공이 먼저 끝나면 캡션을 숨기고 영상이 끝날 때까지 오버레이를 유지하다 ended 즉시 닫아 앱 화면으로 들어간다. 영상이 먼저 끝나면(로그인 6초 초과) 마지막 프레임(로고)에서 멈춘 채 '로그인 확인 중… / 경과 시간 X초'를 계속 보여 주다가 로그인 응답 즉시 닫는다. 로그인 실패(이름/뒷4자리 오류·승인 대기·잠금·네트워크 오류)는 기다리지 않고 즉시 닫아 에러를 보여 준다. 안전장치: play() 거부·영상 error·최대 7.5초 타임아웃이면 introDone 처리(오버레이에 갇히지 않음) -->
   <!-- ver.5.94: 수강생 관리 개편 — 등록 항목을 이름·반 드롭다운·핸드폰 번호로 바꾸고 핸드폰 번호 끝 4자리를 로그인용 뒷 4자리로 실시간 자동 추출(✓ 자동 적용 표시), 반 드롭다운은 반목록+수강생 반에 '+ 새 반 추가…'(반목록 시트 addClass) 포함. 이름 검색·반 드롭다운 필터 추가, 반을 고르면 체크박스(기본 전체 선택)+노란 일괄 상태 변경 바(일괄 재원 / 일괄 승인 대기만) 표시. 각 행 '번호' 버튼을 '수정'으로 바꿔 파란 인라인 수정 폼(이름·반 드롭다운·핸드폰 번호·뒷 4자리 자동 적용)에서 updateStudent로 저장. 사용자 노출 문구의 '차단'을 '승인 대기'(노란 배지·토글 버튼은 재원)로 통일 -->
   <!-- ver.5.93: PC 가로 로그인 인트로 영상 — PC 가로 화면(min-width:768px + landscape)에서는 새 가로 영상(assets/login-intro-wide.mp4, 1280×720·6초·무음·반복)을 화면 가운데 적당한 크기(min(84vw,760px)·최대 75vh, 배경 #07150B)로, 모바일 세로 화면에서는 기존 세로 영상(assets/login-intro.mp4)을 전체 화면으로 재생한다. 화면에 맞는 영상 하나만 불러오고(이중 다운로드 방지), 표시 시점·창 크기 변경 때 다시 판별하며, 오버레이를 hidden↔flex로 토글해 정가운데 정렬 -->
   <!-- ver.5.92: 앱 진입 로그인 인트로 영상 — '시작하기'를 누르면 로그인 확인이 끝날 때까지 세로 인트로 영상(assets/login-intro.mp4, 6초·무음 반복)을 전체 화면으로 재생하고, 성공·실패·오류로 확인이 끝나면 바로 숨긴다 -->
@@ -2625,7 +2626,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.94</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.95</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3174,9 +3175,9 @@
     </div>
   </div>
 
-  <!-- MODAL 12-F: 로그인 인트로 영상 (ver.5.93 — '시작하기'를 누르면 로그인 확인이 끝날 때까지 재생 · 모바일 세로는 세로 영상 전체 화면, PC 가로는 가로 영상 가운데 적당한 크기) -->
+  <!-- MODAL 12-F: 로그인 인트로 영상 (ver.5.95 — 1회 재생(loop 제거) · '시작하기'를 누르면 로그인 확인과 영상이 동시에 시작해 둘 다 끝나면 입장 · 모바일 세로는 세로 영상 전체 화면, PC 가로는 가로 영상 가운데 적당한 크기) -->
   <div id="pvLoginIntroOverlay" class="fixed inset-0 z-[98] hidden items-center justify-center" style="background:#05160A;">
-    <video id="pvLoginIntroVideo" muted playsinline preload="auto" loop style="width:100%;height:100%;object-fit:contain;display:block;background:#05160A;"></video>
+    <video id="pvLoginIntroVideo" muted playsinline preload="auto" style="width:100%;height:100%;object-fit:contain;display:block;background:#05160A;"></video>
     <div id="pvLoginIntroCaption" class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-0.5 pb-[max(24px,env(safe-area-inset-bottom))] pointer-events-none">
       <p class="m-0 text-[13px] font-bold text-white/85" style="text-shadow:0 1px 4px rgba(0,0,0,.7)">로그인 확인 중…</p>
       <p id="pvLoginIntroElapsed" class="m-0 text-[12px] font-extrabold tabular-nums" style="color:#f2d58a;text-shadow:0 1px 4px rgba(0,0,0,.7)">경과 시간 0초</p>
@@ -18338,13 +18339,22 @@
         var pvGateElapsedSec = 0;
         // ver.5.92: 로그인 확인 중 인트로 영상 — '시작하기'를 누르면 재생, 확인이 끝나면 바로 숨긴다.
         // ver.5.93: 화면에 맞는 영상 하나만 골라 불러온다 — PC 가로 화면은 가로 영상(가운데 적당한 크기), 모바일 세로 화면은 세로 영상(전체 화면).
+        // ver.5.95: 로그인 시간이 아니라 영상에 맞춘다 — 영상은 1회 재생(loop 제거)이고, 로그인 확인과 동시에 시작해
+        //   둘 다 끝나면 입장한다. 로그인 성공이 먼저 끝나면 영상 ended 즉시, 영상이 먼저 끝나면 로그인 응답 즉시 닫는다.
         var pvIntroOverlay = document.getElementById("pvLoginIntroOverlay");
         var pvIntroVideo = document.getElementById("pvLoginIntroVideo");
+        var pvIntroCaption = document.getElementById("pvLoginIntroCaption");
         var pvIntroElapsedEl = document.getElementById("pvLoginIntroElapsed");
         var pvIntroPrevOverflow = null;
         var pvIntroMode = "";
         var PV_INTRO_PORTRAIT_SRC = "assets/login-intro.mp4";
         var PV_INTRO_WIDE_SRC = "assets/login-intro-wide.mp4";
+        var PV_INTRO_SAFETY_MS = 7500;   // autoplay 차단·ended 미발생 대비 최대 대기
+        var pvIntroDone = false;          // 인트로 영상이 끝났는지(또는 재생 불가로 넘어갈 수 있는지)
+        var pvPendingIntroClose = false;  // 로그인은 성공했는데 영상이 아직 안 끝남 → ended/안전 타임아웃 때 닫는다
+        var pvIntroSafetyTimer = null;
+        var pvIntroEndedHandler = null;
+        var pvIntroErrorHandler = null;
 
         function pvIntroIsWide() {
           try { return window.matchMedia("(min-width: 768px) and (orientation: landscape)").matches; } catch (eIntroMq) { return false; }
@@ -18383,24 +18393,62 @@
           }
         }
 
+        // ver.5.95: 리스너·타이머·상태를 깔끔하게 초기화한다(새 로그인 시도마다).
+        function pvIntroReset() {
+          if (pvIntroSafetyTimer) { clearTimeout(pvIntroSafetyTimer); pvIntroSafetyTimer = null; }
+          if (pvIntroVideo && pvIntroEndedHandler) { try { pvIntroVideo.removeEventListener("ended", pvIntroEndedHandler); } catch (eIr1) {} }
+          if (pvIntroVideo && pvIntroErrorHandler) { try { pvIntroVideo.removeEventListener("error", pvIntroErrorHandler); } catch (eIr2) {} }
+          pvIntroEndedHandler = null;
+          pvIntroErrorHandler = null;
+          pvIntroDone = false;
+          pvPendingIntroClose = false;
+        }
+
+        // ver.5.95: 영상 종료(ended)·재생 불가(play 거부·error)·안전 타임아웃 → 인트로 끝.
+        //   로그인 성공이 이미 기다리고 있으면(pvPendingIntroClose) 즉시 오버레이를 닫는다.
+        function pvIntroMarkDone() {
+          if (pvIntroDone) return;
+          pvIntroDone = true;
+          if (pvIntroSafetyTimer) { clearTimeout(pvIntroSafetyTimer); pvIntroSafetyTimer = null; }
+          if (pvPendingIntroClose) { pvPendingIntroClose = false; pvGateIntroHide(); }
+        }
+
         function pvGateIntroShow() {
           if (!pvIntroOverlay) return;
+          pvIntroReset();
           pvIntroApplyMode();
           pvIntroOverlay.classList.remove("hidden");
           pvIntroOverlay.classList.add("flex");
+          if (pvIntroCaption) pvIntroCaption.style.display = "";
           if (pvIntroElapsedEl) pvIntroElapsedEl.textContent = "경과 시간 0초";
           if (pvIntroVideo) {
+            pvIntroEndedHandler = function () { pvIntroMarkDone(); };
+            pvIntroErrorHandler = function () { pvIntroMarkDone(); };
+            pvIntroVideo.addEventListener("ended", pvIntroEndedHandler);
+            pvIntroVideo.addEventListener("error", pvIntroErrorHandler);
             try { pvIntroVideo.currentTime = 0; } catch (eIntroSeek) {}
-            var pIntro = pvIntroVideo.play();
-            if (pIntro && pIntro.catch) pIntro.catch(function () {});
+            var pIntro = null;
+            try { pIntro = pvIntroVideo.play(); } catch (eIntroPlay) { pIntro = null; pvIntroMarkDone(); }
+            if (pIntro && pIntro.then) {
+              pIntro.then(function () {}).catch(function () { pvIntroMarkDone(); });
+            } else if (!pIntro) {
+              // play()를 부를 수 없는 환경 → 영상 없이 로그인 결과로만 진행
+              pvIntroMarkDone();
+            }
+            // autoplay 차단·ended 미발생 대비 — 이 시간이 지나면 영상과 무관하게 입장할 수 있게 한다.
+            pvIntroSafetyTimer = setTimeout(function () { pvIntroSafetyTimer = null; pvIntroMarkDone(); }, PV_INTRO_SAFETY_MS);
+          } else {
+            pvIntroDone = true;
           }
           try { pvIntroPrevOverflow = document.documentElement.style.overflow; document.documentElement.style.overflow = "hidden"; } catch (eIntroLock) {}
         }
 
         function pvGateIntroHide() {
           if (!pvIntroOverlay) return;
+          pvIntroReset();
           pvIntroOverlay.classList.add("hidden");
           pvIntroOverlay.classList.remove("flex");
+          if (pvIntroCaption) pvIntroCaption.style.display = "";
           if (pvIntroVideo) { try { pvIntroVideo.pause(); } catch (eIntroPause) {} }
           try { document.documentElement.style.overflow = pvIntroPrevOverflow || ""; } catch (eIntroUnlock) {}
         }
@@ -18425,11 +18473,22 @@
           }, 1000);
         }
 
-        function pvGateTimerStop() {
+        // ver.5.95: loginOk === true면 인트로 영상이 끝났을 때만 닫는다(아직 재생 중이면 pvPendingIntroClose로 기다린다).
+        //   실패·오류(loginOk !== true)면 6초를 기다리지 않고 즉시 닫아 로그인 팝업의 에러를 바로 보여 준다.
+        function pvGateTimerStop(loginOk) {
           if (pvGateTimerId) { clearInterval(pvGateTimerId); pvGateTimerId = null; }
           if (pvGateWaitBox) pvGateWaitBox.classList.add("hidden");
           if (pvGateBtn) pvGateBtn.classList.remove("opacity-75", "cursor-wait");
-          pvGateIntroHide();
+          if (loginOk === true) {
+            if (pvIntroDone) { pvGateIntroHide(); }
+            else {
+              // 로그인은 이미 성공 — 영상이 끝날 때까지는 하단 캡션을 숨겨 깔끔하게 둔다.
+              pvPendingIntroClose = true;
+              if (pvIntroCaption) pvIntroCaption.style.display = "none";
+            }
+          } else {
+            pvGateIntroHide();
+          }
         }
 
         function pvGateShow(msg) {
@@ -18471,7 +18530,7 @@
           if (pvGateBtn) { pvGateBtn.disabled = true; pvGateBtn.textContent = "확인 중"; }
           pvGateTimerStart();
           pvLogin(nameVal, codeVal).then(function (res) {
-            pvGateTimerStop();
+            pvGateTimerStop(res === "ok");
             if (pvGateBtn) { pvGateBtn.disabled = false; pvGateBtn.textContent = "시작하기"; }
             if (res === "ok") {
               if (pvGateNameEl) pvGateNameEl.value = "";
@@ -18497,7 +18556,7 @@
             }
           }).catch(function () {
             // ver.5.62: 통신 오류로 끝나도 카운트·버튼 잠금이 남지 않게 정리한다.
-            pvGateTimerStop();
+            pvGateTimerStop(false);
             if (pvGateBtn) { pvGateBtn.disabled = false; pvGateBtn.textContent = "시작하기"; }
             pvGateError("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요.");
           });
