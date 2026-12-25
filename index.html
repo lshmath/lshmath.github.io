@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.5.98: 해설 단계 배지(파란 상자) 줄바꿈 수정 — 유사문항 팝업(.pv-sol-title)과 유사출력 인쇄·PDF(.wsp-sol-text .pv-sol-title)의 단계 제목 배지가 iOS Safari에서 공간이 넉넉한데도 두 줄로 꺾이던 문제(예: 28번 '3. a와 k 구하기' → '3. a와 k' / '구하기', '4. a + 20k²의 값' → '4. a + 20k²의' / '값'). 원인은 display:inline-block + 내부 KaTeX + 부모 word-break:keep-all 조합에서 WebKit이 배지의 축소 폭을 실제보다 좁게 계산한 것(WebKit에서 '2. f(π/2)' 배지가 64.3px → 57.5px로 좁게 잡히는 것 확인). 두 곳 모두 display:block; width:-webkit-fit-content; width:fit-content; max-width:100%; box-sizing:border-box; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; 로 바꿔 내용 폭만큼 한 줄로 잡고, 카드 폭을 넘는 아주 긴 제목만 단어 단위로 자연스럽게 줄바꿈되게 함. 데이터(pv-similar-sets.json)·표시 문구는 그대로 -->
   <!-- ver.5.97: 로그인 인트로 영상 3세트 랜덤 재생(직전 영상 연속 중복 방지) — 세트 1(기존 어두운 배경 6.0초) · 세트 2(수학 강사 이승환, 흰 모눈종이 7.5초, 흰 배경 위에서는 하단 캡션을 어두운 남색 글자 + 부드러운 흰 배경으로 전환) · 세트 3(LSH 3D 네온 큐브, 딥 네이비 6.5초). '시작하기'를 누를 때마다 localStorage lsh_last_intro_idx에 저장된 직전 세트를 제외한 2개 중 1개를 랜덤 선택해 그 세트의 PC 가로(1280×720)·모바일 세로(720×1280) 영상 1개만 video.src에 넣어 받는다(나머지 세트는 미리 받지 않음, 첫 로드 때도 받지 않음). ver.5.95 종료 동기화(1회 재생·로그인과 영상 둘 다 끝나면 입장·실패 즉시 닫기) 유지, 세트 2가 7.5초라 안전 타임아웃을 7.5초 → 10초(PV_INTRO_SAFETY_MS 10000)로 상향 -->
   <!-- ver.5.96: 오답 다시보기 머리글 제목 '전문항' → 시험지 이름 — 시험지(2028학년도 평가원 예시문항 · 2026년 모의고사(재배열) 7회차)처럼 단원이 '전문항' 하나뿐인 교재는 머리글 가운데 제목 상자에 '전문항' 대신 교재(시험지) 이름을 보여 준다. 공통 헬퍼 wnNoteTitleText(unit, bookLabel, fallback)를 만들어 오답 다시보기 머리글(wnNoteHeaderHtml)·아이폰 PDF 캔버스(wnNoteBuildPdfCanvasPages)·유사출력 머리글(wspOdnHeaderHtml)에 적용, 미리보기 요약 줄(전문항 · 6, 9, 11…)도 같은 헬퍼 사용. 유사출력은 제목 상자=교재명이 되면 메타에서 교재명 중복을 뺀다. 좁은 화면(≤720px) 미리보기에서는 긴 시험지 이름 때문에 로고·메타가 눌리지 않도록 제목 상자만 두 줄 허용(odn-unit-sheet·word-break: keep-all). 표시만 바꾸고 시트·pv-image-sets.json 데이터의 unit: "전문항"은 그대로 -->
   <!-- ver.5.95: 로그인 인트로 영상 종료 동기화 — 로그인 시간이 아니라 영상에 맞춘다("영상 끝나면 바로 접속되는 것처럼"). 인트로 영상 loop 제거(1회 재생) · '시작하기' 클릭 시 로그인 확인(pvLogin)과 영상 재생을 동시에 시작해 introDone·loginDone을 함께 추적. 로그인 성공이 먼저 끝나면 캡션을 숨기고 영상이 끝날 때까지 오버레이를 유지하다 ended 즉시 닫아 앱 화면으로 들어간다. 영상이 먼저 끝나면(로그인 6초 초과) 마지막 프레임(로고)에서 멈춘 채 '로그인 확인 중… / 경과 시간 X초'를 계속 보여 주다가 로그인 응답 즉시 닫는다. 로그인 실패(이름/뒷4자리 오류·승인 대기·잠금·네트워크 오류)는 기다리지 않고 즉시 닫아 에러를 보여 준다. 안전장치: play() 거부·영상 error·최대 7.5초 타임아웃이면 introDone 처리(오버레이에 갇히지 않음) -->
@@ -465,13 +466,23 @@
       line-height: 1.85;
     }
     /* ver.5.65: 유사문항 해설 — 단계 배지 + 둥근 수식 박스(세로줄 없음) + 경우 나누기 목록 */
+    /* ver.5.98: iOS Safari에서 inline-block 배지가 KaTeX·word-break:keep-all 조합에서 폭을 좁게 계산해
+       한글이 두 줄로 꺾이던 문제 → block + fit-content(내용 폭, 최대 카드 폭)로 바꿔 한 줄 유지,
+       카드 폭을 넘는 아주 긴 제목만 단어 단위(keep-all)로 줄바꿈. */
     .pv-sol-title {
       font-family: 'Noto Sans KR', sans-serif;
       font-size: 12px;
       font-weight: 700;
       color: #4338ca;
       background: #eef2ff;
-      display: inline-block;
+      display: block;
+      width: -webkit-fit-content;
+      width: fit-content;
+      max-width: 100%;
+      box-sizing: border-box;
+      white-space: normal;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
       padding: 2px 8px;
       border-radius: 6px;
       margin: 10px 0 5px 0;
@@ -2630,7 +2641,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.97</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.98</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -22962,7 +22973,9 @@
           ".wsp-sol-text{font-size:10pt;line-height:1.6;color:#1e293b;word-break:keep-all;overflow-wrap:anywhere;}",
           ".wsp-sol-text .katex{font-size:1.03em;}",
           ".wsp-sol-text .pv-sol-title{font-family:'Noto Sans KR',sans-serif;font-size:0.92em;font-weight:800;color:#4338ca;",
-          "background:#eef2ff;display:inline-block;padding:0.3mm 1.6mm;border-radius:0.8mm;margin:1.2mm 0 0.6mm 0;line-height:1.35;}",
+          /* ver.5.98: 팝업 배지와 같은 줄바꿈 수정 — inline-block → block + fit-content(최대 열 폭), 넘칠 때만 단어 단위 줄바꿈 */
+          "background:#eef2ff;display:block;width:-webkit-fit-content;width:fit-content;max-width:100%;box-sizing:border-box;",
+          "white-space:normal;word-break:keep-all;overflow-wrap:anywhere;padding:0.3mm 1.6mm;border-radius:0.8mm;margin:1.2mm 0 0.6mm 0;line-height:1.35;}",
           ".wsp-sol-text .pv-sol-title:first-child{margin-top:0;}",
           ".wsp-sol-text .pv-sol-math-block{font-size:inherit;background:#f8fafc;border:0.25mm solid #e2e8f0;border-radius:1mm;",
           "padding:0.9mm 1.5mm;margin:0.8mm 0;overflow:hidden;}",
