@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.5.97: 로그인 인트로 영상 3세트 랜덤 재생(직전 영상 연속 중복 방지) — 세트 1(기존 어두운 배경 6.0초) · 세트 2(수학 강사 이승환, 흰 모눈종이 7.5초, 흰 배경 위에서는 하단 캡션을 어두운 남색 글자 + 부드러운 흰 배경으로 전환) · 세트 3(LSH 3D 네온 큐브, 딥 네이비 6.5초). '시작하기'를 누를 때마다 localStorage lsh_last_intro_idx에 저장된 직전 세트를 제외한 2개 중 1개를 랜덤 선택해 그 세트의 PC 가로(1280×720)·모바일 세로(720×1280) 영상 1개만 video.src에 넣어 받는다(나머지 세트는 미리 받지 않음, 첫 로드 때도 받지 않음). ver.5.95 종료 동기화(1회 재생·로그인과 영상 둘 다 끝나면 입장·실패 즉시 닫기) 유지, 세트 2가 7.5초라 안전 타임아웃을 7.5초 → 10초(PV_INTRO_SAFETY_MS 10000)로 상향 -->
   <!-- ver.5.96: 오답 다시보기 머리글 제목 '전문항' → 시험지 이름 — 시험지(2028학년도 평가원 예시문항 · 2026년 모의고사(재배열) 7회차)처럼 단원이 '전문항' 하나뿐인 교재는 머리글 가운데 제목 상자에 '전문항' 대신 교재(시험지) 이름을 보여 준다. 공통 헬퍼 wnNoteTitleText(unit, bookLabel, fallback)를 만들어 오답 다시보기 머리글(wnNoteHeaderHtml)·아이폰 PDF 캔버스(wnNoteBuildPdfCanvasPages)·유사출력 머리글(wspOdnHeaderHtml)에 적용, 미리보기 요약 줄(전문항 · 6, 9, 11…)도 같은 헬퍼 사용. 유사출력은 제목 상자=교재명이 되면 메타에서 교재명 중복을 뺀다. 좁은 화면(≤720px) 미리보기에서는 긴 시험지 이름 때문에 로고·메타가 눌리지 않도록 제목 상자만 두 줄 허용(odn-unit-sheet·word-break: keep-all). 표시만 바꾸고 시트·pv-image-sets.json 데이터의 unit: "전문항"은 그대로 -->
   <!-- ver.5.95: 로그인 인트로 영상 종료 동기화 — 로그인 시간이 아니라 영상에 맞춘다("영상 끝나면 바로 접속되는 것처럼"). 인트로 영상 loop 제거(1회 재생) · '시작하기' 클릭 시 로그인 확인(pvLogin)과 영상 재생을 동시에 시작해 introDone·loginDone을 함께 추적. 로그인 성공이 먼저 끝나면 캡션을 숨기고 영상이 끝날 때까지 오버레이를 유지하다 ended 즉시 닫아 앱 화면으로 들어간다. 영상이 먼저 끝나면(로그인 6초 초과) 마지막 프레임(로고)에서 멈춘 채 '로그인 확인 중… / 경과 시간 X초'를 계속 보여 주다가 로그인 응답 즉시 닫는다. 로그인 실패(이름/뒷4자리 오류·승인 대기·잠금·네트워크 오류)는 기다리지 않고 즉시 닫아 에러를 보여 준다. 안전장치: play() 거부·영상 error·최대 7.5초 타임아웃이면 introDone 처리(오버레이에 갇히지 않음) -->
   <!-- ver.5.94: 수강생 관리 개편 — 등록 항목을 이름·반 드롭다운·핸드폰 번호로 바꾸고 핸드폰 번호 끝 4자리를 로그인용 뒷 4자리로 실시간 자동 추출(✓ 자동 적용 표시), 반 드롭다운은 반목록+수강생 반에 '+ 새 반 추가…'(반목록 시트 addClass) 포함. 이름 검색·반 드롭다운 필터 추가, 반을 고르면 체크박스(기본 전체 선택)+노란 일괄 상태 변경 바(일괄 재원 / 일괄 승인 대기만) 표시. 각 행 '번호' 버튼을 '수정'으로 바꿔 파란 인라인 수정 폼(이름·반 드롭다운·핸드폰 번호·뒷 4자리 자동 적용)에서 updateStudent로 저장. 사용자 노출 문구의 '차단'을 '승인 대기'(노란 배지·토글 버튼은 재원)로 통일 -->
@@ -2629,7 +2630,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.96</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.97</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -3178,11 +3179,11 @@
     </div>
   </div>
 
-  <!-- MODAL 12-F: 로그인 인트로 영상 (ver.5.95 — 1회 재생(loop 제거) · '시작하기'를 누르면 로그인 확인과 영상이 동시에 시작해 둘 다 끝나면 입장 · 모바일 세로는 세로 영상 전체 화면, PC 가로는 가로 영상 가운데 적당한 크기) -->
-  <div id="pvLoginIntroOverlay" class="fixed inset-0 z-[98] hidden items-center justify-center" style="background:#05160A;">
-    <video id="pvLoginIntroVideo" muted playsinline preload="auto" style="width:100%;height:100%;object-fit:contain;display:block;background:#05160A;"></video>
+  <!-- MODAL 12-F: 로그인 인트로 영상 (ver.5.97 — 3세트 중 직전과 다른 1개를 랜덤 재생 · 1회 재생(loop 제거) · '시작하기'를 누르면 로그인 확인과 영상이 동시에 시작해 둘 다 끝나면 입장 · 모바일 세로는 세로 영상 전체 화면, PC 가로는 가로 영상 가운데 적당한 크기 · 세트 2는 흰 배경이라 캡션을 어두운 글자로) -->
+  <div id="pvLoginIntroOverlay" class="fixed inset-0 z-[98] hidden items-center justify-center" style="background:#05070e;">
+    <video id="pvLoginIntroVideo" muted playsinline preload="auto" style="width:100%;height:100%;object-fit:contain;display:block;background:#05070e;"></video>
     <div id="pvLoginIntroCaption" class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-0.5 pb-[max(24px,env(safe-area-inset-bottom))] pointer-events-none">
-      <p class="m-0 text-[13px] font-bold text-white/85" style="text-shadow:0 1px 4px rgba(0,0,0,.7)">로그인 확인 중…</p>
+      <p id="pvLoginIntroCaptionText" class="m-0 text-[13px] font-bold text-white/85" style="text-shadow:0 1px 4px rgba(0,0,0,.7)">로그인 확인 중…</p>
       <p id="pvLoginIntroElapsed" class="m-0 text-[12px] font-extrabold tabular-nums" style="color:#f2d58a;text-shadow:0 1px 4px rgba(0,0,0,.7)">경과 시간 0초</p>
     </div>
   </div>
@@ -18359,11 +18360,19 @@
         var pvIntroVideo = document.getElementById("pvLoginIntroVideo");
         var pvIntroCaption = document.getElementById("pvLoginIntroCaption");
         var pvIntroElapsedEl = document.getElementById("pvLoginIntroElapsed");
+        // ver.5.97: 인트로 영상 3세트 — 시작하기 클릭마다 직전 세트를 뺀 나머지 중 1개만 랜덤 재생(그 1개만 다운로드).
+        //   bg = 오버레이·영상 배경색, theme = 하단 캡션 색 테마(light = 흰 모눈종이 세트 → 어두운 글자 + 부드러운 흰 배경).
+        var PV_INTRO_SETS = [
+          { wide: "assets/login-intro-wide.mp4", portrait: "assets/login-intro.mp4", bg: "#05070e", theme: "dark" },
+          { wide: "assets/login-intro-wide-2.mp4", portrait: "assets/login-intro-2.mp4", bg: "#ffffff", theme: "light" },
+          { wide: "assets/login-intro-wide-3.mp4", portrait: "assets/login-intro-3.mp4", bg: "#07091c", theme: "dark" }
+        ];
+        var PV_INTRO_LAST_KEY = "lsh_last_intro_idx";
+        var PV_INTRO_SAFETY_MS = 10000;  // autoplay 차단·ended 미발생 대비 최대 대기 (세트 2가 7.5초라 10초)
+        var pvIntroCaptionText = document.getElementById("pvLoginIntroCaptionText");
         var pvIntroPrevOverflow = null;
         var pvIntroMode = "";
-        var PV_INTRO_PORTRAIT_SRC = "assets/login-intro.mp4";
-        var PV_INTRO_WIDE_SRC = "assets/login-intro-wide.mp4";
-        var PV_INTRO_SAFETY_MS = 7500;   // autoplay 차단·ended 미발생 대비 최대 대기
+        var pvIntroSetIdx = -1;           // 이번 로그인에 선택된 세트(0·1·2). -1이면 아직 선택 전 → 영상 미로드
         var pvIntroDone = false;          // 인트로 영상이 끝났는지(또는 재생 불가로 넘어갈 수 있는지)
         var pvPendingIntroClose = false;  // 로그인은 성공했는데 영상이 아직 안 끝남 → ended/안전 타임아웃 때 닫는다
         var pvIntroSafetyTimer = null;
@@ -18374,32 +18383,72 @@
           try { return window.matchMedia("(min-width: 768px) and (orientation: landscape)").matches; } catch (eIntroMq) { return false; }
         }
 
-        // 현재 화면에 맞는 영상 src와 크기·배경을 적용한다. 모드가 그대로면 아무 일도 하지 않는다.
-        function pvIntroApplyMode() {
+        // ver.5.97: 3세트 중 직전 세트를 제외한 나머지에서 랜덤 선택하고 localStorage에 저장한다(private browsing 안전).
+        function pvIntroPickSet() {
+          var n = PV_INTRO_SETS.length;
+          var last = -1;
+          try {
+            var raw = localStorage.getItem(PV_INTRO_LAST_KEY);
+            if (raw !== null && raw !== "") last = parseInt(raw, 10);
+          } catch (eIntroLs1) {}
+          if (isNaN(last) || last < 0 || last >= n) last = -1;
+          var pool = [];
+          for (var i = 0; i < n; i++) { if (i !== last) pool.push(i); }
+          if (!pool.length) pool.push(0);
+          var pick = pool[Math.floor(Math.random() * pool.length)];
+          try { localStorage.setItem(PV_INTRO_LAST_KEY, String(pick)); } catch (eIntroLs2) {}
+          return pick;
+        }
+
+        // ver.5.97: 세트별 캡션 테마 — 세트 2(흰 모눈종이)는 밝은 배경이라 캡션을 어두운 남색 글자 + 부드러운 흰 배경으로 바꾼다.
+        function pvIntroApplyCaptionTheme(theme) {
+          var light = theme === "light";
+          if (pvIntroCaptionText) {
+            pvIntroCaptionText.style.color = light ? "#1e3a5f" : "";
+            pvIntroCaptionText.style.textShadow = light ? "0 1px 0 rgba(255,255,255,.9)" : "0 1px 4px rgba(0,0,0,.7)";
+          }
+          if (pvIntroElapsedEl) {
+            pvIntroElapsedEl.style.color = light ? "#1d4ed8" : "#f2d58a";
+            pvIntroElapsedEl.style.textShadow = light ? "0 1px 0 rgba(255,255,255,.9)" : "0 1px 4px rgba(0,0,0,.7)";
+          }
+          if (pvIntroCaption) {
+            pvIntroCaption.style.background = light ? "linear-gradient(to top, rgba(255,255,255,.94) 0%, rgba(255,255,255,.78) 60%, rgba(255,255,255,0) 100%)" : "";
+            pvIntroCaption.style.paddingTop = light ? "28px" : "";
+          }
+        }
+
+        // 현재 화면에 맞는 세트 영상 src와 크기·배경·캡션 색을 적용한다.
+        // ver.5.97: 선택된 세트(pvIntroSetIdx)가 있을 때만 src를 붙인다 — '시작하기' 전에는 어떤 인트로 영상도 받지 않는다.
+        function pvIntroApplyMode(force) {
           if (!pvIntroOverlay || !pvIntroVideo) return;
+          if (pvIntroSetIdx < 0 || pvIntroSetIdx >= PV_INTRO_SETS.length) return;
+          var set = PV_INTRO_SETS[pvIntroSetIdx];
           var wide = pvIntroIsWide();
           var mode = wide ? "wide" : "portrait";
-          if (mode !== pvIntroMode) {
-            var wantSrc = wide ? PV_INTRO_WIDE_SRC : PV_INTRO_PORTRAIT_SRC;
+          if (force || mode !== pvIntroMode) {
+            var wantSrc = wide ? set.wide : set.portrait;
             if (pvIntroVideo.getAttribute("src") !== wantSrc) {
               pvIntroVideo.setAttribute("src", wantSrc);
               try { pvIntroVideo.load(); } catch (eIntroLoad) {}
             }
             if (wide) {
-              pvIntroOverlay.style.background = "#07150B";
+              pvIntroOverlay.style.background = set.bg;
               pvIntroVideo.style.width = "min(84vw, 760px)";
               pvIntroVideo.style.height = "auto";
               pvIntroVideo.style.maxHeight = "75vh";
-              pvIntroVideo.style.background = "#07150B";
+              pvIntroVideo.style.background = set.bg;
             } else {
-              pvIntroOverlay.style.background = "#05160A";
+              pvIntroOverlay.style.background = set.bg;
               pvIntroVideo.style.width = "100%";
               pvIntroVideo.style.height = "100%";
               pvIntroVideo.style.maxHeight = "none";
-              pvIntroVideo.style.background = "#05160A";
+              pvIntroVideo.style.background = set.bg;
             }
+            pvIntroApplyCaptionTheme(set.theme);
             pvIntroMode = mode;
             pvIntroOverlay.setAttribute("data-intro-mode", mode);
+            pvIntroOverlay.setAttribute("data-intro-set", String(pvIntroSetIdx + 1));
+            pvIntroOverlay.setAttribute("data-intro-theme", set.theme);
             if (!pvIntroOverlay.classList.contains("hidden")) {
               var pReplay = pvIntroVideo.play();
               if (pReplay && pReplay.catch) pReplay.catch(function () {});
@@ -18430,7 +18479,8 @@
         function pvGateIntroShow() {
           if (!pvIntroOverlay) return;
           pvIntroReset();
-          pvIntroApplyMode();
+          pvIntroSetIdx = pvIntroPickSet();   // ver.5.97: 직전 세트를 뺀 2개 중 1개 랜덤 — 이 세트의 영상 1개만 받는다
+          pvIntroApplyMode(true);
           pvIntroOverlay.classList.remove("hidden");
           pvIntroOverlay.classList.add("flex");
           if (pvIntroCaption) pvIntroCaption.style.display = "";
@@ -18467,7 +18517,7 @@
           try { document.documentElement.style.overflow = pvIntroPrevOverflow || ""; } catch (eIntroUnlock) {}
         }
 
-        // 첫 로드 때는 화면에 맞는 영상 하나만 붙여 둔다(나머지는 요청하지 않음).
+        // ver.5.97: 첫 로드 때는 인트로 영상을 미리 받지 않는다 — '시작하기'를 누를 때 선택된 세트 1개만 src로 붙인다.
         pvIntroApplyMode();
         window.addEventListener("resize", function () {
           if (pvIntroOverlay && !pvIntroOverlay.classList.contains("hidden")) pvIntroApplyMode();
