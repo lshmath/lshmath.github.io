@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.5.94: 수강생 관리 개편 — 등록 항목을 이름·반 드롭다운·핸드폰 번호로 바꾸고 핸드폰 번호 끝 4자리를 로그인용 뒷 4자리로 실시간 자동 추출(✓ 자동 적용 표시), 반 드롭다운은 반목록+수강생 반에 '+ 새 반 추가…'(반목록 시트 addClass) 포함. 이름 검색·반 드롭다운 필터 추가, 반을 고르면 체크박스(기본 전체 선택)+노란 일괄 상태 변경 바(일괄 재원 / 일괄 승인 대기만) 표시. 각 행 '번호' 버튼을 '수정'으로 바꿔 파란 인라인 수정 폼(이름·반 드롭다운·핸드폰 번호·뒷 4자리 자동 적용)에서 updateStudent로 저장. 사용자 노출 문구의 '차단'을 '승인 대기'(노란 배지·토글 버튼은 재원)로 통일 -->
   <!-- ver.5.93: PC 가로 로그인 인트로 영상 — PC 가로 화면(min-width:768px + landscape)에서는 새 가로 영상(assets/login-intro-wide.mp4, 1280×720·6초·무음·반복)을 화면 가운데 적당한 크기(min(84vw,760px)·최대 75vh, 배경 #07150B)로, 모바일 세로 화면에서는 기존 세로 영상(assets/login-intro.mp4)을 전체 화면으로 재생한다. 화면에 맞는 영상 하나만 불러오고(이중 다운로드 방지), 표시 시점·창 크기 변경 때 다시 판별하며, 오버레이를 hidden↔flex로 토글해 정가운데 정렬 -->
   <!-- ver.5.92: 앱 진입 로그인 인트로 영상 — '시작하기'를 누르면 로그인 확인이 끝날 때까지 세로 인트로 영상(assets/login-intro.mp4, 6초·무음 반복)을 전체 화면으로 재생하고, 성공·실패·오류로 확인이 끝나면 바로 숨긴다 -->
   <!-- ver.5.91: 복수 풀이영상 최신순 정렬 — 같은 번호에 영상이 2개 이상일 때 실제 유튜브 업로드 날짜(2026-12-24 유튜브 공개일 조회값, PV_VIDEO_UPLOAD_DATES) 내림차순으로 정렬해 최신 영상이 '영상 1', 옛날 영상이 '영상 2'가 되게 함(같은 날짜·날짜 없음은 시트 행 역순). 번호판 클릭·선택 팝업 모두 적용 -->
@@ -2624,7 +2625,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.93</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.94</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -4667,7 +4668,7 @@
           <div class="text-3xl">👥</div>
           <div>
             <p class="text-xs font-black text-slate-800">수강생 관리 (선생님 전용)</p>
-            <p class="text-[11px] text-slate-500 mt-1">선생님 비밀번호를 입력하면 명단을 보고<br />바로 등록·차단·삭제할 수 있습니다.</p>
+            <p class="text-[11px] text-slate-500 mt-1">선생님 비밀번호를 입력하면 명단을 보고<br />바로 등록·승인 대기·삭제할 수 있습니다.</p>
           </div>
           <div class="flex items-center gap-2 max-w-[220px] mx-auto">
             <input id="pvStudentsPinInput" type="password" autocomplete="off" maxlength="24" placeholder="관리자 비밀번호 입력" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-center text-xs font-black tracking-widest focus:outline-none focus:ring-2 focus:ring-orange-500" />
@@ -4676,27 +4677,41 @@
           <p id="pvStudentsPinError" class="hidden text-[11px] font-bold text-rose-600">비밀번호가 일치하지 않습니다.</p>
         </div>
 
-        <!-- VIEW E: TEACHER STUDENT ROSTER ADMIN -->
+        <!-- VIEW E: TEACHER STUDENT ROSTER ADMIN (ver.5.94 개편 — 이름·반 드롭다운·핸드폰 번호 등록, 이름 검색·반 필터, 반별 일괄 상태 변경, 인라인 수정, ‘승인 대기’) -->
         <div id="pvStudentsAdminView" class="hidden space-y-3">
           <div class="flex items-center justify-between gap-2 rounded-2xl px-3 py-2 bg-emerald-50 border border-emerald-200">
             <span id="pvStudentAdminSummary" class="text-xs font-black text-emerald-900">명단을 불러오는 중...</span>
             <button id="pvStudentRefreshBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 text-emerald-700 text-[11px] font-extrabold hover:bg-emerald-100 transition">🔄 새로고침</button>
           </div>
 
-
           <div class="rounded-2xl border border-slate-200 bg-slate-50 p-2.5 space-y-2">
             <p class="text-[11px] font-black text-slate-700">➕ 수강생 등록</p>
             <div class="grid grid-cols-2 gap-2">
               <input id="pvStudentNameInput" type="text" maxlength="20" placeholder="이름" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              <input id="pvStudentLast4Input" type="text" inputmode="numeric" maxlength="4" placeholder="휴대폰 뒷 4자리" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <select id="pvStudentClassSelect" class="w-full rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
             </div>
-            <div class="grid grid-cols-2 gap-2">
-              <input id="pvStudentClassInput" type="text" maxlength="20" placeholder="반 (예: PH-3(M))" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              <input id="pvStudentPhoneInput" type="tel" inputmode="tel" maxlength="20" placeholder="전화번호 (선택)" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <div id="pvStudentNewClassWrap" class="hidden">
+              <input id="pvStudentNewClassInput" type="text" maxlength="20" placeholder="새 반 이름 (예: 베타반)" class="w-full rounded-xl border border-emerald-300 bg-emerald-50 px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
             </div>
+            <input id="pvStudentPhoneInput" type="tel" inputmode="tel" maxlength="20" placeholder="핸드폰 번호 (예: 010-1234-5678)" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <p id="pvStudentLast4Hint" class="text-[10px] font-extrabold leading-snug text-slate-400">핸드폰 번호를 입력하면 끝 4자리가 로그인용 뒷 4자리로 자동 적용됩니다.</p>
             <button id="pvStudentAddBtn" type="button" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black whitespace-nowrap shadow-sm transition">➕ 등록</button>
             <p id="pvStudentFormError" class="hidden text-[11px] font-bold text-rose-600"></p>
-            <p class="text-[10px] text-slate-400 font-bold leading-snug">등록하면 바로 그 이름 + 뒷 4자리로 열 수 있습니다. 퇴원생은 ‘차단’만 누르면 그 기기부터 바로 막힙니다.</p>
+            <p class="text-[10px] text-slate-400 font-bold leading-snug">등록하면 바로 그 이름 + 뒷 4자리로 열 수 있습니다. 퇴원·보류 학생은 ‘승인 대기’로 바꾸면 바로 잠깁니다.</p>
+          </div>
+
+          <!-- ver.5.94: 이름 검색 · 반 드롭다운 필터 · 반 선택 시 일괄 상태 변경 바 -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50 p-2.5 space-y-2">
+            <input id="pvStudentSearchInput" type="text" maxlength="20" autocomplete="off" placeholder="🔎 이름 검색" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <select id="pvStudentClassFilterSelect" class="w-full rounded-xl border border-slate-300 bg-white px-2 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+            <div id="pvStudentBulkBar" class="hidden rounded-xl border border-amber-300 bg-amber-50 p-2 space-y-1.5">
+              <p class="text-[10px] font-black text-amber-900 leading-snug">선택한 학생의 상태를 한 번에 바꿉니다. <span id="pvStudentBulkCount" class="text-amber-700">0명 선택됨</span></p>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="pvStudentBulkActiveBtn" type="button" class="py-1.5 rounded-lg border border-emerald-300 bg-white text-emerald-700 text-[11px] font-black hover:bg-emerald-50 transition disabled:opacity-50">일괄 재원</button>
+                <button id="pvStudentBulkPendingBtn" type="button" class="py-1.5 rounded-lg border border-amber-400 bg-white text-amber-800 text-[11px] font-black hover:bg-amber-100 transition disabled:opacity-50">일괄 승인 대기</button>
+              </div>
+              <p id="pvStudentBulkProgress" class="hidden text-[10px] font-extrabold text-amber-800"></p>
+            </div>
           </div>
 
           <div id="pvStudentListContainer" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
@@ -19772,36 +19787,348 @@
             .catch(function () { pvLoginStatsData = null; renderPvLoginStats(); });
         }
 
+        // ===== 수강생 관리 ver.5.94: 반 드롭다운 · 이름 검색 · 반별 일괄 상태 변경 · 인라인 수정 · '승인 대기' =====
+        var pvStudentSearch = "";            // 🔎 이름 검색어
+        var pvStudentFilterClass = "";       // "" = 전체 반, "__none__" = 반 미지정, 그 밖 = 반 이름
+        var pvStudentSelected = {};          // { idx: true } — pvStudentList 인덱스 기준 선택
+        var pvStudentEditIdx = -1;           // 인라인 수정 폼이 열린 학생 인덱스
+        var pvStudentBulkBusy = false;
+        var PV_STU_NEW_CLASS = "__new__";
+        var PV_STU_NO_CLASS = "__none__";
+
+        function pvStuDigits(v) {
+          return String(v == null ? "" : v).replace(/[^0-9]/g, "");
+        }
+
+        function pvStuClassName(s) {
+          return String((s && s.className) || "").replace(/\s+/g, " ").trim();
+        }
+
+        function pvStuClassKey(name) {
+          return wnClassNameKey(name);
+        }
+
+        // 반목록 시트(wnClasses) + 수강생 명단에 있는 반 이름을 중복 없이 정렬해 돌려준다.
+        function pvStuClassNames(students) {
+          var out = [];
+          var seen = {};
+          function add(name) {
+            var nm = String(name == null ? "" : name).replace(/\s+/g, " ").trim();
+            if (!nm) return;
+            var key = pvStuClassKey(nm);
+            if (seen[key]) return;
+            seen[key] = true;
+            out.push(nm);
+          }
+          if (Array.isArray(wnClasses)) {
+            for (var i = 0; i < wnClasses.length; i++) add(wnClasses[i] && wnClasses[i].name);
+          }
+          var list = Array.isArray(students) ? students : pvStudentList;
+          for (var j = 0; j < list.length; j++) add(list[j] && list[j].className);
+          out.sort(compareWnClassName);
+          return out;
+        }
+
+        // 현재 검색어·반 필터에 맞는 학생 인덱스 목록
+        function pvStuFilteredIndices() {
+          var q = String(pvStudentSearch || "").trim().toLowerCase();
+          var out = [];
+          for (var i = 0; i < pvStudentList.length; i++) {
+            var s = pvStudentList[i];
+            if (!s) continue;
+            var clsKey = pvStuClassKey(pvStuClassName(s));
+            if (pvStudentFilterClass === PV_STU_NO_CLASS) {
+              if (clsKey) continue;
+            } else if (pvStudentFilterClass) {
+              if (clsKey !== pvStuClassKey(pvStudentFilterClass)) continue;
+            }
+            if (q && String(s.name || "").toLowerCase().indexOf(q) === -1) continue;
+            out.push(i);
+          }
+          return out;
+        }
+
+        function pvStuSelectedFilteredIndices() {
+          return pvStuFilteredIndices().filter(function (i) { return !!pvStudentSelected[i]; });
+        }
+
+        // 반 필터를 고르면 그 반 학생을 기본 전체 선택한다.
+        function pvStuResetSelectionForFilter() {
+          pvStudentSelected = {};
+          if (!pvStudentFilterClass) return;
+          for (var i = 0; i < pvStudentList.length; i++) {
+            var clsKey = pvStuClassKey(pvStuClassName(pvStudentList[i]));
+            var hit = (pvStudentFilterClass === PV_STU_NO_CLASS) ? !clsKey : (clsKey === pvStuClassKey(pvStudentFilterClass));
+            if (hit) pvStudentSelected[i] = true;
+          }
+        }
+
+        // 검색으로 화면에 남은 학생만 선택 상태를 유지한다.
+        function pvStuPruneSelectionToVisible() {
+          if (!pvStudentFilterClass) return;
+          var vis = {};
+          pvStuFilteredIndices().forEach(function (i) { vis[i] = true; });
+          var next = {};
+          for (var k in pvStudentSelected) {
+            if (Object.prototype.hasOwnProperty.call(pvStudentSelected, k) && vis[k]) next[k] = true;
+          }
+          pvStudentSelected = next;
+        }
+
+        function pvStuUpdateBulkCount() {
+          var bar = document.getElementById("pvStudentBulkBar");
+          if (!bar) return;
+          var show = !!pvStudentFilterClass;
+          bar.classList.toggle("hidden", !show);
+          if (!show) return;
+          var n = pvStuSelectedFilteredIndices().length;
+          var cntEl = document.getElementById("pvStudentBulkCount");
+          if (cntEl) cntEl.textContent = n + "명 선택됨";
+          ["pvStudentBulkActiveBtn", "pvStudentBulkPendingBtn"].forEach(function (id) {
+            var b = document.getElementById(id);
+            if (b) b.disabled = pvStudentBulkBusy || n === 0;
+          });
+        }
+
+        // 등록 폼: 핸드폰 번호 → 로그인용 뒷 4자리 실시간 표시
+        function pvStuUpdateRegHint() {
+          var phEl = document.getElementById("pvStudentPhoneInput");
+          var hintEl = document.getElementById("pvStudentLast4Hint");
+          if (!hintEl) return;
+          var digits = pvStuDigits(phEl ? phEl.value : "");
+          if (digits.length >= 4) {
+            hintEl.className = "text-[10px] font-extrabold leading-snug text-emerald-700";
+            hintEl.textContent = "✓ 로그인용 휴대폰 뒷 4자리 자동 적용: " + digits.slice(-4);
+          } else if (digits.length > 0) {
+            hintEl.className = "text-[10px] font-extrabold leading-snug text-amber-700";
+            hintEl.textContent = "⚠ 핸드폰 번호 끝 4자리까지 입력해 주세요. (숫자 4자리 이상)";
+          } else {
+            hintEl.className = "text-[10px] font-extrabold leading-snug text-slate-400";
+            hintEl.textContent = "핸드폰 번호를 입력하면 끝 4자리가 로그인용 뒷 4자리로 자동 적용됩니다.";
+          }
+        }
+
+        function pvStuEditHintHtml(phoneRaw, fallbackLast4) {
+          var digits = pvStuDigits(phoneRaw);
+          if (digits.length >= 4) return '<span class="text-emerald-700">✓ 뒷 4자리 자동 적용: ' + pvEscText(digits.slice(-4)) + '</span>';
+          if (digits.length > 0) return '<span class="text-amber-700">⚠ 핸드폰 번호 끝 4자리까지 입력해 주세요.</span>';
+          if (String(fallbackLast4 || "")) return '<span class="text-slate-500">기존 뒷 4자리 유지: ' + pvEscText(fallbackLast4) + ' (핸드폰 번호를 넣으면 끝 4자리로 자동 변경)</span>';
+          return '<span class="text-amber-700">핸드폰 번호 끝 4자리를 입력하면 로그인 뒷 4자리가 자동 적용됩니다.</span>';
+        }
+
+        // 반목록 시트에 새 반 등록(addClass) + 앱의 반 목록(wnClasses)에도 바로 반영
+        function pvStuAddClassToSheet(name) {
+          var nm = String(name == null ? "" : name).replace(/\s+/g, " ").trim();
+          if (!nm) return Promise.resolve({ ok: false, error: "missing" });
+          if (Array.isArray(wnClasses)) {
+            for (var i = 0; i < wnClasses.length; i++) {
+              if (wnClasses[i] && wnClassNameKey(wnClasses[i].name) === wnClassNameKey(nm)) {
+                return Promise.resolve({ ok: true, id: wnClasses[i].id, name: wnClasses[i].name, existed: true });
+              }
+            }
+          }
+          var id = "cls_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+          return pvPostJson({ action: "addClass", pin: getTeacherPin(), id: id, name: nm }).then(function (res) {
+            if (res && res.ok === true) {
+              wnClasses.push({ id: id, name: nm });
+              wnClasses = normalizeWnClasses(wnClasses);
+              try { saveStorage("lsh_wn_classes_v1", wnClasses); } catch (eSc) {}
+              try { if (typeof populateWnClassSelects === "function") populateWnClassSelects(); } catch (ePop) {}
+              try { if (typeof renderWnClassManagerList === "function") renderWnClassManagerList(); } catch (eRen) {}
+              return { ok: true, id: id, name: nm };
+            }
+            return res || { ok: false, error: "network" };
+          }).catch(function () { return { ok: false, error: "network" }; });
+        }
+
+        function pvStuEditFormHtml(s, idx, classNames) {
+          var curKey = pvStuClassKey(pvStuClassName(s));
+          var opts = '<option value="">반 미지정</option>';
+          for (var i = 0; i < classNames.length; i++) {
+            opts += '<option value="' + pvEscText(classNames[i]) + '"' + (pvStuClassKey(classNames[i]) === curKey ? " selected" : "") + '>' + pvEscText(classNames[i]) + '</option>';
+          }
+          opts += '<option value="' + PV_STU_NEW_CLASS + '">+ 새 반 추가…</option>';
+          return '<div class="mx-2.5 mb-2.5 mt-1 rounded-xl border border-blue-200 bg-blue-50 p-2 space-y-2" data-pvstu-editform="' + idx + '">'
+            + '<p class="text-[11px] font-black text-blue-900">✏️ 수강생 수정</p>'
+            + '<input type="text" maxlength="20" value="' + pvEscText(s.name) + '" placeholder="이름" data-pvstu-edit-name="' + idx + '" class="w-full rounded-lg border border-blue-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />'
+            + '<select data-pvstu-edit-class="' + idx + '" class="w-full rounded-lg border border-blue-200 bg-white px-2 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">' + opts + '</select>'
+            + '<input type="text" maxlength="20" placeholder="새 반 이름 (예: 베타반)" data-pvstu-edit-newclass="' + idx + '" class="hidden w-full rounded-lg border border-blue-300 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />'
+            + '<input type="tel" inputmode="tel" maxlength="20" value="' + pvEscText(s.phone || "") + '" placeholder="핸드폰 번호 (예: 010-1234-5678)" data-pvstu-edit-phone="' + idx + '" class="w-full rounded-lg border border-blue-200 bg-white px-2.5 py-1.5 text-xs font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />'
+            + '<p class="text-[10px] font-extrabold leading-snug" data-pvstu-edit-hint="' + idx + '">' + pvStuEditHintHtml(s.phone || "", s.last4) + '</p>'
+            + '<div class="grid grid-cols-2 gap-2">'
+            + '<button type="button" data-pvstu-edit-cancel="' + idx + '" class="py-1.5 rounded-lg border border-slate-300 bg-white text-slate-600 text-[11px] font-black hover:bg-slate-100 transition">취소</button>'
+            + '<button type="button" data-pvstu-edit-save="' + idx + '" class="py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[11px] font-black shadow-sm transition">저장</button>'
+            + '</div></div>';
+        }
+
         function renderPvStudentList(students) {
           var sumEl = document.getElementById("pvStudentAdminSummary");
           var listEl = document.getElementById("pvStudentListContainer");
           if (!listEl) return;
-          var active = students.filter(function (s) { return s.status === "재원"; }).length;
-          if (sumEl) sumEl.textContent = "전체 " + students.length + "명 · 재원 " + active + "명 · 차단 " + (students.length - active) + "명";
-          if (!students.length) {
+          if (Array.isArray(students)) pvStudentList = students;
+          var all = pvStudentList;
+          var active = all.filter(function (s) { return s.status === "재원"; }).length;
+          if (sumEl) sumEl.textContent = "전체 " + all.length + "명 · 재원 " + active + "명 · 승인 대기 " + (all.length - active) + "명";
+
+          var classNames = pvStuClassNames(all);
+
+          // 등록 폼 반 드롭다운 (반목록 + 수강생 반 + '+ 새 반 추가…')
+          var regSel = document.getElementById("pvStudentClassSelect");
+          if (regSel) {
+            var regPrev = regSel.value || "";
+            var regHtml = '<option value="">반 선택</option>';
+            for (var ri = 0; ri < classNames.length; ri++) {
+              regHtml += '<option value="' + pvEscText(classNames[ri]) + '">' + pvEscText(classNames[ri]) + '</option>';
+            }
+            regHtml += '<option value="' + PV_STU_NEW_CLASS + '">+ 새 반 추가…</option>';
+            regSel.innerHTML = regHtml;
+            var keepReg = "";
+            if (regPrev === PV_STU_NEW_CLASS) keepReg = PV_STU_NEW_CLASS;
+            else if (regPrev && classNames.some(function (nm) { return nm === regPrev; })) keepReg = regPrev;
+            regSel.value = keepReg;
+            var newWrap = document.getElementById("pvStudentNewClassWrap");
+            if (newWrap) newWrap.classList.toggle("hidden", keepReg !== PV_STU_NEW_CLASS);
+          }
+
+          // 반 필터 드롭다운 (전체 반 (N명) · 각 반 (N명) · 반 미지정 (N명))
+          var counts = {};
+          var noneCount = 0;
+          for (var ci = 0; ci < all.length; ci++) {
+            var ck = pvStuClassKey(pvStuClassName(all[ci]));
+            if (!ck) noneCount++;
+            else counts[ck] = (counts[ck] || 0) + 1;
+          }
+          var filterSel = document.getElementById("pvStudentClassFilterSelect");
+          if (filterSel) {
+            var fHtml = '<option value="">전체 반 (' + all.length + '명)</option>';
+            for (var fi = 0; fi < classNames.length; fi++) {
+              var fn = classNames[fi];
+              var fc = counts[pvStuClassKey(fn)] || 0;
+              if (!fc) continue;
+              fHtml += '<option value="' + pvEscText(fn) + '">' + pvEscText(fn) + ' (' + fc + '명)</option>';
+            }
+            if (noneCount > 0) fHtml += '<option value="' + PV_STU_NO_CLASS + '">반 미지정 (' + noneCount + '명)</option>';
+            filterSel.innerHTML = fHtml;
+            var keepFilter = pvStudentFilterClass;
+            if (keepFilter === PV_STU_NO_CLASS) {
+              if (!noneCount) keepFilter = "";
+            } else if (keepFilter) {
+              var hitName = "";
+              for (var ki = 0; ki < classNames.length; ki++) {
+                if (pvStuClassKey(classNames[ki]) === pvStuClassKey(keepFilter) && counts[pvStuClassKey(classNames[ki])]) { hitName = classNames[ki]; break; }
+              }
+              keepFilter = hitName;
+            }
+            pvStudentFilterClass = keepFilter;
+            filterSel.value = keepFilter;
+          }
+
+          var searchEl = document.getElementById("pvStudentSearchInput");
+          if (searchEl && searchEl.value !== pvStudentSearch) searchEl.value = pvStudentSearch;
+
+          // 명단을 새로 받으면 반 필터의 기본 전체 선택으로 맞춘다.
+          pvStuResetSelectionForFilter();
+          renderPvStudentRows();
+        }
+
+        function renderPvStudentRows() {
+          var listEl = document.getElementById("pvStudentListContainer");
+          if (!listEl) return;
+          var all = pvStudentList;
+          var showBulk = !!pvStudentFilterClass;
+          var bulkBar = document.getElementById("pvStudentBulkBar");
+          if (bulkBar) bulkBar.classList.toggle("hidden", !showBulk);
+          if (pvStudentEditIdx >= 0 && !all[pvStudentEditIdx]) pvStudentEditIdx = -1;
+
+          var idxList = pvStuFilteredIndices();
+          var prevScroll = listEl.scrollTop;
+          if (!all.length) {
             listEl.innerHTML = '<p class="text-[11px] font-bold text-slate-400 text-center py-3">등록된 수강생이 없습니다. 위에서 추가하세요.</p>';
+            pvStuUpdateBulkCount();
             return;
           }
-          var html = students.map(function (s, idx) {
+          if (!idxList.length) {
+            listEl.innerHTML = '<p class="text-[11px] font-bold text-slate-400 text-center py-3">' + (String(pvStudentSearch || "").trim() ? "검색 결과가 없습니다." : "이 반에 해당하는 수강생이 없습니다.") + '</p>';
+            pvStuUpdateBulkCount();
+            return;
+          }
+          var classNames = pvStuClassNames(all);
+          var html = idxList.map(function (idx) {
+            var s = all[idx];
             var isActive = s.status === "재원";
             var badge = isActive
               ? "bg-emerald-100 text-emerald-700 border-emerald-200"
-              : "bg-rose-100 text-rose-700 border-rose-200";
+              : "bg-amber-100 text-amber-800 border-amber-300";
             var code = String(s.last4 || "");
             var masked = code.length === 4 ? (code.slice(0, 2) + "-" + code.slice(2)) : code;
-            return '<div class="flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-2">'
-              + '<div class="min-w-0 flex-1">'
+            var editing = pvStudentEditIdx === idx;
+            var out = '<div class="rounded-xl border ' + (editing ? "border-blue-300 bg-blue-50/40" : "border-slate-200 bg-white") + '" data-pvstu-row="' + idx + '">';
+            out += '<div class="flex items-center gap-1.5 px-2.5 py-2">';
+            if (showBulk) {
+              out += '<input type="checkbox" data-pvstu-check="' + idx + '" aria-label="' + pvEscText(s.name) + ' 선택" class="w-3.5 h-3.5 shrink-0 accent-emerald-600" ' + (pvStudentSelected[idx] ? "checked" : "") + ' />';
+            }
+            out += '<div class="min-w-0 flex-1">'
               + '<p class="text-xs font-black text-slate-800 truncate">' + pvEscText(s.name) + ' <span class="text-[10px] text-slate-400 font-bold">' + pvEscText(masked) + '</span></p>'
-              + '<p class="text-[10px] text-slate-500 font-bold truncate">' + pvEscText(s.className || "반 미지정") + (s.memo ? " · " + pvEscText(s.memo) : "") + '</p>'
+              + '<p class="text-[10px] text-slate-500 font-bold truncate">' + pvEscText(pvStuClassName(s) || "반 미지정") + (s.memo ? " · " + pvEscText(s.memo) : "") + '</p>'
               + '<p class="text-[10px] font-bold truncate ' + (s.phone ? 'text-emerald-700' : 'text-slate-300') + '">📱 ' + (s.phone ? pvEscText(s.phone) : '번호 없음') + '</p>'
               + '</div>'
-              + '<span class="px-1.5 py-0.5 rounded-full border text-[10px] font-black whitespace-nowrap ' + badge + '">' + (isActive ? "재원" : "차단") + '</span>'
-              + '<button type="button" data-pvstu-toggle="' + idx + '" class="px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[10px] font-extrabold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">' + (isActive ? "차단" : "해제") + '</button>'
-              + '<button type="button" data-pvstu-phone="' + idx + '" class="px-1.5 py-1 rounded-lg border border-emerald-200 bg-white text-[10px] font-extrabold text-emerald-700 hover:bg-emerald-50 transition whitespace-nowrap">번호</button>'
+              + '<span class="px-1.5 py-0.5 rounded-full border text-[10px] font-black whitespace-nowrap ' + badge + '">' + (isActive ? "재원" : "승인 대기") + '</span>'
+              + '<button type="button" data-pvstu-toggle="' + idx + '" class="px-1.5 py-1 rounded-lg border border-slate-300 bg-white text-[10px] font-extrabold text-slate-700 hover:bg-slate-100 transition whitespace-nowrap">' + (isActive ? "승인 대기" : "재원") + '</button>'
+              + '<button type="button" data-pvstu-edit="' + idx + '" class="px-1.5 py-1 rounded-lg border border-blue-200 bg-white text-[10px] font-extrabold text-blue-700 hover:bg-blue-50 transition whitespace-nowrap">수정</button>'
               + '<button type="button" data-pvstu-del="' + idx + '" class="px-1.5 py-1 rounded-lg border border-rose-200 bg-white text-[10px] font-extrabold text-rose-600 hover:bg-rose-50 transition whitespace-nowrap">삭제</button>'
               + '</div>';
+            if (editing) out += pvStuEditFormHtml(s, idx, classNames);
+            out += '</div>';
+            return out;
+          }).join("");
+          listEl.innerHTML = html;
+          listEl.scrollTop = prevScroll;
+          pvStuUpdateBulkCount();
+        }
+
+        // 반 선택 시 일괄 상태 변경 (일괄 재원 / 일괄 승인 대기만)
+        function bulkSetPvStudentStatus(status) {
+          if (pvStudentBulkBusy) return;
+          var idxList = pvStuSelectedFilteredIndices();
+          if (!idxList.length) { showToast("⚠ 선택된 학생이 없습니다."); return; }
+          var isPending = status === "승인 대기";
+          var msg = isPending
+            ? ("선택한 " + idxList.length + "명을 승인 대기 상태로 바꿀까요?\n바꾸면 그 학생 기기는 바로 잠깁니다.")
+            : ("선택한 " + idxList.length + "명을 재원으로 바꿀까요?");
+          if (!window.confirm(msg)) return;
+          pvStudentBulkBusy = true;
+          pvStudentEditIdx = -1;
+          var progEl = document.getElementById("pvStudentBulkProgress");
+          pvStuUpdateBulkCount();
+          var done = 0, failed = 0;
+          var chain = Promise.resolve();
+          idxList.forEach(function (idx, seq) {
+            chain = chain.then(function () {
+              var s = pvStudentList[idx];
+              if (!s) { failed++; return null; }
+              if (progEl) {
+                progEl.classList.remove("hidden");
+                progEl.textContent = "진행 중 " + (seq + 1) + "/" + idxList.length + " · " + s.name;
+              }
+              return pvPostJson({ action: "setStudentStatus", pin: getTeacherPin(), name: s.name, last4: s.last4, status: status }).then(function (res) {
+                if (res && res.ok === true) done++; else failed++;
+              }).catch(function () { failed++; });
+            });
           });
-          listEl.innerHTML = html.join("");
+          chain.then(function () {
+            pvStudentBulkBusy = false;
+            if (progEl) { progEl.classList.add("hidden"); progEl.textContent = ""; }
+            pvStuUpdateBulkCount();
+            if (done > 0) {
+              showToast(isPending
+                ? ("🔒 " + done + "명을 승인 대기로 바꿨습니다." + (failed ? " (실패 " + failed + "명)" : ""))
+                : ("🔓 " + done + "명을 재원으로 바꿨습니다." + (failed ? " (실패 " + failed + "명)" : "")));
+              loadPvStudents();
+              try { window.showSavedModal("저장되었습니다."); } catch (eSavedBulk) {}
+            } else {
+              showToast("상태를 바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.");
+            }
+          });
         }
 
         // ===== 동의서명 명단 (암호화 저장 · 선생님만 복호화 확인) =====
@@ -19874,39 +20201,58 @@
 
         function addPvStudent() {
           var nameEl = document.getElementById("pvStudentNameInput");
-          var codeEl = document.getElementById("pvStudentLast4Input");
-          var clsEl = document.getElementById("pvStudentClassInput");
+          var clsEl = document.getElementById("pvStudentClassSelect");
+          var newClsEl = document.getElementById("pvStudentNewClassInput");
           var phEl = document.getElementById("pvStudentPhoneInput");
           var btn = document.getElementById("pvStudentAddBtn");
           var name = (nameEl && nameEl.value ? nameEl.value : "").trim();
-          var code = (codeEl && codeEl.value ? codeEl.value : "").replace(/[^0-9]/g, "");
-          var cls = (clsEl && clsEl.value ? clsEl.value : "").trim();
+          var clsVal = clsEl ? clsEl.value : "";
+          var newCls = (newClsEl && newClsEl.value ? newClsEl.value : "").replace(/\s+/g, " ").trim();
           var phone = (phEl && phEl.value ? phEl.value : "").trim();
+          var digits = pvStuDigits(phone);
           if (!name) { pvSetStudentFormError("이름을 입력해 주세요."); if (nameEl) nameEl.focus(); return; }
-          if (code.length !== 4) { pvSetStudentFormError("휴대폰 뒷 4자리 숫자를 입력해 주세요."); if (codeEl) codeEl.focus(); return; }
+          if (digits.length < 4) { pvSetStudentFormError("핸드폰 번호를 입력해 주세요. (끝 4자리 이상)"); if (phEl) phEl.focus(); return; }
+          if (clsVal === PV_STU_NEW_CLASS && !newCls) { pvSetStudentFormError("새 반 이름을 입력해 주세요."); if (newClsEl) newClsEl.focus(); return; }
+          var last4 = digits.slice(-4);
+          var className = (clsVal === PV_STU_NEW_CLASS) ? newCls : String(clsVal || "").trim();
           pvSetStudentFormError("");
           if (btn) { btn.disabled = true; btn.textContent = "등록 중"; }
-          pvPostJson({ action: "addStudent", pin: getTeacherPin(), name: name, last4: code, status: "재원", className: cls, phone: phone }).then(function (res) {
-            if (btn) { btn.disabled = false; btn.textContent = "➕ 등록"; }
-            if (!res) { pvSetStudentFormError("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요."); return; }
-            if (res.ok === true) {
-              if (nameEl) nameEl.value = "";
-              if (codeEl) codeEl.value = "";
-              if (clsEl) clsEl.value = "";
-              if (phEl) phEl.value = "";
-              showToast("✅ " + name + " 학생을 등록했습니다.");
-              loadPvStudents();
-              // ver.4.69: 수강생 추가 성공 → 공용 "저장되었습니다." 확인 팝업
-              try { window.showSavedModal("저장되었습니다."); } catch (eSavedAddStu) {}
-            } else if (res.error === "duplicate") {
-              pvSetStudentFormError("이미 같은 이름·뒷4자리로 등록된 학생이 있습니다.");
-            } else if (res.error === "forbidden" || res.error === "unauthorized") {
-              pvSetStudentFormError("선생님 비밀번호가 확인되지 않았습니다. 다시 열어 주세요.");
-            } else if (res.error === "missing") {
-              pvSetStudentFormError("이름과 뒷 4자리를 확인해 주세요.");
-            } else {
-              pvSetStudentFormError("등록하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+          var classPromise = (clsVal === PV_STU_NEW_CLASS)
+            ? pvStuAddClassToSheet(newCls)
+            : Promise.resolve({ ok: true });
+          classPromise.then(function (cRes) {
+            if (!cRes || cRes.ok !== true) {
+              if (btn) { btn.disabled = false; btn.textContent = "➕ 등록"; }
+              pvSetStudentFormError((cRes && (cRes.error === "unauthorized" || cRes.error === "forbidden"))
+                ? "선생님 비밀번호가 확인되지 않았습니다. 다시 열어 주세요."
+                : "새 반을 등록하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+              return null;
             }
+            return pvPostJson({ action: "addStudent", pin: getTeacherPin(), name: name, last4: last4, status: "재원", className: className, phone: phone }).then(function (res) {
+              if (btn) { btn.disabled = false; btn.textContent = "➕ 등록"; }
+              if (!res) { pvSetStudentFormError("연결이 원활하지 않습니다. 잠시 후 다시 시도해 주세요."); return; }
+              if (res.ok === true) {
+                if (nameEl) nameEl.value = "";
+                if (clsEl) clsEl.value = "";
+                if (newClsEl) newClsEl.value = "";
+                var newWrap = document.getElementById("pvStudentNewClassWrap");
+                if (newWrap) newWrap.classList.add("hidden");
+                if (phEl) phEl.value = "";
+                pvStuUpdateRegHint();
+                showToast("✅ " + name + " 학생을 등록했습니다.");
+                loadPvStudents();
+                // ver.4.69: 수강생 추가 성공 → 공용 "저장되었습니다." 확인 팝업
+                try { window.showSavedModal("저장되었습니다."); } catch (eSavedAddStu) {}
+              } else if (res.error === "duplicate") {
+                pvSetStudentFormError("이미 같은 이름·뒷4자리로 등록된 학생이 있습니다.");
+              } else if (res.error === "forbidden" || res.error === "unauthorized") {
+                pvSetStudentFormError("선생님 비밀번호가 확인되지 않았습니다. 다시 열어 주세요.");
+              } else if (res.error === "missing") {
+                pvSetStudentFormError("이름과 핸드폰 번호(끝 4자리)를 확인해 주세요.");
+              } else {
+                pvSetStudentFormError("등록하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+              }
+            });
           });
         }
 
@@ -19915,35 +20261,82 @@
           if (!t || !t.getAttribute) return;
           var tIdx = t.getAttribute("data-pvstu-toggle");
           var dIdx = t.getAttribute("data-pvstu-del");
-          var pIdx = t.getAttribute("data-pvstu-phone");
-          if (tIdx === null && dIdx === null && pIdx === null) return;
-          var idx = Number(tIdx !== null ? tIdx : (dIdx !== null ? dIdx : pIdx));
-          var s = pvStudentList[idx];
-          if (!s) return;
-          if (pIdx !== null) {
-            var curPhone = String(s.phone || "").trim();
-            var inputPhone = window.prompt(s.name + " 학생의 전화번호 (예: 010-1234-5678)", curPhone);
-            if (inputPhone === null) return;
-            var phoneVal = String(inputPhone).trim();
-            pvPostJson({ action: "updateStudent", pin: getTeacherPin(), name: s.name, last4: s.last4, phone: phoneVal }).then(function (res) {
-              if (res && res.ok === true) {
-                showToast("📱 " + s.name + " 학생의 전화번호를 저장했습니다.");
-                loadPvStudents();
-                // ver.4.69: 전화번호 수정 성공 → 공용 "저장되었습니다." 확인 팝업
-                try { window.showSavedModal("저장되었습니다."); } catch (eSavedUpStu) {}
-              } else {
-                showToast("전화번호를 저장하지 못했습니다. 잠시 후 다시 시도해 주세요.");
-              }
+          var eIdx = t.getAttribute("data-pvstu-edit");
+          var cIdx = t.getAttribute("data-pvstu-edit-cancel");
+          var sIdx = t.getAttribute("data-pvstu-edit-save");
+          if (tIdx === null && dIdx === null && eIdx === null && cIdx === null && sIdx === null) return;
+
+          // 인라인 수정 폼 열기 / 닫기
+          if (eIdx !== null) {
+            var openIdx = Number(eIdx);
+            if (!pvStudentList[openIdx]) return;
+            pvStudentEditIdx = (pvStudentEditIdx === openIdx) ? -1 : openIdx;
+            renderPvStudentRows();
+            if (pvStudentEditIdx >= 0) {
+              var focusEl = document.querySelector('#pvStudentListContainer [data-pvstu-edit-name="' + openIdx + '"]');
+              if (focusEl && focusEl.focus) try { focusEl.focus(); } catch (eFocus) {}
+            }
+            return;
+          }
+          if (cIdx !== null) {
+            pvStudentEditIdx = -1;
+            renderPvStudentRows();
+            return;
+          }
+
+          // 인라인 수정 저장
+          if (sIdx !== null) {
+            var saveIdx = Number(sIdx);
+            var sEdit = pvStudentList[saveIdx];
+            if (!sEdit) return;
+            var root = document.getElementById("pvStudentListContainer");
+            if (!root) return;
+            var nameIn = root.querySelector('[data-pvstu-edit-name="' + saveIdx + '"]');
+            var clsSel = root.querySelector('[data-pvstu-edit-class="' + saveIdx + '"]');
+            var newClsIn = root.querySelector('[data-pvstu-edit-newclass="' + saveIdx + '"]');
+            var phoneIn = root.querySelector('[data-pvstu-edit-phone="' + saveIdx + '"]');
+            var newName = (nameIn ? nameIn.value : "").trim();
+            var phoneVal = (phoneIn ? phoneIn.value : "").trim();
+            var digits = pvStuDigits(phoneVal);
+            var clsVal = clsSel ? clsSel.value : "";
+            var newCls = (newClsIn ? newClsIn.value : "").replace(/\s+/g, " ").trim();
+            if (!newName) { showToast("⚠ 이름을 입력해 주세요."); if (nameIn) nameIn.focus(); return; }
+            if (digits.length > 0 && digits.length < 4) { showToast("⚠ 핸드폰 번호 끝 4자리까지 입력해 주세요."); if (phoneIn) phoneIn.focus(); return; }
+            if (clsVal === PV_STU_NEW_CLASS && !newCls) { showToast("⚠ 새 반 이름을 입력해 주세요."); if (newClsIn) newClsIn.focus(); return; }
+            var newLast4 = (digits.length >= 4) ? digits.slice(-4) : String(sEdit.last4 || "");
+            var className = (clsVal === PV_STU_NEW_CLASS) ? newCls : String(clsVal || "").trim();
+            var classPromise = (clsVal === PV_STU_NEW_CLASS) ? pvStuAddClassToSheet(newCls) : Promise.resolve({ ok: true });
+            classPromise.then(function (cRes) {
+              if (!cRes || cRes.ok !== true) { showToast("새 반을 등록하지 못했습니다. 잠시 후 다시 시도해 주세요."); return; }
+              pvPostJson({ action: "updateStudent", pin: getTeacherPin(), name: sEdit.name, last4: sEdit.last4, newName: newName, newLast4: newLast4, className: className, phone: phoneVal }).then(function (res) {
+                if (res && res.ok === true) {
+                  pvStudentEditIdx = -1;
+                  showToast("✏️ " + newName + " 학생 정보를 저장했습니다.");
+                  loadPvStudents();
+                  try { window.showSavedModal("저장되었습니다."); } catch (eSavedUpStu) {}
+                } else if (res && res.error === "not_found") {
+                  showToast("학생을 찾지 못했습니다. 🔄 새로고침 후 다시 시도해 주세요.");
+                } else {
+                  showToast("수정하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+                }
+              });
             });
             return;
           }
+
+          var idx = Number(tIdx !== null ? tIdx : dIdx);
+          var s = pvStudentList[idx];
+          if (!s) return;
+
+          // 재원 ↔ 승인 대기 토글
           if (tIdx !== null) {
             var isActive = s.status === "재원";
-            var next = isActive ? "차단" : "재원";
-            if (isActive && !window.confirm(s.name + " 학생을 차단할까요?\n차단하면 그 학생 기기는 바로 잠깁니다.")) return;
+            var next = isActive ? "승인 대기" : "재원";
+            if (isActive && !window.confirm(s.name + " 학생을 승인 대기 상태로 바꿀까요?\n바꾸면 그 학생 기기는 바로 잠깁니다.")) return;
             pvPostJson({ action: "setStudentStatus", pin: getTeacherPin(), name: s.name, last4: s.last4, status: next }).then(function (res) {
               if (res && res.ok === true) {
-                showToast(next === "차단" ? ("🔒 " + s.name + " 학생을 차단했습니다.") : ("🔓 " + s.name + " 학생을 다시 열었습니다."));
+                pvStudentEditIdx = -1;
+                showToast(next === "승인 대기" ? ("🔒 " + s.name + " 학생을 승인 대기로 바꿨습니다.") : ("🔓 " + s.name + " 학생을 재원으로 바꿨습니다."));
                 loadPvStudents();
                 // ver.4.69: 수강생 상태 변경 성공 → 공용 "저장되었습니다." 확인 팝업
                 try { window.showSavedModal("저장되었습니다."); } catch (eSavedStStu) {}
@@ -19951,19 +20344,22 @@
                 showToast("상태를 바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.");
               }
             });
-          } else {
-            if (!window.confirm(s.name + " 학생을 명단에서 삭제할까요?\n삭제하면 되돌릴 수 없습니다.")) return;
-            pvPostJson({ action: "delStudent", pin: getTeacherPin(), name: s.name, last4: s.last4 }).then(function (res) {
-              if (res && res.ok === true) {
-                showToast("🗑 " + s.name + " 학생을 삭제했습니다.");
-                loadPvStudents();
-                // ver.4.79: 수강생 삭제 성공 → 공용 "삭제되었습니다." 확인 팝업
-                try { window.showSavedModal("삭제되었습니다."); } catch (eSavedDelStu) {}
-              } else {
-                showToast("삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.");
-              }
-            });
+            return;
           }
+
+          // 삭제
+          if (!window.confirm(s.name + " 학생을 명단에서 삭제할까요?\n삭제하면 되돌릴 수 없습니다.")) return;
+          pvPostJson({ action: "delStudent", pin: getTeacherPin(), name: s.name, last4: s.last4 }).then(function (res) {
+            if (res && res.ok === true) {
+              pvStudentEditIdx = -1;
+              showToast("🗑 " + s.name + " 학생을 삭제했습니다.");
+              loadPvStudents();
+              // ver.4.79: 수강생 삭제 성공 → 공용 "삭제되었습니다." 확인 팝업
+              try { window.showSavedModal("삭제되었습니다."); } catch (eSavedDelStu) {}
+            } else {
+              showToast("삭제하지 못했습니다. 잠시 후 다시 시도해 주세요.");
+            }
+          });
         }
 
         function tryUnlockPvStudents() {
@@ -20102,11 +20498,34 @@
         if (pvStudentsPinInput) pvStudentsPinInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); tryUnlockPvStudents(); } });
         var pvStudentAddBtn = document.getElementById("pvStudentAddBtn");
         if (pvStudentAddBtn) pvStudentAddBtn.addEventListener("click", addPvStudent);
-        var pvStudentLast4Input = document.getElementById("pvStudentLast4Input");
-        if (pvStudentLast4Input) pvStudentLast4Input.addEventListener("input", function () {
-          var digits = String(pvStudentLast4Input.value || "").replace(/[^0-9]/g, "").slice(0, 4);
-          if (digits !== pvStudentLast4Input.value) pvStudentLast4Input.value = digits;
+        // ver.5.94: 등록 폼 — 핸드폰 번호 실시간 뒷 4자리 추출 / 반 드롭다운 '+ 새 반 추가…'
+        var pvStudentPhoneInput = document.getElementById("pvStudentPhoneInput");
+        if (pvStudentPhoneInput) pvStudentPhoneInput.addEventListener("input", pvStuUpdateRegHint);
+        var pvStudentClassSelect = document.getElementById("pvStudentClassSelect");
+        if (pvStudentClassSelect) pvStudentClassSelect.addEventListener("change", function () {
+          var newWrap = document.getElementById("pvStudentNewClassWrap");
+          var isNew = pvStudentClassSelect.value === PV_STU_NEW_CLASS;
+          if (newWrap) newWrap.classList.toggle("hidden", !isNew);
+          if (isNew) { var ni = document.getElementById("pvStudentNewClassInput"); if (ni && ni.focus) { try { ni.focus(); } catch (eNiFocus) {} } }
         });
+        // ver.5.94: 이름 검색 · 반 필터 · 일괄 상태 변경(일괄 재원 / 일괄 승인 대기)
+        var pvStudentSearchInput = document.getElementById("pvStudentSearchInput");
+        if (pvStudentSearchInput) pvStudentSearchInput.addEventListener("input", function () {
+          pvStudentSearch = pvStudentSearchInput.value || "";
+          pvStuPruneSelectionToVisible();
+          renderPvStudentRows();
+        });
+        var pvStudentClassFilterSelect = document.getElementById("pvStudentClassFilterSelect");
+        if (pvStudentClassFilterSelect) pvStudentClassFilterSelect.addEventListener("change", function () {
+          pvStudentFilterClass = pvStudentClassFilterSelect.value || "";
+          pvStudentEditIdx = -1;
+          pvStuResetSelectionForFilter();
+          renderPvStudentRows();
+        });
+        var pvStudentBulkActiveBtn = document.getElementById("pvStudentBulkActiveBtn");
+        if (pvStudentBulkActiveBtn) pvStudentBulkActiveBtn.addEventListener("click", function () { bulkSetPvStudentStatus("재원"); });
+        var pvStudentBulkPendingBtn = document.getElementById("pvStudentBulkPendingBtn");
+        if (pvStudentBulkPendingBtn) pvStudentBulkPendingBtn.addEventListener("click", function () { bulkSetPvStudentStatus("승인 대기"); });
         var pvStudentRefreshBtn = document.getElementById("pvStudentRefreshBtn");
         if (pvStudentRefreshBtn) pvStudentRefreshBtn.addEventListener("click", function () { loadPvStudents(); showToast("🔄 수강생 명단을 새로 불러옵니다."); });
         var pvLoginStatsRefreshBtn = document.getElementById("pvLoginStatsRefreshBtn");
@@ -20144,7 +20563,38 @@
           });
         }
         var pvStudentListEl = document.getElementById("pvStudentListContainer");
-        if (pvStudentListEl) pvStudentListEl.addEventListener("click", onPvStudentRowClick);
+        if (pvStudentListEl) {
+          pvStudentListEl.addEventListener("click", onPvStudentRowClick);
+          // ver.5.94: 행 체크박스 · 인라인 수정 폼의 반 드롭다운(새 반 입력칸 토글)·핸드폰 번호(뒷 4자리 실시간 표시)
+          pvStudentListEl.addEventListener("change", function (e) {
+            var t = e.target;
+            if (!t || !t.getAttribute) return;
+            var clsIdx = t.getAttribute("data-pvstu-edit-class");
+            if (clsIdx !== null && clsIdx !== undefined) {
+              var nIn = pvStudentListEl.querySelector('[data-pvstu-edit-newclass="' + clsIdx + '"]');
+              var isNew = t.value === PV_STU_NEW_CLASS;
+              if (nIn) nIn.classList.toggle("hidden", !isNew);
+              if (isNew && nIn && nIn.focus) { try { nIn.focus(); } catch (eNcFocus) {} }
+              return;
+            }
+            var chk = t.getAttribute("data-pvstu-check");
+            if (chk !== null && chk !== undefined) {
+              var chkIdx = Number(chk);
+              if (t.checked) pvStudentSelected[chkIdx] = true; else delete pvStudentSelected[chkIdx];
+              pvStuUpdateBulkCount();
+            }
+          });
+          pvStudentListEl.addEventListener("input", function (e) {
+            var t = e.target;
+            if (!t || !t.getAttribute) return;
+            var pIdx = t.getAttribute("data-pvstu-edit-phone");
+            if (pIdx !== null && pIdx !== undefined) {
+              var sPh = pvStudentList[Number(pIdx)];
+              var hintEl = pvStudentListEl.querySelector('[data-pvstu-edit-hint="' + pIdx + '"]');
+              if (hintEl) hintEl.innerHTML = pvStuEditHintHtml(t.value, sPh ? sPh.last4 : "");
+            }
+          });
+        }
         var pvConsentRefreshBtn = document.getElementById("pvConsentRefreshBtn");
         if (pvConsentRefreshBtn) pvConsentRefreshBtn.addEventListener("click", loadPvConsentSignatures);
         var pvConsentListEl = document.getElementById("pvConsentListContainer");
