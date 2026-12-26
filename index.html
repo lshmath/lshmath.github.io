@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.5.99: 학생용 설문 목록에서 마감된 설문 숨김 — renderList()가 status !== "마감"인 진행 중 설문만 카드로 그리고, 진행 중 설문이 없으면 '현재 진행 중인 설문이 없어요.' 안내를 보여 준다. 선생님 설문 관리(renderAdmin)는 진행중·마감 설문을 모두 그대로 보여 준다. -->
   <!-- ver.5.98: 해설 단계 배지(파란 상자) 줄바꿈 수정 — 유사문항 팝업(.pv-sol-title)과 유사출력 인쇄·PDF(.wsp-sol-text .pv-sol-title)의 단계 제목 배지가 iOS Safari에서 공간이 넉넉한데도 두 줄로 꺾이던 문제(예: 28번 '3. a와 k 구하기' → '3. a와 k' / '구하기', '4. a + 20k²의 값' → '4. a + 20k²의' / '값'). 원인은 display:inline-block + 내부 KaTeX + 부모 word-break:keep-all 조합에서 WebKit이 배지의 축소 폭을 실제보다 좁게 계산한 것(WebKit에서 '2. f(π/2)' 배지가 64.3px → 57.5px로 좁게 잡히는 것 확인). 두 곳 모두 display:block; width:-webkit-fit-content; width:fit-content; max-width:100%; box-sizing:border-box; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; 로 바꿔 내용 폭만큼 한 줄로 잡고, 카드 폭을 넘는 아주 긴 제목만 단어 단위로 자연스럽게 줄바꿈되게 함. 데이터(pv-similar-sets.json)·표시 문구는 그대로 -->
   <!-- ver.5.97: 로그인 인트로 영상 3세트 랜덤 재생(직전 영상 연속 중복 방지) — 세트 1(기존 어두운 배경 6.0초) · 세트 2(수학 강사 이승환, 흰 모눈종이 7.5초, 흰 배경 위에서는 하단 캡션을 어두운 남색 글자 + 부드러운 흰 배경으로 전환) · 세트 3(LSH 3D 네온 큐브, 딥 네이비 6.5초). '시작하기'를 누를 때마다 localStorage lsh_last_intro_idx에 저장된 직전 세트를 제외한 2개 중 1개를 랜덤 선택해 그 세트의 PC 가로(1280×720)·모바일 세로(720×1280) 영상 1개만 video.src에 넣어 받는다(나머지 세트는 미리 받지 않음, 첫 로드 때도 받지 않음). ver.5.95 종료 동기화(1회 재생·로그인과 영상 둘 다 끝나면 입장·실패 즉시 닫기) 유지, 세트 2가 7.5초라 안전 타임아웃을 7.5초 → 10초(PV_INTRO_SAFETY_MS 10000)로 상향 -->
   <!-- ver.5.96: 오답 다시보기 머리글 제목 '전문항' → 시험지 이름 — 시험지(2028학년도 평가원 예시문항 · 2026년 모의고사(재배열) 7회차)처럼 단원이 '전문항' 하나뿐인 교재는 머리글 가운데 제목 상자에 '전문항' 대신 교재(시험지) 이름을 보여 준다. 공통 헬퍼 wnNoteTitleText(unit, bookLabel, fallback)를 만들어 오답 다시보기 머리글(wnNoteHeaderHtml)·아이폰 PDF 캔버스(wnNoteBuildPdfCanvasPages)·유사출력 머리글(wspOdnHeaderHtml)에 적용, 미리보기 요약 줄(전문항 · 6, 9, 11…)도 같은 헬퍼 사용. 유사출력은 제목 상자=교재명이 되면 메타에서 교재명 중복을 뺀다. 좁은 화면(≤720px) 미리보기에서는 긴 시험지 이름 때문에 로고·메타가 눌리지 않도록 제목 상자만 두 줄 허용(odn-unit-sheet·word-break: keep-all). 표시만 바꾸고 시트·pv-image-sets.json 데이터의 unit: "전문항"은 그대로 -->
@@ -2641,7 +2642,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.98</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.99</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -24247,32 +24248,25 @@
   }
 
   function renderList() {
+    // ver.5.99: 학생 목록에는 진행 중(s.status !== "마감") 설문만 노출한다. 마감 설문은 선생님 설문 관리(renderAdmin)에서만 보인다.
     var open = state.surveys.filter(function (s) { return s.status !== "마감"; });
     header("설문조사", open.length + "건 진행 중");
     updateCardSummary(state.surveys);
-    if (!state.surveys.length) {
-      body.innerHTML = '<div class="py-10 text-center text-[12px] font-bold text-slate-400">아직 등록된 설문이 없어요.</div>';
+    if (!open.length) {
+      body.innerHTML = '<div class="py-10 text-center text-[12px] font-bold text-slate-400">현재 진행 중인 설문이 없어요.</div>';
       return;
     }
-    var sorted = state.surveys.slice().sort(function (a, b) {
-      var ao = a.status === "마감" ? 1 : 0, bo = b.status === "마감" ? 1 : 0;
-      return ao - bo;
-    });
-    var html = '<p class="text-[11px] font-bold text-slate-500 mb-2.5 px-0.5">참여할 설문을 눌러 주세요. 마감된 설문은 새 응답을 받지 않아요.</p><div class="space-y-2.5">';
-    sorted.forEach(function (s) {
-      var closed = s.status === "마감";
+    var html = '<p class="text-[11px] font-bold text-slate-500 mb-2.5 px-0.5">참여할 설문을 눌러 주세요.</p><div class="space-y-2.5">';
+    open.forEach(function (s) {
       var qCount = (s.fields || []).length;
-      html += '<button type="button" data-sv-act="open" data-sv-id="' + esc(s.id) + '" class="w-full text-left rounded-2xl border ' +
-        (closed ? "border-slate-200 bg-slate-100/80" : "border-indigo-200 bg-white hover:bg-indigo-50/60") +
-        ' p-3.5 shadow-sm transition">' +
+      html += '<button type="button" data-sv-act="open" data-sv-id="' + esc(s.id) + '" class="w-full text-left rounded-2xl border border-indigo-200 bg-white hover:bg-indigo-50/60 p-3.5 shadow-sm transition">' +
         '<div class="flex items-start justify-between gap-2">' +
-        '<span class="text-[15px] font-black ' + (closed ? "text-slate-500" : "text-slate-900") + ' leading-snug">' + esc(s.title) + "</span>" +
-        '<span class="px-2 py-0.5 rounded-full text-[10px] font-black whitespace-nowrap ' +
-        (closed ? "bg-slate-200 text-slate-500" : "bg-emerald-100 text-emerald-700") + '">' + (closed ? "마감" : "진행중") + "</span></div>" +
+        '<span class="text-[15px] font-black text-slate-900 leading-snug">' + esc(s.title) + "</span>" +
+        '<span class="px-2 py-0.5 rounded-full text-[10px] font-black whitespace-nowrap bg-emerald-100 text-emerald-700">진행중</span></div>' +
         (s.desc ? '<p class="text-[11px] text-slate-500 mt-1 leading-snug">' + esc(s.desc) + "</p>" : "") +
         '<div class="flex items-center justify-between mt-2.5">' +
         '<span class="text-[10px] font-bold text-slate-400">질문 ' + qCount + "개</span>" +
-        '<span class="text-[11px] font-extrabold ' + (closed ? "text-slate-400" : "text-indigo-600") + '">' + (closed ? "마감됨" : "참여하기 →") + "</span>" +
+        '<span class="text-[11px] font-extrabold text-indigo-600">참여하기 →</span>' +
         "</div></button>";
     });
     html += "</div>";
