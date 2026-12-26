@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.6.04: 오답 다시보기 '문제만 출력'(scope=problems) 문제 이미지 높이 상한 확대 — 세로로 긴 문제(.odn-img)가 114mm/60mm 상한에 걸려 가로폭(단 폭 87mm)까지 줄어들던 것을 문제만 출력일 때만 해제. .odn-doc.odn-problems-only: PC 인쇄·미리보기·아이폰 PDF 캔버스(wnNoteBuildPdfCanvasPages) 모두 세로 114→240mm(단 폭 87mm 기준 비율 2.75배까지 100% 폭) · 가로 60→150mm. 화면 미리보기(#wnPrintPreviewBody .odn-problems-only .odn-img)는 max-height:none 으로 330px/250px 상한 해제, PDF 캔버스 probMax 도 scope=problems 에서 240/150mm. 해설 포함(both)·해설만(solutions) 출력은 기존 114/60mm 유지, 유사출력(wsp)은 problems 전용 분기가 없어 그대로. appVersionBadge ver.6.04 -->
   <!-- ver.6.03: STEP 5 선생님 통계 '문항별 오답률' 학생 이름 줄바꿈 — 17명처럼 이름이 많은 문항에서 이름 목록이 '석연준·서지언·…' 처럼 공백·줄바꿈 지점 없이 이어져 카드 오른쪽으로 잘려 넘치던 문제. 화면 카드·PC A4 인쇄(#wrongNotePrintArea)·모바일 PDF 캔버스(scoreRateBuildPdfCanvasPages) 모두 이름을 한 덩어리(white-space:nowrap, inline-block)로 두고 이름 뒤 '·'를 붙여 이름 단위로만 줄바꿈되게 통일(scoreRateNamesHtml 헬퍼: 이름 사이에 공백을 두어 그 자리에서만 줄이 넘어가고 이름 중간은 끊기지 않음, 줄 끝은 '석연준·' 처럼 '·'로 끝나고 다음 줄이 이름으로 시작). PC 인쇄·캔버스의 ' · ' 는 '· ' 로 바꿔 줄 첫 글자가 '·'가 되지 않게 함. appVersionBadge ver.6.03 -->
   <!-- ver.6.02: STEP 5 선생님 통계 — ① '문항별 오답률' 상위 3개 빨간 강조·'TOP n번' 문구 제거(막대·번호·인원/% 색을 아래 문항과 같게 통일) + 카드 헤더 오른쪽 [🖨 출력] 버튼(A4 세로, 시험지명·요약 4칸·문항별 오답률 막대+인원/%+학생 이름·학생별 성적/오답번호 표): PC는 #wrongNotePrintArea에 A4 HTML을 채워 window.print(), 아이폰·모바일은 150dpi A4 canvas(여백 13/11/10mm) → JPEG → PDF(wnBuildPdfBlobFromJpegPages) → navigator.share / wnSavePdfBlob ② '학생별 성적 조회' — 선생님 통계 잠금 해제 시에만 보이는 섹션, 시험성적 시트 전체 학생 가나다순 드롭다운, 고르면 그 학생의 모든 시험지 카드(최신순: 시험지명·교재·단원·응시일·반·점수/만점·반 등수·전체 등수·평균 대비·오답 문항 배지)를 기존 scoreTeacherStats·scoreRankOf로 계산해 표시. appVersionBadge ver.6.02 -->
   <!-- ver.6.01: ① 수강생 관리를 풀이 영상 안에서 빼고 상단 헤더 로고(#headerLogoBox, LSH수능수학연구소)를 600ms 이상 길게 누르면(터치·마우스·펜, 10px 넘게 움직이면 취소) 이 세션 선생님 비번 확인(이미 인증했으면 바로) → #problemVideoModal을 standalone 모드(탭 줄 숨김·머리글 '수강생 관리')로 열어 수강생 관리 화면(비번 입력 또는 명단)을 띄운다. 풀이 영상 모달의 '👥 수강생 관리' 탭 버튼(pvTabStudentsBtn)은 제거하고 탭 줄은 2열(풀이 영상 보기/오류 제보)로. 모달 몸통·PIN 인증·명단 JS(loadPvStudents 등)는 그대로. 아이폰 콜아웃·선택·드래그 방지 CSS(-webkit-touch-callout:none 등)·contextmenu 차단, 학생 화면에는 어떤 라벨·힌트도 없음. ② 질문 통계 '🎬 영상 있는 문항 제외' 토글(wnStatsHideVideoKnob): 켜짐일 때 왼쪽→오른쪽(right-0.5/left-0.5 교체라 순간이동하던 것)을 transform: translateX(16px) + transition 0.2s ease로 스르륵 이동, 트랙(wnStatsHideVideoSwitch) 배경색도 0.2s ease 전환 -->
@@ -339,6 +340,9 @@
     #wnPrintPreviewBody .odn-doc { display: flex; flex-direction: column; gap: 10px; align-items: center; }
     #wnPrintPreviewBody .odn-doc.odn-landscape .odn-page { max-width: 297mm; }
     #wnPrintPreviewBody .odn-doc.odn-landscape .odn-img { max-height: 250px; }
+    /* ver.6.04: 문제만 출력 미리보기 — 세로로 긴 문제도 단 폭 100%로 크게(330px/250px 상한 해제) */
+    #wnPrintPreviewBody .odn-doc.odn-problems-only .odn-img { max-height: none; }
+    #wnPrintPreviewBody .odn-doc.odn-problems-only.odn-landscape .odn-img { max-height: none; }
     /* ver.5.78: 해설 이미지는 단 너비 100%로 크게 — 한 단 전체 가용 높이(가로 142mm)를 넘는 초장문만 상한 */
     #wnPrintPreviewBody .odn-doc.odn-landscape .odn-sol-img { max-height: 142mm; height: auto; }
     #wnPrintPreviewBody .odn-page {
@@ -402,6 +406,9 @@
       #wrongNotePrintArea .odn-col.odn-left { border-right-width: 0.3mm; }
       #wrongNotePrintArea .odn-img { max-height: 114mm; }
       #wrongNotePrintArea .odn-doc.odn-landscape .odn-img { max-height: 60mm; }
+      /* ver.6.04: 문제만 출력(.odn-problems-only)은 문제 이미지 높이 상한을 단 가용 높이까지 — 세로 240mm(단 폭 87mm×2.75) · 가로 150mm */
+      #wrongNotePrintArea .odn-doc.odn-problems-only .odn-img { max-height: 240mm; }
+      #wrongNotePrintArea .odn-doc.odn-problems-only.odn-landscape .odn-img { max-height: 150mm; }
       #wrongNotePrintArea .odn-sol-banner { font-size: 10pt; padding: 1.3mm 3mm; border-radius: 0.8mm; letter-spacing: 2pt; }
       #wrongNotePrintArea .odn-sol-label { font-size: 8.5pt; }
       #wrongNotePrintArea .odn-sol-badge { font-size: 7pt; padding: 0.2mm 1mm; border-radius: 0.6mm; }
@@ -2669,7 +2676,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.03</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.04</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -15624,8 +15631,10 @@
 
         function wnNoteDocHtml(entries, orient, scope) {
           var land = orient === "landscape";
+          // ver.6.04: 문제만 출력이면 .odn-problems-only — 문제 이미지 높이 상한을 세로 240mm · 가로 150mm 로 키운다
+          var sc = WN_NOTE_SCOPES.indexOf(scope) === -1 ? "problems" : scope;
           var pages = wnNotePlan(entries, orient, scope);
-          var html = '<div class="odn-doc' + (land ? " odn-landscape" : "") + '">';
+          var html = '<div class="odn-doc' + (land ? " odn-landscape" : "") + (sc === "problems" ? " odn-problems-only" : "") + '">';
           for (var i = 0; i < pages.length; i++) html += wnNotePageHtml(pages[i], land);
           html += '</div>';
           return { html: html, pages: pages };
@@ -16378,8 +16387,9 @@
           var cx = W / 2;
           var leftX = mx + colPad, leftW = cx - colPad - leftX;
           var rightX = cx + colPad, rightW = (W - mx - colPad) - rightX;
-          // @media print .odn-img max-height — 세로 114mm · 가로 60mm
-          var probMax = px(land ? 60 : 114);
+          // @media print .odn-img max-height — 세로 114mm · 가로 60mm (ver.6.04: 문제만 출력은 240/150mm)
+          var scPdf = WN_NOTE_SCOPES.indexOf(scope) === -1 ? "problems" : scope;
+          var probMax = px(land ? (scPdf === "problems" ? 150 : 60) : (scPdf === "problems" ? 240 : 114));
           // ver.5.78: 해설은 단 폭 100%로 크게 — 초장문만 단 가용 높이(세로 225mm / 가로 142mm) 상한
           var solCap = px(land ? WN_NOTE_SOL_AVAIL.landscape : WN_NOTE_SOL_AVAIL.portrait);
           var plan = wnNotePlan(entries, orient, scope);
