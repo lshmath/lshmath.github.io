@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.6.03: STEP 5 선생님 통계 '문항별 오답률' 학생 이름 줄바꿈 — 17명처럼 이름이 많은 문항에서 이름 목록이 '석연준·서지언·…' 처럼 공백·줄바꿈 지점 없이 이어져 카드 오른쪽으로 잘려 넘치던 문제. 화면 카드·PC A4 인쇄(#wrongNotePrintArea)·모바일 PDF 캔버스(scoreRateBuildPdfCanvasPages) 모두 이름을 한 덩어리(white-space:nowrap, inline-block)로 두고 이름 뒤 '·'를 붙여 이름 단위로만 줄바꿈되게 통일(scoreRateNamesHtml 헬퍼: 이름 사이에 공백을 두어 그 자리에서만 줄이 넘어가고 이름 중간은 끊기지 않음, 줄 끝은 '석연준·' 처럼 '·'로 끝나고 다음 줄이 이름으로 시작). PC 인쇄·캔버스의 ' · ' 는 '· ' 로 바꿔 줄 첫 글자가 '·'가 되지 않게 함. appVersionBadge ver.6.03 -->
   <!-- ver.6.02: STEP 5 선생님 통계 — ① '문항별 오답률' 상위 3개 빨간 강조·'TOP n번' 문구 제거(막대·번호·인원/% 색을 아래 문항과 같게 통일) + 카드 헤더 오른쪽 [🖨 출력] 버튼(A4 세로, 시험지명·요약 4칸·문항별 오답률 막대+인원/%+학생 이름·학생별 성적/오답번호 표): PC는 #wrongNotePrintArea에 A4 HTML을 채워 window.print(), 아이폰·모바일은 150dpi A4 canvas(여백 13/11/10mm) → JPEG → PDF(wnBuildPdfBlobFromJpegPages) → navigator.share / wnSavePdfBlob ② '학생별 성적 조회' — 선생님 통계 잠금 해제 시에만 보이는 섹션, 시험성적 시트 전체 학생 가나다순 드롭다운, 고르면 그 학생의 모든 시험지 카드(최신순: 시험지명·교재·단원·응시일·반·점수/만점·반 등수·전체 등수·평균 대비·오답 문항 배지)를 기존 scoreTeacherStats·scoreRankOf로 계산해 표시. appVersionBadge ver.6.02 -->
   <!-- ver.6.01: ① 수강생 관리를 풀이 영상 안에서 빼고 상단 헤더 로고(#headerLogoBox, LSH수능수학연구소)를 600ms 이상 길게 누르면(터치·마우스·펜, 10px 넘게 움직이면 취소) 이 세션 선생님 비번 확인(이미 인증했으면 바로) → #problemVideoModal을 standalone 모드(탭 줄 숨김·머리글 '수강생 관리')로 열어 수강생 관리 화면(비번 입력 또는 명단)을 띄운다. 풀이 영상 모달의 '👥 수강생 관리' 탭 버튼(pvTabStudentsBtn)은 제거하고 탭 줄은 2열(풀이 영상 보기/오류 제보)로. 모달 몸통·PIN 인증·명단 JS(loadPvStudents 등)는 그대로. 아이폰 콜아웃·선택·드래그 방지 CSS(-webkit-touch-callout:none 등)·contextmenu 차단, 학생 화면에는 어떤 라벨·힌트도 없음. ② 질문 통계 '🎬 영상 있는 문항 제외' 토글(wnStatsHideVideoKnob): 켜짐일 때 왼쪽→오른쪽(right-0.5/left-0.5 교체라 순간이동하던 것)을 transform: translateX(16px) + transition 0.2s ease로 스르륵 이동, 트랙(wnStatsHideVideoSwitch) 배경색도 0.2s ease 전환 -->
   <!-- ver.6.00: 아이폰 PDF 여백 복원 — PC 인쇄와 똑같이. 오답 다시보기 아이폰 PDF 캔버스(wnNoteBuildPdfCanvasPages)를 PC [🖨️ 브라우저 인쇄](@media print .odn-page)와 같은 mm 값으로 맞춤(ver.5.61 에서 Canon PRINT 이중 여백 때문에 mx 1.5 · my 2.5mm 로 줄였던 것을 되돌림). 세로 padding 13mm 11mm 10mm(지면 높이 292mm) · 가로 10mm 10mm(205mm) · 머리글 로고 10.5mm · 제목 상자 12pt(높이 10.87mm·min-width 70mm·padding 0 8mm·자간 0.4pt·그림자 0.75mm) · 메타 9.5pt line-height 1.35 · padding-bottom 2.2mm 뒤 보라 구분선 0.95mm · margin-bottom 3.5mm · 단 안쪽 3.5mm(단 폭 세로 87mm / 가로 131.5mm = WN_NOTE_SOL_COLW 와 일치 → 초장문 분할 높이도 계획과 일치) · 문제 이미지 max-height 114/60mm · 해설 배너 7.88mm(10pt·자간 2pt) · 해설 라벨 8.5pt + '해설' 배지 7pt(짙은 상자) · 바닥 보라선 0.95mm + padding-top 1.2mm + 쪽번호 8pt(지면 아래 padding 10mm). 유사출력 PDF·질문 통계표 PDF 는 이 함수를 쓰지 않아 변경 없음. appVersionBadge ver.6.00 -->
@@ -2668,7 +2669,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.02</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.03</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -21893,7 +21894,7 @@
                 + '<div class="w-14 text-[10px] font-extrabold text-slate-500">' + p.n + '명 ' + pct + '%</div>'
                 + '</div>';
               if (p.n) {
-                chart += '<div class="pl-9 text-[9px] font-bold text-slate-400 leading-snug">' + escapeHtml(p.names.join("·")) + '</div>';
+                chart += '<div class="pl-9 text-[9px] font-bold text-slate-400 leading-snug">' + scoreRateNamesHtml(p.names) + '</div>';
               }
               chart += '</div>';
             });
@@ -21951,6 +21952,15 @@
           return false;
         }
 
+        // ver.6.03: 문항별 오답률 학생 이름 목록 — 이름 한 덩어리가 줄 중간에서 끊기지 않고 이름 단위로만 줄바꿈.
+        // 이름 사이의 공백에서만 줄이 넘어가고, '·'는 앞 이름 끝에 붙어 줄 끝이 '석연준·' 처럼 끝난다.
+        function scoreRateNamesHtml(names) {
+          var list = names || [];
+          return list.map(function (nm, i) {
+            return '<span style="display:inline-block;white-space:nowrap;">' + escapeHtml(nm) + (i < list.length - 1 ? '·' : '') + '</span>';
+          }).join(' ');
+        }
+
         function scoreRateMetaText(p) {
           var bits = [];
           if (p.book && p.book !== p.exam) bits.push(p.book);
@@ -22005,7 +22015,7 @@
               + '<div style="flex:1;height:3.8mm;background:#e2e8f0;border-radius:1.9mm;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact;"><div style="height:3.8mm;width:' + barPct + '%;background:#818cf8;border-radius:1.9mm;-webkit-print-color-adjust:exact;print-color-adjust:exact;"></div></div>'
               + '<div style="width:22mm;font-size:10pt;font-weight:800;color:#475569;text-align:right;">' + it.n + '명 ' + it.pct + '%</div>'
               + '</div>'
-              + (it.n ? '<div style="margin:0.7mm 0 0 13mm;font-size:8.6pt;font-weight:700;color:#64748b;line-height:1.35;word-break:keep-all;">' + esc(it.names.join(" · ")) + '</div>' : '')
+              + (it.n ? '<div style="margin:0.7mm 0 0 13mm;font-size:8.6pt;font-weight:700;color:#64748b;line-height:1.35;">' + scoreRateNamesHtml(it.names) + '</div>' : '')
               + '</div>';
           }).join("");
           var rowsHtml = p.table.map(function (r) {
@@ -22148,7 +22158,7 @@
 
           p.items.forEach(function (it) {
             g.font = wnPdfFont(700, 21);
-            var nl = it.n ? wnWrapCanvasText(g, it.names.join(" · "), namesW) : [];
+            var nl = it.n ? wnWrapCanvasText(g, it.names.join("· "), namesW) : [];
             if (y + rowH + 18 + lineH > LIMIT) { newPage(); sectionTitle(true); }
             text(it.q + "번", MXL + numW, y + 21, wnPdfFont(800, 23), "#64748b", "right");
             fillRound(trackX, y + 3, trackW, rowH, rowH / 2, "#e2e8f0");
