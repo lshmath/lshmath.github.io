@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.6.05: 로그인 인트로 영상에 4번째 세트(손글씨 인트로) 추가 — 검은 배경(#000302)에 흰 손글씨 '수학은 판이다!' → 금색 LSH 수능수학연구소 로고, 6.0초, 30fps, 무음(원본 AAC 오디오 제거·-an), PC 가로 1280×720(login-intro-wide-4.mp4, 390KB)·모바일 세로 720×1280(login-intro-4.mp4, 335KB) H.264 High yuv420p +faststart. PV_INTRO_SETS[3] = { wide: "assets/login-intro-wide-4.mp4", portrait: "assets/login-intro-4.mp4", bg: "#000302", theme: "dark" }. 이제 4세트 중 직전 세트(lsh_last_intro_idx)를 뺀 나머지 3개에서 랜덤 선택(그 1개만 다운로드), 세트 4는 6.0초라 PV_INTRO_SAFETY_MS 10000 그대로. appVersionBadge ver.6.05 -->
   <!-- ver.6.04: 오답 다시보기 '문제만 출력'(scope=problems) 문제 이미지 높이 상한 확대 — 세로로 긴 문제(.odn-img)가 114mm/60mm 상한에 걸려 가로폭(단 폭 87mm)까지 줄어들던 것을 문제만 출력일 때만 해제. .odn-doc.odn-problems-only: PC 인쇄·미리보기·아이폰 PDF 캔버스(wnNoteBuildPdfCanvasPages) 모두 세로 114→240mm(단 폭 87mm 기준 비율 2.75배까지 100% 폭) · 가로 60→150mm. 화면 미리보기(#wnPrintPreviewBody .odn-problems-only .odn-img)는 max-height:none 으로 330px/250px 상한 해제, PDF 캔버스 probMax 도 scope=problems 에서 240/150mm. 해설 포함(both)·해설만(solutions) 출력은 기존 114/60mm 유지, 유사출력(wsp)은 problems 전용 분기가 없어 그대로. appVersionBadge ver.6.04 -->
   <!-- ver.6.03: STEP 5 선생님 통계 '문항별 오답률' 학생 이름 줄바꿈 — 17명처럼 이름이 많은 문항에서 이름 목록이 '석연준·서지언·…' 처럼 공백·줄바꿈 지점 없이 이어져 카드 오른쪽으로 잘려 넘치던 문제. 화면 카드·PC A4 인쇄(#wrongNotePrintArea)·모바일 PDF 캔버스(scoreRateBuildPdfCanvasPages) 모두 이름을 한 덩어리(white-space:nowrap, inline-block)로 두고 이름 뒤 '·'를 붙여 이름 단위로만 줄바꿈되게 통일(scoreRateNamesHtml 헬퍼: 이름 사이에 공백을 두어 그 자리에서만 줄이 넘어가고 이름 중간은 끊기지 않음, 줄 끝은 '석연준·' 처럼 '·'로 끝나고 다음 줄이 이름으로 시작). PC 인쇄·캔버스의 ' · ' 는 '· ' 로 바꿔 줄 첫 글자가 '·'가 되지 않게 함. appVersionBadge ver.6.03 -->
   <!-- ver.6.02: STEP 5 선생님 통계 — ① '문항별 오답률' 상위 3개 빨간 강조·'TOP n번' 문구 제거(막대·번호·인원/% 색을 아래 문항과 같게 통일) + 카드 헤더 오른쪽 [🖨 출력] 버튼(A4 세로, 시험지명·요약 4칸·문항별 오답률 막대+인원/%+학생 이름·학생별 성적/오답번호 표): PC는 #wrongNotePrintArea에 A4 HTML을 채워 window.print(), 아이폰·모바일은 150dpi A4 canvas(여백 13/11/10mm) → JPEG → PDF(wnBuildPdfBlobFromJpegPages) → navigator.share / wnSavePdfBlob ② '학생별 성적 조회' — 선생님 통계 잠금 해제 시에만 보이는 섹션, 시험성적 시트 전체 학생 가나다순 드롭다운, 고르면 그 학생의 모든 시험지 카드(최신순: 시험지명·교재·단원·응시일·반·점수/만점·반 등수·전체 등수·평균 대비·오답 문항 배지)를 기존 scoreTeacherStats·scoreRankOf로 계산해 표시. appVersionBadge ver.6.02 -->
@@ -2676,7 +2677,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.04</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.05</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -18571,19 +18572,21 @@
         var pvIntroVideo = document.getElementById("pvLoginIntroVideo");
         var pvIntroCaption = document.getElementById("pvLoginIntroCaption");
         var pvIntroElapsedEl = document.getElementById("pvLoginIntroElapsed");
-        // ver.5.97: 인트로 영상 3세트 — 시작하기 클릭마다 직전 세트를 뺀 나머지 중 1개만 랜덤 재생(그 1개만 다운로드).
+        // ver.5.97: 인트로 영상 여러 세트 — 시작하기 클릭마다 직전 세트를 뺀 나머지 중 1개만 랜덤 재생(그 1개만 다운로드).
+        // ver.6.05: 세트 4(손글씨 인트로 — 검은 배경, 흰 손글씨 → 금색 LSH 로고, 6.0초) 추가 → 4세트.
         //   bg = 오버레이·영상 배경색, theme = 하단 캡션 색 테마(light = 흰 모눈종이 세트 → 어두운 글자 + 부드러운 흰 배경).
         var PV_INTRO_SETS = [
           { wide: "assets/login-intro-wide.mp4", portrait: "assets/login-intro.mp4", bg: "#05070e", theme: "dark" },
           { wide: "assets/login-intro-wide-2.mp4", portrait: "assets/login-intro-2.mp4", bg: "#ffffff", theme: "light" },
-          { wide: "assets/login-intro-wide-3.mp4", portrait: "assets/login-intro-3.mp4", bg: "#07091c", theme: "dark" }
+          { wide: "assets/login-intro-wide-3.mp4", portrait: "assets/login-intro-3.mp4", bg: "#07091c", theme: "dark" },
+          { wide: "assets/login-intro-wide-4.mp4", portrait: "assets/login-intro-4.mp4", bg: "#000302", theme: "dark" }
         ];
         var PV_INTRO_LAST_KEY = "lsh_last_intro_idx";
-        var PV_INTRO_SAFETY_MS = 10000;  // autoplay 차단·ended 미발생 대비 최대 대기 (세트 2가 7.5초라 10초)
+        var PV_INTRO_SAFETY_MS = 10000;  // autoplay 차단·ended 미발생 대비 최대 대기 (세트 2가 7.5초라 10초 · 세트 4는 6.0초)
         var pvIntroCaptionText = document.getElementById("pvLoginIntroCaptionText");
         var pvIntroPrevOverflow = null;
         var pvIntroMode = "";
-        var pvIntroSetIdx = -1;           // 이번 로그인에 선택된 세트(0·1·2). -1이면 아직 선택 전 → 영상 미로드
+        var pvIntroSetIdx = -1;           // 이번 로그인에 선택된 세트(0·1·2·3). -1이면 아직 선택 전 → 영상 미로드
         var pvIntroDone = false;          // 인트로 영상이 끝났는지(또는 재생 불가로 넘어갈 수 있는지)
         var pvPendingIntroClose = false;  // 로그인은 성공했는데 영상이 아직 안 끝남 → ended/안전 타임아웃 때 닫는다
         var pvIntroSafetyTimer = null;
@@ -18594,7 +18597,7 @@
           try { return window.matchMedia("(min-width: 768px) and (orientation: landscape)").matches; } catch (eIntroMq) { return false; }
         }
 
-        // ver.5.97: 3세트 중 직전 세트를 제외한 나머지에서 랜덤 선택하고 localStorage에 저장한다(private browsing 안전).
+        // ver.5.97: 세트들 중 직전 세트를 제외한 나머지에서 랜덤 선택하고 localStorage에 저장한다(private browsing 안전). ver.6.05: 4세트 → 나머지 3개 중 선택.
         function pvIntroPickSet() {
           var n = PV_INTRO_SETS.length;
           var last = -1;
@@ -18690,7 +18693,7 @@
         function pvGateIntroShow() {
           if (!pvIntroOverlay) return;
           pvIntroReset();
-          pvIntroSetIdx = pvIntroPickSet();   // ver.5.97: 직전 세트를 뺀 2개 중 1개 랜덤 — 이 세트의 영상 1개만 받는다
+          pvIntroSetIdx = pvIntroPickSet();   // ver.5.97: 직전 세트를 뺀 나머지 중 1개 랜덤 — 이 세트의 영상 1개만 받는다 (ver.6.05: 4세트 → 3개 중 1개)
           pvIntroApplyMode(true);
           pvIntroOverlay.classList.remove("hidden");
           pvIntroOverlay.classList.add("flex");
