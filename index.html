@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.6.00: 아이폰 PDF 여백 복원 — PC 인쇄와 똑같이. 오답 다시보기 아이폰 PDF 캔버스(wnNoteBuildPdfCanvasPages)를 PC [🖨️ 브라우저 인쇄](@media print .odn-page)와 같은 mm 값으로 맞춤(ver.5.61 에서 Canon PRINT 이중 여백 때문에 mx 1.5 · my 2.5mm 로 줄였던 것을 되돌림). 세로 padding 13mm 11mm 10mm(지면 높이 292mm) · 가로 10mm 10mm(205mm) · 머리글 로고 10.5mm · 제목 상자 12pt(높이 10.87mm·min-width 70mm·padding 0 8mm·자간 0.4pt·그림자 0.75mm) · 메타 9.5pt line-height 1.35 · padding-bottom 2.2mm 뒤 보라 구분선 0.95mm · margin-bottom 3.5mm · 단 안쪽 3.5mm(단 폭 세로 87mm / 가로 131.5mm = WN_NOTE_SOL_COLW 와 일치 → 초장문 분할 높이도 계획과 일치) · 문제 이미지 max-height 114/60mm · 해설 배너 7.88mm(10pt·자간 2pt) · 해설 라벨 8.5pt + '해설' 배지 7pt(짙은 상자) · 바닥 보라선 0.95mm + padding-top 1.2mm + 쪽번호 8pt(지면 아래 padding 10mm). 유사출력 PDF·질문 통계표 PDF 는 이 함수를 쓰지 않아 변경 없음. appVersionBadge ver.6.00 -->
   <!-- ver.5.99: 학생용 설문 목록에서 마감된 설문 숨김 — renderList()가 status !== "마감"인 진행 중 설문만 카드로 그리고, 진행 중 설문이 없으면 '현재 진행 중인 설문이 없어요.' 안내를 보여 준다. 선생님 설문 관리(renderAdmin)는 진행중·마감 설문을 모두 그대로 보여 준다. -->
   <!-- ver.5.98: 해설 단계 배지(파란 상자) 줄바꿈 수정 — 유사문항 팝업(.pv-sol-title)과 유사출력 인쇄·PDF(.wsp-sol-text .pv-sol-title)의 단계 제목 배지가 iOS Safari에서 공간이 넉넉한데도 두 줄로 꺾이던 문제(예: 28번 '3. a와 k 구하기' → '3. a와 k' / '구하기', '4. a + 20k²의 값' → '4. a + 20k²의' / '값'). 원인은 display:inline-block + 내부 KaTeX + 부모 word-break:keep-all 조합에서 WebKit이 배지의 축소 폭을 실제보다 좁게 계산한 것(WebKit에서 '2. f(π/2)' 배지가 64.3px → 57.5px로 좁게 잡히는 것 확인). 두 곳 모두 display:block; width:-webkit-fit-content; width:fit-content; max-width:100%; box-sizing:border-box; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; 로 바꿔 내용 폭만큼 한 줄로 잡고, 카드 폭을 넘는 아주 긴 제목만 단어 단위로 자연스럽게 줄바꿈되게 함. 데이터(pv-similar-sets.json)·표시 문구는 그대로 -->
   <!-- ver.5.97: 로그인 인트로 영상 3세트 랜덤 재생(직전 영상 연속 중복 방지) — 세트 1(기존 어두운 배경 6.0초) · 세트 2(수학 강사 이승환, 흰 모눈종이 7.5초, 흰 배경 위에서는 하단 캡션을 어두운 남색 글자 + 부드러운 흰 배경으로 전환) · 세트 3(LSH 3D 네온 큐브, 딥 네이비 6.5초). '시작하기'를 누를 때마다 localStorage lsh_last_intro_idx에 저장된 직전 세트를 제외한 2개 중 1개를 랜덤 선택해 그 세트의 PC 가로(1280×720)·모바일 세로(720×1280) 영상 1개만 video.src에 넣어 받는다(나머지 세트는 미리 받지 않음, 첫 로드 때도 받지 않음). ver.5.95 종료 동기화(1회 재생·로그인과 영상 둘 다 끝나면 입장·실패 즉시 닫기) 유지, 세트 2가 7.5초라 안전 타임아웃을 7.5초 → 10초(PV_INTRO_SAFETY_MS 10000)로 상향 -->
@@ -2642,7 +2643,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.5.99</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.00</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -16189,6 +16190,26 @@
           return h;
         }
 
+        // ver.6.00: 둥근 사각형(정답과 해설 배너 · 해설 배지) — 모서리 반지름 r
+        function wnNoteRoundRect(g, x, y, w, h, r) {
+          r = Math.min(r, w / 2, h / 2);
+          g.beginPath();
+          g.moveTo(x + r, y);
+          g.lineTo(x + w - r, y);
+          if (g.quadraticCurveTo) {
+            g.quadraticCurveTo(x + w, y, x + w, y + r);
+            g.lineTo(x + w, y + h - r);
+            g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            g.lineTo(x + r, y + h);
+            g.quadraticCurveTo(x, y + h, x, y + h - r);
+            g.lineTo(x, y + r);
+            g.quadraticCurveTo(x, y, x + r, y);
+          } else {
+            g.rect(x, y, w, h);
+          }
+          g.closePath();
+        }
+
         function wnNoteDrawMissing(g, x, y, w, h, msg, pxmm) {
           g.save();
           g.strokeStyle = "#cbd5e1";
@@ -16209,22 +16230,42 @@
           var W = SZ.w, H = SZ.h;
           var K = wnNotePxPerMm(land);
           function px(mm) { return mm * K; }
-          /* ver.5.61: 아이폰 [프린트] → Canon PRINT 로 넘기면 Canon 이 인쇄할 때 자체 프린터 여백을
-             한 번 더 잡아 여백이 이중으로 넓어 보였다. PDF 안쪽 여백을 5~6mm → 1.5~2mm 로 바짝 줄여
-             Canon PRINT 로 넘겨도 컴퓨터 인쇄(@media print)처럼 종이를 꽉 채우게 한다.
-             PC [🖨️ 브라우저 인쇄]의 @media print CSS 는 그대로 둔다(컴퓨터 출력 여백이 딱 좋다는 판단). */
-          var mx = px(1.5);                          // 좌우 (ver.5.60 5mm)
-          var my = px(2.5);                          // 위 — 로고·단원명 상자 상단 여유 (ver.5.76 2→2.5mm)
-          var hdrBottom = px(16.8);                  // 머리글 아래 보라 구분선 — 단원명 상자 그림자와 2.6mm 간격 확보 (ver.5.76)
-          var bodyTop = hdrBottom + px(3);
-          var ftrY = px(land ? 203 : 290);           // 바닥 보라 선 (가로 199 → 203)
-          var bodyBottom = ftrY - px(3);
+          /* ver.6.00: 아이폰 PDF 캔버스 지면을 PC [🖨️ 브라우저 인쇄](@media print 의 .odn-page)와
+             같은 mm 값으로 맞춘다 — 사용자: “pc로 뽑은 게 맘에 들어 / 똑같이 나오게 해줘”.
+             · 세로: padding 13mm 11mm 10mm · 지면 높이 292mm(A4 297mm 중 5mm 여유) · 단 안쪽 3.5mm
+             · 가로: padding 10mm 10mm · 지면 높이 205mm(A4 210mm 중 5mm 여유)
+             · 머리글: 로고 10.5mm · 단원명 상자 12pt(높이 10.87mm · padding 0 8mm · min-width 70mm) ·
+               메타 9.5pt 줄간격 1.35 · padding-bottom 2.2mm 뒤 보라 구분선 0.95mm · margin-bottom 3.5mm
+             · 바닥: 보라선 0.95mm + padding-top 1.2mm + 쪽번호 8pt (ftr margin-top 2.5mm)
+             · 문제 이미지 max-height 114mm(가로 60mm) · 해설 배너 7.88mm · 해설 라벨 8.5pt · 배지 7pt
+             (ver.5.61 의 mx 1.5 / my 2.5 · probMax 132/92 는 Canon PRINT 이중 여백을 피하려 줄였던 값 —
+              사용자가 PC 인쇄 결과를 기준으로 삼아 PC 와 같은 여백으로 되돌린다.) */
+          var mx = px(land ? 10 : 11);               // 좌우 — @media print .odn-page padding 좌우
+          var my = px(land ? 10 : 13);               // 위 — @media print .odn-page padding-top
+          var BOT_PAD = 10;                          // 아래 padding (세로·가로 모두 10mm)
+          var pageH = land ? 205 : 292;              // PC 인쇄 .odn-page height (A4 297/210mm 에서 5mm 여유)
+          var hdrLineW = px(0.95);                   // .odn-hdr border-bottom-width · .odn-ftr border-top-width
+          var hdrPadB = px(2.2);                     // .odn-hdr padding-bottom
+          var hdrGapB = px(3.5);                     // .odn-hdr margin-bottom
+          var colPad = px(3.5);                      // @media print .odn-col padding: 0 3.5mm (가운데 실선 양옆)
+          var logoH = px(10.5);                      // .odn-logo height
+          var boxH = px(10.87);                      // .odn-unit: 12pt×1.5 + padding 2mm×2 + border 0.4mm×2
+          var metaLH = px(9.5 * 25.4 / 72 * 1.35);   // .odn-meta 9.5pt line-height 1.35
+          var hdrRowH = Math.max(logoH, boxH, metaLH * 2);   // 머리글 한 줄 높이 (10.87mm)
+          var hdrBottom = my + hdrRowH + hdrPadB + hdrLineW / 2;   // 머리글 보라 구분선 중심
+          var bodyTop = hdrBottom + hdrLineW / 2 + hdrGapB;
+          var ftrPadT = px(1.2);                     // .odn-ftr padding-top
+          var ftrTextLH = px(8 * 25.4 / 72 * 1.5);   // .odn-ftr 쪽번호 8pt line-height 1.5
+          var ftrH = hdrLineW + ftrPadT + ftrTextLH;
+          var ftrTop = px(pageH - BOT_PAD) - ftrH;   // PC 지면(292/205mm) 아래 padding 10mm 위
+          var ftrY = ftrTop + hdrLineW / 2;          // 바닥 보라 선 중심
+          var ftrTextY = ftrTop + hdrLineW + ftrPadT + ftrTextLH / 2;   // 쪽번호 글자 한가운데
+          var bodyBottom = ftrTop - px(2.5);         // .odn-ftr margin-top 2.5mm
           var cx = W / 2;
-          var colGap = px(3.5);
-          var leftX = mx, leftW = cx - colGap - mx;
-          var rightX = cx + colGap, rightW = W - mx - rightX;
-          // ver.5.61: 줄어든 여백만큼 본문 그림 최대 높이를 늘려 종이를 꽉 채운다(ver.5.60 66/124 · 42/75mm)
-          var probMax = px(land ? 92 : 132);
+          var leftX = mx + colPad, leftW = cx - colPad - leftX;
+          var rightX = cx + colPad, rightW = (W - mx - colPad) - rightX;
+          // @media print .odn-img max-height — 세로 114mm · 가로 60mm
+          var probMax = px(land ? 60 : 114);
           // ver.5.78: 해설은 단 폭 100%로 크게 — 초장문만 단 가용 높이(세로 225mm / 가로 142mm) 상한
           var solCap = px(land ? WN_NOTE_SOL_AVAIL.landscape : WN_NOTE_SOL_AVAIL.portrait);
           var plan = wnNotePlan(entries, orient, scope);
@@ -16243,14 +16284,17 @@
 
             // 가운데 단원명 박스 — 크기를 먼저 정해 로고가 겹치지 않게 한다
             var unitTxt = wnNoteTitleText(en.unit, en.bookLabel);
-            var unitFont = wnPdfFont("900", Math.round(px(4.3)));   // ver.5.50: 3.9mm → 4.3mm
+            var unitFont = wnPdfFont("900", Math.round(px(12 * 25.4 / 72)));   // ver.6.00: .odn-unit 12pt
+            var unitSp = px(0.4 * 25.4 / 72);   // .odn-unit letter-spacing 0.4pt
             g.font = unitFont;
-            var tw = g.measureText(unitTxt).width;
-            var boxW = Math.max(px(land ? 78 : 70), tw + px(14));   // ver.5.50: 70/62 → 78/70
-            var boxH = px(10.5);   // ver.5.76: 11.5mm → 10.5mm (로고와 높이 통일)
+            var tw = 0, twArr = [];
+            for (var ti = 0; ti < unitTxt.length; ti++) { var tcw = g.measureText(unitTxt.charAt(ti)).width; twArr.push(tcw); tw += tcw + unitSp; }
+            tw -= unitSp;
+            if (!(tw > 0)) { tw = g.measureText(unitTxt).width; twArr = null; }
+            // .odn-unit: min-width 70mm(border-box) · padding 0 8mm · border 0.4mm×2
+            var boxW = Math.max(px(70), tw + px(16.8));
             var boxX = cx - boxW / 2;
-            var logoH = px(10.5);   // ver.5.50: 로고 8.5mm → 10.5mm
-            var boxY = my + (logoH - boxH) / 2;
+            var boxY = my + (hdrRowH - boxH) / 2;
 
             // 머리글 — 왼쪽 로고 (단원명 박스와 겹치지 않게 폭을 제한)
             var logoRec = wnNoteLoadImage(WN_NOTE_LOGO_SRC);
@@ -16260,40 +16304,47 @@
               var lw = logoRec.img.naturalWidth * (logoH / logoRec.img.naturalHeight);
               var lh = logoH;
               if (lw > logoMaxW) { lh = logoH * (logoMaxW / lw); lw = logoMaxW; }
-              g.drawImage(logoRec.img, mx, my + (logoH - lh) / 2, lw, lh);
+              g.drawImage(logoRec.img, mx, my + (hdrRowH - lh) / 2, lw, lh);
               logoDrawn = true;
             }
             if (!logoDrawn) {
               g.fillStyle = "#0f172a";
               g.font = wnPdfFont("900", Math.round(px(4)));
               g.textAlign = "left";
-              g.fillText("LSH수능수학연구소", mx, my + logoH / 2);
+              g.fillText("LSH수능수학연구소", mx, my + hdrRowH / 2);
             }
 
+            var bIn = px(0.2);   // border 0.4mm 를 안쪽에 그려 상자 바깥 크기 = boxW × boxH
             g.fillStyle = "#475569";
             g.fillRect(boxX + px(0.75), boxY + px(0.75), boxW, boxH);
             g.fillStyle = "#e2e8f0";
-            g.fillRect(boxX, boxY, boxW, boxH);
+            g.fillRect(boxX + bIn, boxY + bIn, boxW - 2 * bIn, boxH - 2 * bIn);
             g.strokeStyle = "#334155";
             g.lineWidth = px(0.4);
-            g.strokeRect(boxX, boxY, boxW, boxH);
+            g.strokeRect(boxX + bIn, boxY + bIn, boxW - 2 * bIn, boxH - 2 * bIn);
             g.fillStyle = "#0f172a";
-            g.textAlign = "center";
             g.font = unitFont;
-            g.fillText(unitTxt, cx, boxY + boxH / 2 + px(0.3));
+            if (twArr) {
+              g.textAlign = "left";
+              var tx = cx - tw / 2;
+              for (var tj = 0; tj < unitTxt.length; tj++) { g.fillText(unitTxt.charAt(tj), tx, boxY + boxH / 2 + px(0.3)); tx += twArr[tj] + unitSp; }
+            } else {
+              g.textAlign = "center";
+              g.fillText(unitTxt, cx, boxY + boxH / 2 + px(0.3));
+            }
 
-            // 오른쪽 — 날짜 · 이름
-            var metaFont = wnPdfFont("800", Math.round(px(3.5)));   // ver.5.50: 3.2mm → 3.5mm
+            // 오른쪽 — 날짜 · 이름 (.odn-meta 9.5pt · line-height 1.35, 머리글 줄 가운데 정렬)
+            var metaFont = wnPdfFont("800", Math.round(px(9.5 * 25.4 / 72)));
             g.font = metaFont;
             g.textAlign = "right";
             g.fillStyle = "#0f172a";
-            var metaCx = my + logoH / 2;
-            g.fillText(en.dateLabel + " 오답 다시보기", W - mx, metaCx - px(2.2));
-            g.fillText(en.student, W - mx, metaCx + px(2.2));
+            var metaY1 = my + (hdrRowH - metaLH * 2) / 2 + metaLH / 2;
+            g.fillText(en.dateLabel + " 오답 다시보기", W - mx, metaY1);
+            g.fillText(en.student, W - mx, metaY1 + metaLH);
 
             // 머리글 아래 보라색 구분선
             g.strokeStyle = "#6b21a8";
-            g.lineWidth = px(0.95);
+            g.lineWidth = hdrLineW;
             g.beginPath();
             g.moveTo(mx, hdrBottom);
             g.lineTo(W - mx, hdrBottom);
@@ -16340,28 +16391,52 @@
                 var col = cols[c];
                 var y = bodyTop;
                 if (col.banner) {
-                  var bh = px(7);
+                  // .odn-sol-banner: 10pt×1.5 + padding 1.3mm×2 = 7.88mm · 자간 2pt · radius 0.8mm · 아래 단 간격 3.5mm
+                  var bh = px(7.88);
                   var grad = g.createLinearGradient(col.x, y, col.x + col.w, y);
                   grad.addColorStop(0, "#0f766e");
                   grad.addColorStop(1, "#1d4ed8");
                   g.fillStyle = grad;
-                  g.fillRect(col.x, y, col.w, bh);
+                  wnNoteRoundRect(g, col.x, y, col.w, bh, px(0.8));
+                  g.fill();
                   g.fillStyle = "#ffffff";
-                  g.font = wnPdfFont("900", Math.round(px(3.5)));
-                  g.textAlign = "center";
-                  g.fillText("정 답 과   해 설", col.x + col.w / 2, y + bh / 2 + px(0.2));
-                  y += bh + px(3);
+                  g.font = wnPdfFont("900", Math.round(px(10 * 25.4 / 72)));
+                  var bTxt = "정답과 해설", bSp = px(2 * 25.4 / 72), bWid = [], bTot = 0, bi;
+                  for (bi = 0; bi < bTxt.length; bi++) { var bcw = g.measureText(bTxt.charAt(bi)).width; bWid.push(bcw); bTot += bcw + bSp; }
+                  bTot -= bSp;
+                  var bX = col.x + (col.w - bTot) / 2;
+                  g.textAlign = "left";
+                  for (bi = 0; bi < bTxt.length; bi++) { g.fillText(bTxt.charAt(bi), bX, y + bh / 2 + px(0.2)); bX += bWid[bi] + bSp; }
+                  y += bh + px(3.5);
                 }
                 // 해설은 위에서부터 차례로 쌓는다(칸마다 같은 높이로 나누면 짧은 해설 사이가 벌어진다)
                 var solN = col.items.length;
-                var labelH = px(5.4);
+                var labelLH = px(8.5 * 25.4 / 72 * 1.5);   // .odn-sol-label 8.5pt × line-height 1.5 = 4.5mm
+                var labelGap = px(0.79);                    // .odn-sol-item gap 3px
                 for (var k = 0; k < solN; k++) {
                   var sol = col.items[k];
+                  var labelFont = wnPdfFont("900", Math.round(px(8.5 * 25.4 / 72)));
+                  var badgeFont = wnPdfFont("800", Math.round(px(7 * 25.4 / 72)));
+                  var lTxt = sol.num + ".";
                   g.fillStyle = "#0f172a";
-                  g.font = wnPdfFont("900", Math.round(px(3)));
+                  g.font = labelFont;
                   g.textAlign = "left";
-                  g.fillText(sol.num + ". 해설" + (sol.split && sol.cont ? " (계속)" : ""), col.x, y + px(2.2));
-                  var iy = y + labelH - px(1.4);
+                  g.fillText(lTxt, col.x, y + labelLH / 2 + px(0.15));
+                  // '해설' 배지 (.odn-sol-badge: 7pt · padding 0.2mm 1mm · radius 0.6mm · bg #1e293b · white)
+                  var bTxt2 = "해설" + (sol.split && sol.cont ? " (계속)" : "");
+                  var lWid = g.measureText(lTxt).width;
+                  g.font = badgeFont;
+                  var badgeW = g.measureText(bTxt2).width + px(2);
+                  var badgeH = px(7 * 25.4 / 72 * 1.5 + 0.4);
+                  var badgeX = col.x + lWid + px(0.53);
+                  var badgeY = y + labelLH / 2 - badgeH / 2;
+                  g.fillStyle = "#1e293b";
+                  wnNoteRoundRect(g, badgeX, badgeY, badgeW, badgeH, px(0.6));
+                  g.fill();
+                  g.fillStyle = "#ffffff";
+                  g.textAlign = "center";
+                  g.fillText(bTxt2, badgeX + badgeW / 2, y + labelLH / 2 + px(0.1));
+                  var iy = y + labelLH + labelGap;
                   // 단 폭 100%로 크게 — 일반 문항은 초장문 상한(225/142mm), 분할 조각은 남은 지면 높이까지
                   var availH = sol.split
                     ? Math.max(px(20), bodyBottom - iy)
@@ -16386,17 +16461,17 @@
               }
             }
 
-            // 바닥글 — 보라색 선 + 페이지 번호
+            // 바닥글 — 보라색 선 + 페이지 번호 (.odn-ftr: border-top 0.95mm · padding-top 1.2mm · 8pt)
             g.strokeStyle = "#6b21a8";
-            g.lineWidth = px(0.95);
+            g.lineWidth = hdrLineW;
             g.beginPath();
             g.moveTo(mx, ftrY);
             g.lineTo(W - mx, ftrY);
             g.stroke();
             g.fillStyle = "#475569";
-            g.font = wnPdfFont("700", Math.round(px(3)));
+            g.font = wnPdfFont("700", Math.round(px(8 * 25.4 / 72)));
             g.textAlign = "center";
-            g.fillText("- " + page.no + " -", W / 2, ftrY + px(3.6));
+            g.fillText("- " + page.no + " -", W / 2, ftrTextY);
 
             canvases.push(canvas);
           }
