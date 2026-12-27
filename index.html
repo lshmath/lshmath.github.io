@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.6.09: 로그인 인트로에 시즌 한정 '새해 인사' 영상 추가 — PV_INTRO_SEASONAL 배열(2027-01-01 ~ 2027-01-03, KST = UTC+9로 계산해 기기 시간대와 무관)에 newyear-2027 항목: 짙은 밤하늘 2026 → 2027 → 일출과 '2027년 목표를 향한 첫걸음' → 금색 LSH 수능수학연구소 로고, 4.0초·30fps·120프레임·무음(원본 AAC 제거, -c:v copy·-an), PC 가로 1280×720 assets/login-intro-wide-newyear.mp4(1,009,830B)·모바일 세로 720×1280 assets/login-intro-newyear.mp4(1,039,516B) H.264 High yuv420p +faststart, bg #070b25·dark. pvIntroPickSet()이 오늘(KST YYYY-MM-DD)이 start~end 안이면 10세트 랜덤 대신 시즌 영상을 반환하고 lsh_last_intro_idx는 덮어쓰지 않아 기본 세트 중복 방지 기록을 보존, 2027-01-04 00:00 KST부터 자동으로 기본 10세트 랜덤 복귀. 새해 영상 4.0초라 PV_INTRO_SAFETY_MS 10000 유지. appVersionBadge ver.6.09 -->
   <!-- ver.6.08: 로그인 인트로 영상에 6~10번 세트(총 10세트) 추가 — 세트 6(숫자 파티클이 모여 π → 금색 LSH 로고, #030205·dark, 4.0초) · 세트 7(흰 모눈종이에 초록 막대그래프 '한 걸음씩!' → 금색 LSH 로고, #faf8f2·light, 4.0초) · 세트 8(분홍빛 OMR 답안지 마킹으로 LSH · '수학은 LSH가 답이다.' → 금색 LSH 로고, #fbf6f3·light, 4.0초) · 세트 9(짙은 남색 바탕 금색 피보나치 황금나선 1·2·3·5·8·13 → LSH 로고, #050819·dark, 4.0초) · 세트 10(초록 칠판에 금색 LSH 기둥과 개념→내신→실전→수능! → LSH 로고, #0f3a25·dark, 4.0초). 10개 모두 30fps·120프레임 원본(1280×720·720×1280 H.264 High yuv420p)에서 AAC 오디오만 제거(-c:v copy·-an·+faststart)해 무음으로 배치(login-intro-wide-6~10.mp4 / login-intro-6~10.mp4). PV_INTRO_SETS[5]~[9] 추가 → 총 10세트 중 직전 세트(lsh_last_intro_idx)를 뺀 나머지 9개에서 랜덤 선택(그 1개만 다운로드)·1회 재생·종료 동기화 유지. 6~10번은 모두 4.0초라 PV_INTRO_SAFETY_MS 10000 그대로. appVersionBadge ver.6.08 -->
   <!-- ver.6.07: HTML/JS 주석 내 실명 예시 문구를 일반 예시 표기로 교체 — ver.6.03 상단 주석의 이름 예시를 '학생A·학생B·…'·'학생A·' 로, scoreRateNamesHtml 주석의 줄 끝 예시를 '학생A·' 로, reqTitleBase 주석의 신청자 표기 예시를 '(고1 · 홍길동)' / '(전화상담 · 홍길동 / 고1)' 로 바꿈. 동작 변경 없음. appVersionBadge ver.6.07 -->
   <!-- ver.6.06: 로그인 인트로 영상에 5번째 세트(수학그래프 인트로) 추가 — 짙은 초록빛 검은 배경(#050c0b)에 청록 격자·삼차함수 그래프와 접선(f'(x)=0) → 초록 LSH 로고 → 금색 LSH 수능수학연구소 로고, 5.2초, 30fps, 무음(원본 AAC 오디오 제거·-an), PC 가로 1280×720(login-intro-wide-5.mp4, 416KB)·모바일 세로 720×1280(login-intro-5.mp4, 399KB) H.264 High yuv420p +faststart. PV_INTRO_SETS[4] = { wide: "assets/login-intro-wide-5.mp4", portrait: "assets/login-intro-5.mp4", bg: "#050c0b", theme: "dark" }. 이제 5세트 중 직전 세트(lsh_last_intro_idx)를 뺀 나머지 4개에서 랜덤 선택(그 1개만 다운로드), 세트 5는 5.2초라 PV_INTRO_SAFETY_MS 10000 그대로. appVersionBadge ver.6.06 -->
@@ -2680,7 +2681,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.08</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.09</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -18592,12 +18593,18 @@
           { wide: "assets/login-intro-wide-9.mp4", portrait: "assets/login-intro-9.mp4", bg: "#050819", theme: "dark" },
           { wide: "assets/login-intro-wide-10.mp4", portrait: "assets/login-intro-10.mp4", bg: "#0f3a25", theme: "dark" }
         ];
+        // ver.6.09: 시즌 한정 인트로 — start~end(한국 날짜 YYYY-MM-DD, KST = UTC+9) 사이에 로그인하면 10세트 랜덤 대신 이 영상이 무조건 재생된다.
+        //   새해·설날·수능 등은 기간이 지나면 자동으로 기본 10세트 랜덤으로 돌아가므로 항목만 추가하면 된다. bg/theme는 PV_INTRO_SETS와 같은 뜻이고, 시작일·종료일 모두 그날 하루를 포함한다.
+        var PV_INTRO_SEASONAL = [
+          { name: "newyear-2027", start: "2027-01-01", end: "2027-01-03", wide: "assets/login-intro-wide-newyear.mp4", portrait: "assets/login-intro-newyear.mp4", bg: "#070b25", theme: "dark" }
+        ];
         var PV_INTRO_LAST_KEY = "lsh_last_intro_idx";
-        var PV_INTRO_SAFETY_MS = 10000;  // autoplay 차단·ended 미발생 대비 최대 대기 (세트 2가 7.5초라 10초 · 세트 1·4는 6.0초 · 세트 3은 6.5초 · 세트 5는 5.2초 · 세트 6~10은 4.0초)
+        var PV_INTRO_SAFETY_MS = 10000;  // autoplay 차단·ended 미발생 대비 최대 대기 (세트 2가 7.5초라 10초 · 세트 1·4는 6.0초 · 세트 3은 6.5초 · 세트 5는 5.2초 · 세트 6~10·새해 영상은 4.0초)
         var pvIntroCaptionText = document.getElementById("pvLoginIntroCaptionText");
         var pvIntroPrevOverflow = null;
         var pvIntroMode = "";
-        var pvIntroSetIdx = -1;           // 이번 로그인에 선택된 세트(0~9). -1이면 아직 선택 전 → 영상 미로드
+        var pvIntroSetIdx = -1;           // 이번 로그인에 선택된 세트(0~9). -1이면 아직 선택 전(또는 시즌 영상) → 영상 미로드
+        var pvIntroSeasonal = null;       // ver.6.09: 오늘(KST)이 시즌 기간(newyear-2027 등)이면 그 항목. 아니면 null
         var pvIntroDone = false;          // 인트로 영상이 끝났는지(또는 재생 불가로 넘어갈 수 있는지)
         var pvPendingIntroClose = false;  // 로그인은 성공했는데 영상이 아직 안 끝남 → ended/안전 타임아웃 때 닫는다
         var pvIntroSafetyTimer = null;
@@ -18608,8 +18615,26 @@
           try { return window.matchMedia("(min-width: 768px) and (orientation: landscape)").matches; } catch (eIntroMq) { return false; }
         }
 
+        // ver.6.09: 기기 타임존과 무관하게 한국 날짜(KST = UTC+9)로 YYYY-MM-DD 문자열을 만든다.
+        function pvIntroKstTodayStr() {
+          var k = new Date(Date.now() + 9 * 3600 * 1000);
+          function p2(v) { return (v < 10 ? "0" : "") + v; }
+          return k.getUTCFullYear() + "-" + p2(k.getUTCMonth() + 1) + "-" + p2(k.getUTCDate());
+        }
+        // ver.6.09: 오늘(KST)이 start~end 안인 PV_INTRO_SEASONAL 항목을 찾는다(없으면 null).
+        function pvIntroFindSeasonal() {
+          var today = pvIntroKstTodayStr();
+          for (var s = 0; s < PV_INTRO_SEASONAL.length; s++) {
+            var sea = PV_INTRO_SEASONAL[s];
+            if (sea && sea.start && sea.end && sea.wide && sea.portrait && sea.start <= today && today <= sea.end) return sea;
+          }
+          return null;
+        }
         // ver.5.97: 세트들 중 직전 세트를 제외한 나머지에서 랜덤 선택하고 localStorage에 저장한다(private browsing 안전). ver.6.05: 4세트 → 나머지 3개 중 선택. ver.6.06: 5세트 → 나머지 4개 중 선택. ver.6.08: 10세트 → 나머지 9개 중 선택.
+        // ver.6.09: 오늘(KST)이 시즌 기간이면 10세트 대신 시즌 영상(새해 인사 등)을 반환하고 -1을 돌려준다 — 이때 lsh_last_intro_idx는 덮어쓰지 않아 기본 10세트의 '직전 세트 제외' 기록을 보존한다.
         function pvIntroPickSet() {
+          pvIntroSeasonal = pvIntroFindSeasonal();
+          if (pvIntroSeasonal) return -1;
           var n = PV_INTRO_SETS.length;
           var last = -1;
           try {
@@ -18646,8 +18671,8 @@
         // ver.5.97: 선택된 세트(pvIntroSetIdx)가 있을 때만 src를 붙인다 — '시작하기' 전에는 어떤 인트로 영상도 받지 않는다.
         function pvIntroApplyMode(force) {
           if (!pvIntroOverlay || !pvIntroVideo) return;
-          if (pvIntroSetIdx < 0 || pvIntroSetIdx >= PV_INTRO_SETS.length) return;
-          var set = PV_INTRO_SETS[pvIntroSetIdx];
+          var set = pvIntroSeasonal || (pvIntroSetIdx >= 0 && pvIntroSetIdx < PV_INTRO_SETS.length ? PV_INTRO_SETS[pvIntroSetIdx] : null);
+          if (!set) return;
           var wide = pvIntroIsWide();
           var mode = wide ? "wide" : "portrait";
           if (force || mode !== pvIntroMode) {
@@ -18672,7 +18697,8 @@
             pvIntroApplyCaptionTheme(set.theme);
             pvIntroMode = mode;
             pvIntroOverlay.setAttribute("data-intro-mode", mode);
-            pvIntroOverlay.setAttribute("data-intro-set", String(pvIntroSetIdx + 1));
+            pvIntroOverlay.setAttribute("data-intro-set", pvIntroSeasonal ? pvIntroSeasonal.name : String(pvIntroSetIdx + 1));
+            pvIntroOverlay.setAttribute("data-intro-seasonal", pvIntroSeasonal ? pvIntroSeasonal.name : "");
             pvIntroOverlay.setAttribute("data-intro-theme", set.theme);
             if (!pvIntroOverlay.classList.contains("hidden")) {
               var pReplay = pvIntroVideo.play();
@@ -18689,6 +18715,7 @@
           pvIntroEndedHandler = null;
           pvIntroErrorHandler = null;
           pvIntroDone = false;
+          pvIntroSeasonal = null;
           pvPendingIntroClose = false;
         }
 
@@ -18704,7 +18731,7 @@
         function pvGateIntroShow() {
           if (!pvIntroOverlay) return;
           pvIntroReset();
-          pvIntroSetIdx = pvIntroPickSet();   // ver.5.97: 직전 세트를 뺀 나머지 중 1개 랜덤 — 이 세트의 영상 1개만 받는다 (ver.6.05: 4세트 → 3개 중 1개 · ver.6.08: 10세트 → 9개 중 1개)
+          pvIntroSetIdx = pvIntroPickSet();   // ver.5.97: 직전 세트를 뺀 나머지 중 1개 랜덤 — 이 세트의 영상 1개만 받는다 (ver.6.08: 10세트 → 9개 중 1개 · ver.6.09: 시즌 기간이면 -1과 함께 pvIntroSeasonal이 채워져 시즌 영상 1개만 받는다)
           pvIntroApplyMode(true);
           pvIntroOverlay.classList.remove("hidden");
           pvIntroOverlay.classList.add("flex");
