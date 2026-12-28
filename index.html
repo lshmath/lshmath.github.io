@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.6.10: STEP 5 답안 제출(웰컴프린트 12문항) + STEP 6 성적 확인 이동 — 홈 카드에 STEP 5 답안 제출 카드(📝 답안 제출하기 · 🔒)를 추가하고 기존 성적 확인 카드는 STEP 6으로 옮기며 블로그 카드는 data-pc-card=7로 밀어 PC 3열 그리드 STEP 1~6을 3×2로 배치(#routineCard 1/5·#mathGameLauncherCard 5/9·블로그 9/13 row 6). 학생 화면: 로그인 학생(반·이름) 기준 진행중 회차 우선 선택, 1~12번 2열 콤팩트 빈칸 숫자 입력(1~8번 1~5 + 오른쪽 ①~⑤, 9~12번 단답형 숫자 최대 6자리, 자동 포커스 이동 없음·기존 값 덮어쓰기·빈칸 Backspace 이전 칸), 12문항 입력 시 [답안 제출 & 채점하기] 활성 → 확인 후 제출. 제출 직후·재방문: '이미 제출 완료했어요. 수정이 필요하면 선생님한테 문의하세요.' · '{totalPoints}점 만점에 {score}점' · 맞은/틀린 문항 수 · '📚 해설지 선생님께 받으세요.' · 문항별 정오표 12칸(틀린 문항 정답 표시) — 등수·반평균·최고점은 학생 화면에 절대 비노출. 선생님 화면(🔒·PIN): 새 회차 등록(회차명·1~12번 2열 정답 입력·문항별 배점 기본 2·2·3×10=34점 자유 수정 → 등록하고 바로 오픈), 회차 관리 & 통계(진행중↔마감 전환·제출 인원·반평균·최고점·학생별 공동등수·점수·오답 문항). API: getWelcomeRounds·submitWelcomeAnswer(학생, 서버 채점·중복 제출 거절·정답 비노출) · getWelcomeAdminData·createWelcomeRound·toggleWelcomeRoundStatus(선생님 PIN) — Apps Script WelcomePrint.gs(v37). appVersionBadge ver.6.10 -->
   <!-- ver.6.09: 로그인 인트로에 시즌 한정 '새해 인사' 영상 추가 — PV_INTRO_SEASONAL 배열(2027-01-01 ~ 2027-01-03, KST = UTC+9로 계산해 기기 시간대와 무관)에 newyear-2027 항목: 짙은 밤하늘 2026 → 2027 → 일출과 '2027년 목표를 향한 첫걸음' → 금색 LSH 수능수학연구소 로고, 4.0초·30fps·120프레임·무음(원본 AAC 제거, -c:v copy·-an), PC 가로 1280×720 assets/login-intro-wide-newyear.mp4(1,009,830B)·모바일 세로 720×1280 assets/login-intro-newyear.mp4(1,039,516B) H.264 High yuv420p +faststart, bg #070b25·dark. pvIntroPickSet()이 오늘(KST YYYY-MM-DD)이 start~end 안이면 10세트 랜덤 대신 시즌 영상을 반환하고 lsh_last_intro_idx는 덮어쓰지 않아 기본 세트 중복 방지 기록을 보존, 2027-01-04 00:00 KST부터 자동으로 기본 10세트 랜덤 복귀. 새해 영상 4.0초라 PV_INTRO_SAFETY_MS 10000 유지. appVersionBadge ver.6.09 -->
   <!-- ver.6.08: 로그인 인트로 영상에 6~10번 세트(총 10세트) 추가 — 세트 6(숫자 파티클이 모여 π → 금색 LSH 로고, #030205·dark, 4.0초) · 세트 7(흰 모눈종이에 초록 막대그래프 '한 걸음씩!' → 금색 LSH 로고, #faf8f2·light, 4.0초) · 세트 8(분홍빛 OMR 답안지 마킹으로 LSH · '수학은 LSH가 답이다.' → 금색 LSH 로고, #fbf6f3·light, 4.0초) · 세트 9(짙은 남색 바탕 금색 피보나치 황금나선 1·2·3·5·8·13 → LSH 로고, #050819·dark, 4.0초) · 세트 10(초록 칠판에 금색 LSH 기둥과 개념→내신→실전→수능! → LSH 로고, #0f3a25·dark, 4.0초). 10개 모두 30fps·120프레임 원본(1280×720·720×1280 H.264 High yuv420p)에서 AAC 오디오만 제거(-c:v copy·-an·+faststart)해 무음으로 배치(login-intro-wide-6~10.mp4 / login-intro-6~10.mp4). PV_INTRO_SETS[5]~[9] 추가 → 총 10세트 중 직전 세트(lsh_last_intro_idx)를 뺀 나머지 9개에서 랜덤 선택(그 1개만 다운로드)·1회 재생·종료 동기화 유지. 6~10번은 모두 4.0초라 PV_INTRO_SAFETY_MS 10000 그대로. appVersionBadge ver.6.08 -->
   <!-- ver.6.07: HTML/JS 주석 내 실명 예시 문구를 일반 예시 표기로 교체 — ver.6.03 상단 주석의 이름 예시를 '학생A·학생B·…'·'학생A·' 로, scoreRateNamesHtml 주석의 줄 끝 예시를 '학생A·' 로, reqTitleBase 주석의 신청자 표기 예시를 '(고1 · 홍길동)' / '(전화상담 · 홍길동 / 고1)' 로 바꿈. 동작 변경 없음. appVersionBadge ver.6.07 -->
@@ -1255,9 +1256,12 @@
     }
     html.view-pc [data-pc-card="6"] { grid-column: 9 / 13; grid-row: 5;
     }
-    html.view-pc #routineCard { grid-column: 1 / 7; grid-row: 6;
+    /* ver.6.10: STEP 1~6은 row 4~5 3×2 · 보조 카드 3장(설문·게임·블로그)은 row 6 3열 */
+    html.view-pc [data-pc-card="7"] { grid-column: 9 / 13; grid-row: 6;
     }
-    html.view-pc #mathGameLauncherCard { grid-column: 7 / 13; grid-row: 6;
+    html.view-pc #routineCard { grid-column: 1 / 5; grid-row: 6;
+    }
+    html.view-pc #mathGameLauncherCard { grid-column: 5 / 9; grid-row: 6;
     }
     html.view-pc .pc-tile {
       flex-direction: column;
@@ -1509,6 +1513,8 @@
     }
     html.view-pc #scoreModal > div { max-width: 880px !important;
     }
+    html.view-pc #welcomeModal > div { max-width: 780px !important;
+    }
     html.view-pc #surveyModal > div { max-width: 840px !important;
     }
     html.view-pc #privacyModal > div,
@@ -1665,9 +1671,12 @@
       }
       html:not(.view-mobile) [data-pc-card="6"] { grid-column: 9 / 13; grid-row: 5;
       }
-      html:not(.view-mobile) #routineCard { grid-column: 1 / 7; grid-row: 6;
+      /* ver.6.10: STEP 1~6은 row 4~5 3×2 · 보조 카드 3장(설문·게임·블로그)은 row 6 3열 */
+      html:not(.view-mobile) [data-pc-card="7"] { grid-column: 9 / 13; grid-row: 6;
       }
-      html:not(.view-mobile) #mathGameLauncherCard { grid-column: 7 / 13; grid-row: 6;
+      html:not(.view-mobile) #routineCard { grid-column: 1 / 5; grid-row: 6;
+      }
+      html:not(.view-mobile) #mathGameLauncherCard { grid-column: 5 / 9; grid-row: 6;
       }
       html:not(.view-mobile) .pc-tile {
       flex-direction: column;
@@ -1919,6 +1928,8 @@
       }
       html:not(.view-mobile) #scoreModal > div { max-width: 880px !important;
       }
+      html:not(.view-mobile) #welcomeModal > div { max-width: 780px !important;
+      }
       html:not(.view-mobile) #surveyModal > div { max-width: 840px !important;
       }
       html:not(.view-mobile) #privacyModal > div,
@@ -2046,6 +2057,29 @@
   #gameStageMinesweeper .ms-cell.n6{color:#0f766e;}
   #gameStageMinesweeper .ms-cell.n7{color:#111827;}
   #gameStageMinesweeper .ms-cell.n8{color:#6b7280;}
+    /* ===== ver.6.10: STEP 5 답안 제출 (웰컴프린트 12문항) ===== */
+    .wc-num { width:100%; min-height:42px; padding:0 6px; border-radius:11px; border:1.5px solid #cbd5e1; background:#f8fafc; color:#0f172a; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:18px; font-weight:800; text-align:center; }
+    .wc-num::placeholder { color:#94a3b8; font-family:Pretendard, system-ui, sans-serif; font-weight:700; font-size:11.5px; }
+    .wc-num.wc-has-cir { padding:0 30px; }
+    .wc-num:focus, .wc-reg-ans:focus, .wc-pts:focus, #welcomeRoundSelect:focus, #wcRoundName:focus { outline:none; border-color:#6366f1; box-shadow:0 0 0 3px rgba(99,102,241,.20); }
+    .wc-cir { position:absolute; right:6px; top:50%; transform:translateY(-50%); font-size:9.5px; font-weight:800; color:#94a3b8; pointer-events:none; line-height:1; white-space:nowrap; }
+    .wc-cir.on { font-size:15px; color:#4f46e5; right:7px; }
+    .wc-reg-ans { width:100%; min-height:42px; padding:0 6px; border-radius:11px; border:1.5px solid #cbd5e1; background:#ffffff; color:#0f172a; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:17px; font-weight:800; text-align:center; }
+    .wc-reg-ans::placeholder { color:#94a3b8; font-family:Pretendard, system-ui, sans-serif; font-weight:700; font-size:11px; }
+    .wc-reg-ans.wc-has-cir { padding:0 24px; }
+    #wcRegGrid .wc-cir:not(.on) { display:none; }
+    .wc-pts { width:30px; min-height:42px; padding:0 2px; border-radius:10px; border:1.5px solid #cbd5e1; background:#ffffff; color:#0f172a; font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:14px; font-weight:800; text-align:center; }
+    .wc-pill { display:inline-flex; align-items:center; font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:9999px; white-space:nowrap; }
+    .wc-pill.open { background:#d1fae5; color:#065f46; }
+    .wc-pill.closed { background:#e2e8f0; color:#475569; }
+    .wc-submit-btn { border:none; border-radius:16px; min-height:50px; padding:0 16px; width:100%; background:linear-gradient(135deg,#059669 0%,#0d9488 45%,#4f46e5 100%); color:#fff; font-size:14.5px; font-weight:900; letter-spacing:-.01em; box-shadow:0 10px 22px -10px rgba(79,70,229,.65); cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; transition:transform .1s, opacity .15s; }
+    .wc-submit-btn:active { transform:scale(.98); }
+    .wc-submit-btn:disabled { background:#cbd5e1; color:#94a3b8; box-shadow:none; cursor:not-allowed; }
+    @media (max-width:349px) {
+      .wc-reg-row { gap:3px !important; padding:4px !important; }
+      .wc-reg-ans.wc-has-cir { padding:0 16px; }
+      .wc-pts { width:26px; }
+    }
   </style>
 </head>
 <body id="appBody" class="bg-mesh-colorful text-slate-900 min-h-screen pb-24 transition-colors duration-300">
@@ -2266,7 +2300,7 @@
           </h3>
           <p id="launcherSectionSub" class="text-xs text-slate-500 leading-snug">원하는 카드를 누르면 해당 앱이나 사이트로 즉시 연결됩니다</p>
         </div>
-        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 whitespace-nowrap flex-shrink-0">6개 핵심 메뉴</span>
+        <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 whitespace-nowrap flex-shrink-0">7개 핵심 메뉴</span>
       </div>
 
       <!-- 4 VIBRANT COLORFUL CARDS FOR HIGH SCHOOL STUDENTS -->
@@ -2414,8 +2448,45 @@
           </div>
         </div>
 
-        <!-- CARD 4-B: EXAM SCORE & WRONG-ANSWER ANALYSIS (COMING SOON) -->
-        <div id="scoreAnalysisCard" data-pc-card="5" class="card-bounce rounded-3xl p-4 bg-gradient-to-br from-slate-600 via-slate-700 to-indigo-800 text-white shadow-lg shadow-slate-500/25 border border-white/25">
+        <!-- CARD 4-C: STEP 5 · ANSWER SUBMISSION (12문항 웰컴프린트) — ver.6.10 -->
+        <div id="welcomeSubmitCard" data-pc-card="5" class="card-bounce shine-effect rounded-3xl p-4 bg-gradient-to-br from-emerald-500 via-teal-600 to-indigo-700 text-white shadow-lg shadow-emerald-500/25 border border-white/25">
+          <div class="flex items-start gap-3.5">
+            <div class="w-14 h-14 rounded-2xl overflow-hidden bg-white shadow-md border-2 border-white/60 flex-shrink-0 flex items-center justify-center" aria-hidden="true">
+              <svg viewBox="0 0 64 64" class="w-11 h-11">
+                <defs>
+                  <linearGradient id="welcomeIconGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#10b981"/>
+                    <stop offset="100%" stop-color="#4f46e5"/>
+                  </linearGradient>
+                </defs>
+                <rect x="14" y="12" width="36" height="44" rx="7" fill="#ffffff" stroke="url(#welcomeIconGrad)" stroke-width="4"/>
+                <rect x="23" y="7" width="18" height="10" rx="4" fill="url(#welcomeIconGrad)"/>
+                <path d="M22 34 l7 7 l13 -14" fill="none" stroke="url(#welcomeIconGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="22" y1="47" x2="42" y2="47" stroke="#cbd5e1" stroke-width="3.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded-full bg-black/20 text-[10px] font-extrabold">STEP 5 · 답안 제출</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-300/95 text-emerald-950 text-[10px] font-extrabold">OPEN · 12문항 자동채점</span>
+              </div>
+              <h4 class="text-lg font-black tracking-tight mt-1">답안 제출 &amp; 즉시 채점</h4>
+              <p class="text-xs text-emerald-50 font-medium mt-0.5 leading-snug">12문항 답안을 내면 바로 점수와 정오표를 확인해요</p>
+            </div>
+          </div>
+
+          <div class="mt-3.5 pt-3 border-t border-white/20 flex items-center gap-2">
+            <button id="openWelcomeBtn" type="button" class="flex-1 py-2.5 px-3 rounded-2xl bg-white text-emerald-700 font-extrabold text-[11px] sm:text-xs shadow-md hover:bg-emerald-50 flex items-center justify-center gap-1.5 whitespace-nowrap transition">
+              <span>📝 답안 제출하기</span>
+            </button>
+            <button id="openWelcomeTeacherBtn" type="button" class="flex-shrink-0 w-10 h-10 rounded-2xl bg-black/25 hover:bg-black/35 text-white text-base leading-none flex items-center justify-center transition" aria-label="선생님 회차 등록·관리" title="선생님 회차 등록·관리">
+              <span aria-hidden="true">🔒</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD 4-B: EXAM SCORE & WRONG-ANSWER ANALYSIS (STEP 6) -->
+        <div id="scoreAnalysisCard" data-pc-card="6" class="card-bounce rounded-3xl p-4 bg-gradient-to-br from-slate-600 via-slate-700 to-indigo-800 text-white shadow-lg shadow-slate-500/25 border border-white/25">
           <div class="flex items-start gap-3.5">
             <div class="w-14 h-14 rounded-2xl overflow-hidden bg-white shadow-md border-2 border-white/60 flex-shrink-0 flex items-center justify-center" aria-hidden="true">
               <svg viewBox="0 0 64 64" class="w-11 h-11">
@@ -2434,7 +2505,7 @@
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="px-2 py-0.5 rounded-full bg-black/20 text-[10px] font-extrabold">STEP 5 · 성적 확인</span>
+                <span class="px-2 py-0.5 rounded-full bg-black/20 text-[10px] font-extrabold">STEP 6 · 성적 확인</span>
                 <span class="px-2 py-0.5 rounded-full bg-emerald-400/95 text-slate-900 text-[10px] font-extrabold">OPEN · 성적 &amp; 통계</span>
               </div>
               <h4 class="text-lg font-black tracking-tight mt-1">시험 성적 &amp; 오답 분석</h4>
@@ -2453,7 +2524,7 @@
         </div>
 
         <!-- CARD 4: NAVER BLOG (https://blog.naver.com/lsh_math) -->
-        <div data-pc-card="6" class="card-bounce shine-effect rounded-3xl p-4 bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-600 text-white shadow-lg shadow-blue-500/25 border border-white/25">
+        <div data-pc-card="7" class="card-bounce shine-effect rounded-3xl p-4 bg-gradient-to-br from-sky-500 via-blue-500 to-indigo-600 text-white shadow-lg shadow-blue-500/25 border border-white/25">
           <div class="flex items-start gap-3.5">
             <div class="w-14 h-14 rounded-2xl overflow-hidden bg-white shadow-md border-2 border-white/60 flex-shrink-0">
               <img src="data:image/png;base64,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" alt="네이버 블로그 아이콘" class="w-full h-full object-contain p-1" />
@@ -2681,7 +2752,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.09</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.10</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -5013,7 +5084,7 @@
   <div id="wrongNotePrintArea" class="hidden"></div>
 
   <!-- Toast Notification -->
-  <!-- STEP 5: EXAM SCORE & WRONG-ANSWER ANALYSIS (STUDENT + TEACHER STATS) -->
+  <!-- STEP 6: EXAM SCORE & WRONG-ANSWER ANALYSIS (STUDENT + TEACHER STATS) — ver.6.10에서 STEP 5 → STEP 6으로 이동 -->
   <div id="scoreModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
     <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-indigo-200 flex flex-col max-h-[92vh]">
       <div class="bg-gradient-to-r from-slate-700 via-indigo-700 to-indigo-600 px-4 py-3.5 text-white flex items-center justify-between flex-shrink-0">
@@ -5123,6 +5194,104 @@
           </div>
         </div>
 
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 5: WELCOME PRINT ANSWER SUBMISSION (STUDENT + TEACHER) — ver.6.10 -->
+  <div id="welcomeModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-emerald-200 flex flex-col max-h-[92vh]">
+      <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600 px-4 py-3.5 text-white flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-lg">📝</span>
+          <div class="min-w-0">
+            <h3 class="text-sm font-black leading-tight truncate">STEP 5 · 답안 제출</h3>
+            <p id="welcomeHeaderSubText" class="text-[10px] text-emerald-100 font-bold truncate">12문항 답안을 내면 바로 채점해요</p>
+          </div>
+        </div>
+        <button id="closeWelcomeModalBtn" type="button" aria-label="닫기" class="mx-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+
+      <div class="px-3.5 pt-2.5 pb-2 bg-slate-50 border-b border-slate-200 grid grid-cols-2 gap-1.5 flex-shrink-0">
+        <button id="welcomeTabStudentBtn" type="button" class="py-2 rounded-xl bg-emerald-600 text-white text-xs font-black shadow-sm transition">📝 답안 제출</button>
+        <button id="welcomeTabTeacherBtn" type="button" class="py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition">🔒 선생님 회차 관리</button>
+      </div>
+
+      <div class="p-4 overflow-y-auto flex-1 space-y-3.5">
+
+        <!-- STUDENT VIEW -->
+        <div id="welcomeStudentView" class="space-y-3">
+          <div id="welcomeStudentInfo" class="rounded-2xl bg-slate-50 border border-slate-200 px-3 py-2.5 flex items-center gap-3">
+            <div id="welcomeAvatar" class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-teal-500 text-white font-black text-base flex items-center justify-center flex-shrink-0" aria-hidden="true">📝</div>
+            <div class="min-w-0 flex-1">
+              <div id="welcomeStudentName" class="text-sm font-black text-slate-800 truncate">-</div>
+              <div class="text-[11px] font-bold text-slate-500">한 회차는 딱 1번만 제출할 수 있어요</div>
+            </div>
+          </div>
+
+          <div id="welcomeNotLoginNotice" class="hidden rounded-2xl bg-amber-50 border border-amber-200 px-3 py-3 text-[12px] font-extrabold text-amber-800 leading-snug">학생 계정으로 로그인하면 답안을 제출할 수 있어요.<br><span class="font-bold text-amber-700">선생님 계정은 🔒 선생님 회차 관리에서 회차를 등록·관리해요.</span></div>
+
+          <div id="welcomeRoundBox" class="rounded-2xl bg-white border border-slate-200 px-3 py-3 space-y-2">
+            <label for="welcomeRoundSelect" class="block text-[11px] font-extrabold text-slate-600 ml-0.5">회차 선택</label>
+            <select id="welcomeRoundSelect" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-extrabold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"></select>
+            <div id="welcomeRoundMeta" class="flex flex-wrap items-center gap-1.5 text-[11px] font-bold text-slate-500"></div>
+          </div>
+
+          <div id="welcomeStudentBody"></div>
+        </div>
+
+        <!-- TEACHER VIEW -->
+        <div id="welcomeTeacherView" class="hidden space-y-3">
+          <div id="welcomeTeacherLockBox" class="space-y-3">
+            <div class="rounded-2xl bg-indigo-50 border border-indigo-200 px-3 py-2.5 text-[11.5px] font-extrabold text-indigo-800 leading-snug">🔒 선생님 전용 화면 — 등수·반평균·최고점은 이 화면에서만 보여요. 학생 화면에는 노출되지 않습니다.</div>
+            <div>
+              <label for="welcomeTeacherPinInput" class="block text-[11px] font-extrabold text-slate-600 mb-1">선생님 비밀번호</label>
+              <input id="welcomeTeacherPinInput" type="password" autocomplete="off" maxlength="24" placeholder="관리자 비밀번호 입력" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold tracking-[0.3em] placeholder:tracking-normal text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <button id="welcomeTeacherUnlockBtn" type="button" class="w-full py-3 rounded-2xl bg-slate-800 text-white text-sm font-black shadow-md hover:bg-slate-900 transition">🔐 회차 관리 열기</button>
+            <div id="welcomeTeacherError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-[11px] font-extrabold text-rose-600"></div>
+          </div>
+
+          <div id="welcomeTeacherPanel" class="hidden space-y-3">
+            <div class="flex items-center justify-between gap-2 rounded-xl bg-slate-100 px-3 py-2">
+              <span class="text-[11px] font-extrabold text-slate-700">🔓 선생님 회차 관리 열람 중</span>
+              <button id="welcomeTeacherLockBtn" type="button" class="text-[10px] font-extrabold text-slate-500 hover:text-rose-600 whitespace-nowrap underline underline-offset-2">잠그기</button>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-3 space-y-2">
+              <h4 class="text-[14px] font-black text-slate-800">➕ 새 회차 등록</h4>
+              <p class="text-[11px] text-slate-500 font-bold leading-snug">정답 칸을 터치해 숫자로 입력하면 <b class="text-indigo-600">학생 화면 회차 목록에 바로 열려요.</b> 1~8번은 ①~⑤를 숫자 <b class="text-indigo-600">1~5</b>로, 9~12번은 단답형 숫자로 입력해요. 배점은 문항마다 자유롭게 바꿀 수 있어요(기본 2·2·3×10 = 34점).</p>
+              <div>
+                <label for="wcRoundName" class="block text-[11px] font-extrabold text-slate-600 mb-1 ml-0.5">회차명</label>
+                <input id="wcRoundName" type="text" maxlength="40" autocomplete="off" placeholder="예: 웰컴프린트 2회 (1월 1주차)" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              </div>
+              <div id="wcRegGrid" class="grid grid-cols-2 gap-1.5"></div>
+              <div class="flex justify-end items-baseline gap-1 text-[12px] font-extrabold text-slate-500">총 배점 <b id="wcRegTotal" class="text-[22px] font-black text-indigo-600">34</b>점 만점</div>
+              <div id="wcRegError" class="hidden rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-[11px] font-extrabold text-rose-600 leading-snug"></div>
+              <button id="wcRegisterBtn" type="button" class="wc-submit-btn mt-2">등록하고 바로 오픈</button>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-white p-3 space-y-2">
+              <h4 class="text-[14px] font-black text-slate-800">📋 회차 관리 &amp; 통계</h4>
+              <p class="text-[11px] text-slate-500 font-bold leading-snug">진행중 ↔ 마감 전환과 제출 현황을 확인합니다. <b class="text-indigo-600">선생님만 보기</b></p>
+              <div id="welcomeTeacherRounds" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ver.6.10: STEP 5 답안 제출 확인 시트 -->
+  <div id="wcConfirmSheet" class="fixed inset-0 hidden bg-slate-900/60 backdrop-blur-sm items-center justify-center p-4" style="z-index:60">
+    <div class="w-full max-w-md bg-white rounded-3xl p-5 shadow-2xl">
+      <h4 class="text-[17px] font-black text-slate-900">이대로 제출할까요?</h4>
+      <p class="mt-2 text-[13px] text-slate-600 leading-relaxed">한 회차는 <b class="text-slate-900">딱 1번만</b> 제출할 수 있어요. 제출한 뒤에는 수정이 필요하면 선생님께 문의해야 해요.</p>
+      <p id="wcConfirmMeta" class="mt-2 text-[12px] font-extrabold text-indigo-600"></p>
+      <div class="mt-4 grid grid-cols-2 gap-2">
+        <button id="wcConfirmCancelBtn" type="button" class="min-h-[48px] rounded-2xl border-[1.5px] border-slate-300 bg-slate-50 text-slate-600 text-sm font-black">취소</button>
+        <button id="wcConfirmOkBtn" type="button" class="min-h-[48px] rounded-2xl bg-gradient-to-r from-emerald-600 to-indigo-600 text-white text-sm font-black shadow-md">제출하고 채점하기</button>
       </div>
     </div>
   </div>
@@ -22562,6 +22731,674 @@
           scoreRatePrintDocument();
         });
 
+
+        // ================= STEP 5 · 답안 제출 (웰컴프린트 12문항) — ver.6.10 =================
+        //  · 학생: getWelcomeRounds(정답 비노출) / submitWelcomeAnswer(서버 채점, 같은 회차+반+이름 중복 거절)
+        //  · 선생님: getWelcomeAdminData / createWelcomeRound / toggleWelcomeRoundStatus (PIN 확인)
+        var WC_CIRCLED = ["①","②","③","④","⑤"];
+        var WC_DEFAULT_POINTS = [2,2,3,3,3,3,3,3,3,3,3,3];
+        var wcState = {
+          loaded: false, student: null, rounds: [], submissions: {}, selRoundId: "",
+          teacherPin: "", teacherData: null, teacherManualLock: false,
+          submitting: false, _pendingRoundId: ""
+        };
+
+        function wcEl(id) { return document.getElementById(id); }
+        function wcEsc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+          });
+        }
+        function wcNormAns(a) { return String(a == null ? "" : a).trim(); }
+        function wcFmtAns(i, a) {
+          var s = wcNormAns(a);
+          if (!s) return "-";
+          if (i < 8) {
+            var n = parseInt(s, 10);
+            if (n >= 1 && n <= 5) return WC_CIRCLED[n - 1];
+            return s;
+          }
+          return s;
+        }
+        function wcRoundTotal(round) {
+          var pts = (round && round.points) || [];
+          var t = 0;
+          for (var i = 0; i < pts.length; i++) t += Number(pts[i]) || 0;
+          return t;
+        }
+        function wcCreds() {
+          if (!pvStudent || pvStudent.teacher) return null;
+          var nm = String(pvStudent.name || "").trim();
+          var code = String(pvStudent.last4 || "").trim();
+          if (!nm || !/^[0-9]{4}$/.test(code)) return null;
+          return { name: nm, last4: code };
+        }
+        function wcStudentKey() {
+          var st = wcState.student || {};
+          var nm = String(st.name || (pvStudent && pvStudent.name) || "").trim();
+          var cls = String(st.className || (pvStudent && pvStudent.className) || "").trim();
+          return (cls + "|" + nm).replace(/\s+/g, " ");
+        }
+        function wcDraftKey(roundId) { return "lsh_welcome_draft_v1_" + wcStudentKey() + "_" + roundId; }
+        function wcGetDraft(roundId) {
+          var d = loadSession(wcDraftKey(roundId), null);
+          if (!Array.isArray(d) || d.length !== 12) d = ["","","","","","","","","","","",""];
+          return d.map(function (v) { return v == null ? "" : String(v); });
+        }
+        function wcSetDraft(roundId, d) { saveSession(wcDraftKey(roundId), d); }
+        function wcClearDraft(roundId) { dropSession(wcDraftKey(roundId)); }
+        function wcFindRound(roundId) {
+          for (var i = 0; i < wcState.rounds.length; i++) if (wcState.rounds[i].roundId === roundId) return wcState.rounds[i];
+          return null;
+        }
+        function wcGetSub(roundId) { return (wcState.submissions && wcState.submissions[roundId]) || null; }
+        function wcFmtSubTime(s) {
+          var t = String(s || "").trim();
+          var m = t.match(/(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+          if (m) return m[4] + ":" + m[5];
+          return t.slice(11, 16) || t;
+        }
+
+        // ----- 답안 입력칸: 자동으로 다음 칸으로 넘어가지 않는다. 다른 칸을 터치해 옮겨 입력한다. -----
+        function wcSyncCir(inp) {
+          var wrap = inp.parentNode;
+          var cir = wrap ? wrap.querySelector(".wc-cir") : null;
+          if (!cir) return;
+          var n = parseInt(inp.value, 10);
+          if (/^[1-5]$/.test(inp.value) && n >= 1 && n <= 5) {
+            cir.textContent = WC_CIRCLED[n - 1];
+            cir.classList.add("on");
+          } else {
+            cir.textContent = "①~⑤";
+            cir.classList.remove("on");
+          }
+        }
+        function wcCleanField(inp, e) {
+          var q = Number(inp.dataset.q);
+          var v = inp.value;
+          var ins = (e && typeof e.data === "string") ? e.data : null;
+          if (q < 8) {
+            var m;
+            if (ins) {
+              m = ins.match(/[1-5]/g);
+              if (m && m.length) inp.value = m[m.length - 1];
+              else {
+                var at = v.lastIndexOf(ins);
+                var rest = at >= 0 ? (v.slice(0, at) + v.slice(at + ins.length)) : v;
+                m = rest.match(/[1-5]/g);
+                inp.value = m ? m[m.length - 1] : "";
+              }
+            } else {
+              m = v.match(/[1-5]/g);
+              inp.value = m ? m[m.length - 1] : "";
+            }
+            wcSyncCir(inp);
+          } else {
+            var clean = v.replace(/[^0-9]/g, "").slice(0, 6);
+            if (inp.value !== clean) inp.value = clean;
+          }
+        }
+        function wcWireAnsInputs(container, selector, onInput) {
+          var inputs = Array.prototype.slice.call(container.querySelectorAll(selector));
+          inputs.forEach(function (inp, idx) {
+            var q = Number(inp.dataset.q);
+            inp.addEventListener("input", function (e) {
+              wcCleanField(inp, e);
+              if (onInput) onInput(inp);
+            });
+            inp.addEventListener("keydown", function (e) {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                if (idx < inputs.length - 1) inputs[idx + 1].focus();
+                else inp.blur();
+              } else if (e.key === "Backspace" && inp.value === "" && idx > 0) {
+                e.preventDefault();
+                var prev = inputs[idx - 1];
+                prev.focus();
+                try {
+                  if (prev.classList.contains("wc-has-cir")) prev.select();
+                  else { var L = prev.value.length; prev.setSelectionRange(L, L); }
+                } catch (err) {}
+              }
+            });
+            if (q < 8) inp.addEventListener("focus", function () { try { inp.select(); } catch (err) {} });
+          });
+          inputs.forEach(function (inp) { if (Number(inp.dataset.q) < 8) wcSyncCir(inp); });
+          return inputs;
+        }
+
+        // ----- 모달 열기/닫기 -----
+        function wcSetView(view) {
+          var isStudent = view !== "teacher";
+          wcEl("welcomeStudentView").classList.toggle("hidden", !isStudent);
+          wcEl("welcomeTeacherView").classList.toggle("hidden", isStudent);
+          wcEl("welcomeTabStudentBtn").className = isStudent
+            ? "py-2 rounded-xl bg-emerald-600 text-white text-xs font-black shadow-sm transition"
+            : "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition";
+          wcEl("welcomeTabTeacherBtn").className = isStudent
+            ? "py-2 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-extrabold hover:bg-slate-100 transition"
+            : "py-2 rounded-xl bg-indigo-600 text-white text-xs font-black shadow-sm transition";
+          wcEl("welcomeHeaderSubText").textContent = isStudent ? "12문항 답안을 내면 바로 채점해요" : "회차 등록 · 마감 · 제출 통계 (선생님 전용)";
+        }
+        function wcOpenModal(view) {
+          wcEl("welcomeModal").classList.remove("hidden");
+          wcState.teacherManualLock = false;
+          wcSetView(view === "teacher" ? "teacher" : "student");
+          if (view === "teacher") {
+            var tp = getTeacherPin();
+            if (tp) wcTeacherOpenWithPin(tp);
+            else {
+              wcEl("welcomeTeacherLockBox").classList.remove("hidden");
+              wcEl("welcomeTeacherPanel").classList.add("hidden");
+            }
+          } else {
+            wcLoadStudent(true);
+          }
+        }
+        function wcCloseModal() {
+          wcEl("welcomeModal").classList.add("hidden");
+          wcCloseConfirm();
+        }
+
+        // ----- 학생 화면 -----
+        function wcRenderStudentInfo() {
+          var st = wcState.student || {};
+          var nm = String(st.name || (pvStudent && pvStudent.name) || "").trim();
+          var cls = String(st.className || (pvStudent && pvStudent.className) || "").trim();
+          wcEl("welcomeStudentName").textContent = cls ? (cls + " · " + nm) : (nm || "-");
+          wcEl("welcomeAvatar").textContent = nm ? nm.charAt(0) : "📝";
+        }
+        function wcLoadStudent(showLoading) {
+          var creds = wcCreds();
+          var noticeEl = wcEl("welcomeNotLoginNotice");
+          var infoEl = wcEl("welcomeStudentInfo");
+          var roundBox = wcEl("welcomeRoundBox");
+          var bodyEl = wcEl("welcomeStudentBody");
+          if (!creds) {
+            noticeEl.classList.remove("hidden");
+            infoEl.classList.add("hidden");
+            roundBox.classList.add("hidden");
+            bodyEl.innerHTML = "";
+            return;
+          }
+          noticeEl.classList.add("hidden");
+          infoEl.classList.remove("hidden");
+          roundBox.classList.remove("hidden");
+          wcRenderStudentInfo();
+          if (showLoading) {
+            wcEl("welcomeRoundSelect").innerHTML = '<option value="">불러오는 중…</option>';
+            wcEl("welcomeRoundMeta").innerHTML = "";
+            bodyEl.innerHTML = '<div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-6 text-center text-[12px] font-bold text-slate-500">회차 정보를 불러오는 중…</div>';
+          }
+          var base = wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
+          wnApiPost(base, { action: "getWelcomeRounds", name: creds.name, last4: creds.last4 })
+            .then(function (d) {
+              if (!d || d.ok !== true) {
+                wcState.loaded = false;
+                var msg = "회차 정보를 불러오지 못했어요.";
+                if (d && d.error === "blocked") msg = PV_BLOCKED_MESSAGE;
+                else if (d && (d.error === "locked" || d.error === "rate_limited")) msg = String(d.message || "잠시 후 다시 시도해 주세요.");
+                else if (d && d.error === "invalid") msg = "로그인 정보를 확인하지 못했어요. 다시 로그인해 주세요.";
+                wcEl("welcomeRoundSelect").innerHTML = '<option value="">불러오기 실패</option>';
+                wcEl("welcomeRoundMeta").innerHTML = "";
+                bodyEl.innerHTML = '<div class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-center text-[12px] font-extrabold text-rose-600">' + wcEsc(msg) + '</div>';
+                return;
+              }
+              wcState.rounds = Array.isArray(d.rounds) ? d.rounds : [];
+              wcState.submissions = (d.submissions && typeof d.submissions === "object") ? d.submissions : {};
+              wcState.student = (d.student && typeof d.student === "object") ? d.student : { name: creds.name, className: "" };
+              wcState.loaded = true;
+              // 진행중 우선 · 아직 제출하지 않은 회차 우선
+              var pick = "";
+              var i, r;
+              for (i = 0; i < wcState.rounds.length; i++) {
+                r = wcState.rounds[i];
+                if (r.status === "진행중" && !wcGetSub(r.roundId)) { pick = r.roundId; break; }
+              }
+              if (!pick) {
+                for (i = 0; i < wcState.rounds.length; i++) {
+                  r = wcState.rounds[i];
+                  if (r.status === "진행중") { pick = r.roundId; break; }
+                }
+              }
+              if (!pick && wcState.rounds.length) pick = wcState.rounds[0].roundId;
+              wcState.selRoundId = pick;
+              wcRenderStudent();
+            })
+            .catch(function () {
+              wcEl("welcomeRoundSelect").innerHTML = '<option value="">불러오기 실패</option>';
+              wcEl("welcomeRoundMeta").innerHTML = "";
+              bodyEl.innerHTML = '<div class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-center text-[12px] font-extrabold text-rose-600">회차 정보를 불러오지 못했어요. 잠시 후 다시 시도해 주세요.</div>';
+            });
+        }
+        function wcRenderStudent() {
+          wcRenderStudentInfo();
+          var sel = wcEl("welcomeRoundSelect");
+          var meta = wcEl("welcomeRoundMeta");
+          var body = wcEl("welcomeStudentBody");
+          if (!wcState.rounds.length) {
+            sel.innerHTML = '<option value="">등록된 회차가 없어요</option>';
+            sel.disabled = true;
+            meta.innerHTML = "";
+            body.innerHTML = '<div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-7 text-center"><div class="text-3xl">📭</div><h4 class="mt-2 text-[16px] font-black text-slate-800">아직 열린 회차가 없어요</h4><p class="mt-1 text-[12px] font-bold text-slate-500">선생님이 회차를 등록하면 여기에 바로 나타나요.</p></div>';
+            return;
+          }
+          sel.disabled = false;
+          if (!wcState.selRoundId || !wcFindRound(wcState.selRoundId)) wcState.selRoundId = wcState.rounds[0].roundId;
+          sel.innerHTML = wcState.rounds.map(function (r) {
+            return '<option value="' + wcEsc(r.roundId) + '"' + (r.roundId === wcState.selRoundId ? " selected" : "") + '>' + wcEsc(r.title) + ' · ' + (r.status === "진행중" ? "진행중" : "마감") + '</option>';
+          }).join("");
+          wcRenderStudentBody();
+        }
+        function wcRenderStudentBody() {
+          var round = wcFindRound(wcState.selRoundId);
+          var meta = wcEl("welcomeRoundMeta");
+          var body = wcEl("welcomeStudentBody");
+          if (!round) { meta.innerHTML = ""; body.innerHTML = ""; return; }
+          var total = Number(round.totalPoints) || wcRoundTotal(round);
+          meta.innerHTML = '<span class="wc-pill ' + (round.status === "진행중" ? "open" : "closed") + '">' + (round.status === "진행중" ? "진행중" : "마감") + '</span><span>12문항</span><span>·</span><span>총 ' + total + '점 만점</span>';
+          var sub = wcGetSub(round.roundId);
+          if (sub) { body.innerHTML = wcResultHtml(round, sub); return; }
+          if (round.status !== "진행중") { body.innerHTML = wcClosedHtml(); return; }
+          body.innerHTML = wcInputHtml(round);
+          wcBindStudentInputs(round);
+          wcUpdateSubmitState();
+        }
+        function wcInputHtml(round) {
+          var draft = wcGetDraft(round.roundId);
+          var rows = "";
+          for (var i = 0; i < 12; i++) {
+            var pt = Number(round.points && round.points[i]) || 0;
+            var val = wcEsc(draft[i]);
+            if (i < 8) {
+              rows += '<div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-2xl px-2 py-1.5 shadow-sm min-w-0">'
+                + '<div class="w-7 flex-shrink-0 flex flex-col items-center leading-none">'
+                + '<b class="w-7 h-6 rounded-lg bg-indigo-50 text-indigo-700 text-[13px] font-black flex items-center justify-center">' + (i + 1) + '</b>'
+                + '<span class="text-[9px] font-extrabold text-slate-400 mt-0.5">' + pt + '점</span></div>'
+                + '<div class="relative flex-1 min-w-0">'
+                + '<input class="wc-num wc-has-cir" data-q="' + i + '" type="text" inputmode="numeric" pattern="[1-5]*" autocomplete="off" enterkeyhint="next" placeholder="1~5" aria-label="' + (i + 1) + '번 답안 (①~⑤를 숫자 1~5로 입력)" value="' + val + '">'
+                + '<span class="wc-cir" aria-hidden="true">①~⑤</span></div></div>';
+            } else {
+              rows += '<div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-2xl px-2 py-1.5 shadow-sm min-w-0">'
+                + '<div class="w-7 flex-shrink-0 flex flex-col items-center leading-none">'
+                + '<b class="w-7 h-6 rounded-lg bg-indigo-50 text-indigo-700 text-[13px] font-black flex items-center justify-center">' + (i + 1) + '</b>'
+                + '<span class="text-[9px] font-extrabold text-slate-400 mt-0.5">' + pt + '점</span></div>'
+                + '<div class="relative flex-1 min-w-0">'
+                + '<input class="wc-num" data-q="' + i + '" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="6" enterkeyhint="' + (i === 11 ? "done" : "next") + '" placeholder="숫자" aria-label="' + (i + 1) + '번 답안" value="' + val + '">'
+                + '</div></div>';
+            }
+          }
+          return '<div class="text-[11px] font-bold text-slate-500 leading-snug mt-1">1~8번은 <b class="text-indigo-600">①~⑤</b>를 숫자 <b class="text-indigo-600">1~5</b>로 · 9~12번은 단답형 숫자</div>'
+            + '<div class="grid grid-cols-2 gap-1.5 mt-1.5" id="wcStudentGrid">' + rows + '</div>'
+            + '<div class="mt-3 rounded-2xl border border-slate-200 bg-white px-3 py-2.5 shadow-sm">'
+            + '<div class="flex items-center justify-between gap-2 text-[11.5px] font-extrabold text-slate-600"><span id="wcAnsweredCount">0 / 12 문항 입력</span><span id="wcSubmitHint" class="text-slate-400 font-bold text-right">모두 입력하면 제출할 수 있어요</span></div>'
+            + '<button id="wcSubmitBtn" type="button" disabled class="wc-submit-btn mt-2">답안 제출 &amp; 채점하기</button>'
+            + '</div>';
+        }
+        function wcBindStudentInputs(round) {
+          var grid = wcEl("wcStudentGrid");
+          if (!grid) return;
+          wcWireAnsInputs(grid, ".wc-num[data-q]", function (inp) {
+            var q = Number(inp.dataset.q);
+            var d = wcGetDraft(round.roundId);
+            d[q] = inp.value;
+            wcSetDraft(round.roundId, d);
+            wcUpdateSubmitState();
+          });
+          var btn = wcEl("wcSubmitBtn");
+          if (btn) btn.addEventListener("click", function () {
+            var d = wcGetDraft(round.roundId);
+            var bad = [];
+            for (var i = 0; i < 12; i++) if (!wcNormAns(d[i])) bad.push(i + 1);
+            if (bad.length) { showToast("비어 있는 문항이 있어요: " + bad.join(", ") + "번"); return; }
+            wcOpenConfirm(round);
+          });
+        }
+        function wcUpdateSubmitState() {
+          var round = wcFindRound(wcState.selRoundId);
+          if (!round) return;
+          var d = wcGetDraft(round.roundId);
+          var n = 0;
+          for (var i = 0; i < 12; i++) if (wcNormAns(d[i]) !== "") n++;
+          var cnt = wcEl("wcAnsweredCount");
+          if (cnt) cnt.textContent = n + " / 12 문항 입력";
+          var btn = wcEl("wcSubmitBtn");
+          if (btn) btn.disabled = (n < 12) || wcState.submitting;
+          var hint = wcEl("wcSubmitHint");
+          if (hint) hint.textContent = (n < 12) ? "모두 입력하면 제출할 수 있어요" : "12문항 입력 완료! 확인 후 제출하세요";
+        }
+        function wcOpenConfirm(round) {
+          wcEl("wcConfirmMeta").textContent = round.title + " · 12문항 입력 완료";
+          wcEl("wcConfirmSheet").classList.remove("hidden");
+          wcEl("wcConfirmSheet").classList.add("flex");
+          wcState._pendingRoundId = round.roundId;
+        }
+        function wcCloseConfirm() {
+          wcEl("wcConfirmSheet").classList.add("hidden");
+          wcEl("wcConfirmSheet").classList.remove("flex");
+          wcState._pendingRoundId = "";
+        }
+        function wcSubmitAnswer(roundId) {
+          var creds = wcCreds();
+          var round = wcFindRound(roundId);
+          if (!creds || !round) return;
+          if (wcState.submitting) return;
+          if (wcGetSub(roundId)) { showToast("이미 제출한 회차예요. 수정이 필요하면 선생님한테 문의하세요."); wcRenderStudentBody(); return; }
+          if (round.status !== "진행중") { showToast("마감된 회차예요."); wcRenderStudentBody(); return; }
+          var draft = wcGetDraft(roundId).map(wcNormAns);
+          var bad = [];
+          for (var i = 0; i < 12; i++) if (!draft[i]) bad.push(i + 1);
+          if (bad.length) { showToast("아직 비어 있는 문항이 있어요: " + bad.join(", ") + "번"); return; }
+          wcState.submitting = true;
+          wcUpdateSubmitState();
+          var base = wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
+          wnApiPost(base, { action: "submitWelcomeAnswer", name: creds.name, last4: creds.last4, roundId: roundId, answers: draft })
+            .then(function (d) {
+              wcState.submitting = false;
+              if (d && d.ok === true && d.submission) {
+                wcState.submissions[roundId] = d.submission;
+                wcClearDraft(roundId);
+                wcRenderStudentBody();
+                showToast("채점 완료 — " + d.submission.totalPoints + "점 만점에 " + d.submission.score + "점");
+                try { wcEl("welcomeModal").querySelector(".overflow-y-auto").scrollTop = 0; } catch (eScr) {}
+                return;
+              }
+              var msg = (d && d.message) ? d.message : "제출하지 못했어요. 잠시 후 다시 시도해 주세요.";
+              if (d && d.error === "blocked") msg = PV_BLOCKED_MESSAGE;
+              showToast(msg);
+              if (d && (d.error === "already_submitted" || d.error === "closed" || d.error === "round_not_found")) wcLoadStudent(false);
+              else wcUpdateSubmitState();
+            })
+            .catch(function () {
+              wcState.submitting = false;
+              showToast("제출하지 못했어요. 잠시 후 다시 시도해 주세요.");
+              wcUpdateSubmitState();
+            });
+        }
+        function wcResultHtml(round, sub) {
+          var results = Array.isArray(sub.results) ? sub.results : [];
+          var total = Number(sub.totalPoints) || Number(round.totalPoints) || wcRoundTotal(round);
+          var score = Number(sub.score) || 0;
+          var correct = (typeof sub.correctCount === "number") ? sub.correctCount : results.filter(function (x) { return x && x.ok; }).length;
+          var tiles = "";
+          for (var i = 0; i < 12; i++) {
+            var res = results[i] || {};
+            var ok = res.ok === true;
+            var mine = res.mine != null ? res.mine : ((sub.answers && sub.answers[i]) || "");
+            var corr = res.correct != null ? res.correct : ((round.answers && round.answers[i]) || "");
+            tiles += '<div class="rounded-xl border px-1 py-1.5 text-center ' + (ok ? "border-emerald-200 bg-emerald-50" : "border-rose-200 bg-rose-50") + '">'
+              + '<div class="flex justify-between items-center px-1"><span class="text-[11px] font-black text-slate-500">' + (i + 1) + '번</span><span class="text-[12px] font-black ' + (ok ? "text-emerald-600" : "text-rose-600") + '">' + (ok ? "✓" : "✕") + '</span></div>'
+              + '<div class="text-[15px] font-black leading-tight ' + (ok ? "text-slate-800" : "text-rose-700") + '">' + wcEsc(wcFmtAns(i, mine)) + '</div>'
+              + (ok ? "" : '<div class="text-[10px] font-extrabold text-slate-500 whitespace-nowrap">정답 ' + wcEsc(wcFmtAns(i, corr)) + '</div>')
+              + '</div>';
+          }
+          return '<div class="flex items-start gap-2 bg-indigo-50 border border-indigo-200 text-indigo-800 rounded-2xl px-3 py-2.5 text-[12px] font-extrabold leading-snug"><span aria-hidden="true">✅</span><span>이미 제출 완료했어요. 수정이 필요하면 선생님한테 문의하세요.</span></div>'
+            + '<div class="mt-2 rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">'
+            + '<div class="flex items-center justify-between gap-2"><span class="wc-pill open">✓ 채점 완료</span><span class="text-[11px] font-bold text-slate-400">' + wcEsc(wcFmtSubTime(sub.submittedAt)) + ' 제출</span></div>'
+            + '<div class="mt-1.5 flex items-baseline gap-1.5 flex-wrap text-[19px] font-black text-slate-900">' + total + '점 만점에 <strong class="text-[34px] leading-none font-black text-indigo-600">' + score + '점</strong></div>'
+            + '<div class="mt-1.5 text-[12px] font-bold text-slate-500">맞은 문항 ' + correct + '개 · 틀린 문항 ' + (12 - correct) + '개</div>'
+            + '<div class="mt-2.5 flex items-center gap-2 bg-amber-50 border border-amber-300 text-amber-800 rounded-2xl px-3 py-2.5 text-[14px] font-black leading-tight"><span aria-hidden="true">📚</span><span>해설지 선생님께 받으세요.</span></div>'
+            + '</div>'
+            + '<div class="mt-2 rounded-3xl border border-slate-200 bg-white p-3 shadow-sm">'
+            + '<div class="flex items-center justify-between gap-2 mb-2"><h4 class="text-[14px] font-black text-slate-800">문항별 정오표</h4><div class="text-[11px] font-extrabold"><span class="text-emerald-600">✓ 맞음</span> <span class="text-rose-600">✕ 틀림</span></div></div>'
+            + '<div class="grid grid-cols-4 gap-1.5">' + tiles + '</div></div>';
+        }
+        function wcClosedHtml() {
+          return '<div class="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-7 text-center"><div class="text-3xl">⛔</div><h4 class="mt-2 text-[16px] font-black text-slate-800">마감된 회차예요</h4><p class="mt-1 text-[12px] font-bold text-slate-500">이 회차는 선생님이 마감했어요. 다른 회차를 선택하거나 다음 회차를 기다려 주세요.</p></div>';
+        }
+
+        // ----- 선생님 화면 -----
+        function wcTeacherErr(msg) {
+          var el = wcEl("welcomeTeacherError");
+          if (!msg) { el.classList.add("hidden"); el.textContent = ""; return; }
+          el.textContent = msg;
+          el.classList.remove("hidden");
+        }
+        function wcBuildRegForm() {
+          var grid = wcEl("wcRegGrid");
+          if (!grid) return;
+          var html = "";
+          for (var i = 0; i < 12; i++) {
+            var ansCell;
+            if (i < 8) {
+              ansCell = '<div class="relative flex-1 min-w-0"><input class="wc-reg-ans wc-has-cir" data-q="' + i + '" type="text" inputmode="numeric" pattern="[1-5]*" autocomplete="off" enterkeyhint="next" placeholder="1~5" aria-label="' + (i + 1) + '번 정답 (①~⑤를 숫자 1~5로 입력)"><span class="wc-cir" aria-hidden="true">①~⑤</span></div>';
+            } else {
+              ansCell = '<div class="relative flex-1 min-w-0"><input class="wc-reg-ans" data-q="' + i + '" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" enterkeyhint="' + (i === 11 ? "done" : "next") + '" placeholder="숫자" aria-label="' + (i + 1) + '번 정답"></div>';
+            }
+            html += '<div class="wc-reg-row flex items-center gap-1 bg-slate-50 border border-slate-200 rounded-xl px-1.5 py-1 min-w-0">'
+              + '<span class="flex-shrink-0 text-[11px] font-black text-indigo-700 whitespace-nowrap">' + (i + 1) + '번</span>'
+              + ansCell
+              + '<div class="flex-shrink-0 flex items-center gap-0.5"><input class="wc-pts" data-q="' + i + '" type="text" inputmode="numeric" maxlength="2" value="' + WC_DEFAULT_POINTS[i] + '" aria-label="' + (i + 1) + '번 배점"><span class="text-[10px] font-bold text-slate-500">점</span></div>'
+              + '</div>';
+          }
+          grid.innerHTML = html;
+          wcWireAnsInputs(grid, ".wc-reg-ans[data-q]");
+          Array.prototype.slice.call(grid.querySelectorAll(".wc-pts")).forEach(function (inp) {
+            inp.addEventListener("input", function () {
+              var clean = inp.value.replace(/[^0-9]/g, "").slice(0, 2);
+              if (inp.value !== clean) inp.value = clean;
+              wcUpdateRegTotal();
+            });
+          });
+          wcUpdateRegTotal();
+        }
+        function wcUpdateRegTotal() {
+          var total = 0;
+          Array.prototype.slice.call(document.querySelectorAll("#wcRegGrid .wc-pts")).forEach(function (inp) { total += parseInt(inp.value, 10) || 0; });
+          var el = wcEl("wcRegTotal");
+          if (el) el.textContent = String(total);
+        }
+        function wcRegError(lines) {
+          var el = wcEl("wcRegError");
+          if (!lines || !lines.length) { el.classList.add("hidden"); el.innerHTML = ""; return; }
+          el.innerHTML = lines.map(wcEsc).join("<br>");
+          el.classList.remove("hidden");
+        }
+        function wcTeacherOpenWithPin(pin) {
+          wcEl("welcomeTeacherLockBox").classList.add("hidden");
+          wcEl("welcomeTeacherPanel").classList.remove("hidden");
+          wcTeacherErr("");
+          wcState.teacherPin = pin;
+          wcLoadTeacher();
+        }
+        function wcLoadTeacher() {
+          var pin = wcState.teacherPin;
+          if (!pin) return;
+          wcEl("welcomeTeacherRounds").innerHTML = '<div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-[12px] font-bold text-slate-500">회차·제출 현황을 불러오는 중…</div>';
+          var base = wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
+          wnApiPost(base, { action: "getWelcomeAdminData", pin: pin })
+            .then(function (d) {
+              if (!d || d.ok !== true) {
+                if (d && (d.error === "locked" || d.error === "rate_limited")) wcTeacherErr(String(d.message || "잠시 후 다시 시도해 주세요."));
+                else wcTeacherErr("비밀번호가 맞지 않아요.");
+                wcEl("welcomeTeacherPanel").classList.add("hidden");
+                wcEl("welcomeTeacherLockBox").classList.remove("hidden");
+                wcState.teacherPin = "";
+                return;
+              }
+              wcState.teacherData = Array.isArray(d.rounds) ? d.rounds : [];
+              wcRenderTeacher();
+            })
+            .catch(function () {
+              wcEl("welcomeTeacherRounds").innerHTML = '<div class="rounded-xl border border-rose-200 bg-rose-50 p-4 text-center text-[12px] font-extrabold text-rose-600">불러오지 못했어요. 잠시 후 다시 시도해 주세요.</div>';
+            });
+        }
+        function wcRenderTeacher() {
+          var wrap = wcEl("welcomeTeacherRounds");
+          var rounds = wcState.teacherData || [];
+          if (!rounds.length) {
+            wrap.innerHTML = '<div class="rounded-xl border border-dashed border-slate-300 bg-slate-50 p-4 text-center text-[12px] font-bold text-slate-500">등록된 회차가 없어요.</div>';
+            return;
+          }
+          wrap.innerHTML = rounds.map(function (r) {
+            var st = r.stats || {};
+            var list = Array.isArray(st.submissions) ? st.submissions : [];
+            var total = Number(r.totalPoints) || 0;
+            var count = Number(st.count) || list.length;
+            var avg = (st.avg === null || st.avg === undefined) ? null : st.avg;
+            var best = (st.best === null || st.best === undefined) ? null : st.best;
+            var rows = list.length ? list.map(function (s) {
+              var rk = Number(s.rank) || 0;
+              var rkCls = rk === 1 ? "bg-gradient-to-br from-amber-500 to-orange-500 text-white" : (rk === 2 ? "bg-slate-400 text-white" : (rk === 3 ? "bg-amber-700 text-white" : "bg-slate-100 text-slate-600"));
+              var wrong = Array.isArray(s.wrong) ? s.wrong : [];
+              var wrongHtml = wrong.length
+                ? '<div class="text-[10px] font-extrabold text-rose-600 leading-tight truncate">오답 ' + wcEsc(wrong.join(", ")) + '번</div>'
+                : '<div class="text-[10px] font-extrabold text-emerald-600 leading-tight">전 문항 정답</div>';
+              return '<div class="flex items-center gap-2 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5">'
+                + '<span class="w-6 h-6 rounded-lg flex items-center justify-center text-[12px] font-black flex-shrink-0 ' + rkCls + '">' + rk + '</span>'
+                + '<div class="flex-1 min-w-0">'
+                + '<div class="text-[12.5px] font-extrabold text-slate-800 truncate">' + wcEsc(s.studentName) + ' <span class="text-[11px] text-slate-400 font-bold">' + wcEsc(s.className || "") + '</span></div>'
+                + wrongHtml + '</div>'
+                + '<div class="text-[14px] font-black text-slate-800 whitespace-nowrap">' + (Number(s.score) || 0) + '점<small class="text-[10px] text-slate-400 font-bold">/' + (Number(s.totalPoints) || total) + '점</small></div>'
+                + '</div>';
+            }).join("") : '<div class="text-[12px] font-bold text-slate-400 px-1 py-1.5">아직 제출한 학생이 없어요.</div>';
+            return '<div class="rounded-2xl border border-slate-200 bg-slate-50 p-3 space-y-2" data-round-id="' + wcEsc(r.roundId) + '">'
+              + '<div class="flex items-center justify-between gap-2">'
+              + '<div class="text-[13.5px] font-black text-slate-800 min-w-0" style="word-break:keep-all">' + wcEsc(r.title) + '</div>'
+              + '<span class="wc-pill ' + (r.status === "진행중" ? "open" : "closed") + '">' + (r.status === "진행중" ? "진행중" : "마감") + '</span>'
+              + '</div>'
+              + '<div class="grid grid-cols-3 gap-1.5">'
+              + '<div class="rounded-xl bg-white border border-slate-200 py-1.5 text-center"><span class="block text-[10.5px] font-extrabold text-slate-400">제출 인원</span><b class="block text-[16px] font-black text-slate-800">' + count + '<small class="text-[10px] text-slate-400 font-bold ml-0.5">명</small></b></div>'
+              + '<div class="rounded-xl bg-white border border-slate-200 py-1.5 text-center"><span class="block text-[10.5px] font-extrabold text-slate-400">반평균</span><b class="block text-[16px] font-black text-slate-800">' + (avg === null ? "—" : (avg + '<small class="text-[10px] text-slate-400 font-bold ml-0.5">점</small>')) + '</b></div>'
+              + '<div class="rounded-xl bg-white border border-slate-200 py-1.5 text-center"><span class="block text-[10.5px] font-extrabold text-slate-400">최고점</span><b class="block text-[16px] font-black text-slate-800">' + (best === null ? "—" : (best + '<small class="text-[10px] text-slate-400 font-bold ml-0.5">점</small>')) + '</b></div>'
+              + '</div>'
+              + '<div class="text-[10.5px] font-extrabold text-indigo-600">🔒 등수·반평균·최고점은 선생님 화면에만 표시돼요</div>'
+              + '<div class="space-y-1">' + rows + '</div>'
+              + '<button type="button" class="wc-toggle-round w-full min-h-[44px] rounded-xl border border-slate-300 bg-white text-slate-600 text-[13px] font-extrabold hover:bg-slate-100 transition" data-round-id="' + wcEsc(r.roundId) + '">' + (r.status === "진행중" ? "⏸ 회차 마감하기" : "▶ 다시 오픈하기") + '</button>'
+              + '</div>';
+          }).join("");
+          Array.prototype.slice.call(wrap.querySelectorAll(".wc-toggle-round")).forEach(function (btn) {
+            btn.addEventListener("click", function () { wcToggleRound(btn.getAttribute("data-round-id")); });
+          });
+        }
+        function wcOnRegister() {
+          var nameEl = wcEl("wcRoundName");
+          var title = String(nameEl.value || "").trim();
+          var err = [];
+          if (!title) err.push("회차명을 입력해 주세요.");
+          if (title && (wcState.teacherData || []).some(function (r) { return r.title === title; })) err.push("같은 이름의 회차가 이미 있어요.");
+          var answers = [], points = [], missingAns = [], badAns = [], badPts = [];
+          var grid = wcEl("wcRegGrid");
+          for (var i = 0; i < 12; i++) {
+            var ansEl = grid.querySelector('.wc-reg-ans[data-q="' + i + '"]');
+            var ptsEl = grid.querySelector('.wc-pts[data-q="' + i + '"]');
+            var val = ansEl ? String(ansEl.value || "").trim() : "";
+            if (!val) missingAns.push(i + 1);
+            else if (i < 8 && !/^[1-5]$/.test(val)) badAns.push(i + 1);
+            answers.push(val.replace(/[^0-9]/g, ""));
+            var p = parseInt(ptsEl ? ptsEl.value : "", 10);
+            if (!p || p < 1 || p > 99) badPts.push(i + 1);
+            points.push(p || 0);
+          }
+          if (missingAns.length) err.push("정답이 비어 있는 문항: " + missingAns.join(", ") + "번");
+          if (badAns.length) err.push("1~8번 정답은 1~5 숫자로 입력해 주세요: " + badAns.join(", ") + "번");
+          if (badPts.length) err.push("배점이 올바르지 않은 문항: " + badPts.join(", ") + "번 (1~99점)");
+          if (err.length) { wcRegError(err); return; }
+          wcRegError([]);
+          var pin = wcState.teacherPin;
+          if (!pin) { wcTeacherErr("선생님 비밀번호를 다시 확인해 주세요."); return; }
+          var btn = wcEl("wcRegisterBtn");
+          if (btn) btn.disabled = true;
+          var base = wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
+          wnApiPost(base, { action: "createWelcomeRound", pin: pin, title: title, answers: answers, points: points })
+            .then(function (d) {
+              if (btn) btn.disabled = false;
+              if (!d || d.ok !== true) {
+                wcRegError([(d && d.message) ? d.message : "회차를 등록하지 못했어요. 잠시 후 다시 시도해 주세요."]);
+                return;
+              }
+              nameEl.value = "";
+              Array.prototype.slice.call(grid.querySelectorAll(".wc-reg-ans")).forEach(function (el) { el.value = ""; });
+              Array.prototype.slice.call(grid.querySelectorAll(".wc-cir")).forEach(function (c) { c.textContent = "①~⑤"; c.classList.remove("on"); });
+              Array.prototype.slice.call(grid.querySelectorAll(".wc-pts")).forEach(function (el, idx) { el.value = String(WC_DEFAULT_POINTS[idx]); });
+              wcUpdateRegTotal();
+              wcState.loaded = false;
+              showToast("등록 완료! 학생 화면 회차 목록에 바로 열렸어요.");
+              wcLoadTeacher();
+            })
+            .catch(function () {
+              if (btn) btn.disabled = false;
+              wcRegError(["회차를 등록하지 못했어요. 잠시 후 다시 시도해 주세요."]);
+            });
+        }
+        function wcToggleRound(roundId) {
+          var pin = wcState.teacherPin;
+          if (!pin) return;
+          var btn = null;
+          var all = document.querySelectorAll("#welcomeTeacherRounds .wc-toggle-round");
+          for (var i = 0; i < all.length; i++) if (all[i].getAttribute("data-round-id") === roundId) btn = all[i];
+          if (btn) btn.disabled = true;
+          var base = wnSheetsUrl || DEFAULT_WN_SHEETS_URL;
+          wnApiPost(base, { action: "toggleWelcomeRoundStatus", pin: pin, roundId: roundId })
+            .then(function (d) {
+              if (btn) btn.disabled = false;
+              if (!d || d.ok !== true) { showToast((d && d.message) ? d.message : "회차 상태를 바꾸지 못했어요."); return; }
+              var r = null;
+              for (var j = 0; j < (wcState.teacherData || []).length; j++) if (wcState.teacherData[j].roundId === roundId) r = wcState.teacherData[j];
+              showToast(d.status === "진행중" ? ("‘" + (r ? r.title : "회차") + "’ 회차를 다시 열었어요.") : ("‘" + (r ? r.title : "회차") + "’ 회차를 마감했어요."));
+              wcLoadTeacher();
+            })
+            .catch(function () { if (btn) btn.disabled = false; showToast("회차 상태를 바꾸지 못했어요."); });
+        }
+
+        // ----- 이벤트 연결 -----
+        document.getElementById("openWelcomeBtn").addEventListener("click", function () { wcOpenModal("student"); });
+        document.getElementById("openWelcomeTeacherBtn").addEventListener("click", function () { wcOpenModal("teacher"); });
+        document.getElementById("closeWelcomeModalBtn").addEventListener("click", wcCloseModal);
+        wcEl("welcomeModal").addEventListener("click", function (e) { if (e.target === this) wcCloseModal(); });
+        document.getElementById("welcomeTabStudentBtn").addEventListener("click", function () {
+          wcSetView("student");
+          wcLoadStudent(true);
+        });
+        document.getElementById("welcomeTabTeacherBtn").addEventListener("click", function () {
+          wcSetView("teacher");
+          var tp = wcState.teacherManualLock ? "" : getTeacherPin();
+          if (tp) wcTeacherOpenWithPin(tp);
+          else {
+            wcEl("welcomeTeacherLockBox").classList.remove("hidden");
+            wcEl("welcomeTeacherPanel").classList.add("hidden");
+          }
+        });
+        document.getElementById("welcomeRoundSelect").addEventListener("change", function (e) {
+          wcState.selRoundId = e.target.value;
+          wcRenderStudentBody();
+        });
+        document.getElementById("wcConfirmCancelBtn").addEventListener("click", wcCloseConfirm);
+        document.getElementById("wcConfirmOkBtn").addEventListener("click", function () {
+          var rid = wcState._pendingRoundId;
+          wcCloseConfirm();
+          if (rid) wcSubmitAnswer(rid);
+        });
+        wcEl("wcConfirmSheet").addEventListener("click", function (e) { if (e.target === this) wcCloseConfirm(); });
+        document.getElementById("wcRegisterBtn").addEventListener("click", wcOnRegister);
+        document.getElementById("welcomeTeacherUnlockBtn").addEventListener("click", function () {
+          var btn = wcEl("welcomeTeacherUnlockBtn");
+          var val = wcEl("welcomeTeacherPinInput").value.trim();
+          if (!val) { wcTeacherErr("비밀번호를 입력해 주세요."); return; }
+          if (btn) btn.disabled = true;
+          verifyTeacherPin(val).then(function (ok) {
+            if (btn) btn.disabled = false;
+            if (!ok) { wcTeacherErr("비밀번호가 맞지 않습니다."); return; }
+            wcEl("welcomeTeacherPinInput").value = "";
+            wcTeacherErr("");
+            wcState.teacherManualLock = false;
+            wcState.teacherPin = val;
+            wcEl("welcomeTeacherLockBox").classList.add("hidden");
+            wcEl("welcomeTeacherPanel").classList.remove("hidden");
+            wcLoadTeacher();
+          });
+        });
+        document.getElementById("welcomeTeacherPinInput").addEventListener("keydown", function (e) {
+          if (e.key === "Enter") { e.preventDefault(); document.getElementById("welcomeTeacherUnlockBtn").click(); }
+        });
+        document.getElementById("welcomeTeacherLockBtn").addEventListener("click", function () {
+          wcState.teacherManualLock = true;
+          wcState.teacherPin = "";
+          wcState.teacherData = null;
+          wcEl("welcomeTeacherPanel").classList.add("hidden");
+          wcEl("welcomeTeacherLockBox").classList.remove("hidden");
+        });
+        wcBuildRegForm();
 
         /* ===== ver.4.23: 학원 캘린더 (구글 시트 `일정` 탭 연동 · 형광펜 15색 · ver.4.28 갱신) ===== */
         var ACL_KEY = "lsh_academy_calendar_v1";
