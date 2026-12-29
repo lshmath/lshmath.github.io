@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.6.11: 고3(모의고사) '모의고사 종류'에 '기타' 분류 추가 — MOCK_SERIES에 { key: "etc", label: "기타", test: /사설/ }를 강대K 뒤에 추가해 교재명에 '사설'이 들어간 교재(2026년01월 사설 모의고사 · 전문항 1~30번)가 '기타' 탭으로 묶이고 '교육청 · 평가원'에서 빠진다. 풀이 영상 · 오답노트 · 질문 통계 세 화면의 모의고사 종류 드롭다운에 모두 적용. appVersionBadge ver.6.11 -->
   <!-- ver.6.10: STEP 5 답안 제출(웰컴프린트 12문항) + STEP 6 성적 확인 이동 — 홈 카드에 STEP 5 답안 제출 카드(📝 답안 제출하기 · 🔒)를 추가하고 기존 성적 확인 카드는 STEP 6으로 옮기며 블로그 카드는 data-pc-card=7로 밀어 PC 3열 그리드 STEP 1~6을 3×2로 배치(#routineCard 1/5·#mathGameLauncherCard 5/9·블로그 9/13 row 6). 학생 화면: 로그인 학생(반·이름) 기준 진행중 회차 우선 선택, 1~12번 2열 콤팩트 빈칸 숫자 입력(1~8번 1~5 + 오른쪽 ①~⑤, 9~12번 단답형 숫자 최대 6자리, 자동 포커스 이동 없음·기존 값 덮어쓰기·빈칸 Backspace 이전 칸), 12문항 입력 시 [답안 제출 & 채점하기] 활성 → 확인 후 제출. 제출 직후·재방문: '이미 제출 완료했어요. 수정이 필요하면 선생님한테 문의하세요.' · '{totalPoints}점 만점에 {score}점' · 맞은/틀린 문항 수 · '📚 해설지 선생님께 받으세요.' · 문항별 정오표 12칸(틀린 문항 정답 표시) — 등수·반평균·최고점은 학생 화면에 절대 비노출. 선생님 화면(🔒·PIN): 새 회차 등록(회차명·1~12번 2열 정답 입력·문항별 배점 기본 2·2·3×10=34점 자유 수정 → 등록하고 바로 오픈), 회차 관리 & 통계(진행중↔마감 전환·제출 인원·반평균·최고점·학생별 공동등수·점수·오답 문항). API: getWelcomeRounds·submitWelcomeAnswer(학생, 서버 채점·중복 제출 거절·정답 비노출) · getWelcomeAdminData·createWelcomeRound·toggleWelcomeRoundStatus(선생님 PIN) — Apps Script WelcomePrint.gs(v37). appVersionBadge ver.6.10 -->
   <!-- ver.6.09: 로그인 인트로에 시즌 한정 '새해 인사' 영상 추가 — PV_INTRO_SEASONAL 배열(2027-01-01 ~ 2027-01-03, KST = UTC+9로 계산해 기기 시간대와 무관)에 newyear-2027 항목: 짙은 밤하늘 2026 → 2027 → 일출과 '2027년 목표를 향한 첫걸음' → 금색 LSH 수능수학연구소 로고, 4.0초·30fps·120프레임·무음(원본 AAC 제거, -c:v copy·-an), PC 가로 1280×720 assets/login-intro-wide-newyear.mp4(1,009,830B)·모바일 세로 720×1280 assets/login-intro-newyear.mp4(1,039,516B) H.264 High yuv420p +faststart, bg #070b25·dark. pvIntroPickSet()이 오늘(KST YYYY-MM-DD)이 start~end 안이면 10세트 랜덤 대신 시즌 영상을 반환하고 lsh_last_intro_idx는 덮어쓰지 않아 기본 세트 중복 방지 기록을 보존, 2027-01-04 00:00 KST부터 자동으로 기본 10세트 랜덤 복귀. 새해 영상 4.0초라 PV_INTRO_SAFETY_MS 10000 유지. appVersionBadge ver.6.09 -->
   <!-- ver.6.08: 로그인 인트로 영상에 6~10번 세트(총 10세트) 추가 — 세트 6(숫자 파티클이 모여 π → 금색 LSH 로고, #030205·dark, 4.0초) · 세트 7(흰 모눈종이에 초록 막대그래프 '한 걸음씩!' → 금색 LSH 로고, #faf8f2·light, 4.0초) · 세트 8(분홍빛 OMR 답안지 마킹으로 LSH · '수학은 LSH가 답이다.' → 금색 LSH 로고, #fbf6f3·light, 4.0초) · 세트 9(짙은 남색 바탕 금색 피보나치 황금나선 1·2·3·5·8·13 → LSH 로고, #050819·dark, 4.0초) · 세트 10(초록 칠판에 금색 LSH 기둥과 개념→내신→실전→수능! → LSH 로고, #0f3a25·dark, 4.0초). 10개 모두 30fps·120프레임 원본(1280×720·720×1280 H.264 High yuv420p)에서 AAC 오디오만 제거(-c:v copy·-an·+faststart)해 무음으로 배치(login-intro-wide-6~10.mp4 / login-intro-6~10.mp4). PV_INTRO_SETS[5]~[9] 추가 → 총 10세트 중 직전 세트(lsh_last_intro_idx)를 뺀 나머지 9개에서 랜덤 선택(그 1개만 다운로드)·1회 재생·종료 동기화 유지. 6~10번은 모두 4.0초라 PV_INTRO_SAFETY_MS 10000 그대로. appVersionBadge ver.6.08 -->
@@ -2752,7 +2753,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.10</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.11</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -11134,7 +11135,9 @@
           // ver.5.83: 2028 수능 재배열 문제(2026년 교육청·평가원 7회차) — 교재명에 '재배열'이 들어가면 이 탭으로 묶는다.
           //   교재목록: 2026년 03월~10월 모의고사(재배열)·2026년 수능 모의고사(재배열), 단원 '전문항', 1~30번.
           { key: "rearr", label: "교육청, 평가원(재배열)", test: /재배열/ },
-          { key: "kangk", label: "강대K", test: /강대\s*K/i, bookLabel: function (name) { return formatMockRoundLabel(name, 2026); } }
+          { key: "kangk", label: "강대K", test: /강대\s*K/i, bookLabel: function (name) { return formatMockRoundLabel(name, 2026); } },
+          // ver.6.11: 교재명에 '사설'이 들어간 모의고사(예: 2026년01월 사설 모의고사)는 '기타'로 묶는다.
+          { key: "etc", label: "기타", test: /사설/ }
         ];
         // 교재 선택 드롭다운 id → 그 위에 붙는 모의고사 종류 드롭다운 id
         var MOCK_TYPE_UI = {
