@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.6.12: 유사문항 점 이름 로만체(\mathrm) + 유사출력 머리글 로고 누락 수정 — ① data/pv-similar-sets.json 35세트 1,785문항 중 점 이름이 비어 있던 167문항의 점 이름 3,534글자(2,130묶음)를 \mathrm{A} · \mathrm{AB} · \overline{\mathrm{AB}} · \angle \mathrm{ABC} 형식으로 변환(원문항 이미지 표기 기준: 점 이름은 로만체, \sin A · \cos^2 C 같은 각 변수와 원 C_1·C_2·원 C 이름, 집합·확률변수·함수·수열 기호는 그대로 · 항목 수 35세트 1,785문항·키 그대로). fetch 캐시 쿼리 ?v=588 → ?v=612. ② 유사출력: wspImagesReady 선택자에 img.odn-logo 추가(인쇄 직전 로고 로딩 대기). ③ 아이폰 PDF(wspBuildPdfBlob)에서 머리글 로고가 빠지던 문제 — iOS Safari는 SVG foreignObject 그림 안의 <img data:...>를 그리지 않으므로 새 wspRasterizePageHtml 이 이미지 자리를 자리표시자 div로 바꿔 HTML을 raster한 뒤 캔버스에 직접 drawImage(object-fit contain/cover·object-position 반영)로 그린다. appVersionBadge ver.6.12 -->
   <!-- ver.6.11: 고3(모의고사) '모의고사 종류'에 '기타' 분류 추가 — MOCK_SERIES에 { key: "etc", label: "기타", test: /사설/ }를 강대K 뒤에 추가해 교재명에 '사설'이 들어간 교재(2026년01월 사설 모의고사 · 전문항 1~30번)가 '기타' 탭으로 묶이고 '교육청 · 평가원'에서 빠진다. 풀이 영상 · 오답노트 · 질문 통계 세 화면의 모의고사 종류 드롭다운에 모두 적용. appVersionBadge ver.6.11 -->
   <!-- ver.6.10: STEP 5 답안 제출(웰컴프린트 12문항) + STEP 6 성적 확인 이동 — 홈 카드에 STEP 5 답안 제출 카드(📝 답안 제출하기 · 🔒)를 추가하고 기존 성적 확인 카드는 STEP 6으로 옮기며 블로그 카드는 data-pc-card=7로 밀어 PC 3열 그리드 STEP 1~6을 3×2로 배치(#routineCard 1/5·#mathGameLauncherCard 5/9·블로그 9/13 row 6). 학생 화면: 로그인 학생(반·이름) 기준 진행중 회차 우선 선택, 1~12번 2열 콤팩트 빈칸 숫자 입력(1~8번 1~5 + 오른쪽 ①~⑤, 9~12번 단답형 숫자 최대 6자리, 자동 포커스 이동 없음·기존 값 덮어쓰기·빈칸 Backspace 이전 칸), 12문항 입력 시 [답안 제출 & 채점하기] 활성 → 확인 후 제출. 제출 직후·재방문: '이미 제출 완료했어요. 수정이 필요하면 선생님한테 문의하세요.' · '{totalPoints}점 만점에 {score}점' · 맞은/틀린 문항 수 · '📚 해설지 선생님께 받으세요.' · 문항별 정오표 12칸(틀린 문항 정답 표시) — 등수·반평균·최고점은 학생 화면에 절대 비노출. 선생님 화면(🔒·PIN): 새 회차 등록(회차명·1~12번 2열 정답 입력·문항별 배점 기본 2·2·3×10=34점 자유 수정 → 등록하고 바로 오픈), 회차 관리 & 통계(진행중↔마감 전환·제출 인원·반평균·최고점·학생별 공동등수·점수·오답 문항). API: getWelcomeRounds·submitWelcomeAnswer(학생, 서버 채점·중복 제출 거절·정답 비노출) · getWelcomeAdminData·createWelcomeRound·toggleWelcomeRoundStatus(선생님 PIN) — Apps Script WelcomePrint.gs(v37). appVersionBadge ver.6.10 -->
   <!-- ver.6.09: 로그인 인트로에 시즌 한정 '새해 인사' 영상 추가 — PV_INTRO_SEASONAL 배열(2027-01-01 ~ 2027-01-03, KST = UTC+9로 계산해 기기 시간대와 무관)에 newyear-2027 항목: 짙은 밤하늘 2026 → 2027 → 일출과 '2027년 목표를 향한 첫걸음' → 금색 LSH 수능수학연구소 로고, 4.0초·30fps·120프레임·무음(원본 AAC 제거, -c:v copy·-an), PC 가로 1280×720 assets/login-intro-wide-newyear.mp4(1,009,830B)·모바일 세로 720×1280 assets/login-intro-newyear.mp4(1,039,516B) H.264 High yuv420p +faststart, bg #070b25·dark. pvIntroPickSet()이 오늘(KST YYYY-MM-DD)이 start~end 안이면 10세트 랜덤 대신 시즌 영상을 반환하고 lsh_last_intro_idx는 덮어쓰지 않아 기본 세트 중복 방지 기록을 보존, 2027-01-04 00:00 KST부터 자동으로 기본 10세트 랜덤 복귀. 새해 영상 4.0초라 PV_INTRO_SAFETY_MS 10000 유지. appVersionBadge ver.6.09 -->
@@ -2753,7 +2754,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.11</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.12</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -17879,7 +17880,7 @@
         function ensurePvSimilarSets() {
           if (__pvSimilarLoaded) return Promise.resolve(PV_SIMILAR_SETS);
           if (__pvSimilarPromise) return __pvSimilarPromise;
-          __pvSimilarPromise = fetch("./data/pv-similar-sets.json?v=588", { cache: "no-cache" })
+          __pvSimilarPromise = fetch("./data/pv-similar-sets.json?v=612", { cache: "no-cache" })
             .then(function (res) { return res.json(); })
             .then(function (data) {
               PV_SIMILAR_SETS = Array.isArray(data) ? data : [];
@@ -25076,7 +25077,8 @@
 
         function wspImagesReady(area) {
           if (!area) return true;
-          var imgs = area.querySelectorAll("img.odn-img, img.odn-sol-img, img.wnq-img");
+          // ver.6.12: 머리글 로고(img.odn-logo)도 로딩 완료를 기다린다 — 인쇄 직전 아직 로딩 중이면 로고만 빠질 수 있었다
+          var imgs = area.querySelectorAll("img.odn-img, img.odn-sol-img, img.wnq-img, img.odn-logo");
           for (var i = 0; i < imgs.length; i++) {
             if (!imgs[i].complete || !imgs[i].naturalWidth) return false;
           }
@@ -25389,6 +25391,148 @@
           });
         }
 
+        /* ver.6.12: iOS Safari PDF 로고 누락 수정 — SVG(foreignObject) 그림 안에서는 iOS Safari가 <img data:...>를
+           그리지 않는다(외부 리소스로 막힘 · Chrome은 그림). 그래서 이미지를 뺀 자리표시자로 HTML을 raster한 뒤
+           원래 이미지 자리에는 캔버스에 직접 drawImage 로 그린다. */
+        var wspDrawImgCache = {};
+        function wspLoadDrawImage(src) {
+          if (!src) return Promise.resolve(null);
+          if (wspDrawImgCache[src]) return wspDrawImgCache[src];
+          var pr = new Promise(function (resolve) {
+            var im = new Image();
+            im.onload = function () { resolve(im); };
+            im.onerror = function () { resolve(null); };
+            im.src = src;
+          });
+          wspDrawImgCache[src] = pr;
+          return pr;
+        }
+        function wspPosFrac(tok, fallback) {
+          tok = String(tok || "").trim().toLowerCase();
+          if (tok === "left" || tok === "top" || tok === "0" || tok === "0%") return 0;
+          if (tok === "center") return 0.5;
+          if (tok === "right" || tok === "bottom" || tok === "100%") return 1;
+          var v = parseFloat(tok);
+          if (!isNaN(v) && tok.indexOf("%") > 0) return Math.max(0, Math.min(1, v / 100));
+          return fallback;
+        }
+        function wspDrawImageFitted(g, im, job, k) {
+          var nw = im.naturalWidth || im.width || 0, nh = im.naturalHeight || im.height || 0;
+          if (!nw || !nh) return;
+          var dx = job.x * k, dy = job.y * k, dw = job.w * k, dh = job.h * k;
+          var fit = String(job.fit || "fill").toLowerCase();
+          var tw = dw, th = dh, tx = dx, ty = dy;
+          if (fit === "contain" || fit === "scale-down" || fit === "cover") {
+            var sc = fit === "cover" ? Math.max(dw / nw, dh / nh) : Math.min(dw / nw, dh / nh);
+            if (fit === "scale-down") sc = Math.min(sc, 1);
+            tw = nw * sc; th = nh * sc;
+            var parts = String(job.pos || "50% 50%").split(/\s+/);
+            var fx = wspPosFrac(parts[0], 0.5);
+            var fy = wspPosFrac(parts.length > 1 ? parts[1] : "50%", 0.5);
+            tx = dx + (dw - tw) * fx; ty = dy + (dh - th) * fy;
+            if (fit === "cover") {
+              g.save();
+              g.beginPath(); g.rect(dx, dy, dw, dh); g.clip();
+              g.drawImage(im, tx, ty, tw, th);
+              g.restore();
+              return;
+            }
+          }
+          g.drawImage(im, tx, ty, tw, th);
+        }
+        /* ver.6.12: 해설 이미지 분할 조각처럼 overflow:hidden 틀 안에 top:-Ymm 로 밀어 넣은 그림은
+           그 틀 영역에만 잘라 보이게 캔버스에서도 clip 한 뒤 그린다. */
+        function wspDrawImageJob(g, im, job, k) {
+          var clipped = job.clipW < job.w - 0.01 || job.clipH < job.h - 0.01 ||
+            job.clipX > job.x + 0.01 || job.clipY > job.y + 0.01;
+          if (!clipped) { wspDrawImageFitted(g, im, job, k); return; }
+          g.save();
+          g.beginPath();
+          g.rect(job.clipX * k, job.clipY * k, job.clipW * k, job.clipH * k);
+          g.clip();
+          wspDrawImageFitted(g, im, job, k);
+          g.restore();
+        }
+        function wspRasterizePageHtml(html, wMm, hMm, katexCss) {
+          var k = 150 / 96;
+          var baseW = Math.round(wMm * 96 / 25.4);
+          var baseH = Math.round(hMm * 96 / 25.4);
+          var jobs = [];
+          var rasterHtml = html;
+          var host = null;
+          try {
+            host = document.createElement("div");
+            host.style.cssText = "position:absolute;left:-20000px;top:0;width:" + baseW + "px;height:" + baseH +
+              "px;overflow:hidden;visibility:hidden;pointer-events:none;z-index:-1;background:#fff;";
+            var root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
+            var st = document.createElement("style");
+            st.textContent = (katexCss || "") + wspPdfCss() + ".wsp-imgph{display:block;background:transparent;}";
+            root.appendChild(st);
+            var wrap = document.createElement("div");
+            wrap.style.cssText = "width:" + baseW + "px;height:" + baseH + "px;overflow:hidden;";
+            wrap.innerHTML = html;
+            root.appendChild(wrap);
+            document.body.appendChild(host);
+            var wr = wrap.getBoundingClientRect();
+            var imgs = wrap.querySelectorAll("img");
+            for (var i = 0; i < imgs.length; i++) {
+              var img = imgs[i];
+              var r = img.getBoundingClientRect();
+              var cs = window.getComputedStyle(img);
+              var src = img.getAttribute("src") || "";
+              var w = r.width, h = r.height;
+              if ((!(w > 0) || !(h > 0)) && img.naturalWidth > 0) {
+                var ch = parseFloat(cs.height) || 0;
+                if (ch > 0) { h = ch; w = ch * img.naturalWidth / img.naturalHeight; }
+              }
+              if (/^data:image\//.test(src) && w > 0.5 && h > 0.5) {
+                var ix = r.left - wr.left, iy = r.top - wr.top;
+                var cx = ix, cy = iy, cw = w, ch = h;
+                var par = img.parentNode;
+                while (par && par !== wrap) {
+                  var pcs = window.getComputedStyle(par);
+                  if ((pcs.overflow + " " + pcs.overflowX + " " + pcs.overflowY).indexOf("hidden") >= 0) {
+                    var prct = par.getBoundingClientRect();
+                    var nx = Math.max(cx, prct.left - wr.left), ny = Math.max(cy, prct.top - wr.top);
+                    var nx2 = Math.min(cx + cw, prct.right - wr.left), ny2 = Math.min(cy + ch, prct.bottom - wr.top);
+                    if (nx2 > nx && ny2 > ny) { cx = nx; cy = ny; cw = nx2 - nx; ch = ny2 - ny; }
+                  }
+                  par = par.parentNode;
+                }
+                jobs.push({
+                  src: src, x: ix, y: iy, w: w, h: h,
+                  clipX: cx, clipY: cy, clipW: cw, clipH: ch,
+                  fit: cs.objectFit || "fill", pos: cs.objectPosition || "50% 50%"
+                });
+              }
+              var ph = document.createElement("div");
+              if (img.className) ph.className = img.className;
+              ph.style.cssText = img.style.cssText;
+              ph.style.width = Math.max(0, w) + "px";
+              ph.style.height = Math.max(0, h) + "px";
+              ph.style.background = "transparent";
+              if (img.parentNode) img.parentNode.replaceChild(ph, img);
+            }
+            rasterHtml = wrap.innerHTML;
+          } catch (ePrep) {
+            jobs = [];
+            rasterHtml = html;
+          }
+          try { if (host && host.parentNode) host.parentNode.removeChild(host); } catch (eRm) {}
+          return wspRasterizeHtml(rasterHtml, wMm, hMm, katexCss).then(function (cv) {
+            if (!cv || !jobs.length) return cv;
+            return Promise.all(jobs.map(function (j) { return wspLoadDrawImage(j.src); })).then(function (ims) {
+              try {
+                var g = cv.getContext("2d");
+                for (var j = 0; j < jobs.length; j++) {
+                  if (ims[j]) wspDrawImageJob(g, ims[j], jobs[j], k);
+                }
+              } catch (eDraw) {}
+              return cv;
+            });
+          });
+        }
+
         function wspBuildPdfBlob(plan) {
           var L = plan.layout;
           var SZ = WN_PAGE_SIZES[L.orient === "landscape" ? "landscape" : "portrait"];
@@ -25414,7 +25558,7 @@
                 }
                 // data URL 로 바꾸지 못한 바깥 그림은 남겨 두면 그림판이 오염돼 PDF 를 못 만든다 — 뺀다
                 html = html.replace(/<img[^>]+src="https?:[^"]*"[^>]*>/g, "");
-                jobs.push(wspRasterizeHtml(html, L.w, L.h, css));
+                jobs.push(wspRasterizePageHtml(html, L.w, L.h, css));
               }
               return Promise.all(jobs);
             });
