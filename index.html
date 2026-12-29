@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.6.13: 아이폰 PDF 머리글 로고 누락 재수정 — iOS Safari는 data: 그림을 비동기로 디코드해 wrap.innerHTML 직후의 getBoundingClientRect()에서 .odn-logo(height:10.5mm;width:auto)의 폭이 0으로 잡히고, jobs 에서 빠진 로고 자리가 0px div 로 바뀌어 사라졌다(ver.6.12 이후 아이폰 출력 사진에서 로고만 빈 자리). wspRasterizePageHtml 을 비동기 선로딩 후 측정 구조로 바꿈: ① html 안의 data: 이미지·로고(assets/lsh-logo.jpg)를 wspLoadDrawImage 로 Promise.all 선로딩해 naturalWidth·naturalHeight 확보 ② 측정 DOM 의 각 <img> 에 natural 비율 aspect-ratio 를 주고 complete&&naturalWidth>0 또는 load/error/decode/2.5초 타임아웃까지 대기한 뒤 측정 ③ 그래도 폭/높이가 0이면 natural 크기 + CSS(width·height·max-width·max-height)로 계산 ④ img.odn-logo 는 최악의 경우 .odn-hdr 좌표(세로 중앙·높이 10.5mm·2048:349 비율·왼쪽 1fr 칸 안)로 좌표를 산출해 반드시 jobs 에 넣어 drawImage ⑤ 로고 data URL 이 비어도 상대경로 assets/lsh-logo.jpg 원본을 직접 로드해 drawImage 하는 fallback. window.__wspPdfLog 에 logoDataLen·jobs·drawn·logoJobs·logoDrawn 추가. appVersionBadge ver.6.13 -->
   <!-- ver.6.12: 유사문항 점 이름 로만체(\mathrm) + 유사출력 머리글 로고 누락 수정 — ① data/pv-similar-sets.json 35세트 1,785문항 중 점 이름이 비어 있던 167문항의 점 이름 3,534글자(2,130묶음)를 \mathrm{A} · \mathrm{AB} · \overline{\mathrm{AB}} · \angle \mathrm{ABC} 형식으로 변환(원문항 이미지 표기 기준: 점 이름은 로만체, \sin A · \cos^2 C 같은 각 변수와 원 C_1·C_2·원 C 이름, 집합·확률변수·함수·수열 기호는 그대로 · 항목 수 35세트 1,785문항·키 그대로). fetch 캐시 쿼리 ?v=588 → ?v=612. ② 유사출력: wspImagesReady 선택자에 img.odn-logo 추가(인쇄 직전 로고 로딩 대기). ③ 아이폰 PDF(wspBuildPdfBlob)에서 머리글 로고가 빠지던 문제 — iOS Safari는 SVG foreignObject 그림 안의 <img data:...>를 그리지 않으므로 새 wspRasterizePageHtml 이 이미지 자리를 자리표시자 div로 바꿔 HTML을 raster한 뒤 캔버스에 직접 drawImage(object-fit contain/cover·object-position 반영)로 그린다. appVersionBadge ver.6.12 -->
   <!-- ver.6.11: 고3(모의고사) '모의고사 종류'에 '기타' 분류 추가 — MOCK_SERIES에 { key: "etc", label: "기타", test: /사설/ }를 강대K 뒤에 추가해 교재명에 '사설'이 들어간 교재(2026년01월 사설 모의고사 · 전문항 1~30번)가 '기타' 탭으로 묶이고 '교육청 · 평가원'에서 빠진다. 풀이 영상 · 오답노트 · 질문 통계 세 화면의 모의고사 종류 드롭다운에 모두 적용. appVersionBadge ver.6.11 -->
   <!-- ver.6.10: STEP 5 답안 제출(웰컴프린트 12문항) + STEP 6 성적 확인 이동 — 홈 카드에 STEP 5 답안 제출 카드(📝 답안 제출하기 · 🔒)를 추가하고 기존 성적 확인 카드는 STEP 6으로 옮기며 블로그 카드는 data-pc-card=7로 밀어 PC 3열 그리드 STEP 1~6을 3×2로 배치(#routineCard 1/5·#mathGameLauncherCard 5/9·블로그 9/13 row 6). 학생 화면: 로그인 학생(반·이름) 기준 진행중 회차 우선 선택, 1~12번 2열 콤팩트 빈칸 숫자 입력(1~8번 1~5 + 오른쪽 ①~⑤, 9~12번 단답형 숫자 최대 6자리, 자동 포커스 이동 없음·기존 값 덮어쓰기·빈칸 Backspace 이전 칸), 12문항 입력 시 [답안 제출 & 채점하기] 활성 → 확인 후 제출. 제출 직후·재방문: '이미 제출 완료했어요. 수정이 필요하면 선생님한테 문의하세요.' · '{totalPoints}점 만점에 {score}점' · 맞은/틀린 문항 수 · '📚 해설지 선생님께 받으세요.' · 문항별 정오표 12칸(틀린 문항 정답 표시) — 등수·반평균·최고점은 학생 화면에 절대 비노출. 선생님 화면(🔒·PIN): 새 회차 등록(회차명·1~12번 2열 정답 입력·문항별 배점 기본 2·2·3×10=34점 자유 수정 → 등록하고 바로 오픈), 회차 관리 & 통계(진행중↔마감 전환·제출 인원·반평균·최고점·학생별 공동등수·점수·오답 문항). API: getWelcomeRounds·submitWelcomeAnswer(학생, 서버 채점·중복 제출 거절·정답 비노출) · getWelcomeAdminData·createWelcomeRound·toggleWelcomeRoundStatus(선생님 PIN) — Apps Script WelcomePrint.gs(v37). appVersionBadge ver.6.10 -->
@@ -2754,7 +2755,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.12</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.13</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -25187,6 +25188,7 @@
         window.renderWnSimilarPrintPreview = renderWnSimilarPrintPreview;
         window.wspBuildPdfBlob = function (plan) { return wspBuildPdfBlob(plan); };   // 검증용
         window.wspRasterizeHtml = function (html, w, h, css) { return wspRasterizeHtml(html, w, h, css); };   // 검증용
+        window.wspRasterizePageHtmlForTest = function (html, w, h, css) { var st = {}; return wspRasterizePageHtml(html, w, h, css, st).then(function (cv) { cv.__wspStats = st; return cv; }); };   // 검증용 ver.6.13
         window.wspPlanDocForTest = function () { return wspCurrentPlan(); };   // 검증용
 
         function wspOpenPrintPreview() {
@@ -25453,82 +25455,218 @@
           wspDrawImageFitted(g, im, job, k);
           g.restore();
         }
-        function wspRasterizePageHtml(html, wMm, hMm, katexCss) {
+        /* ver.6.13: iOS Safari는 data: 그림을 비동기로 디코드한다 — innerHTML 직후 동기 측정하면
+           .odn-logo(height:10.5mm;width:auto)의 폭이 0으로 잡혀 로고가 사라졌다. 비동기 선로딩 후 측정한다. */
+        function wspWaitImgDecoded(img) {
+          return new Promise(function (resolve) {
+            if (img.complete && img.naturalWidth > 0) { resolve(true); return; }
+            var done = false;
+            var timer = null;
+            function fin() {
+              if (done) return;
+              done = true;
+              if (timer) clearTimeout(timer);
+              try { img.removeEventListener("load", fin); img.removeEventListener("error", fin); } catch (eR) {}
+              resolve(img.naturalWidth > 0);
+            }
+            img.addEventListener("load", fin);
+            img.addEventListener("error", fin);
+            timer = setTimeout(fin, 2500);
+            // complete 인데 아직 naturalWidth 가 0 이면 디코드 완료(decode)를 기다린다 (iOS)
+            if (img.decode) { try { img.decode().then(fin, function () { if (img.complete) fin(); }); } catch (eD) {} }
+          });
+        }
+        function wspImgFallbackBox(cs, nw, nh) {
+          if (!(nw > 0 && nh > 0)) return { w: 0, h: 0 };
+          var cw = parseFloat(cs.width) || 0;
+          var ch = parseFloat(cs.height) || 0;
+          var mw = parseFloat(cs.maxWidth) || 0;
+          var mh = parseFloat(cs.maxHeight) || 0;
+          var ratio = nw / nh;
+          var w = 0, h = 0;
+          if (ch > 0.5 && cw > 0.5) { w = cw; h = ch; }
+          else if (ch > 0.5) {
+            h = ch; w = h * ratio;
+            if (mw > 0.5 && w > mw) { w = mw; h = w / ratio; }
+          } else if (cw > 0.5) {
+            w = cw; h = w / ratio;
+            if (mh > 0.5 && h > mh) { h = mh; w = h * ratio; }
+          } else {
+            w = nw; h = nh;
+            if (mh > 0.5 && h > mh) { h = mh; w = h * ratio; }
+            if (mw > 0.5 && w > mw) { w = mw; h = w / ratio; }
+          }
+          return { w: w, h: h };
+        }
+        /* 로고 전용 안전장치 — 측정이 완전히 실패해도 .odn-hdr 좌표(세로 중앙·높이 10.5mm·비율 nw:nh·왼쪽 1fr 칸 안)로
+           로고 자리를 계산한다 */
+        function wspOdnLogoBox(wrap, wr, img, cs, nw, nh) {
+          var hdr = wrap.querySelector(".odn-hdr");
+          if (!hdr || !(nw > 0 && nh > 0)) return null;
+          var hr = hdr.getBoundingClientRect();
+          if (!(hr.width > 0.5)) return null;
+          var hcs = window.getComputedStyle(hdr);
+          var pt = parseFloat(hcs.paddingTop) || 0;
+          var pb = parseFloat(hcs.paddingBottom) || 0;
+          var bt = parseFloat(hcs.borderTopWidth) || 0;
+          var bb = parseFloat(hcs.borderBottomWidth) || 0;
+          var contentTop = hr.top + bt + pt;
+          var contentH = hr.height - bt - pt - pb - bb;
+          if (!(contentH > 0.5)) contentH = 10.5 * 96 / 25.4;
+          var lh = parseFloat(cs.height) || 0;
+          if (!(lh > 0.5)) lh = 10.5 * 96 / 25.4;
+          if (lh > contentH) lh = contentH;
+          var lw = lh * nw / nh;
+          var col = img.parentNode;
+          var x = hr.left - wr.left + (parseFloat(hcs.paddingLeft) || 0);
+          var colW = 0;
+          if (col && col.nodeType === 1 && col !== wrap) {
+            var cr = col.getBoundingClientRect();
+            if (cr.width > 0.5) { x = cr.left - wr.left; colW = cr.width; }
+          }
+          if (colW > 0.5 && lw > colW) { lw = colW; lh = lw * nh / nw; }
+          var y = contentTop + (contentH - lh) / 2 - wr.top;
+          return { x: x, y: y, w: lw, h: lh };
+        }
+        function wspRasterizePageHtml(html, wMm, hMm, katexCss, stats) {
           var k = 150 / 96;
           var baseW = Math.round(wMm * 96 / 25.4);
           var baseH = Math.round(hMm * 96 / 25.4);
           var jobs = [];
-          var rasterHtml = html;
-          var host = null;
+          // ① html 안의 그림(data: 이미지·로고 상대경로)을 먼저 모두 미리 로드해 natural 크기를 확보한다
+          var srcs = [];
           try {
-            host = document.createElement("div");
-            host.style.cssText = "position:absolute;left:-20000px;top:0;width:" + baseW + "px;height:" + baseH +
-              "px;overflow:hidden;visibility:hidden;pointer-events:none;z-index:-1;background:#fff;";
-            var root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
-            var st = document.createElement("style");
-            st.textContent = (katexCss || "") + wspPdfCss() + ".wsp-imgph{display:block;background:transparent;}";
-            root.appendChild(st);
-            var wrap = document.createElement("div");
-            wrap.style.cssText = "width:" + baseW + "px;height:" + baseH + "px;overflow:hidden;";
-            wrap.innerHTML = html;
-            root.appendChild(wrap);
-            document.body.appendChild(host);
-            var wr = wrap.getBoundingClientRect();
-            var imgs = wrap.querySelectorAll("img");
-            for (var i = 0; i < imgs.length; i++) {
-              var img = imgs[i];
-              var r = img.getBoundingClientRect();
-              var cs = window.getComputedStyle(img);
-              var src = img.getAttribute("src") || "";
-              var w = r.width, h = r.height;
-              if ((!(w > 0) || !(h > 0)) && img.naturalWidth > 0) {
-                var ch = parseFloat(cs.height) || 0;
-                if (ch > 0) { h = ch; w = ch * img.naturalWidth / img.naturalHeight; }
-              }
-              if (/^data:image\//.test(src) && w > 0.5 && h > 0.5) {
-                var ix = r.left - wr.left, iy = r.top - wr.top;
-                var cx = ix, cy = iy, cw = w, ch = h;
-                var par = img.parentNode;
-                while (par && par !== wrap) {
-                  var pcs = window.getComputedStyle(par);
-                  if ((pcs.overflow + " " + pcs.overflowX + " " + pcs.overflowY).indexOf("hidden") >= 0) {
-                    var prct = par.getBoundingClientRect();
-                    var nx = Math.max(cx, prct.left - wr.left), ny = Math.max(cy, prct.top - wr.top);
-                    var nx2 = Math.min(cx + cw, prct.right - wr.left), ny2 = Math.min(cy + ch, prct.bottom - wr.top);
-                    if (nx2 > nx && ny2 > ny) { cx = nx; cy = ny; cw = nx2 - nx; ch = ny2 - ny; }
-                  }
-                  par = par.parentNode;
-                }
-                jobs.push({
-                  src: src, x: ix, y: iy, w: w, h: h,
-                  clipX: cx, clipY: cy, clipW: cw, clipH: ch,
-                  fit: cs.objectFit || "fill", pos: cs.objectPosition || "50% 50%"
-                });
-              }
-              var ph = document.createElement("div");
-              if (img.className) ph.className = img.className;
-              ph.style.cssText = img.style.cssText;
-              ph.style.width = Math.max(0, w) + "px";
-              ph.style.height = Math.max(0, h) + "px";
-              ph.style.background = "transparent";
-              if (img.parentNode) img.parentNode.replaceChild(ph, img);
+            var seen = {};
+            var reImg = /<img\b[^>]*\bsrc\s*=\s*"([^"]+)"/g;
+            var m;
+            while ((m = reImg.exec(html)) !== null) {
+              var su = m[1];
+              if (!su || seen[su]) continue;
+              if (!/^data:image\//.test(su) && su !== WN_NOTE_LOGO_SRC && !/^\.?\/?assets\//.test(su)) continue;
+              seen[su] = true; srcs.push(su);
             }
-            rasterHtml = wrap.innerHTML;
-          } catch (ePrep) {
-            jobs = [];
-            rasterHtml = html;
-          }
-          try { if (host && host.parentNode) host.parentNode.removeChild(host); } catch (eRm) {}
-          return wspRasterizeHtml(rasterHtml, wMm, hMm, katexCss).then(function (cv) {
-            if (!cv || !jobs.length) return cv;
-            return Promise.all(jobs.map(function (j) { return wspLoadDrawImage(j.src); })).then(function (ims) {
+          } catch (eScan) {}
+          return Promise.all(srcs.map(function (s) { return wspLoadDrawImage(s); })).then(function (preIms) {
+            var dims = {};
+            for (var di = 0; di < srcs.length; di++) {
+              var im0 = preIms[di];
+              if (im0 && im0.naturalWidth > 0 && im0.naturalHeight > 0) dims[srcs[di]] = { nw: im0.naturalWidth, nh: im0.naturalHeight };
+            }
+            return new Promise(function (resolve) {
+              var rasterHtml = html;
+              var host = null, wrap = null, imgs = [], waits = [];
               try {
-                var g = cv.getContext("2d");
-                for (var j = 0; j < jobs.length; j++) {
-                  if (ims[j]) wspDrawImageJob(g, ims[j], jobs[j], k);
+                host = document.createElement("div");
+                host.style.cssText = "position:absolute;left:-20000px;top:0;width:" + baseW + "px;height:" + baseH +
+                  "px;overflow:hidden;visibility:hidden;pointer-events:none;z-index:-1;background:#fff;";
+                var root = host.attachShadow ? host.attachShadow({ mode: "open" }) : host;
+                var st = document.createElement("style");
+                st.textContent = (katexCss || "") + wspPdfCss() + ".wsp-imgph{display:block;background:transparent;}";
+                root.appendChild(st);
+                wrap = document.createElement("div");
+                wrap.style.cssText = "width:" + baseW + "px;height:" + baseH + "px;overflow:hidden;";
+                wrap.innerHTML = html;
+                root.appendChild(wrap);
+                document.body.appendChild(host);
+              } catch (ePrep) {
+                try { if (host && host.parentNode) host.parentNode.removeChild(host); } catch (eRm0) {}
+                resolve(wspRasterizeHtml(html, wMm, hMm, katexCss));
+                return;
+              }
+              try {
+                imgs = Array.prototype.slice.call(wrap.querySelectorAll("img"));
+                for (var i = 0; i < imgs.length; i++) {
+                  var img0 = imgs[i];
+                  var src0 = img0.getAttribute("src") || "";
+                  var dm0 = dims[src0];
+                  // ② 미리 로드한 natural 비율을 aspect-ratio 로 알려 준다 — iOS 에서 아직 디코드 전이어도
+                  //    width:auto/height:auto 자리의 레이아웃 상자가 비율대로 잡힌다
+                  if (dm0 && img0.style) { try { img0.style.setProperty("aspect-ratio", dm0.nw + " / " + dm0.nh); } catch (eAr) {} }
+                  if (!(img0.complete && img0.naturalWidth > 0)) waits.push(wspWaitImgDecoded(img0));
                 }
-              } catch (eDraw) {}
-              return cv;
+              } catch (eWait) { waits = []; }
+              Promise.all(waits).then(function () {
+                try {
+                  var wr = wrap.getBoundingClientRect();
+                  for (var i = 0; i < imgs.length; i++) {
+                    var img = imgs[i];
+                    var r = img.getBoundingClientRect();
+                    var cs = window.getComputedStyle(img);
+                    var src = img.getAttribute("src") || "";
+                    var isLogo = !!(img.classList && img.classList.contains("odn-logo"));
+                    var dm = dims[src] || null;
+                    var nw = img.naturalWidth || (dm ? dm.nw : 0);
+                    var nh = img.naturalHeight || (dm ? dm.nh : 0);
+                    var w = r.width, h = r.height;
+                    // ③ 그래도 0 이면 natural 크기 + CSS 로 계산
+                    if (!(w > 0.5) || !(h > 0.5)) {
+                      var fb = wspImgFallbackBox(cs, nw, nh);
+                      if (!(w > 0.5) && fb.w > 0.5) w = fb.w;
+                      if (!(h > 0.5) && fb.h > 0.5) h = fb.h;
+                    }
+                    var ix = r.left - wr.left, iy = r.top - wr.top;
+                    // ④ 로고 전용 안전장치 — 최악의 경우에도 .odn-hdr 좌표로 반드시 잡는다
+                    if (isLogo && (!(w > 0.5) || !(h > 0.5))) {
+                      var lg = wspOdnLogoBox(wrap, wr, img, cs, nw, nh);
+                      if (lg) { ix = lg.x; iy = lg.y; w = lg.w; h = lg.h; }
+                    }
+                    // ⑤ 로고는 data URL 이 비어 상대경로 원본이어도 직접 로드해 그린다(fallback)
+                    if ((/^data:image\//.test(src) || (isLogo && src)) && w > 0.5 && h > 0.5) {
+                      var cx = ix, cy = iy, cw = w, ch = h;
+                      var par = img.parentNode;
+                      while (par && par !== wrap) {
+                        var pcs = window.getComputedStyle(par);
+                        if ((pcs.overflow + " " + pcs.overflowX + " " + pcs.overflowY).indexOf("hidden") >= 0) {
+                          var prct = par.getBoundingClientRect();
+                          var nx = Math.max(cx, prct.left - wr.left), ny = Math.max(cy, prct.top - wr.top);
+                          var nx2 = Math.min(cx + cw, prct.right - wr.left), ny2 = Math.min(cy + ch, prct.bottom - wr.top);
+                          if (nx2 > nx && ny2 > ny) { cx = nx; cy = ny; cw = nx2 - nx; ch = ny2 - ny; }
+                        }
+                        par = par.parentNode;
+                      }
+                      jobs.push({
+                        src: src, x: ix, y: iy, w: w, h: h,
+                        clipX: cx, clipY: cy, clipW: cw, clipH: ch,
+                        fit: cs.objectFit || "fill", pos: cs.objectPosition || "50% 50%",
+                        isLogo: isLogo
+                      });
+                    }
+                    var ph = document.createElement("div");
+                    if (img.className) ph.className = img.className;
+                    ph.style.cssText = img.style.cssText;
+                    ph.style.width = Math.max(0, w) + "px";
+                    ph.style.height = Math.max(0, h) + "px";
+                    ph.style.background = "transparent";
+                    if (img.parentNode) img.parentNode.replaceChild(ph, img);
+                  }
+                  rasterHtml = wrap.innerHTML;
+                } catch (ePrep2) {
+                  jobs = [];
+                  rasterHtml = html;
+                }
+                try { if (host && host.parentNode) host.parentNode.removeChild(host); } catch (eRm) {}
+                resolve(wspRasterizeHtml(rasterHtml, wMm, hMm, katexCss).then(function (cv) {
+                  if (stats) {
+                    stats.jobs = (stats.jobs || 0) + jobs.length;
+                    for (var qj = 0; qj < jobs.length; qj++) if (jobs[qj].isLogo) stats.logoJobs = (stats.logoJobs || 0) + 1;
+                  }
+                  if (!cv || !jobs.length) return cv;
+                  return Promise.all(jobs.map(function (j) { return wspLoadDrawImage(j.src); })).then(function (jims) {
+                    try {
+                      var g = cv.getContext("2d");
+                      for (var j = 0; j < jobs.length; j++) {
+                        if (!jims[j]) continue;
+                        wspDrawImageJob(g, jims[j], jobs[j], k);
+                        if (stats) {
+                          stats.drawn = (stats.drawn || 0) + 1;
+                          if (jobs[j].isLogo) stats.logoDrawn = (stats.logoDrawn || 0) + 1;
+                        }
+                      }
+                    } catch (eDraw) {}
+                    return cv;
+                  });
+                }));
+              });
             });
           });
         }
@@ -25544,8 +25682,14 @@
             if (plan.items[i].q) urls.push(plan.items[i].q);
             if (plan.items[i].a) urls.push(plan.items[i].a);
           }
+          // ver.6.13: 디버깅용 기록 — 개인정보 없음(개수·길이만)
+          var pdfLog = window.__wspPdfLog = {
+            canvases: 0, pages: plan.pages.length, err: [],
+            logoDataLen: 0, jobs: 0, drawn: 0, logoJobs: 0, logoDrawn: 0
+          };
           return wspEnsureKatexCss().then(function (css) {
             return Promise.all(urls.map(function (u) { return wspImgDataUrl(u); })).then(function (datas) {
+              pdfLog.logoDataLen = datas[0] ? String(datas[0]).length : 0;
               var map = {};
               for (var j = 0; j < urls.length; j++) { if (datas[j]) map[urls[j]] = datas[j]; }
               var jobs = [];
@@ -25558,19 +25702,19 @@
                 }
                 // data URL 로 바꾸지 못한 바깥 그림은 남겨 두면 그림판이 오염돼 PDF 를 못 만든다 — 뺀다
                 html = html.replace(/<img[^>]+src="https?:[^"]*"[^>]*>/g, "");
-                jobs.push(wspRasterizePageHtml(html, L.w, L.h, css));
+                // 로고 data URL 이 비어도(<img class="odn-logo" src="assets/lsh-logo.jpg">) raster 단계에서 직접 로드해 그린다
+                jobs.push(wspRasterizePageHtml(html, L.w, L.h, css, pdfLog));
               }
               return Promise.all(jobs);
             });
           }).then(function (canvases) {
             var jpegs = [];
-            window.__wspPdfLog = { canvases: 0, pages: plan.pages.length, err: [] };
             for (var c = 0; c < canvases.length; c++) {
               var cv = canvases[c];
-              if (!cv) { window.__wspPdfLog.err.push("page " + (c + 1) + " raster null"); continue; }
-              window.__wspPdfLog.canvases += 1;
+              if (!cv) { pdfLog.err.push("page " + (c + 1) + " raster null"); continue; }
+              pdfLog.canvases += 1;
               var dataUrl = "";
-              try { dataUrl = cv.toDataURL("image/jpeg", 0.9); } catch (eJ) { window.__wspPdfLog.err.push("page " + (c + 1) + " toDataURL " + eJ.message); }
+              try { dataUrl = cv.toDataURL("image/jpeg", 0.9); } catch (eJ) { pdfLog.err.push("page " + (c + 1) + " toDataURL " + eJ.message); }
               cv.width = 0;
               cv.height = 0;
               if (!dataUrl) continue;
