@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.6.15: PC 유사출력 수평 정렬 수정 — PC 두 블록(html.view-pc · @media ≥1024px 의 html:not(.view-mobile))에서 #wnSubSimilar 이 display: contents !important 로 그리드에 펼쳐져 있어도 Tailwind space-y-3 이 그 직계 자식마다 margin-top: 12px 을 주어 툴바줄 #wnSimToolbarRow 가 왼쪽 탭 줄보다 12px, [👤 학생명] #wnSimStudentWrap 이 [알파반]·[날짜] 칸보다 12px 내려앉았다. 두 PC 블록에 #wnSubSimilar > * { margin-top: 0 !important; } 를 추가해 툴바줄(오늘 날짜·전체 날짜·새로고침·바로 출력)이 탭 줄과 나란히, 학생 선택칸이 반·날짜 칸과 top·height 같게 맞춤. 모바일(space-y-3 세로 간격)은 그대로. 질문 통계 #wnSubStats 에도 같은 space-y-3 12px 툴바 어긋남이 있으나 이번에는 손대지 않음(점검만). appVersionBadge ver.6.15 -->
   <!-- ver.6.14: 유사문항 수식 글씨체 KaTeX → MathJax v4 STIX2(SVG 출력, Times 계열) — head의 KaTeX 스크립트 바로 뒤에 MathJax STIX2 CDN 컴포넌트(@mathjax/mathjax-stix2-font@4.1.3 tex-mml-svg-mathjax-stix2.js)를 추가하고 MathJax.startup.output.options.linebreaks.inline=false 설정 + 동적 글리프(\perp·\overrightarrow) 워밍. 새 헬퍼 renderStixMathSvg(tex, display)가 MathJax.tex2svg 동기 호출로 SVG를 만들며 "MathJax retry" 예외 시 최대 4회 즉시 재시도, MathJax 미로드·실패 시 기존 KaTeX 폴백 유지. renderSimilarMathHtml · renderPvSimilarSolHtml · renderMathHtml 의 katex.renderToString 호출을 renderStixMathSvg 로 교체. <style id="pvSimilarStixCss"> 추가: mjx-container 크기 1.08 / 유사문항 본문 1.04 / 해설 1.03em, display 수식 block 가운데 정렬, direction:ltr·white-space:nowrap, svg{display:inline;overflow:visible}(Tailwind preflight의 svg{display:block} 대응). 인쇄·PDF: WSP_CSS_RULES 에 MathJax 최소 규칙 추가, wspEnsureKatexCss()는 빈 문자열 반환(글리프가 path라 @font-face 불필요, wspRasterizeHtml·wspRasterizePageHtml·wspBuildPdfBlob 변경 없음). appVersionBadge ver.6.14 -->
   <!-- ver.6.13: 아이폰 PDF 머리글 로고 누락 재수정 — iOS Safari는 data: 그림을 비동기로 디코드해 wrap.innerHTML 직후의 getBoundingClientRect()에서 .odn-logo(height:10.5mm;width:auto)의 폭이 0으로 잡히고, jobs 에서 빠진 로고 자리가 0px div 로 바뀌어 사라졌다(ver.6.12 이후 아이폰 출력 사진에서 로고만 빈 자리). wspRasterizePageHtml 을 비동기 선로딩 후 측정 구조로 바꿈: ① html 안의 data: 이미지·로고(assets/lsh-logo.jpg)를 wspLoadDrawImage 로 Promise.all 선로딩해 naturalWidth·naturalHeight 확보 ② 측정 DOM 의 각 <img> 에 natural 비율 aspect-ratio 를 주고 complete&&naturalWidth>0 또는 load/error/decode/2.5초 타임아웃까지 대기한 뒤 측정 ③ 그래도 폭/높이가 0이면 natural 크기 + CSS(width·height·max-width·max-height)로 계산 ④ img.odn-logo 는 최악의 경우 .odn-hdr 좌표(세로 중앙·높이 10.5mm·2048:349 비율·왼쪽 1fr 칸 안)로 좌표를 산출해 반드시 jobs 에 넣어 drawImage ⑤ 로고 data URL 이 비어도 상대경로 assets/lsh-logo.jpg 원본을 직접 로드해 drawImage 하는 fallback. window.__wspPdfLog 에 logoDataLen·jobs·drawn·logoJobs·logoDrawn 추가. appVersionBadge ver.6.13 -->
   <!-- ver.6.12: 유사문항 점 이름 로만체(\mathrm) + 유사출력 머리글 로고 누락 수정 — ① data/pv-similar-sets.json 35세트 1,785문항 중 점 이름이 비어 있던 167문항의 점 이름 3,534글자(2,130묶음)를 \mathrm{A} · \mathrm{AB} · \overline{\mathrm{AB}} · \angle \mathrm{ABC} 형식으로 변환(원문항 이미지 표기 기준: 점 이름은 로만체, \sin A · \cos^2 C 같은 각 변수와 원 C_1·C_2·원 C 이름, 집합·확률변수·함수·수열 기호는 그대로 · 항목 수 35세트 1,785문항·키 그대로). fetch 캐시 쿼리 ?v=588 → ?v=612. ② 유사출력: wspImagesReady 선택자에 img.odn-logo 추가(인쇄 직전 로고 로딩 대기). ③ 아이폰 PDF(wspBuildPdfBlob)에서 머리글 로고가 빠지던 문제 — iOS Safari는 SVG foreignObject 그림 안의 <img data:...>를 그리지 않으므로 새 wspRasterizePageHtml 이 이미지 자리를 자리표시자 div로 바꿔 HTML을 raster한 뒤 캔버스에 직접 drawImage(object-fit contain/cover·object-position 반영)로 그린다. appVersionBadge ver.6.12 -->
@@ -1500,6 +1501,10 @@
     html.view-pc #wnSimStudentWrap { grid-column: 12 / 25 !important; grid-row: 3 !important; }
     html.view-pc #wnSimOptionsBlock { grid-column: 1 / 25 !important; grid-row: 4 !important; }
     html.view-pc #wnSimPickBlock { grid-column: 1 / 25 !important; grid-row: 5 !important; }
+    /* ver.6.15: #wnSubSimilar 이 display:contents 여도 Tailwind space-y-3 이 직계 자식(grid item)에 margin-top:12px 를 먹여
+       [오늘 날짜]… 툴바줄(row1)이 왼쪽 탭 줄보다, [👤 학생명](row3)이 [반]·[날짜]보다 12px 내려앉던 것 제거 */
+    html.view-pc #wnSubSimilar > * { margin-top: 0 !important;
+    }
     html.view-pc #wnSubBooks:not(.hidden),
     html.view-pc #wnSubSheets:not(.hidden) { grid-column: 1 / 25; grid-row: 2 / 7;
     }
@@ -1915,6 +1920,10 @@
       html:not(.view-mobile) #wnSimStudentWrap { grid-column: 12 / 25 !important; grid-row: 3 !important; }
       html:not(.view-mobile) #wnSimOptionsBlock { grid-column: 1 / 25 !important; grid-row: 4 !important; }
       html:not(.view-mobile) #wnSimPickBlock { grid-column: 1 / 25 !important; grid-row: 5 !important; }
+      /* ver.6.15: #wnSubSimilar 이 display:contents 여도 Tailwind space-y-3 이 직계 자식(grid item)에 margin-top:12px 를 먹여
+         [오늘 날짜]… 툴바줄(row1)이 왼쪽 탭 줄보다, [👤 학생명](row3)이 [반]·[날짜]보다 12px 내려앉던 것 제거 */
+      html:not(.view-mobile) #wnSubSimilar > * { margin-top: 0 !important;
+      }
       html:not(.view-mobile) #wnSubBooks:not(.hidden),
       html:not(.view-mobile) #wnSubSheets:not(.hidden) { grid-column: 1 / 25; grid-row: 2 / 7;
       }
@@ -2779,7 +2788,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.14</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.15</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
