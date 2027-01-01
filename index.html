@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
+  <!-- ver.6.19: GROW UP 미적분2 짝수 310장 왼쪽 2px 세로줄 제거 — 원문항 이미지(pv-image-sets.json)의 GROW UP 미적분2 10단원 짝수 번호 310개 items[번호][0] Drive ID 를 왼쪽 세로줄을 잘라낸 새 파일(1299×h, 원본 1301×h; Drive 에 기존 파일은 보존, 같은 단원 폴더에 {번호:03d}_clean.png 로 새로 올림·anyone/reader)로 교체(310/310). 홀수 번호·answers·다른 교재·다른 데이터는 그대로. 이미지 데이터 캐시를 피하려고 pv-image-sets.json fetch 에 ?v=619 추가. appVersionBadge ver.6.19 -->
   <!-- ver.6.18: GROW UP 확률과 통계(7단원 398문항)·미적분2(10단원 620문항) 유사문항 17세트 1,018문항 추가 — data/pv-similar-sets.json 에 GROW UP 2권 17세트(book·unit 은 pv-image-sets.json 값 그대로, 기존 35세트 1,785문항은 그대로)를 뒤에 덧붙여 52세트 2,803문항. index.html 은 버전 표기와 캐시 쿼리만 변경(유사문항 fetch 캐시 쿼리 ?v=612 → ?v=618). 교재 원본(pv-image-sets.json)은 변경 없음. appVersionBadge ver.6.18 -->
   <!-- ver.6.17: 상단 방문자 배지 접속마다 카운트 — trackDailyVisitors() 의 하루 1회(lsh_visitor_counted_day) 분기를 없애고 접속할 때마다 오늘(day-KST)·누적(total-visits) 둘 다 hit 로 1씩 증가. abacus 네임스페이스 lshmath-netlify-app·키 그대로라 기존 누적 숫자 이어짐. 배지 탭 토스트 문구 "오늘 N회 · 누적 M회 (접속마다 1회 기준)", 배지 title 도 '오늘 방문 횟수 · 누적 방문 횟수' 로. 로그인 통계 모달은 그대로. appVersionBadge ver.6.17 -->
   <!-- ver.6.16: 일품·수능특강 강 묶기 — 한 강(예: 01.다항식의 연산)의 세트(핵심기출·고난도·사고력통합)를 강 단위로 묶음. ① 학생 화면 #wnUnitSelect · 선생님 질문 통계 #wnStatsUnitSelect 단원 목록을 교재목록 등록 순서 그대로 강 항목 하나로(실전마무리는 그 단원 사고력통합 뒤 제자리, "(3세트)" 접미어 삭제 — 실전마무리 "(1~25번)" 표기는 그대로, 강 묶음 질문 없음 토스트의 "(N세트)"도 삭제) ② 학생 화면: 강 선택 시 세트별 번호판(#wnGroupNumberGrid)을 한 화면에 펼쳐 번호 선택, 저장 한 번에 번호가 있는 세트만 그 세트 단원명으로 제출, ✏️ 수정은 그 세트만 잠그고(wnGroupEditUnitId) 나머지 세트는 흐리게·클릭 불가, 질문 없음은 강 전체 세트에 저장 ③ 선생님 질문 통계: 강 항목(grp:…)이면 세트를 합쳐 집계 — 요약·우선순위(세트, 번호) 순위와 세트 배지, 학생 카드 세트별 ✏️ 수정·강 행 🖨️ 출력, 강 기록 비우기 토스트 ④ 오답 다시보기 "문제만"(problems) 출력: 원래 2단 배치(한 단 1문제 · 쪽당 2문제 · 큰 문제 이미지) 그대로, 같은 강 세트 제출을 학생·날짜별 한 entry(머리 제목 = 강 이름)로 합치고 문제 이미지 위에 작은 보라 라벨("1.핵심기출 · 2번") 표시 — wnNotePlan 은 원래 wnNoteChunks(en.items, 2), 미리보기 인쇄 CSS·아이폰 PDF 캔버스(wnNoteBuildPdfCanvasPages)도 같은 배치. 문제+해설·해설만(both/sol)은 기존 세트별 문서 그대로 ⑤ 질문 통계표 인쇄: 문항번호 옆 세트 이름, 학생별 표는 한 학생 한 줄. appVersionBadge ver.6.16 -->
@@ -2811,7 +2812,7 @@
     <!-- VIEW 3: LSH CONTACT SHORTCUTS -->
     <section id="viewContact" class="hidden space-y-4">
       <div class="rounded-3xl p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white shadow-lg border border-amber-400/30">
-        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.18</span></div>
+        <div class="flex items-center gap-1.5 flex-wrap"><span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[10px] font-extrabold border border-amber-400/30">LSH 수능수학연구소</span><span id="appVersionBadge" class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 text-[10px] font-extrabold border border-white/15">ver.6.19</span></div>
         <h3 class="text-xl font-black mt-2 tracking-tight">이승환 선생님 연락처</h3>
         <p class="text-xs text-slate-300 mt-1">수업 문의, 결석·보강 연락, 질문은 아래 버튼으로 바로 연결하세요.</p>
         <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
@@ -18627,7 +18628,7 @@
         function ensurePvImageSets() {
           if (__pvImageSetsLoaded) return Promise.resolve(PV_IMAGE_SETS);
           if (__pvImageSetsPromise) return __pvImageSetsPromise;
-          __pvImageSetsPromise = fetch("./data/pv-image-sets.json", { cache: "no-cache" })
+          __pvImageSetsPromise = fetch("./data/pv-image-sets.json?v=619", { cache: "no-cache" })
             .then(function (r) {
               if (!r.ok) throw new Error("HTTP " + r.status);
               return r.json();
